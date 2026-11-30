@@ -476,16 +476,12 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
 .ink-hero-copy {
   position: absolute;
   left: 50%;
-  top: 50%;
-  transform: translate(-50%, -44%);
+  top: 51%;
+  transform: translate(-50%, -50%);
   width: min(920px, calc(100% - 48px));
   text-align: center;
   z-index: 8;
   pointer-events: none;
-}
-.ink-hero[data-scene="sudi"] .ink-hero-copy {
-  top: 48.5%;
-  transform: translate(-50%, -50%);
 }
 .ink-hero-copy h1 {
   margin: 0;
