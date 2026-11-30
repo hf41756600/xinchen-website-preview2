@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐私政策 · 西湖心辰</title>
+<meta name="description" content="杭州西湖心辰科技有限公司官网隐私政策与个人信息保护声明。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="隐私政策 · 西湖心辰">
+<link rel="canonical" href="https://xinchenai.com/privacy.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/privacy.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/privacy.html?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.pv-page { padding: 132px 0 96px; }
+.pv-wrap { max-width: 780px; margin: 0 auto; padding: 0 var(--pad-x); }
+.pv-kicker { display: inline-block; font: 600 11.5px/1 var(--f-mono); letter-spacing: .1em; color: var(--cobalt); margin-bottom: 12px; }
+.pv-page h1 { margin: 0; font-size: clamp(28px, 3vw, 38px); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.pv-date { margin-top: 10px; font-size: 13px; color: var(--ash); font-family: var(--f-mono); }
+.pv-body { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pv-body h2 { margin: 32px 0 12px; font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.pv-body h2:first-child { margin-top: 0; }
+.pv-body p { margin: 0 0 14px; font-size: 15px; line-height: 1.88; color: var(--ink-2); }
+.pv-body ul { margin: 0 0 16px; padding-left: 20px; }
+.pv-body li { margin: 6px 0; font-size: 14.5px; line-height: 1.8; color: var(--graphite); }
+.pv-body a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body data-nav="">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main class="pv-page">
+  <div class="pv-wrap" id="pvMount" data-i18n-managed="1"></div>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  'use strict';
+  const mount = document.getElementById('pvMount');
+
+  const ZH_HTML = `
+    <span class="pv-kicker">LEGAL · PRIVACY POLICY</span>
+    <h1>隐私政策</h1>
+    <div class="pv-date">更新日期：2026 年 11 月 · 杭州西湖心辰科技有限公司</div>
+    <div class="pv-body">
+      <h2>一、引言与适用范围</h2>
+      <p>杭州西湖心辰科技有限公司（以下简称“西湖心辰”或“我们”）深知个人信息对您的重要性，并严格遵守《中华人民共和国个人信息保护法》（PIPL）及相关法律法规。本政策适用于您访问西湖心辰官方网站（xinchenai.com）以及通过“加入我们”页面向我们投递求职申请时我们所收集与处理的个人信息。</p>
+
+      <h2>二、我们收集的信息及使用目的</h2>
+      <p>我们遵循最小必要原则，仅在以下明确场景下收集与处理相关信息：</p>
+      <ul>
+        <li><strong>职位申请与招聘评估：</strong>当您在“加入我们”页面投递简历时，您主动提供的姓名、手机号码、电子邮箱、学校、专业、简历文件及相关作品集/附件，仅用于招聘筛选、面试沟通与录用评估。</li>
+        <li><strong>语言偏好设置：</strong>我们在您的本地浏览器存储（localStorage / session 状态）中记录您选择的简体中文或英文浏览偏好，以便跨页面保持一致体验；该偏好不会上传至第三方广告或追踪服务。</li>
+        <li><strong>基础安全与运维日志：</strong>为保障官网访问稳定与防止恶意攻击，服务器可能记录必要的访问时间、请求路径与安全校验日志，且不用于用户画像或商业营销。</li>
+      </ul>
+
+      <h2>三、信息共享、转让与公开披露</h2>
+      <p>西湖心辰不会向任何无关第三方出售、出租或交易您的个人信息。您的求职资料仅在西湖心辰招聘团队及对应招聘部门内部严格保密流转，除非获得您的明确同意或法律法规另有强制要求。</p>
+
+      <h2>四、数据存储、安全保护与留存期限</h2>
+      <p>我们在中华人民共和国境内存储相关数据，并采取访问控制、加密传输与权限隔离等行业通行安全措施保护您的信息安全。对于招聘投递资料，我们仅在招聘流程及法律法规允许的合理留存期限内保存；超过保存期限或应您的删除请求，我们将及时予以安全删除或匿名化处理。</p>
+
+      <h2>五、您的个人信息权利</h2>
+      <p>根据适用法律法规，您对您的个人信息享有以下权利：</p>
+      <ul>
+        <li>查询、复制或更正您向我们提供的求职信息；</li>
+        <li>要求删除您的简历及附件资料，或撤回此前授予的处理同意；</li>
+        <li>就本隐私政策或个人信息处理方式提出问询、建议或投诉。</li>
+      </ul>
+
+      <h2>六、联系我们</h2>
+      <p>如您对本隐私政策有任何疑问，或希望行使上述个人信息主体权利，请通过电子邮件联系我们：<a href="mailto:privacy@xinchenai.com">privacy@xinchenai.com</a>（招聘相关亦可联系 <a href="mailto:hr@xinchenai.com">hr@xinchenai.com</a>）。我们将在核验身份后的 15 个工作日内予以回复处理。</p>
+    </div>`;
+
+  const EN_HTML = `
+    <span class="pv-kicker">LEGAL · PRIVACY POLICY</span>
+    <h1>Privacy Policy</h1>
+    <div class="pv-date">Last Updated: November 2026 · Westlake Xinchen Technology Co., Ltd.</div>
+    <div class="pv-body">
+      <h2>1. Scope &amp; Commitment</h2>
+      <p>Hangzhou Westlake Xinchen Technology Co., Ltd. (“Westlake Xinchen”, “we”, or “us”) respects your privacy and handles personal data in accordance with the Personal Information Protection Law (PIPL) and applicable data protection regulations. This policy applies when you visit xinchenai.com or submit a career application through our Careers portal.</p>
+
+      <h2>2. Information We Collect &amp; How We Use It</h2>
+      <p>We follow data minimization principles and collect information strictly for stated purposes:</p>
+      <ul>
+        <li><strong>Career Applications:</strong> When you apply for an open role, we process the details you submit—including your name, phone number, email address, university, major, resume, and optional attachments—solely for recruiting review, interview coordination, and hiring evaluation.</li>
+        <li><strong>Language Preference:</strong> Your preferred display language (Simplified Chinese or English) is stored locally in your browser so navigation stays consistent across pages. We do not use third-party advertising trackers.</li>
+        <li><strong>Security &amp; Service Logs:</strong> Standard server access logs may be retained briefly to protect website reliability and prevent abuse, never for commercial profiling.</li>
+      </ul>
+
+      <h2>3. Sharing &amp; Confidentiality</h2>
+      <p>We never sell, rent, or trade your personal information. Recruiting submissions are accessible only to authorized Westlake Xinchen hiring personnel and will not be disclosed to third parties without your explicit consent or legal mandate.</p>
+
+      <h2>4. Storage, Security &amp; Retention</h2>
+      <p>We apply technical and organizational safeguards including encrypted transport and strict role-based access control. Recruiting data is retained only for the duration necessary for hiring evaluation or as required by law, after which it is securely deleted or anonymized.</p>
+
+      <h2>5. Your Rights</h2>
+      <ul>
+        <li>Request access to, a copy of, or correction of your submitted personal information;</li>
+        <li>Request deletion of your resume and attachments, or withdraw your consent at any time;</li>
+        <li>Raise questions or concerns regarding how your information is handled.</li>
+      </ul>
+
+      <h2>6. Contact Us</h2>
+      <p>To exercise your rights or ask questions about this Privacy Policy, please contact us at <a href="mailto:privacy@xinchenai.com">privacy@xinchenai.com</a> (or <a href="mailto:hr@xinchenai.com">hr@xinchenai.com</a> for recruiting inquiries). We will respond within 15 business days after verifying your request.</p>
+    </div>`;
+
+  function render() {
+    const en = window.xcLang === 'en';
+    document.title = en ? 'Privacy Policy · Westlake Xinchen' : '隐私政策 · 西湖心辰';
+    mount.innerHTML = en ? EN_HTML : ZH_HTML;
+  }
+  render();
+  window.addEventListener('xc:langchange', render);
+})();
+</script>
+</body>
+</html>

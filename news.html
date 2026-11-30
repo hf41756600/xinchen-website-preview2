@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新闻 · 最新动态与发布 · 西湖心辰</title>
+<meta name="description" content="西湖心辰官方新闻中心：模型发布、科研进展、融资动态、国际峰会与行业报道。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="新闻 · 最新动态与发布 · 西湖心辰">
+<meta property="og:description" content="西湖心辰的最新动态、重要发布与行业声音。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xinchenai.com/news.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/news.html?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.nw-hero { height: clamp(500px, 34.375vw, 660px); }
+.nw-hero .ink-hero-copy { top: 43%; transform: translate(-50%, -50%); }
+
+.nw-main {
+  position: relative;
+  z-index: 6;
+  margin-top: clamp(-248px, -12.9vw, -178px);
+  padding-bottom: 96px;
+}
+.nw-featured {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e4eaf3;
+  box-shadow: 0 28px 64px -26px rgba(15, 23, 42, .16);
+  transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s;
+}
+.nw-featured:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 34px 72px -26px rgba(15, 23, 42, .22);
+  border-color: #cbd5e1;
+}
+.nw-feat-cov {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.nw-feat-cov img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .55s var(--ease);
+}
+.nw-featured:hover .nw-feat-cov img { transform: scale(1.03); }
+.nw-feat-body {
+  padding: 34px 36px 30px;
+  display: flex; flex-direction: column;
+}
+.nw-pill {
+  align-self: flex-start;
+  padding: 4px 11px; border-radius: 999px;
+  background: #eaf0ff; color: var(--cobalt);
+  font-size: 12px; font-weight: 600;
+}
+.nw-feat-body h2 {
+  margin: 16px 0 0;
+  font-size: clamp(21px, 2.1vw, 26px);
+  font-weight: 700; line-height: 1.38; color: var(--ink); letter-spacing: -.015em;
+}
+.nw-feat-body p {
+  margin: 14px 0 0;
+  font-size: 14.5px; line-height: 1.75; color: var(--graphite);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nw-feat-foot {
+  margin-top: auto; padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; color: var(--ash);
+}
+.nw-feat-foot strong { color: var(--cobalt); font-weight: 600; }
+
+/* 分类筛选栏 */
+.nw-filter-bar {
+  margin-top: 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.nw-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.nw-tab {
+  height: 36px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid #e2e8f0; background: #fff; color: var(--graphite);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s;
+}
+.nw-tab:hover { border-color: #94a3b8; color: var(--ink); }
+.nw-tab.on { background: #1a1a1a; color: #fff; border-color: #1a1a1a; font-weight: 600; }
+.nw-count { font-size: 13px; color: var(--ash); }
+
+/* 新闻网格：桌面 3 列，移动端 2 列（严格对齐 PRD v3.4） */
+.nw-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.nw-card {
+  display: flex; flex-direction: column;
+  border-radius: 20px; overflow: hidden;
+  background: #fff; border: 1px solid #e6ebf2;
+  transition: transform .24s var(--ease), box-shadow .24s, border-color .24s;
+}
+.nw-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -20px rgba(15, 23, 42, .14); border-color: #cbd5e1; }
+.nw-card-cov {
+  aspect-ratio: 2.1 / 1;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.nw-card-cov img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s var(--ease);
+}
+.nw-card:hover .nw-card-cov img { transform: scale(1.035); }
+.nw-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+.nw-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--ash); flex-wrap: wrap; }
+.nw-meta b { padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); font-weight: 600; font-size: 11px; }
+.nw-card-body h3 {
+  margin: 12px 0 0; font-size: 16px; font-weight: 700; line-height: 1.48; color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nw-card-body p {
+  margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.nw-load-wrap { margin-top: 40px; text-align: center; }
+.nw-more-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 42px; padding: 0 28px; border-radius: 999px;
+  border: 1px solid #d9e1ec; background: #fff; color: var(--ink);
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.nw-more-btn:hover { border-color: var(--cobalt); color: var(--cobalt); background: #f7faff; }
+
+@media (max-width: 1024px) {
+  .nw-hero { height: 480px; }
+  .nw-main { margin-top: -110px; }
+  .nw-featured { grid-template-columns: 1fr; }
+  .nw-feat-cov { min-height: 220px; aspect-ratio: 16 / 10; }
+  .nw-feat-body { padding: 24px 22px; }
+  .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 768px) {
+  /* PRD v3.4：移动端双列卡片网格 */
+  .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nw-card { border-radius: 14px; }
+  .nw-card-body { padding: 12px 12px 14px; }
+  .nw-card-body h3 { font-size: 13.5px; margin-top: 8px; line-height: 1.42; }
+  .nw-card-body p { display: none; }
+  .nw-meta { font-size: 11px; }
+  .nw-meta b { font-size: 10.5px; padding: 2px 7px; }
+}
+</style>
+</head>
+<body data-nav="news">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main>
+  <!-- 01 · 曲院风荷水墨分层视差首屏（使用 data-src，由内联资产直接驱动，杜绝重复加载） -->
+  <section class="ink-hero nw-hero" data-scene="quyuan" aria-label="曲院风荷 · 新闻首屏">
+    <div class="ink-stage" aria-hidden="true">
+      <img class="ink-layer" data-src="assets/scenes/sudi/l1a_left_mt.png" alt="" data-px="8" style="left:0%;top:22.42%;width:47.92%;height:61.82%;opacity:0.88">
+      <img class="ink-layer" data-src="assets/scenes/sudi/l1b_right_mt.png" alt="" data-px="10" style="left:47.29%;top:18.18%;width:52.71%;height:46.97%;opacity:0.88">
+      <div class="ink-mist" style="top:30.30%;height:69.70%;background:linear-gradient(180deg,rgba(252,252,252,0) 0%,#fcfcfc 43.48%,#fcfcfc 100%)"></div>
+      <img class="ink-layer" data-src="assets/scenes/quyuan/l1d_left_mid_mt.png" alt="" data-px="14" style="left:2.50%;top:29.09%;width:62.50%;height:60.61%">
+      <img class="ink-layer" data-src="assets/scenes/quyuan/l1e_right_mid_mt.png" alt="" data-px="16" style="left:60.42%;top:31.82%;width:39.58%;height:68.18%">
+      <div class="ink-mist" style="top:42.12%;height:57.88%;background:linear-gradient(180deg,rgba(252,252,252,0) 0%,#fcfcfc 32%,#fcfcfc 100%)"></div>
+      <img class="ink-layer" data-src="assets/scenes/quyuan/l2_pavilion_v2.png" alt="" data-px="16" style="left:40.21%;top:36.67%;width:56.98%;height:55.15%">
+      <img class="ink-layer" data-src="assets/scenes/quyuan/l3_left_lotus_v2.png" alt="" data-fg="1" data-px="28" data-sway="lotus" data-anchor="left" style="left:0%;top:30.30%;width:30.78%;height:59.70%;transform-origin:5% 100%">
+      <img class="ink-layer" data-src="assets/scenes/quyuan/l4_right_lotus_full.png" alt="" data-fg="1" data-px="24" data-sway="lotus" data-anchor="right" style="left:75.42%;top:35.00%;width:28.39%;height:55.00%;transform-origin:78% 100%">
+      <div class="ink-mist" style="top:77.12%;height:22.88%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#ffffff 100%)"></div>
+    </div>
+    <canvas class="ink-hero-canvas" aria-hidden="true"></canvas>
+    <div class="ink-hero-copy">
+      <h1 class="short">新闻</h1>
+      <p>西湖心辰的最新动态、重要发布与行业声音</p>
+    </div>
+  </section>
+
+  <!-- 02 · 置顶头条 + 分类筛选 + 36 篇真实双语新闻列表 -->
+  <section class="nw-main">
+    <div class="xc-wrap">
+      <div id="nwFeaturedHost" data-i18n-managed="1"></div>
+
+      <div class="nw-filter-bar">
+        <div class="nw-pills" id="nwPills" data-i18n-managed="1"></div>
+        <div class="nw-count" id="nwCount" data-i18n-managed="1"></div>
+      </div>
+
+      <div class="nw-grid" id="nwGrid" data-i18n-managed="1"></div>
+      <div id="nwEmpty" style="display:none;text-align:center;padding:52px 0;color:var(--muted);font-size:14px">未找到匹配的新闻动态。</div>
+      <div class="nw-load-wrap" id="nwLoadWrap" style="display:none">
+        <button type="button" class="nw-more-btn" id="nwLoadMore">加载更多新闻</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/site-data.js"></script>
+<script src="assets/js/scene-quyuan-assets.js"></script>
+<script src="assets/js/westlake-webgl-hero.js"></script>
+<script src="assets/js/westlake-hero.js"></script>
+<script>
+(() => {
+  'use strict';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const isEn = () => window.xcLang === 'en';
+  const ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
+
+  const CATS = [
+    { key: 'all',           zh: '全部',       en: 'All' },
+    { key: 'model_product', zh: '模型与产品', en: 'Models & Products' },
+    { key: 'company',       zh: '公司新闻',   en: 'Company' },
+    { key: 'tech',          zh: '技术动态',   en: 'Engineering' }
+  ];
+  const catLabel = (key, en) => {
+    const f = CATS.find(c => c.key === key);
+    return f ? (en ? f.en : f.zh) : key;
+  };
+
+  const PAGE_SIZE = 12;
+  let curCat = 'all';
+  let shownLimit = PAGE_SIZE;
+
+  const featHost = document.getElementById('nwFeaturedHost');
+  const pillsHost = document.getElementById('nwPills');
+  const countEl = document.getElementById('nwCount');
+  const gridHost = document.getElementById('nwGrid');
+  const emptyEl = document.getElementById('nwEmpty');
+  const loadWrap = document.getElementById('nwLoadWrap');
+  const loadBtn = document.getElementById('nwLoadMore');
+
+  function getPool() {
+    // 英文模式下仅展示拥有完整英文稿件的条目，杜绝中英混杂泄漏
+    return isEn() ? ALL_NEWS.filter(n => n.has_en) : ALL_NEWS;
+  }
+
+  function render() {
+    const en = isEn();
+    const langQ = en ? '&lang=en' : '';
+    const pool = getPool();
+    const counts = { all: pool.length };
+    pool.forEach(n => { counts[n.category] = (counts[n.category] || 0) + 1; });
+
+    pillsHost.innerHTML = CATS.map(c => {
+      const cnt = counts[c.key] || 0;
+      const on = curCat === c.key ? ' on' : '';
+      return `<button type="button" class="nw-tab${on}" data-cat="${c.key}">${esc(en ? c.en : c.zh)} · ${cnt}</button>`;
+    }).join('');
+    pillsHost.querySelectorAll('.nw-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curCat = btn.dataset.cat;
+        shownLimit = PAGE_SIZE;
+        render();
+      });
+    });
+
+    const filtered = curCat === 'all' ? pool : pool.filter(n => n.category === curCat);
+    const featured = filtered[0] || null;
+    const rest = featured ? filtered.slice(1) : [];
+
+    countEl.textContent = en
+      ? `Showing full English editions (${filtered.length} articles)`
+      : `共 ${filtered.length} 篇官方动态`;
+
+    if (featured) {
+      const fTitle = en ? (featured.title_en || featured.title_zh) : featured.title_zh;
+      const fSum = en ? (featured.summary_en || featured.summary_zh) : featured.summary_zh;
+      featHost.innerHTML = `
+        <a class="nw-featured" href="news-detail.html?id=${encodeURIComponent(featured.id)}${langQ}">
+          <div class="nw-feat-cov">
+            <img src="${esc(featured.cover_url)}" alt="${esc(fTitle)}" loading="eager" decoding="async">
+          </div>
+          <div class="nw-feat-body">
+            <span class="nw-pill">${esc(catLabel(featured.category, en))}</span>
+            <h2>${esc(fTitle)}</h2>
+            <p>${esc(fSum)}</p>
+            <div class="nw-feat-foot">
+              <span style="font-family:var(--f-mono)">${esc(featured.publish_date)}</span>
+              <strong class="xc-arr-link" style="color:var(--cobalt)"><span>${en ? 'Read more' : '阅读全文'}</span><span class="xc-circ-arr"></span></strong>
+            </div>
+          </div>
+        </a>`;
+    } else {
+      featHost.innerHTML = '';
+    }
+
+    const visible = rest.slice(0, shownLimit);
+    if (!filtered.length) {
+      gridHost.innerHTML = '';
+      emptyEl.style.display = 'block';
+      loadWrap.style.display = 'none';
+      return;
+    }
+    emptyEl.style.display = 'none';
+
+    gridHost.innerHTML = visible.map(n => {
+      const title = en ? (n.title_en || n.title_zh) : n.title_zh;
+      const sum = en ? (n.summary_en || n.summary_zh) : n.summary_zh;
+      return `
+        <a class="nw-card" href="news-detail.html?id=${encodeURIComponent(n.id)}${langQ}">
+          <div class="nw-card-cov">
+            <img src="${esc(n.cover_url)}" alt="${esc(title)}" loading="lazy" decoding="async">
+          </div>
+          <div class="nw-card-body">
+            <div class="nw-meta"><b>${esc(catLabel(n.category, en))}</b><span>${esc(n.publish_date)}</span></div>
+            <h3>${esc(title)}</h3>
+            <p>${esc(sum)}</p>
+          </div>
+        </a>`;
+    }).join('');
+
+    if (visible.length < rest.length) {
+      loadWrap.style.display = 'block';
+      const rem = rest.length - visible.length;
+      loadBtn.textContent = en ? `Load More News (${rem} remaining)` : `加载更多新闻（还有 ${rem} 篇）`;
+    } else {
+      loadWrap.style.display = 'none';
+    }
+  }
+
+  loadBtn?.addEventListener('click', () => {
+    shownLimit += PAGE_SIZE;
+    render();
+  });
+
+  window.addEventListener('xc:langchange', () => {
+    curCat = 'all';
+    shownLimit = PAGE_SIZE;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

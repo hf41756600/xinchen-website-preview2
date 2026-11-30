@@ -1,0 +1,2855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>西湖心辰 · 让信息，在心灵之海中涌现</title>
+<meta name="description" content="西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，深耕扩散语言模型 LLaDA、自研并行思维链模型 Westlake 与全双工双向世界模型 Duo。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="西湖心辰 · 让信息，在心灵之海中涌现">
+<meta property="og:description" content="以扩散范式，重构语言推理与实时世界交互。探索 LLaDA 开源扩散基座、Westlake 与 Duo 双向世界模型。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="西湖心辰 · 让信息，在心灵之海中涌现">
+<meta name="twitter:description" content="以扩散范式，重构语言推理与实时世界交互。">
+<link rel="canonical" href="https://xinchenai.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com","description":"专注下一代基础模型范式的人工智能研究公司，研发扩散语言模型 LLaDA、Westlake 与双向世界模型 Duo。","founder":{"@type":"Person","name":"蓝振忠 Zhenzhong Lan"}}</script>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+/* ==========================================================================
+   首页专属样式 · 完整保留原定稿 HTML 的 KV WebGL、水波纹、并行对话、粘性堆叠卡、
+   展开性能卡、延迟曲线与暗色水波收尾动效，并融入 PRD 26.11 全部升级模块
+   ========================================================================== */
+:root {
+  --w-ink: #1a1a1a;
+  --w-graphite: #474747;
+  --w-ash: #6e6e6e;
+  --w-grid: #ededed;
+  --w-hl: #0048ff;
+  --w-dark: #0b0d1c;
+  --w-lblue: #9eadff;
+  --w-ease: cubic-bezier(.16, 1, .3, 1);
+  --w-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8h10M9 4.5 12.5 8 9 11.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --gutter: clamp(20px, 4vw, 56px);
+  --col-home: min(1136px, calc(100% - 48px));
+}
+body { background: #fff; }
+
+/* ---------- 01 首屏 WebGL 2 西湖 KV（完全沿用定稿 HTML v6 无缝接壤） ---------- */
+.seam { position: relative; }
+.seam-top {
+  --kvx: 30svh;
+  position: relative;
+  height: calc(max(100svh, 580px) + var(--kvx));
+  z-index: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.kv-stage {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: max(100svh, 580px);
+  overflow: visible;
+}
+.kv {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  background: #fff;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kv canvas {
+  position: absolute;
+  left: -4%;
+  top: -5%;
+  width: 108%;
+  height: 107.5%;
+  display: block;
+}
+.kv #gl { height: calc(107.5% + var(--kvx)); }
+#hud { pointer-events: none; z-index: 1; }
+.kv #gl, .kv #hud, .kv .coord {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(.4, 0, .2, 1);
+}
+.kv .copy {
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(.22, 1, .36, 1) 0.04s;
+}
+.kv.ready #gl, .kv.ready #hud, .kv.ready .copy, .kv.ready .coord, .kv.no-gl .copy, .kv.no-gl-static #hud, .kv.no-gl-static .copy, .kv.no-gl-static .coord { opacity: 1; }
+.kv.no-gl { background: linear-gradient(to bottom, #e3e3e7 0%, #f1f1f4 56%, #c9cad1 57%, #dfdfe4 100%); }
+.kv.no-gl-static { background: #eeeef1; }
+.fallback { display: none; }
+.kv.no-gl .fallback { display: block; position: absolute; z-index: 2; left: 0; right: 0; bottom: 110px; text-align: center; color: var(--ash); font-size: 13px; }
+.kv.no-gl-static .fallback { display: none; }
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0;
+  top: max(108px, 38.2%);
+  text-align: center;
+  pointer-events: none;
+  padding-inline: var(--gutter);
+}
+.copy h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4.35vw, 62px);
+  line-height: 1.24;
+  letter-spacing: -.015em;
+  color: #1c1e28;
+  text-wrap: balance;
+  text-shadow: 0 0 28px rgba(240, 242, 237, .92);
+}
+html[lang^="zh"] .copy h1 {
+  font-family: "HuoshanQinghe", var(--f-display);
+  font-weight: 500;
+  font-size: clamp(34px, 4.45vw, 64px);
+  letter-spacing: 0;
+}
+.m-br { display: none; }
+.copy .sub {
+  margin: 10px auto 0;
+  color: #1c1e28;
+  font-weight: 300;
+  font-size: clamp(13.5px, 1.15vw, 17px);
+  line-height: 1.55;
+  text-shadow: 0 0 18px rgba(241, 242, 238, .96);
+}
+.copy .btns {
+  margin-top: 34px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+.copy .btn-ink {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 24px; border-radius: 999px;
+  background: #1a1a1a; color: #fff; font-size: 14.5px; font-weight: 500;
+  transition: transform .18s var(--w-ease), background-color .2s;
+}
+.copy .btn-ink:hover { background: #30303a; transform: translateY(-1px); }
+.copy .btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 24px; border-radius: 999px;
+  color: #1a1a1a; font-size: 14.5px; font-weight: 500;
+  border: 1px solid rgba(28, 30, 40, .18);
+  background: rgba(245, 246, 250, .62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s var(--w-ease), background-color .2s, border-color .2s;
+}
+.copy .btn-ghost:hover { background: rgba(255, 255, 255, .92); border-color: rgba(28, 30, 40, .35); transform: translateY(-1px); }
+
+.coord {
+  position: absolute; z-index: 2;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  right: var(--gutter);
+  font: 11px var(--f-mono);
+  letter-spacing: .1em;
+  color: rgba(31, 31, 38, .52);
+  pointer-events: none;
+  margin: 0;
+}
+.scroll-cue {
+  position: absolute; z-index: 2;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  transform: translateX(-50%);
+  width: 1px; height: 38px;
+  background: linear-gradient(rgba(31, 31, 38, 0), rgba(31, 31, 38, .4));
+  pointer-events: none; overflow: hidden;
+}
+.scroll-cue::after {
+  content: ""; position: absolute; left: 0; top: -14px;
+  width: 1px; height: 14px; background: #1a1a1a;
+  animation: cue 2.2s var(--w-ease) infinite;
+}
+@keyframes cue { to { transform: translateY(52px); } }
+
+/* 下半主体无缝接壤湖面渐白尾部 + 顶视物理水波 canvas */
+.seam-bottom {
+  position: relative;
+  z-index: 1;
+  margin-top: -22svh;
+  background: transparent;
+}
+.v4 {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 22svh, #fff 22svh);
+  color: var(--w-ink);
+  position: relative;
+}
+#pgWaterHome {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 通用版块排版 */
+.hsec { position: relative; z-index: 2; }
+.hwrap {
+  width: var(--col-home);
+  margin: 0 auto;
+  padding: 108px 0;
+  position: relative;
+  z-index: 2;
+}
+.hsec.first .hwrap { padding-top: 76px; }
+.hsec.first { pointer-events: none; }
+.hsec.first .hd, .hsec.first .shot, .hsec.first .three { pointer-events: auto; }
+
+.hd.c { text-align: center; max-width: 720px; margin: 0 auto; }
+.tg {
+  display: inline-flex; align-items: center; height: 30px; padding: 5px 13px;
+  border-radius: 999px; background: #edeafb; color: #231f3d;
+  font-size: 12px; font-weight: 600; letter-spacing: .04em;
+}
+.h2 {
+  margin: 14px 0 0;
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.28;
+  color: var(--w-ink);
+  text-wrap: balance;
+}
+.h2 em { font-style: normal; color: var(--w-hl); }
+.ld {
+  margin: 12px 0 0;
+  max-width: 600px;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--w-graphite);
+}
+.hd.c .ld { margin-left: auto; margin-right: auto; }
+
+/* ---------- 01 / 范式：完整保留定稿 HTML 的 Mac 窗格 + 4 会话扩散对话 + 三原则绘制图标 ---------- */
+.mw {
+  --fs: 13px;
+  font-size: var(--fs);
+  background: #fff;
+  border: .5px solid rgba(0, 0, 0, .12);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: rgba(0, 0, 0, .08) 0 0 10px, rgba(0, 0, 0, .24) 0 18px 40px -18px;
+}
+.mw-bar {
+  position: relative; display: flex; align-items: center; gap: 1.4em;
+  height: 3.4em; padding: 0 1.4em; color: rgba(61, 61, 61, .55);
+  background: #fff; border-bottom: .5px solid rgba(0, 0, 0, .08);
+}
+.mw-lights { display: flex; gap: .55em; flex: none; }
+.mw-lights i { width: .85em; height: .85em; border-radius: 999px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.mw-lights i:nth-child(1) { background: #ec6a5e; }
+.mw-lights i:nth-child(2) { background: #f5bf4f; }
+.mw-lights i:nth-child(3) { background: #61c554; }
+.mw-tab {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: min(32em, calc(100% - 14em)); height: 2.05em;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 1.6em; border-radius: .46em;
+  background: rgba(61, 61, 61, .1); color: #3d3d3d;
+  font-size: 12px;
+}
+.mw.pane { background: #fafafa; border: 1px solid rgba(0, 0, 0, .1); border-radius: 28px; box-shadow: none; }
+.mw.pane .mw-bar { background: transparent; border-bottom: 0; }
+.mw.pane .mw-tab { background: rgba(61, 61, 61, .16); }
+.mw.pane .mw-body { padding: 0 14px 14px; }
+
+.shot {
+  margin-top: 52px; padding: 20px; border-radius: 44px;
+  background: #fff; border: 1px solid var(--w-grid);
+  box-shadow: rgba(15, 23, 42, .09) 0 22px 50px -14px;
+}
+.bsq {
+  display: inline-block; width: 20px; height: 20px; border-radius: 6px; flex: none;
+  background: linear-gradient(135deg, #1fd5cb, #3d5bff 55%, #ff8a3d);
+}
+.chat {
+  display: grid; grid-template-columns: 208px minmax(0, 1fr);
+  height: 520px; border-radius: 14px; overflow: hidden;
+  background: #fff; border: .5px solid rgba(0, 0, 0, .12);
+  font-size: 14px; color: var(--w-ink); text-align: left;
+}
+.ct-side {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 14px 10px; background: #f7f7f5; border-right: 1px solid #ededeb;
+  font-size: 13px; min-width: 0;
+}
+.ct-brand { display: flex; align-items: center; gap: 9px; padding: 2px 6px 14px; font-weight: 600; }
+.ct-newbtn { display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 8px; font-weight: 500; cursor: pointer; transition: background .2s; }
+.ct-newbtn:hover { background: #ecece9; }
+.ct-newbtn .pl { width: 22px; height: 22px; border-radius: 999px; background: #1a1a1a; display: grid; place-items: center; }
+.ct-newbtn .pl svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 1.6; }
+.ct-lab { margin: 14px 8px 6px; font-size: 11px; color: var(--w-ash); }
+.ct-it {
+  padding: 8px 10px; border-radius: 8px; color: #3d3d3d;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer; border: 0; background: none; text-align: left; font-size: 13px;
+  transition: background .18s, color .18s;
+}
+.ct-it:hover { background: #efefe9; }
+.ct-it.on { background: #e8e9ef; color: var(--w-ink); font-weight: 600; }
+.ct-user { margin-top: auto; display: flex; align-items: center; gap: 9px; padding: 8px; font-size: 12px; color: var(--w-graphite); }
+.ct-uav { width: 26px; height: 26px; border-radius: 999px; background: #e8eeff; color: var(--w-hl); font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+.ct-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ct-top { flex: none; height: 44px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f1f1ef; font-size: 13px; color: var(--w-graphite); font-weight: 500; }
+.ct-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 28px 12px; }
+.ct-col { width: min(620px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.ct-q { align-self: flex-end; max-width: 82%; padding: 10px 15px; border-radius: 16px; background: #f0f0ee; line-height: 1.65; font-size: 14px; }
+.ct-a { display: flex; gap: 12px; align-items: flex-start; }
+.ct-av { flex: none; margin-top: 3px; }
+.ct-body { flex: 1; min-width: 0; font-size: 15px; line-height: 1.85; }
+.ct-think { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--w-ash); }
+.ct-think i { width: 5px; height: 5px; border-radius: 999px; background: var(--w-hl); animation: thk 1s ease-in-out infinite; }
+.ct-think i:nth-child(2) { animation-delay: .15s; }
+.ct-think i:nth-child(3) { animation-delay: .3s; margin-right: 4px; }
+@keyframes thk { 50% { opacity: .25; transform: translateY(-2px); } }
+.ct-meta { margin-top: 10px; display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--w-ash); }
+.ct-meta button { border: 0; background: none; padding: 2px; cursor: pointer; color: var(--w-ash); display: inline-flex; align-items: center; gap: 4px; }
+.ct-meta button:hover { color: var(--w-hl); }
+.ct-comp {
+  flex: none; margin: 6px auto 16px; width: min(620px, calc(100% - 40px));
+  padding: 10px 12px 10px 16px; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 1px #e5e5e2, 0 6px 20px -10px rgba(0, 0, 0, .14);
+  display: grid; gap: 8px;
+}
+.ct-in { min-height: 24px; font-size: 14px; line-height: 24px; }
+.ct-in .ph { color: #59606c; }
+.caret2 { display: inline-block; width: 1.5px; height: 16px; margin-left: 1px; vertical-align: -3px; background: var(--w-ink); animation: blink2 1s steps(2) infinite; }
+@keyframes blink2 { 50% { opacity: 0; } }
+.ct-row { display: flex; align-items: center; gap: 10px; }
+.ct-model { margin-left: auto; font-size: 12px; color: var(--w-graphite); font-family: var(--f-mono); }
+.ct-send {
+  width: 30px; height: 30px; border-radius: 9px; background: #1a1a1a;
+  display: grid; place-items: center; border: 0; cursor: pointer; transition: background .2s, transform .12s;
+}
+.ct-send.off { background: #d6d6d2; }
+.ct-send svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ct-table { width: 100%; margin: 8px 0 4px; border-collapse: collapse; font-size: 13px; }
+.ct-table th { text-align: left; padding: 6px 9px; border-bottom: 1px solid #e6e6e3; background: #fafaf9; color: var(--w-graphite); font-weight: 600; }
+.ct-table td { padding: 6px 9px; border-bottom: 1px solid #f0f0ee; }
+/* 扩散词元状态 */
+.w { transition: color .45s, text-shadow .45s; }
+.w.m { color: transparent; text-shadow: 0 0 6px rgba(92, 100, 140, .92); }
+.w.x { color: #8d93ab; text-decoration: underline dotted rgba(181, 64, 47, .7); text-underline-offset: 3px; }
+.w.f { color: var(--w-hl); }
+
+/* 三大核心原则（带描边生长与悬停动效） */
+.three { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three > div { padding: 6px 28px; text-align: center; }
+.three > div + div { border-left: 1px solid var(--w-grid); }
+.three h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.three p { margin: 10px 0 0; font-size: 14px; line-height: 1.75; color: var(--w-graphite); }
+.three .pi { display: block; width: 44px; height: 44px; margin: 0 auto 18px; overflow: visible; fill: none; stroke: var(--w-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.three .pi path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--w-ease) .15s; }
+.three.in .pi path { stroke-dashoffset: 0; }
+.three .pi circle { fill: var(--w-ink); stroke: none; transition: transform .5s var(--w-ease), fill .3s; transform-box: fill-box; transform-origin: center; }
+.three .pi .v { stroke: var(--w-hl); stroke-dasharray: .03 .05; stroke-dashoffset: 0; opacity: .7; }
+.three .pi .d2 { fill: none; stroke: var(--w-ink); stroke-width: 1.3; stroke-dasharray: 2 2.4; }
+.three > div:hover .pi circle { fill: var(--w-hl); }
+.three > div:nth-child(1):hover .pi circle { transform: translateX(3px); }
+.three > div:nth-child(2):hover .pi .f { transform: scale(1.45); }
+.three > div:nth-child(3):hover .pi { animation: spinOnce .9s var(--w-ease); }
+.three > div:nth-child(3):hover .pi .d2 { stroke: var(--w-hl); stroke-dasharray: none; }
+@keyframes spinOnce { to { transform: rotate(360deg); } }
+
+/* ---------- 02 / 模型矩阵 #models（1:1 还原 Figma 设计稿：左 LLaDA 浅灰卡 + 右 Westlake 暗蓝卡 + 全宽暗绿 Duo 卡 + 01–05 研发流程） ---------- */
+.mx-top-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+/* 左卡：LLaDA 系列（浅珍珠灰卡片） */
+.mx-llada-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 34px 28px;
+  border-radius: 26px;
+  background: #f5f5f9;
+  border: 1px solid #eceef4;
+  transition: box-shadow .28s var(--w-ease), transform .28s var(--w-ease);
+}
+.mx-llada-card:hover { box-shadow: 0 22px 48px -24px rgba(89, 0, 255, .14); }
+.mx-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mx-badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 600;
+}
+.mx-badge.muted { background: #e9ebf2; color: #52576b; font-weight: 500; }
+.mx-badge.v { background: #ede6ff; color: #5900ff; }
+.mx-badge.wl-a { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .82); font-weight: 500; }
+.mx-badge.wl-b { background: #dce6ff; color: #0048ff; font-family: var(--f-mono); }
+.mx-badge.duo-a { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .86); font-weight: 500; }
+.mx-badge.duo-b { background: rgba(16, 185, 129, .18); color: #5eead4; font-weight: 500; }
+
+.mx-llada-card h3 { margin: 16px 0 0; font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+.mx-llada-card .mx-sub { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--w-graphite); }
+.llada-list { margin-top: 22px; display: flex; flex-direction: column; flex: 1; }
+.llada-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 6px;
+  border-top: 1px solid rgba(15, 23, 42, .06);
+  transition: background-color .18s, padding-left .2s var(--w-ease);
+  border-radius: 8px;
+}
+.llada-row:hover { background: rgba(89, 0, 255, .04); padding-left: 10px; }
+.llada-row-l b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.llada-row-l span { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+.llada-row-r { display: flex; align-items: center; gap: 12px; flex: none; }
+.llada-arxiv {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px;
+  font: 500 11px/1 var(--f-mono); background: #ede6ff; color: #5900ff;
+  transition: background .18s, color .18s;
+}
+.llada-row:hover .llada-arxiv { background: #5900ff; color: #fff; }
+.llada-arxiv.tbd { background: #e8eaf1; color: #64748b; font-family: var(--f-body); }
+.llada-row:hover .llada-arxiv.tbd { background: #dfe3ec; color: #334155; }
+.llada-dt { font: 500 11.5px/1 var(--f-mono); color: #8c95a6; width: 52px; text-align: right; }
+.mx-llada-foot { margin-top: 18px; padding-top: 6px; }
+.mx-link-dark {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
+  transition: color .24s var(--ease);
+}
+.mx-link-dark:hover { color: var(--cobalt); }
+.mx-link-dark:hover .mx-circ-arr::before { transform: translateX(2.8px); }
+
+/* 右卡：Westlake 扩散语言模型（深邃暗钴蓝卡 + 实时发光扩散条） */
+.mx-westlake-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 round 26px);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 34px 28px;
+  border-radius: 26px;
+  color: #fff;
+  background-color: #070b22;
+  background-image:
+    radial-gradient(96% 78% at 96% 96%, rgba(16, 62, 232, .72) 0%, rgba(12, 34, 126, .28) 46%, transparent 74%),
+    radial-gradient(72% 62% at 6% 4%, rgba(30, 58, 138, .36) 0%, transparent 66%);
+  border: 1px solid rgba(99, 134, 255, .18);
+  box-shadow: 0 24px 56px -24px rgba(7, 13, 44, .55);
+}
+.mx-westlake-card .water, .mx-duo-banner .water {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+}
+.mx-card-inner { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
+.mx-westlake-card h3 { margin: 16px 0 0; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.mx-westlake-card .mx-sub { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: rgba(226, 234, 255, .68); }
+
+/* Westlake 暗盒扩散进度交互区 */
+.wl-stage-box {
+  margin-top: 22px;
+  padding: 18px 20px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .10);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.wl-stage-prompt {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: rgba(210, 224, 255, .62);
+}
+.wl-stage-prompt span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.wl-stage-prompt i { width: 6px; height: 6px; border-radius: 50%; background: #4f86ff; box-shadow: 0 0 8px #4f86ff; }
+.wl-stage-sent {
+  margin-top: 20px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  color: rgba(255, 255, 255, .94);
+  min-height: 38px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px;
+}
+.wl-tok { transition: color .4s, filter .45s, opacity .4s, text-shadow .4s; }
+.wl-tok.blur { color: rgba(186, 204, 245, .36); filter: blur(3.5px); }
+.wl-tok.fresh { color: #60a5fa; text-shadow: 0 0 18px rgba(73, 169, 247, .75); font-weight: 600; }
+.wl-tok.done { color: rgba(255, 255, 255, .95); filter: none; }
+
+.wl-scrub {
+  position: relative;
+  margin-top: 22px;
+  height: 16px;
+  display: flex; align-items: center;
+  cursor: pointer;
+}
+.wl-scrub-track {
+  position: relative; width: 100%; height: 2px; border-radius: 2px;
+  background: rgba(255, 255, 255, .14);
+}
+.wl-scrub-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 52%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+  transition: width .35s var(--w-ease);
+}
+.wl-scrub-orb {
+  position: absolute; top: 50%; left: 52%;
+  width: 9px; height: 9px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #7cc4ff;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, .24), 0 0 14px #60a5fa;
+  transition: left .35s var(--w-ease);
+}
+
+.wl-spec-list { margin-top: 18px; display: flex; flex-direction: column; flex: 1; }
+.wl-spec-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  font-size: 13.5px; color: rgba(235, 242, 255, .86);
+}
+.wl-spec-pill {
+  flex: none; padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(255, 255, 255, .09); color: rgba(215, 228, 255, .82);
+}
+.wl-spec-pill.hi { background: #1e40ff; color: #fff; }
+.mx-btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 20px; border-radius: 999px;
+  background: #fff; color: #0a0f26;
+  font-size: 13.5px; font-weight: 600; align-self: flex-start;
+  margin-top: 18px;
+  transition: transform .22s var(--w-ease), background-color .22s, color .24s var(--ease), box-shadow .22s;
+}
+.mx-btn-white:hover { background: #eef3ff; color: var(--cobalt); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45); }
+.mx-btn-white:hover .mx-circ-arr::before { transform: translateX(2.8px); }
+
+/* 中排全宽暗松墨绿卡：Duo 双向世界模型 */
+.mx-duo-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: inset(0 round 26px);
+  margin-top: 22px;
+  padding: 30px 34px;
+  border-radius: 26px;
+  color: #fff;
+  background-color: #061812;
+  background-image:
+    radial-gradient(64% 120% at 14% 0%, rgba(16, 128, 86, .48) 0%, transparent 64%),
+    radial-gradient(58% 110% at 88% 100%, rgba(10, 151, 101, .28) 0%, transparent 66%);
+  border: 1px solid rgba(52, 211, 153, .16);
+  box-shadow: 0 22px 52px -24px rgba(4, 22, 16, .52);
+}
+.mx-duo-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.08fr 1.25fr; gap: 32px; align-items: center;
+}
+.mx-duo-left h3 { margin: 14px 0 0; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.mx-duo-left p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.68; color: rgba(214, 240, 229, .74); }
+.mx-duo-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.duo-feat-box {
+  padding: 18px 16px; border-radius: 14px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(110, 231, 183, .14);
+  transition: background .22s, border-color .22s, transform .22s var(--w-ease);
+}
+.duo-feat-box:hover { background: rgba(16, 185, 129, .11); border-color: rgba(110, 231, 183, .34); transform: translateY(-2px); }
+.duo-feat-box b { display: block; font: 600 13px/1.2 var(--f-mono); color: #34d399; }
+.duo-feat-box span { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: rgba(226, 244, 236, .78); }
+
+/* ---------- 03 / 演示 #demo（版本 B：Z 轴空间微缩层叠效果） ---------- */
+.hwrap.plat { display: grid; grid-template-columns: 168px minmax(0, 1fr); padding: 108px 0 64px; align-items: stretch; gap: 0 24px; }
+.plat-hd {
+  grid-column: 2; padding: 0 0 36px;
+}
+.plat-ix { grid-column: 1; grid-row: 2; align-self: stretch; }
+.plat-ix ol {
+  position: sticky; top: 112px;
+  margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.plat-ix a { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; color: var(--w-ash); transition: color .25s; }
+.plat-ix a:hover { color: var(--w-graphite); }
+.plat-ix em { font-style: normal; font: 600 11px/1 var(--f-mono); letter-spacing: .08em; color: #9ca3af; transition: color .25s; }
+.plat-ix span { font-size: 14.5px; font-weight: 500; }
+.plat-ix a[aria-current] { color: var(--w-ink); font-weight: 700; }
+.plat-ix a[aria-current] em { color: var(--cobalt); }
+.plat-steps { grid-column: 2; grid-row: 2; perspective: 1400px; }
+.ps {
+  --i: 0;
+  --dim: 0;
+  position: sticky;
+  top: 88px;
+  z-index: calc(10 + var(--i));
+  display: grid; grid-template-columns: minmax(0, 1fr) 316px;
+  min-height: 580px; background: #fff;
+  border-radius: 24px; overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, .06);
+  box-shadow: 0 24px 56px -22px rgba(15, 23, 42, .18), 0 4px 14px -4px rgba(15, 23, 42, .06);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.ps::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 28, var(--dim));
+  pointer-events: none;
+  z-index: 6;
+}
+.ps + .ps { margin-top: 40px; }
+.ps-panel {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 26px; overflow: hidden;
+  background: radial-gradient(120% 92% at 6% 110%, var(--glow), transparent 70%), var(--ground);
+}
+.ps-stage { width: 100%; max-width: 590px; position: relative; z-index: 2; }
+.ps-win { width: 100%; --fs: 11px; border-radius: 14px; box-shadow: rgba(15, 23, 42, .16) 0 24px 48px -18px, 0 0 0 1px rgba(15, 23, 42, .07); }
+.ps-win .mw-body { padding: 0; background: #fff; }
+/* 右侧极光水波文案栏（严格双径向渐变 + 品牌五色 + 发光步骤条 + 鼠标物理水波 canvas） */
+.ps:nth-child(1) { --cb: #090518; --c1: #4b12b8; --c2: #6d28ff; --wt: 196, 178, 255; --dot: #b794ff; }
+.ps:nth-child(2) { --cb: #040b24; --c1: #0035c8; --c2: #1c64ff; --wt: 162, 198, 255; --dot: #60a5fa; }
+.ps:nth-child(3) { --cb: #041322; --c1: #0d5488; --c2: #2482c8; --wt: 165, 224, 255; --dot: #7dd3fc; }
+.ps:nth-child(4) { --cb: #03150e; --c1: #096141; --c2: #12885c; --wt: 152, 236, 204; --dot: #34d399; }
+.ps-copy {
+  position: relative; overflow: hidden; display: flex; align-items: center;
+  padding: 36px 28px; color: #fff; isolation: isolate;
+  background-color: var(--cb);
+  background-image: radial-gradient(92% 72% at 14% 0%, var(--c1) 0%, transparent 64%),
+                    radial-gradient(84% 64% at 96% 100%, var(--c2) 0%, transparent 62%);
+}
+.ps-copy .water { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.ps-body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; pointer-events: none; width: 100%; }
+.ps-body a, .ps-body button { pointer-events: auto; }
+.ps-top-tags { display: flex; align-items: center; gap: 8px; }
+.ps-k { font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, .72); }
+.ps-mat { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .13); color: rgba(255, 255, 255, .92); font-weight: 500; }
+.ps-t { margin: 2px 0 0; font-size: 22px; font-weight: 700; line-height: 1.34; letter-spacing: -.01em; }
+.ps-d { margin: 0; font-size: 13px; line-height: 1.72; color: rgba(255, 255, 255, .72); }
+/* 发光步骤进度条（严格还原 Figma .ps-copy 右栏底部细轨 + 亮珠 + 4 阶段字标） */
+.ps-prog { margin-top: 12px; }
+.ps-prog-track { position: relative; height: 2px; background: rgba(255, 255, 255, .16); border-radius: 2px; }
+.ps-prog-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(255,255,255,.35), var(--dot)); border-radius: 2px; transition: width .4s var(--w-ease); }
+.ps-prog-dot { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff; box-shadow: 0 0 10px 2px var(--dot); transition: left .4s var(--w-ease); }
+.ps-prog-labs { display: flex; justify-content: space-between; margin-top: 9px; font-size: 11px; color: rgba(255, 255, 255, .45); }
+.ps-prog-labs span.on { color: #fff; font-weight: 600; }
+.more { display: inline-flex; align-items: center; gap: 8px; color: #fff; margin-top: 12px; font-size: 13px; font-weight: 600; align-self: flex-start; }
+.more i { position: relative; flex: none; width: 20px; height: 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.25px currentColor; overflow: hidden; }
+.more i::before { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--xc-arrow-mask) center / 11px 11px no-repeat; mask: var(--xc-arrow-mask) center / 11px 11px no-repeat; transform: translateX(0); transition: transform .32s var(--ease-arr); will-change: transform; }
+.more:hover { color: #fff; }
+.more:hover i::before { transform: translateX(2.8px); }
+
+/* 演示 1: sort_by_distance 代码生成（左代码编辑 + 右运行结果 + 底部蓝条，严格对齐 Figma） */
+.dm-topbar { padding: 9px 14px; background: #fbfcfe; border-bottom: 1px solid #eef0f5; font-size: 11.5px; color: var(--w-graphite); display: flex; gap: 8px; align-items: center; }
+.dm-topbar b { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 600; flex: none; }
+.dm-topbar.v b { background: #e8efff; color: #0048ff; }
+.dm-topbar.c b { background: #e8efff; color: #0048ff; }
+.dm-topbar.s b { background: #e8f1ff; color: #1d4ed8; }
+.dm-topbar.j b { background: #e5f5ee; color: #0a9765; }
+
+.cd-split { display: grid; grid-template-columns: minmax(0, 1.48fr) 172px; min-height: 330px; }
+.cd-left { border-right: 1px solid #eef0f5; display: flex; flex-direction: column; }
+.cd-tabs { display: flex; background: #f8f9fc; border-bottom: 1px solid #eef0f5; font-size: 11px; }
+.cd-tabs button { padding: 7px 14px; color: var(--w-ash); border: 0; border-right: 1px solid #eef0f5; background: transparent; font: inherit; cursor: pointer; transition: background .15s, color .15s; }
+.cd-tabs button:hover { color: var(--w-ink); background: #f1f5f9; }
+.cd-tabs button.on { background: #fff; color: var(--w-ink); font-weight: 600; }
+.cd-code { padding: 12px 10px; font: 11px/1.9 var(--f-mono); background: #fff; flex: 1; color: #1e293b; overflow-x: auto; }
+.cd-ln { display: grid; grid-template-columns: 22px 1fr; padding: 0 5px; border-radius: 3px; white-space: pre; overflow: hidden; }
+.cd-ln i { font-style: normal; color: #b5bccb; user-select: none; }
+.cd-ln.hi { background: #eaf0ff; box-shadow: inset 2px 0 0 #0048ff; }
+.cd-ln.err { background: #fff1f2; box-shadow: inset 2px 0 0 #e11d48; }
+.syn-kw { color: #6d28d9; font-weight: 500; }
+.syn-fn { color: #0d9488; }
+.syn-num { color: #c2410c; }
+.syn-fix { color: #c2410c; font-weight: 500; }
+.cd-fix-pill { margin: 0 12px 12px; padding: 7px 11px; border-radius: 8px; background: #fff4ec; color: #c2410c; font-size: 10.5px; font-weight: 500; }
+.cd-right { padding: 14px 14px; background: #fcfcfd; display: flex; flex-direction: column; }
+.cd-right h5 { margin: 0 0 10px; font-size: 11px; font-weight: 700; color: var(--ink); }
+.cd-tlist { display: grid; gap: 9px; font: 11px/1.3 var(--f-mono); }
+.cd-t { display: flex; align-items: center; gap: 6px; color: #94a3b8; transition: color .3s; }
+.cd-t.ok { color: #334155; }
+.cd-t.ok i { color: #059669; font-style: normal; font-weight: 700; }
+.cd-pass-box { margin-top: auto; padding: 10px 11px; border-radius: 10px; background: #e7f6ef; }
+.cd-pass-box b { display: block; font-size: 11.5px; color: #047857; }
+.cd-pass-box span { display: block; margin-top: 3px; font-size: 10px; color: #059669; }
+.cd-st { display: flex; justify-content: space-between; padding: 8px 14px; background: #0048ff; color: #fff; font: 500 10.5px/1 var(--f-mono); }
+
+/* 演示 2: 4×4 数独求解（严格 1:1 还原 Figma demo2_hi.png） */
+.sdk4-layout { display: grid; grid-template-columns: 114px minmax(0, 1fr) 138px; gap: 14px; padding: 14px 16px 18px; min-height: 368px; align-items: start; background: #fff; }
+.sdk4-col-t { font-size: 10.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.sdk4-mini { display: grid; grid-template-columns: repeat(4, 1fr); width: 94px; height: 94px; border: 1.5px solid #475569; border-radius: 6px; overflow: hidden; font: 600 10px/1 var(--f-mono); background: #fff; }
+.sdk4-mini div { display: grid; place-items: center; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; color: #334155; }
+.sdk4-mini div.giv { background: #f3f5f8; }
+.sdk4-mini div:nth-child(2n) { border-right: 1.5px solid #64748b; }
+.sdk4-mini div:nth-child(4n) { border-right: 0; }
+.sdk4-mini div.br { border-bottom: 1.5px solid #64748b; }
+.sdk4-rounds { display: flex; gap: 4px; margin-top: 6px; }
+.sdk4-rbtn { width: 22px; height: 22px; border-radius: 6px; border: 1px solid #e2e8f0; background: #fff; color: #64748b; font: 600 10.5px/1 var(--f-mono); cursor: pointer; display: grid; place-items: center; }
+.sdk4-rbtn.on { background: #0048ff; color: #fff; border-color: #0048ff; }
+.sdk4-board { display: grid; grid-template-columns: repeat(4, 1fr); width: 212px; height: 212px; margin: 6px auto 0; border: 1.8px solid #334155; border-radius: 10px; overflow: hidden; font: 700 18px/1 var(--f-mono); }
+.sdk4-cell { display: grid; place-items: center; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; transition: all .3s; }
+.sdk4-cell:nth-child(2n) { border-right: 1.8px solid #475569; }
+.sdk4-cell:nth-child(4n) { border-right: 0; }
+.sdk4-cell.br { border-bottom: 1.8px solid #475569; }
+.sdk4-cell.given { background: #f3f5f8; color: #0f172a; }
+.sdk4-cell.new { background: #eef3ff; color: #0048ff; }
+.sdk4-cell.conf { background: #fcefee; color: #c0392b; }
+.sdk4-cell.mask { background: #fff; color: transparent; }
+.sdk4-cell.mask::after { content: ""; width: 15px; height: 15px; border-radius: 4px; border: 1px dashed #cbd5e1; }
+.sdk4-banner { margin-top: 12px; padding: 7px 10px; border-radius: 8px; font-size: 10.5px; text-align: center; font-weight: 500; }
+.sdk4-banner.err { background: #f9eeee; color: #b5402f; }
+.sdk4-banner.ok { background: #e7f6ef; color: #047857; }
+.sdk4-legend { margin-top: 10px; display: flex; justify-content: center; gap: 10px; font-size: 10px; color: #64748b; }
+.sdk4-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.sdk4-legend i { width: 9px; height: 9px; border-radius: 2.5px; display: inline-block; }
+.sdk4-checks { display: flex; flex-direction: column; gap: 8px; }
+.sdk4-chk { padding: 9px 10px; border-radius: 10px; font-size: 10.5px; line-height: 1.45; }
+.sdk4-chk.err { background: #f8eeed; color: #b5402f; }
+.sdk4-chk.ok { background: #e7f6ef; color: #047857; }
+.sdk4-chk.neu { margin-top: auto; background: #fff; border: 1px dashed #cbd5e1; color: #64748b; }
+.sdk4-chk b { display: block; font-size: 11px; margin-bottom: 2px; }
+
+/* 演示 3: 具身动作（1:1 嵌入式 Figma 原版矢量 CAD 6-DOF 机械臂 SVG + 8 步动作块 + 右侧动作序列） */
+.emb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 162px; min-height: 370px; background: #fff; }
+.emb-left { padding: 14px 16px 14px; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid #eef0f5; }
+.emb-canvas-wrap {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #e6edf5;
+  background: #f9fbfd;
+  overflow: hidden;
+  aspect-ratio: 352 / 244;
+  width: 100%;
+}
+.emb-canvas-wrap svg.cad-svg-3 { width: 100%; height: 100%; display: block; }
+.emb-canvas-wrap .emb-cup-move { transition: transform .72s cubic-bezier(.16, 1, .3, 1); }
+.emb-canvas-wrap .emb-arm-breathe { transition: transform .72s cubic-bezier(.16, 1, .3, 1); }
+@keyframes embPulseRing { 0% { opacity: .85; transform: scale(.86); } 70% { opacity: .15; transform: scale(1.38); } 100% { opacity: 0; transform: scale(1.45); } }
+.emb-pulse-ring { transform-box: fill-box; transform-origin: center; animation: embPulseRing 2s ease-out infinite; }
+.emb-chunk { margin-top: 12px; }
+.emb-chunk-hd { display: flex; justify-content: space-between; font-size: 10.5px; color: #64748b; margin-bottom: 7px; }
+.emb-chunk-hd b { color: #0048ff; font-family: var(--f-mono); font-weight: 600; }
+.emb-bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.emb-bars i { display: block; height: 5px; border-radius: 99px; background: #dbeafe; transition: background .3s; }
+.emb-bars i.on { background: #2563eb; }
+.emb-right { padding: 14px 12px; background: #fcfcfd; display: flex; flex-direction: column; gap: 6px; }
+.emb-right h5 { margin: 0 0 6px; font-size: 11px; font-weight: 700; color: var(--ink); }
+.emb-step {
+  padding: 9px 10px; border-radius: 10px; border: 0;
+  background: transparent; text-align: left; cursor: pointer; transition: background .2s;
+}
+.emb-step:hover { background: #f1f5f9; }
+.emb-step.on { background: #edf1ff; }
+.emb-step b { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+.emb-step.on b { color: var(--ink); }
+.emb-step .emb-ico { width: 14px; height: 14px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.emb-step > span { display: block; margin-top: 3px; padding-left: 21px; font-size: 10px; line-height: 1.48; color: #64748b; }
+
+/* 演示 4: 未来状态预测（1:1 嵌入式 Figma 原版矢量 CAD 推演 SVG + 4 帧等轴缩略 SVG + 三栏配色） */
+.prd-layout { display: grid; grid-template-columns: 128px minmax(0, 1fr) 136px; gap: 12px; padding: 14px 14px 14px; min-height: 370px; background: #fff; }
+.prd-col-t { font-size: 10.5px; font-weight: 700; color: var(--ink); margin-bottom: 9px; }
+.prd-acts { display: grid; gap: 8px; }
+.prd-act {
+  display: flex; align-items: center; gap: 7px; width: 100%;
+  padding: 9px 8px; border-radius: 10px; border: 1px solid #e6ebf2;
+  background: #fff; cursor: pointer; text-align: left; font-size: 10.8px; color: #334155;
+  transition: all .2s;
+}
+.prd-act:hover { border-color: #cbd5e1; background: #f8fafc; }
+.prd-act i { width: 19px; height: 19px; border-radius: 6px; font: 700 10.5px/19px var(--f-mono); text-align: center; font-style: normal; background: #f1f5f9; color: #475569; flex: none; }
+.prd-act.on[data-act="A"] { background: #edf9f3; border-color: #34c78a; color: #064e3b; font-weight: 600; }
+.prd-act.on[data-act="A"] i { background: #0a9765; color: #fff; }
+.prd-act.on[data-act="B"] { background: #fef8ec; border-color: #f59e0b; color: #78350f; font-weight: 600; }
+.prd-act.on[data-act="B"] i { background: #d97706; color: #fff; }
+.prd-act.on[data-act="C"] { background: #fef2f2; border-color: #f87171; color: #7f1d1d; font-weight: 600; }
+.prd-act.on[data-act="C"] i { background: #dc2626; color: #fff; }
+
+.prd-mid { display: flex; flex-direction: column; justify-content: center; min-width: 0; border-left: 1px solid #f1f4f8; border-right: 1px solid #f1f4f8; padding: 0 12px; }
+.prd-mid-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11px; font-weight: 700; color: var(--ink); }
+.prd-mid-hd span:last-child { padding: 3px 8px; border-radius: 999px; background: #e5f5ee; color: #0a9765; font: 600 9.5px/1.2 var(--f-mono); }
+.prd-stage { border-radius: 10px; border: 1px solid #dce7e1; background: #f9fbfa; overflow: hidden; aspect-ratio: 230 / 154; width: 100%; }
+.prd-stage svg.cad-svg-4a { width: 100%; height: 100%; display: block; }
+.prd-frames-wrap { margin-top: 10px; width: 100%; }
+.prd-frames-wrap svg.cad-svg-4b { width: 100%; height: auto; display: block; cursor: pointer; }
+.prd-badges { margin-top: 8px; display: flex; gap: 6px; justify-content: center; }
+.prd-badges span { padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 600; cursor: pointer; opacity: .72; transition: opacity .18s, transform .18s; }
+.prd-badges span.on { opacity: 1; }
+.prd-badges .ok { background: #e5f5ee; color: #0a9765; }
+.prd-badges .warn { background: #fef3dc; color: #c26b1f; }
+.prd-badges .bad { background: #fdeaea; color: #c0392b; }
+
+.prd-res-list { display: grid; gap: 9px; }
+.prd-res { padding: 10px 11px; border-radius: 10px; font-size: 10.5px; line-height: 1.48; border: 1px solid transparent; opacity: .82; transition: all .2s; cursor: pointer; }
+.prd-res.on { opacity: 1; }
+.prd-res.ok { background: #e6f5ee; color: #0f5132; }
+.prd-res.ok.on { border-color: #6ee7b7; }
+.prd-res.warn { background: #f8f0e6; color: #7c4213; }
+.prd-res.warn.on { border-color: #fcd34d; }
+.prd-res.bad { background: #f8ecec; color: #7f1d1d; }
+.prd-res.bad.on { border-color: #fca5a5; }
+.prd-res b { display: block; font-size: 11px; margin-bottom: 3px; }
+.prd-res.ok b { color: #0a9765; }
+.prd-res.warn b { color: #c26b1f; }
+.prd-res.bad b { color: #b5402f; }
+
+/* ---------- 04 / 研究（1:1 还原 Figma：同心点阵地球严格位于弧线之下 + 3 张磨砂白卡 + 蓝振忠真人头像） ---------- */
+.res-sec { padding: 108px 0 92px; }
+.res-hd { width: var(--col-home); margin: 0 auto 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; position: relative; z-index: 4; }
+.res-earth-cards {
+  width: var(--col-home);
+  margin: 112px auto 0;
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.paper-glass {
+  display: flex; flex-direction: column;
+  padding: 24px 24px 22px; border-radius: 20px;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, .92);
+  box-shadow: 0 20px 44px -22px rgba(15, 23, 42, .14);
+  transition: transform .24s var(--w-ease), border-color .24s, box-shadow .24s;
+}
+.paper-glass:hover { transform: translateY(-4px); border-color: rgba(0, 72, 255, .32); box-shadow: 0 24px 48px -20px rgba(0, 72, 255, .14); }
+.pg-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 12px/1 var(--f-mono); color: var(--ash); }
+.pg-meta b { padding: 4px 10px; border-radius: 999px; background: #eef4ff; color: var(--cobalt); font-weight: 600; font-size: 11px; }
+.paper-glass h3 { margin: 14px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.paper-glass p { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); flex: 1; }
+.paper-glass .pg-go { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--cobalt); display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; transition: color .24s var(--ease); }
+.paper-glass .pg-go:hover .mx-circ-arr::before { transform: translateX(2.8px); }
+
+.founder-bar {
+  width: var(--col-home);
+  margin: 22px auto 0;
+  position: relative; z-index: 5;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.fb-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; border-radius: 18px;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .12);
+  transition: border-color .22s, transform .24s var(--w-ease), box-shadow .24s;
+}
+.fb-card:hover { border-color: rgba(0, 72, 255, .3); transform: translateY(-2px); box-shadow: 0 18px 40px -22px rgba(0, 72, 255, .14); }
+.fb-av {
+  width: 44px; height: 44px; border-radius: 999px; flex: none; overflow: hidden;
+  background: #f1f5f9; color: var(--graphite); font-weight: 700; font-size: 16px;
+  display: grid; place-items: center;
+}
+.fb-av img { width: 100%; height: 100%; object-fit: cover; }
+.fb-card h4 { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.fb-card p { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.fb-link { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; transition: color .24s var(--ease); }
+.fb-link:hover { color: var(--cobalt); }
+.fb-link:hover .mx-circ-arr::before { transform: translateX(2.8px); }
+
+/* ---------- 06 / 最新动态（3 张极简理论可视化动态封面卡） ---------- */
+.news-grid-3 { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.news-card {
+  display: flex; flex-direction: column;
+  border-radius: 20px; overflow: hidden; background: #fff;
+  border: 1px solid var(--card-border);
+  transition: transform .26s var(--w-ease), box-shadow .26s var(--w-ease), border-color .26s;
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -20px rgba(15, 23, 42, .14); border-color: #cfd9e8; }
+.news-card .nc-cover {
+  position: relative;
+  aspect-ratio: 2.15 / 1;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+.news-card .nc-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .55s var(--w-ease);
+}
+.news-card:hover .nc-cover img { transform: scale(1.035); }
+.nc-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.nc-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ash); }
+.nc-meta b { padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); font-weight: 600; font-size: 11.5px; }
+.nc-body h3 { margin: 12px 0 0; font-size: 16.5px; font-weight: 700; line-height: 1.48; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nc-body p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- 11 · 收尾暗色水波 CTA（沿用定稿 HTML .cta4 + #ctaWater） ---------- */
+.cta4 {
+  position: relative; border-radius: 28px; overflow: hidden;
+  background-color: #090b1a;
+  background-image: radial-gradient(82% 96% at 12% 10%, rgba(0, 72, 255, .44), transparent 62%),
+                    radial-gradient(74% 88% at 88% 92%, rgba(89, 0, 255, .36), transparent 60%),
+                    radial-gradient(50% 60% at 52% 100%, rgba(10, 151, 101, .22), transparent 60%);
+  color: #fff; text-align: center;
+}
+.cta4 .water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.cta-in { position: relative; z-index: 2; padding: 88px 28px; pointer-events: none; }
+.cta-in .cta-btns { pointer-events: auto; margin-top: 32px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.cta4 h2 { margin: 0; font-size: clamp(28px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.cta4 p { margin: 14px auto 0; max-width: 560px; font-size: 15.5px; color: rgba(255, 255, 255, .74); line-height: 1.7; }
+.wbtn-lg { display: inline-flex; align-items: center; height: 46px; padding: 0 28px; border-radius: 999px; background: #fff; color: #111; font-size: 15px; font-weight: 600; transition: background .2s, transform .2s; }
+.wbtn-lg:hover { background: #edf0f7; transform: translateY(-1px); }
+.obtn-lg { display: inline-flex; align-items: center; height: 46px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .34); color: #fff; font-size: 15px; font-weight: 600; transition: background .2s, transform .2s; }
+.obtn-lg:hover { background: rgba(255, 255, 255, .1); transform: translateY(-1px); }
+
+@media (max-width: 1024px) {
+  .mx-top-grid, .mx-duo-inner, .mx-duo-feats, .res-earth-cards, .news-grid-3, .founder-bar { grid-template-columns: 1fr; }
+  .hwrap.plat { grid-template-columns: 1fr; }
+  .plat-hd { grid-column: 1; position: static; }
+  .plat-ix { display: none; }
+  .plat-steps { grid-column: 1; perspective: none; }
+  .ps { position: relative; top: auto !important; transform: none !important; opacity: 1 !important; --dim: 0 !important; grid-template-columns: 1fr; min-height: 0; }
+  .ps + .ps { margin-top: 24px; }
+  .chat { grid-template-columns: 1fr; }
+  .ct-side { display: none; }
+  .three { grid-template-columns: 1fr; }
+  .three > div + div { border-left: 0; border-top: 1px solid var(--w-grid); padding-top: 22px; margin-top: 22px; }
+  .res-earth-cards { margin-top: 40px; }
+}
+@media (max-width: 720px) {
+  .hwrap { padding: 72px 0; }
+  .shot { padding: 10px; border-radius: 24px; margin-top: 32px; }
+  .mw.pane { border-radius: 18px; }
+  .mw-bar { justify-content: space-between; gap: 10px; padding: 0 12px; }
+  .mw-tab { position: static; left: auto; transform: none; width: auto; max-width: calc(100% - 62px); padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+  .mx-llada-card, .mx-westlake-card, .mx-duo-banner { padding: 24px 20px; border-radius: 20px; }
+  .llada-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .llada-row-r { width: 100%; justify-content: space-between; }
+  .ps-panel { padding: 14px; }
+  .ps-copy { padding: 26px 20px; }
+  .dm-topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; font-size: 11px; }
+  .cd-split { grid-template-columns: 1fr; min-height: 0; }
+  .cd-left { border-right: 0; border-bottom: 1px solid #eef0f5; }
+  .cd-st { flex-wrap: wrap; gap: 6px; font-size: 10px; }
+  .sdk4-layout { grid-template-columns: 1fr; justify-items: center; padding: 12px; min-height: 0; }
+  .sdk4-layout > div { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .sdk4-checks { width: 100%; }
+  .sdk4-legend { flex-wrap: wrap; gap: 8px; }
+  .emb-layout { grid-template-columns: 1fr; min-height: 0; }
+  .emb-left { border-right: 0; border-bottom: 1px solid #eef0f5; padding: 12px; }
+  .prd-layout { grid-template-columns: 1fr; padding: 12px; min-height: 0; }
+  .prd-mid { border: 0; border-top: 1px solid #f1f4f8; border-bottom: 1px solid #f1f4f8; padding: 12px 0; }
+  .fb-card { flex-direction: column; align-items: flex-start; }
+  .cta-in { padding: 56px 20px; }
+}
+@media (max-width: 600px) {
+  .m-br { display: inline; }
+  html[lang^="zh"] .copy h1 { font-size: clamp(29px, 7.8vw, 38px); line-height: 1.28; }
+  .coord { left: 0; right: 0; text-align: center; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+  .scroll-cue { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); height: 32px; }
+}
+</style>
+</head>
+<body data-nav="home">
+<div id="xc-nav-mount"></div>
+
+<main id="top" class="seam">
+  <!-- 01 · 首屏（完整保留定稿 HTML WebGL 2 水墨湖面 / 十层视差 / 三潭印月 / 墨鸟 / 数字视觉） -->
+  <div class="seam-top">
+    <div class="kv-stage" id="kvStage">
+      <div class="kv" id="kv">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <canvas id="hud" aria-hidden="true"></canvas>
+        <section class="copy" aria-label="首屏">
+          <h1>让信息，<br class="m-br">在心灵之海中涌现</h1>
+          <p class="sub">以扩散范式，重构语言推理与实时世界交互</p>
+          <div class="btns">
+            <a class="btn-ink" href="#models">探索模型</a>
+            <a class="btn-ghost" href="research.html">阅读研究</a>
+          </div>
+        </section>
+        <div class="scroll-cue" aria-hidden="true"></div>
+        <p class="coord" aria-hidden="true">30.2455°N 120.1440°E · 西湖</p>
+        <p class="fallback">当前浏览器不支持 WebGL 2，已自动切换为静态水墨视图。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="seam-bottom">
+  <div class="v4">
+    <canvas id="pgWaterHome" aria-hidden="true"></canvas>
+
+    <!-- 02 · 01 / 范式 -->
+    <section class="hsec first" id="paradigm">
+      <div class="hwrap">
+        <header class="hd c rv">
+          <h2 class="h2" style="margin-top:0">语言生成的另一种方式，<em>扩散让整句同时成形</em></h2>
+          <p class="ld">自回归模型从左到右，每一步只写一个词元。扩散语言模型从一整段被遮蔽的序列出发，每一轮对所有位置同时预测，先写定把握最大的部分，再用前后文补全其余，几轮之内写完整句。</p>
+        </header>
+
+        <div class="shot rv">
+          <div class="mw pane">
+            <div class="mw-bar">
+              <span class="mw-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mw-tab">https://xinchenai.com/</span>
+            </div>
+            <div class="mw-body">
+              <div class="chat" id="chatA"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="three rv">
+          <div>
+            <svg class="pi" viewBox="0 0 44 44" aria-hidden="true">
+              <path pathLength="1" d="M6 12h22M6 19h28M6 26h16M6 33h24"/>
+              <circle cx="36" cy="12" r="2.2"/><circle cx="36" cy="19" r="2.2"/><circle cx="36" cy="26" r="2.2"/><circle cx="36" cy="33" r="2.2"/>
+              <path pathLength="1" class="v" d="M36 7v31"/>
+            </svg>
+            <h3>并行生成</h3>
+            <p>每一轮同时预测所有位置，步数不再随长度线性增长</p>
+          </div>
+          <div>
+            <svg class="pi" viewBox="0 0 44 44" aria-hidden="true">
+              <path pathLength="1" d="M5 22c4-9 9-12 14-12M5 22c4 9 9 12 14 12M39 22c-4-9-9-12-14-12M39 22c-4 9-9 12-14 12"/>
+              <path pathLength="1" d="M11 22h5M28 22h5"/><circle class="f" cx="22" cy="22" r="3.2"/>
+            </svg>
+            <h3>双向建模</h3>
+            <p>写每个词时，同时参考它的前文与后文</p>
+          </div>
+          <div>
+            <svg class="pi" viewBox="0 0 44 44" aria-hidden="true">
+              <path pathLength="1" d="M36.5 26.5A15 15 0 1 1 33.6 12"/><path pathLength="1" d="M34.4 5.6 33.8 12.4 27 11.8"/>
+              <circle class="d1" cx="22" cy="22" r="1.4"/><circle class="d2" cx="22" cy="22" r="3.6"/>
+            </svg>
+            <h3>迭代修正</h3>
+            <p>把握不足的词不急着定下，留到后面几轮重写</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 02 / 模型矩阵 #models（严格 1:1 还原 Figma 设计稿：左 LLaDA 5 行列表卡 + 右 Westlake 暗蓝卡 + 全宽暗绿 Duo 卡 + 01–05 研发流程） -->
+    <section class="hsec" id="models">
+      <div class="hwrap">
+        <header class="hd c rv">
+          <h2 class="h2" style="margin-top:0">模型矩阵，<em>扩散范式全线布局</em></h2>
+          <p class="ld">覆盖开源语言基座、自研并行推理与全双工世界模型，贯通文本、代码与实时视听交互</p>
+        </header>
+
+        <!-- 上排双列：左 LLaDA 系列 · 右 Westlake 扩散语言模型 -->
+        <div class="mx-top-grid">
+          <!-- 左卡：LLaDA 系列 -->
+          <article class="mx-llada-card rv">
+            <div class="mx-badges">
+              <span class="mx-badge muted">与蚂蚁集团联合研发</span>
+              <span class="mx-badge v">开源模型系列</span>
+            </div>
+            <h3>LLaDA 系列</h3>
+            <p class="mx-sub">从 8B 稠密模型到 MoE 架构与 Token Editing，持续验证扩散语言模型的可扩展性与修正能力</p>
+
+            <div class="llada-list">
+              <a class="llada-row" href="models-llada.html#timeline">
+                <div class="llada-row-l"><b>LLaDA</b><span>8B 稠密 · 从零训练</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2502.09992 ↗</span><span class="llada-dt">2025.02</span></div>
+              </a>
+              <a class="llada-row" href="research-detail.html?id=P030">
+                <div class="llada-row-l"><b>LLaDA-MoE</b><span>7B 总参 / 1.4B 激活 · MoE</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2509.24389 ↗</span><span class="llada-dt">2025.09</span></div>
+              </a>
+              <a class="llada-row" href="research-detail.html?id=P025">
+                <div class="llada-row-l"><b>LLaDA 2.0</b><span>100B · MoE</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2512.15745 ↗</span><span class="llada-dt">2025.12</span></div>
+              </a>
+              <a class="llada-row" href="research-detail.html?id=P011">
+                <div class="llada-row-l"><b>LLaDA 2.1</b><span>Token Editing · M2T + T2T</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2602.08676 ↗</span><span class="llada-dt">2026.02</span></div>
+              </a>
+              <a class="llada-row" href="research-detail.html?id=P022">
+                <div class="llada-row-l"><b>LLaDA 2.2</b><span>Agentic 与代码编辑能力跃升</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">Technical Report ↗</span><span class="llada-dt">2026.07</span></div>
+              </a>
+            </div>
+
+            <div class="mx-llada-foot">
+              <a class="mx-link-dark" href="models-llada.html"><span>了解 LLaDA 2.2 详情</span><span class="mx-circ-arr">→</span></a>
+            </div>
+          </article>
+
+          <!-- 右卡：Westlake 扩散语言模型（深邃暗蓝卡 + 实时水波 + 发光球扩散条） -->
+          <article class="mx-westlake-card rv" id="mxWestlake">
+            <canvas class="water" id="wlCardWater" aria-hidden="true"></canvas>
+            <div class="mx-card-inner">
+              <div class="mx-badges">
+                <span class="mx-badge wl-a">西湖心辰自研</span>
+                <span class="mx-badge wl-b">2026-10</span>
+              </div>
+              <h3>Westlake 扩散语言模型</h3>
+              <p class="mx-sub">西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
+
+              <div class="wl-stage-box">
+                <div class="wl-stage-prompt">
+                  <span><i></i>用一句话写西湖的倒影</span>
+                  <span id="wlStageRound" style="font-family:var(--f-mono);font-size:11px;color:#93c5fd">Round 3 / 4</span>
+                </div>
+                <div class="wl-stage-sent" id="wlStageSent"></div>
+                <div class="wl-scrub" id="wlScrub" title="点击可切换扩散进度">
+                  <div class="wl-scrub-track">
+                    <div class="wl-scrub-fill" id="wlScrubFill"></div>
+                    <div class="wl-scrub-orb" id="wlScrubOrb"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wl-spec-list">
+                <div class="wl-spec-row"><span>Parallel CoT · 链间并行思维链推理</span><span class="wl-spec-pill hi">核心能力</span></div>
+                <div class="wl-spec-row"><span>长上下文双向全局建模</span><span class="wl-spec-pill">长上下文建模</span></div>
+                <div class="wl-spec-row"><span>具身动作生成 / 世界模型状态预测</span><span class="wl-spec-pill">研究探索</span></div>
+              </div>
+
+              <a class="mx-btn-white" href="models-westlake.html"><span>了解 Westlake 详情</span><span class="mx-circ-arr">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 中排全宽暗松墨绿卡：Duo 双向世界模型 -->
+        <article class="mx-duo-banner rv" id="mxDuo">
+          <canvas class="water" id="duoCardWater" aria-hidden="true"></canvas>
+          <div class="mx-duo-inner">
+            <div class="mx-duo-left">
+              <div class="mx-badges">
+                <span class="mx-badge duo-a">世界模型</span>
+                <span class="mx-badge duo-b">与蚂蚁技术研究院共同发布 · 2026-11</span>
+              </div>
+              <h3>Duo 双向世界模型</h3>
+              <p>面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</p>
+              <a class="mx-btn-white" href="models-duo.html"><span>了解 Duo 详情</span><span class="mx-circ-arr">→</span></a>
+            </div>
+            <div class="mx-duo-feats">
+              <div class="duo-feat-box"><b>Full-Duplex</b><span>全双工边听边看边回应</span></div>
+              <div class="duo-feat-box"><b>Intent Module</b><span>交互意图实时决策</span></div>
+              <div class="duo-feat-box"><b>Audiovisual</b><span>多模态视听联合生成</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · 03 / 演示 #demo（版本 B：Z 轴空间微缩层叠效果） -->
+    <section class="hsec" id="demo">
+      <div class="hwrap plat">
+        <header class="hd plat-hd">
+          <h2 class="h2" style="margin-top:0">同一个模型，<em>四种任务形态</em></h2>
+          <p class="ld">基于统一扩散架构，跨越代码生成与修正、约束求解、具身动作规划与未来状态预测</p>
+        </header>
+
+        <nav class="plat-ix" aria-label="演示目录">
+          <ol>
+            <li><a href="#ps0" aria-current="true"><em>01</em><span>代码生成</span></a></li>
+            <li><a href="#ps1"><em>02</em><span>数独求解</span></a></li>
+            <li><a href="#ps2"><em>03</em><span>具身动作</span></a></li>
+            <li><a href="#ps3"><em>04</em><span>未来状态预测</span></a></li>
+          </ol>
+        </nav>
+
+        <div class="plat-steps">
+          <!-- 01 代码生成 -->
+          <article class="ps" id="ps0" style="--i:0;--ground:#eeeafd;--glow:#8b5cf624">
+            <div class="ps-panel">
+              <div class="ps-stage">
+                <div class="mw ps-win">
+                  <div class="mw-bar">
+                    <span class="mw-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="mw-tab">xinchenai.com/demo/code</span>
+                  </div>
+                  <div class="mw-body">
+                    <div id="demoCode"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ps-copy">
+              <canvas class="water" aria-hidden="true"></canvas>
+              <div class="ps-body">
+                <div class="ps-top-tags"><span class="ps-k">代码生成</span><span class="ps-mat">架构交互示意</span></div>
+                <h3 class="ps-t">一条需求，逐轮补全与修改，直到测试通过</h3>
+                <p class="ps-d">并行补全核心函数逻辑，并在多轮迭代中自动定位、原地修正边界错误，最终完整通过单元测试</p>
+                <div class="ps-prog" id="progCode">
+                  <div class="ps-prog-track"><div class="ps-prog-fill" style="width:100%"></div><div class="ps-prog-dot" style="left:100%"></div></div>
+                  <div class="ps-prog-labs"><span>需求</span><span>起草</span><span>修正</span><span class="on">校验</span></div>
+                </div>
+                <a class="more" href="research-detail.html?id=P022"><span>查看相关研究</span><i></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 数独求解（4×4 三列布局，唯一解盘面 + 实时动态约束校验） -->
+          <article class="ps" id="ps1" style="--i:1;--ground:#e9eff8;--glow:#0048ff20">
+            <div class="ps-panel">
+              <div class="ps-stage">
+                <div class="mw ps-win">
+                  <div class="mw-bar">
+                    <span class="mw-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="mw-tab">xinchenai.com/demo/sudoku</span>
+                  </div>
+                  <div class="mw-body">
+                    <div id="demoSudoku"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ps-copy">
+              <canvas class="water" aria-hidden="true"></canvas>
+              <div class="ps-body">
+                <div class="ps-top-tags"><span class="ps-k">数独求解</span><span class="ps-mat">原理示意</span></div>
+                <h3 class="ps-t">所有空格同时更新，冲突留到下一轮修正</h3>
+                <p class="ps-d">固定已知数字约束，所有待填格在每轮去噪中并行更新；实时检测行列宫冲突并在下轮全局重写直至收敛</p>
+                <div class="ps-prog" id="progSudoku">
+                  <div class="ps-prog-track"><div class="ps-prog-fill" style="width:66%"></div><div class="ps-prog-dot" style="left:66%"></div></div>
+                  <div class="ps-prog-labs"><span>识别盘面</span><span>并行填入</span><span class="on">冲突检查</span><span>收敛验证</span></div>
+                </div>
+                <a class="more" href="research-detail.html?id=P011"><span>查看相关研究</span><i></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 具身动作 -->
+          <article class="ps" id="ps2" style="--i:2;--ground:#eaf4fa;--glow:#49a9f726">
+            <div class="ps-panel">
+              <div class="ps-stage">
+                <div class="mw ps-win">
+                  <div class="mw-bar">
+                    <span class="mw-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="mw-tab">xinchenai.com/demo/embodied</span>
+                  </div>
+                  <div class="mw-body">
+                    <div class="dm-topbar s"><b>指令</b><span>把桌上的杯子放到托盘</span></div>
+                    <div class="emb-layout">
+                      <div class="emb-left">
+                        <div class="emb-canvas-wrap" id="embSvgMount"></div>
+                        <div class="emb-chunk">
+                          <div class="emb-chunk-hd"><span>动作块 · 一次预测 8 个控制时刻</span><b id="embCount">3 / 8 已执行</b></div>
+                          <div class="emb-bars" id="embBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                      </div>
+                      <div class="emb-right" id="embSteps">
+                        <h5>动作序列</h5>
+                        <button type="button" class="emb-step done" data-st="0"><b><span class="emb-ico"></span><em style="font-style:normal">识别</em></b><span>杯子与托盘位置已确定</span></button>
+                        <button type="button" class="emb-step on" data-st="1"><b><span class="emb-ico"></span><em style="font-style:normal">抓取 · 当前</em></b><span>夹爪闭合，确认抓稳</span></button>
+                        <button type="button" class="emb-step" data-st="2"><b><span class="emb-ico"></span><em style="font-style:normal">移动</em></b><span>沿轨迹平移至托盘上方</span></button>
+                        <button type="button" class="emb-step" data-st="3"><b><span class="emb-ico"></span><em style="font-style:normal">放置</em></b><span>下降并松开</span></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ps-copy">
+              <canvas class="water" aria-hidden="true"></canvas>
+              <div class="ps-body">
+                <div class="ps-top-tags"><span class="ps-k">具身动作</span><span class="ps-mat">研究探索</span></div>
+                <h3 class="ps-t">识别、抓取、移动、放置，一次规划整段动作</h3>
+                <p class="ps-d">以「把杯子移至托盘」为例，扩散策略一次预测整段连续动作块，兼顾空间避障与末端平滑抓取</p>
+                <div class="ps-prog" id="progRobot">
+                  <div class="ps-prog-track"><div class="ps-prog-fill" style="width:36%"></div><div class="ps-prog-dot" style="left:36%"></div></div>
+                  <div class="ps-prog-labs"><span>识别</span><span class="on">抓取</span><span>移动</span><span>放置</span></div>
+                </div>
+                <a class="more" href="research-detail.html?id=P014"><span>查看相关研究</span><i></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 未来状态预测 -->
+          <article class="ps" id="ps3" style="--i:3;--ground:#e6f2eb;--glow:#0a976522">
+            <div class="ps-panel">
+              <div class="ps-stage">
+                <div class="mw ps-win">
+                  <div class="mw-bar">
+                    <span class="mw-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="mw-tab">xinchenai.com/demo/predict</span>
+                  </div>
+                  <div class="mw-body">
+                    <div class="dm-topbar j"><b>当前场景</b><span>杯子在桌边，下一步怎么做？选择一种候选动作查看预测</span></div>
+                    <div class="prd-layout">
+                      <div>
+                        <div class="prd-col-t">候选动作</div>
+                        <div class="prd-acts" id="prdActs">
+                          <button type="button" class="prd-act on" data-act="A"><i>A</i><span>先抓取，再平移</span></button>
+                          <button type="button" class="prd-act" data-act="B"><i>B</i><span>直接推向托盘</span></button>
+                          <button type="button" class="prd-act" data-act="C"><i>C</i><span>抬高后越过边缘</span></button>
+                        </div>
+                      </div>
+                      <div class="prd-mid">
+                        <div class="prd-mid-hd"><span id="prdMidTitle">动作 A · 状态演进推演</span><span id="prdMidTag">t ~ t+3</span></div>
+                        <div class="prd-stage" id="prdSvgMount"></div>
+                        <div class="prd-frames-wrap" id="prdFramesMount"></div>
+                        <div class="prd-badges" id="prdBadges">
+                          <span class="ok on" data-act="A">● A 成功</span>
+                          <span class="warn" data-act="B">● B 偏移</span>
+                          <span class="bad" data-act="C">● C 碰撞</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="prd-col-t">预测结果</div>
+                        <div class="prd-res-list" id="prdResList">
+                          <div class="prd-res ok on" data-act="A"><b>动作 A · 成功</b>t+3 落入托盘中心</div>
+                          <div class="prd-res warn" data-act="B"><b>动作 B · 偏移</b>停在托盘外侧</div>
+                          <div class="prd-res bad" data-act="C"><b>动作 C · 碰撞</b>路径碰到托盘边缘</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ps-copy">
+              <canvas class="water" aria-hidden="true"></canvas>
+              <div class="ps-body">
+                <div class="ps-top-tags"><span class="ps-k">未来状态预测</span><span class="ps-mat">研究探索 · 预测</span></div>
+                <h3 class="ps-t">先看当前场景，再比较三种动作的可能结果</h3>
+                <p class="ps-d">切换不同候选动作即可推演 t+1 至 t+3 的物理轨迹演进，在真实执行前预判落点稳定性与碰撞风险</p>
+                <div class="ps-prog" id="progWorld">
+                  <div class="ps-prog-track"><div class="ps-prog-fill" style="width:68%"></div><div class="ps-prog-dot" style="left:68%"></div></div>
+                  <div class="ps-prog-labs"><span>当前场景</span><span>候选动作</span><span class="on">预测 t+1..3</span><span>对比结果</span></div>
+                </div>
+                <a class="more" href="research-detail.html?id=P002"><span>查看相关研究</span><i></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · 04 / 研究（真实官方数据：Duo / LLaDA 2.2 / ALBERT + 点阵地球 + 蓝振忠） -->
+    <section class="hsec earth-stage res-sec" id="research-sec">
+      <div class="res-hd rv">
+        <div>
+          <h2 class="h2" style="margin-top:0">从 ALBERT 到 LLaDA，<em>持续研究语言模型</em></h2>
+          <p class="ld">探索并行扩散推理、世界建模与人类情感的深度对齐</p>
+        </div>
+        <a class="mx-link-dark" href="research.html"><span>查看全部研究</span><span class="mx-circ-arr">→</span></a>
+      </div>
+
+      <!-- 与地球同心的等弧演进时间线（严格位于点阵地球地平线之上，绝不重叠） -->
+      <div class="arc-timeline rv">
+        <div class="arc-end l">
+          <div class="yr">2020</div>
+          <div class="nm">ALBERT</div>
+          <div class="sub">ICLR 2020 · 语言理解</div>
+        </div>
+        <div class="arc-caption">从语言理解到语言生成</div>
+        <div class="arc-end r">
+          <div class="yr">2026</div>
+          <div class="nm">LLaDA / Westlake</div>
+          <div class="sub">扩散式语言生成</div>
+        </div>
+        <svg viewBox="0 0 1136 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M 8 156 Q 568 58 1128 156" fill="none" stroke="#dbe3ef" stroke-width="1.35"/>
+          <circle cx="8" cy="156" r="5" fill="#0048ff"/>
+          <circle cx="568" cy="107" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="718" cy="110.51" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="852" cy="119.61" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="968" cy="132" r="4.5" fill="#fff" stroke="#0048ff" stroke-width="2"/>
+          <circle cx="1128" cy="156" r="5" fill="#0048ff"/>
+        </svg>
+        <div class="arc-ms" style="left:50%;top:118px"><div class="yr">2025.02</div><div class="nm">LLaDA</div></div>
+        <div class="arc-ms" style="left:63.2%;top:122px"><div class="yr">2025.09</div><div class="nm">LLaDA-MoE</div></div>
+        <div class="arc-ms" style="left:75%;top:131px"><div class="yr">2025.12</div><div class="nm">LLaDA 2.0</div></div>
+        <div class="arc-ms" style="left:85.2%;top:144px"><div class="yr" style="color:var(--cobalt)">2026.02</div><div class="nm" style="color:var(--cobalt)">LLaDA 2.1</div></div>
+      </div>
+
+      <!-- 实时自转可拖拽纯单色点阵地球（严格从弧线下方 top:392px 起绘，透明渐隐与全页水痕柔顺衔接） -->
+      <div class="earth-canvas-wrap" data-dot-earth style="top:392px;height:660px" title="可左右拖动旋转地球">
+        <canvas class="earth-canvas"></canvas>
+      </div>
+
+      <!-- 悬浮在点阵地球中腹之上的 3 篇代表研究卡（真实官方数据） -->
+      <div class="res-earth-cards rv" id="homeFeaturedPapers">
+        <a class="paper-glass" href="research-detail.html?id=P002">
+          <div class="pg-meta"><span>2026-11</span><b>arXiv · 2026</b></div>
+          <h3>Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
+          <p>A reciprocal world model unifying real-time audiovisual perception, live intent decisioning, and synchronized full-duplex generation.</p>
+          <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
+        </a>
+        <a class="paper-glass" href="research-detail.html?id=P022">
+          <div class="pg-meta"><span>2026-07</span><b>Technical Report · 2026</b></div>
+          <h3>LLaDA2.2: Enabling Agentic Diffusion Language Models via Levenshtein Editing</h3>
+          <p>Advances agentic planning and complex code editing through parallel masked diffusion and token-level Levenshtein editing.</p>
+          <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
+        </a>
+        <a class="paper-glass" href="research-detail.html?id=P094">
+          <div class="pg-meta"><span>2020-04</span><b>ICLR 2020</b></div>
+          <h3>ALBERT: A Lite BERT for Self-supervised Learning of Language Representations</h3>
+          <p>Presents factorized embedding parameterization and cross-layer parameter sharing with sentence-order prediction (SOP).</p>
+          <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
+        </a>
+      </div>
+
+      <!-- 创始人与团队入口条（优化后 200px 真人头像） -->
+      <div class="founder-bar rv">
+        <a class="fb-card" href="about.html#founder">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="fb-av"><img src="assets/logos/founder_lan_200.png" alt="蓝振忠" width="44" height="44" loading="lazy"></div>
+            <div>
+              <h4>蓝振忠</h4>
+              <p>西湖心辰创始人 · ALBERT 第一作者 · 语言与扩散模型</p>
+            </div>
+          </div>
+          <span class="fb-link"><span>简介与研究主页</span><span class="mx-circ-arr">→</span></span>
+        </a>
+        <a class="fb-card" href="about.html">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div class="fb-av" style="background:#eef2ff;color:#4f46e5">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7.5" cy="7.2" r="2.6"/><circle cx="13.5" cy="8.2" r="2.1"/><path d="M3 16c.6-2.5 2.4-3.7 4.5-3.7s3.9 1.2 4.5 3.7M12.2 13c1.6-.2 3.3.7 4 2.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>团队研究者</h4>
+              <p>汇聚全球顶尖高校与科技实验室的研究者与工程师</p>
+            </div>
+          </div>
+          <span class="fb-link"><span>查看团队</span><span class="mx-circ-arr">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 06 · 05 / 最新动态（真实官方上线数据包 3 篇置顶与精选新闻） -->
+    <section class="hsec" id="news-sec">
+      <div class="hwrap" style="padding-top:44px;padding-bottom:84px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap" class="rv">
+          <div>
+            <h2 class="h2" style="margin-top:0">最新动态，<em>持续更新</em></h2>
+            <p class="ld">西湖心辰的最新动态、重要发布与行业声音</p>
+          </div>
+          <a class="mx-link-dark" href="news.html"><span>查看全部新闻</span><span class="mx-circ-arr">→</span></a>
+        </div>
+
+        <div class="news-grid-3 rv" id="homeFeaturedNews" data-i18n-managed="1"></div>
+      </div>
+    </section>
+
+    <!-- 07 · 收尾 CTA -->
+    <section class="hsec" id="start">
+      <div class="hwrap" style="padding-top:24px;padding-bottom:96px">
+        <div class="cta4 rv">
+          <canvas class="water" id="ctaWater" aria-hidden="true"></canvas>
+          <div class="cta-in">
+            <h2>和我们一起，<span style="color:#8b9bff">重写语言与世界的生成方式</span></h2>
+            <p>以并行思考、全局修正与实时视听交互，探索更接近人类直觉的通用智能</p>
+            <div class="cta-btns">
+              <a class="obtn-lg" href="about.html">关于我们</a>
+              <a class="wbtn-lg" href="career.html">加入我们</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="xc-footer-mount"></div>
+  </div>
+  </div>
+</main>
+
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/site-data.js"></script>
+<script src="assets/js/kv-assets.js"></script>
+<script src="assets/js/home-kv-webgl.js"></script>
+<script src="assets/js/earth-mask.js"></script>
+<script src="assets/js/dot-earth.js"></script>
+<script src="assets/js/demo-cad-svgs.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const t = s => (window.xcT ? window.xcT(s) : s);
+  const isEn = () => window.xcLang === 'en';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sm = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const rng = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const desktop = () => window.innerWidth > 1024;
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function rafWhileVisible(el, fn) {
+    if (REDUCED) return;
+    let vis = false, raf = 0;
+    const loop = now => { raf = 0; if (!vis || document.hidden) return; fn(now); raf = requestAnimationFrame(loop); };
+    const kick = () => { if (vis && !raf && !document.hidden) raf = requestAnimationFrame(loop); };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) kick(); }, { rootMargin: '120px' }).observe(el);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  }
+
+  /* ---------- 1. 滚动控制：WebGL KV 可见暂停 & 粘性演示目录同步 ---------- */
+  const scrollHooks = [];
+  const kvTop = $('.seam-top');
+  scrollHooks.push(() => {
+    if (window.__kv && kvTop) {
+      const r = kvTop.getBoundingClientRect();
+      window.__kv.setActive(r.bottom > -80);
+    }
+  });
+  const onScroll = () => { const y = scrollY, vh = innerHeight; scrollHooks.forEach(fn => fn(y, vh)); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  /* ---------- 2. 物理顶视水波场（完整移植自定稿 HTML，支持 prefers-reduced-motion） ---------- */
+  function water(cv, host, { k = 1.1, cell = 4, tint = [170, 186, 255], shade = [0, 0, 8], ha = 150, sa = 110 } = {}) {
+    if (!cv || !host || REDUCED) return;
+    const ctx = cv.getContext('2d'); let gw = 2, gh = 2, A, Bf, img, lx = null, ly = 0, raf = 0, quiet = 0;
+    const size = () => {
+      gw = Math.max(2, Math.ceil(host.clientWidth / cell));
+      gh = Math.max(2, Math.ceil(host.clientHeight / cell));
+      cv.width = gw; cv.height = gh;
+      A = new Float32Array(gw * gh); Bf = new Float32Array(gw * gh);
+      img = ctx.createImageData(gw, gh); ctx.clearRect(0, 0, gw, gh);
+    };
+    new ResizeObserver(size).observe(host); size();
+    const drop = (x, y, str) => {
+      const cx = x / cell, cy = y / cell, R = 2.4;
+      for (let j = Math.max(1, Math.floor(cy - R)); j <= Math.min(gh - 2, Math.ceil(cy + R)); j++)
+        for (let i = Math.max(1, Math.floor(cx - R)); i <= Math.min(gw - 2, Math.ceil(cx + R)); i++) {
+          const d2 = (i - cx) ** 2 + (j - cy) ** 2;
+          if (d2 < R * R) A[j * gw + i] += str * (1 - d2 / (R * R));
+        }
+    };
+    const step = () => {
+      for (let y = 1; y < gh - 1; y++) {
+        let i = y * gw + 1;
+        for (let x = 1; x < gw - 1; x++, i++) Bf[i] = ((A[i - 1] + A[i + 1] + A[i - gw] + A[i + gw]) * .5 - Bf[i]) * .984;
+      }
+      const tmp = A; A = Bf; Bf = tmp;
+    };
+    const render = () => {
+      const d = img.data; let mx = 0;
+      for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+        const i = y * gw + x, o = i * 4, sx = A[i + 1] - A[i - 1], sy = A[i + gw] - A[i - gw];
+        let l = (sx * .6 + sy * .9) * k; const v = Math.abs(A[i]); if (v > mx) mx = v;
+        if (l > 0) { l = Math.min(1, l); d[o] = tint[0]; d[o + 1] = tint[1]; d[o + 2] = tint[2]; d[o + 3] = l * ha; }
+        else { l = Math.min(1, -l); d[o] = shade[0]; d[o + 1] = shade[1]; d[o + 2] = shade[2]; d[o + 3] = l * sa; }
+      }
+      ctx.putImageData(img, 0, 0); return mx;
+    };
+    const loop = () => {
+      raf = 0; step(); step(); const mx = render();
+      if (mx < .004) quiet++; else quiet = 0;
+      if (quiet < 40 && !document.hidden) raf = requestAnimationFrame(loop);
+      else { ctx.clearRect(0, 0, gw, gh); A.fill(0); Bf.fill(0); }
+    };
+    host.addEventListener('pointermove', e => {
+      const b = host.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      if (lx === null) { lx = x; ly = y; }
+      const dist = Math.hypot(x - lx, y - ly), n = Math.max(1, Math.ceil(dist / (cell * 1.5))), str = clamp(dist * .035, .25, 1.6);
+      for (let s = 1; s <= n; s++) drop(lx + (x - lx) * s / n, ly + (y - ly) * s / n, str / Math.sqrt(n) * 1.4);
+      lx = x; ly = y; quiet = 0; if (!raf) raf = requestAnimationFrame(loop);
+    });
+    host.addEventListener('pointerleave', () => { lx = null; });
+  }
+
+  /* 全页白底顶视物理水波（与首屏湖面无缝衔接 · 地球上下白区自然留痕并在地球衔接处柔顺羽化渐隐） */
+  if (!REDUCED) {
+    const cv = $('#pgWaterHome'), cell = 4, ctx = cv.getContext('2d');
+    const tint = [190, 204, 226], shade = [80, 98, 130], HA = 115, SA = 95;
+    const SKIP = '.xc-footer, .nv, .ps, .cta4, .mx-duo-banner, .mx-westlake-card, .mx-llada-card, .shot, .paper-glass, .founder-bar, .news-card';
+    const WALL_SEL = '.mx-duo-banner, .mx-westlake-card, .mx-llada-card, .ps, .cta4, .shot, .paper-glass, .news-card, .founder-bar';
+    const earthWrap = document.querySelector('#research-sec [data-dot-earth]');
+    let gw = 2, gh = 2, A, Bf, img, earthAttenGrid, raf = 0, quiet = 99, lx = null, ly = 0, lastY = scrollY, acc = 0, live = false;
+    let wallRects = [];
+    let earthState = null;
+
+    // 精确计算地球穹顶在当前视口中的曲面几何参数，用于水波柔化羽化过渡（绝无水平硬切线）
+    const updateEarthState = () => {
+      if (!earthWrap) { earthState = null; return; }
+      const r = earthWrap.getBoundingClientRect();
+      const vh = innerHeight;
+      if (r.bottom < -60 || r.top > vh + 60 || r.width < 10) { earthState = null; return; }
+      const scale = Math.max(0.55, r.width / 1920);
+      const R = 3182 * scale;
+      const cx = r.left + r.width * 0.5;
+      const topPad = 14;
+      const cy = r.top + topPad + R;
+      earthState = { left: r.left, top: r.top, R, cx, cy, scale };
+    };
+
+    const earthAttenAtViewport = (vx, vy) => {
+      if (!earthState) return 0;
+      const { R, cx, cy, scale } = earthState;
+      const dx = vx - cx;
+      const rimY = cy - Math.sqrt(Math.max(0, R * R - dx * dx));
+      // 地平线弧上方白底完全保留 100% 鼠标水痕；跨过地平线弧时柔化过渡；下方随地球渐隐同步淡出
+      if (vy <= rimY - 10) return 0;
+      const topRamp = sm(rimY - 10, rimY + 34, vy);
+      const depth = vy - rimY;
+      const botStart = 95 * scale;
+      const botEnd = 470 * scale;
+      if (depth >= botEnd) return 0;
+      const botFade = depth <= botStart ? 1 : Math.pow(1 - (depth - botStart) / (botEnd - botStart), 1.55);
+      return topRamp * botFade;
+    };
+
+    const refreshEarthMask = () => {
+      updateEarthState();
+      if (!earthAttenGrid) return;
+      if (!earthState) { earthAttenGrid.fill(1); return; }
+      const { R, cx, cy, scale } = earthState;
+      const botStart = 95 * scale, botEnd = 470 * scale, invBot = 1 / (botEnd - botStart);
+      // 预计算每列的地平线 rimY，零开销 60fps 逐像素羽化
+      const colRimY = new Float32Array(gw);
+      for (let x = 0; x < gw; x++) {
+        const dx = x * cell - cx;
+        colRimY[x] = cy - Math.sqrt(Math.max(0, R * R - dx * dx));
+      }
+      for (let y = 0; y < gh; y++) {
+        const vy = y * cell - acc;
+        const row = y * gw;
+        for (let x = 0; x < gw; x++) {
+          const rimY = colRimY[x];
+          if (vy <= rimY - 10) { earthAttenGrid[row + x] = 1; continue; }
+          const depth = vy - rimY;
+          if (depth >= botEnd) { earthAttenGrid[row + x] = 1; continue; }
+          const topRamp = sm(rimY - 10, rimY + 34, vy);
+          const botFade = depth <= botStart ? 1 : Math.pow(1 - (depth - botStart) * invBot, 1.55);
+          earthAttenGrid[row + x] = 1 - topRamp * botFade;
+        }
+      }
+    };
+
+    const refreshWalls = () => {
+      const vh = innerHeight;
+      wallRects = [];
+      $$(WALL_SEL).forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -16 || r.top > vh + 16 || r.width < 1 || r.height < 1) return;
+        const x0 = Math.max(0, Math.floor(r.left / cell));
+        const x1 = Math.min(gw - 1, Math.ceil(r.right / cell));
+        const y0 = Math.max(0, Math.floor((r.top + acc) / cell));
+        const y1 = Math.min(gh - 1, Math.ceil((r.bottom + acc) / cell));
+        if (x1 > x0 && y1 > y0) wallRects.push([x0, y0, x1, y1]);
+      });
+      refreshEarthMask();
+    };
+    const clearInsideWalls = () => {
+      for (let w = 0; w < wallRects.length; w++) {
+        const [x0, y0, x1, y1] = wallRects[w];
+        for (let y = y0; y <= y1; y++) {
+          const row = y * gw;
+          A.fill(0, row + x0, row + x1 + 1);
+          Bf.fill(0, row + x0, row + x1 + 1);
+        }
+      }
+    };
+    const size = () => {
+      gw = Math.ceil(innerWidth / cell) + 1; gh = Math.ceil(innerHeight / cell) + 3;
+      cv.width = gw; cv.height = gh; cv.style.width = gw * cell + 'px'; cv.style.height = gh * cell + 'px';
+      A = new Float32Array(gw * gh); Bf = new Float32Array(gw * gh);
+      earthAttenGrid = new Float32Array(gw * gh); earthAttenGrid.fill(1);
+      img = ctx.createImageData(gw, gh); live = false;
+      refreshWalls();
+    };
+    size(); addEventListener('resize', size);
+    const shift = n => {
+      for (const F of [A, Bf]) {
+        if (Math.abs(n) >= gh) { F.fill(0); continue; }
+        if (n > 0) { F.copyWithin(0, n * gw); F.fill(0, (gh - n) * gw); }
+        else { F.copyWithin(-n * gw, 0, (gh + n) * gw); F.fill(0, 0, -n * gw); }
+      }
+    };
+    const edge = () => kvTop.getBoundingClientRect().bottom;
+    const place = () => {
+      cv.style.transform = `translate3d(0,${(-acc).toFixed(2)}px,0)`;
+      const e = edge() + acc;
+      const m = e < -200 ? 'none' : `linear-gradient(to bottom,transparent ${(e - 40).toFixed(0)}px,#000 ${(e + 140).toFixed(0)}px)`;
+      cv.style.webkitMaskImage = m; cv.style.maskImage = m;
+    };
+    addEventListener('scroll', () => {
+      const y = scrollY; acc += y - lastY; lastY = y;
+      const n = Math.trunc(acc / cell); if (n) { if (live) shift(n); acc -= n * cell; }
+      place();
+      refreshWalls();
+    }, { passive: true });
+    place();
+    const drop = (x, y, str) => {
+      const cx = x / cell, cy = y / cell, R = 2.4;
+      for (let j = Math.max(1, Math.floor(cy - R)); j <= Math.min(gh - 2, Math.ceil(cy + R)); j++)
+        for (let i = Math.max(1, Math.floor(cx - R)); i <= Math.min(gw - 2, Math.ceil(cx + R)); i++) {
+          const d = Math.hypot(i - cx, j - cy);
+          if (d < R) A[j * gw + i] += str * (1 - d / R) * (1 - d / R);
+        }
+    };
+    const step = () => {
+      for (let y = 1; y < gh - 1; y++) { let i = y * gw + 1; for (let x = 1; x < gw - 1; x++, i++) Bf[i] = ((A[i - 1] + A[i + 1] + A[i - gw] + A[i + gw]) * .5 - Bf[i]) * .984; }
+      const t = A; A = Bf; Bf = t;
+      clearInsideWalls();
+    };
+    const render = () => {
+      const d = img.data; let mx = 0;
+      for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) {
+        const i = y * gw + x, o = i * 4, sx = A[i + 1] - A[i - 1], sy = A[i + gw] - A[i - gw];
+        const em = earthAttenGrid[i];
+        let l = sx * .6 + sy * .9; const v = Math.abs(A[i]); if (v > mx) mx = v;
+        if (em <= 0.005) { d[o + 3] = 0; continue; }
+        if (l > 0) { l = Math.min(1, l); d[o] = tint[0]; d[o + 1] = tint[1]; d[o + 2] = tint[2]; d[o + 3] = l * HA * em; }
+        else { l = Math.min(1, -l); d[o] = shade[0]; d[o + 1] = shade[1]; d[o + 2] = shade[2]; d[o + 3] = l * SA * em; }
+      }
+      ctx.putImageData(img, 0, 0); return mx;
+    };
+    const loop = () => {
+      raf = 0; step(); step(); const mx = render(); quiet = mx < .004 ? quiet + 1 : 0;
+      if (quiet < 40 && !document.hidden) raf = requestAnimationFrame(loop);
+      else { ctx.clearRect(0, 0, gw, gh); A.fill(0); Bf.fill(0); live = false; }
+    };
+    addEventListener('pointermove', e => {
+      const x = e.clientX, y = e.clientY + acc;
+      if (e.clientY < edge() - 20 || (e.target.closest && e.target.closest(SKIP))) { lx = null; return; }
+      if (!live) refreshWalls();
+      const eAtt = earthAttenAtViewport(e.clientX, e.clientY);
+      if (eAtt > 0.88) { lx = null; return; }
+      if (lx === null) { lx = x; ly = y; }
+      const dist = Math.hypot(x - lx, y - ly), n = Math.max(1, Math.ceil(dist / (cell * 1.5)));
+      const str = clamp(dist * .035, .25, 1.6) * (1 - eAtt * 0.85);
+      for (let s = 1; s <= n; s++) drop(lx + (x - lx) * s / n, ly + (y - ly) * s / n, str / Math.sqrt(n) * 1.4);
+      clearInsideWalls();
+      lx = x; ly = y; quiet = 0; live = true; if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { lx = null; });
+  }
+
+  /* ---------- 3. 扩散文字核心引擎（保留定稿 HTML 的整段同步去噪算法） ---------- */
+  const NOISE_CJK = '的一是在不了有和人这中大为上个我以要时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所得经之进着等部度家力里如水化高自理起小物现实加量都两体机当使点从本去把性好应开它合还因由其些然前外天事平形相全表间样与关各重新线内数正心反明看原又么利比或但质气第向道变条只没结解问意建月公无系很情者最立代想已通并提直题程展果料象常文总次品式活设及管特件长求头基资边流路级少图山统接知较将组见计别手角期根论运指区强放决西被干做必先回则任取据处给色光门即保治北造百规热领海口东导器压志世金增争济思术极交受联什认共权收证改清己美再采转更单风切打白教速花带安场身车例真务具万每目至达走积示议声报完类八离华名确才科张信马节话米整空元况今集温传土许步群广石记需段研界拉林律叫且究观越织装影算低持音众书布复容儿须际商非验连断深难近千周委素技备半办青省列习响约支般史感劳便团往历市克何除消构称太准精值号率族维划选标写存候亲快效院查江型眼王按格养易置派层片始专状育京识适属圆包火住调满局照参红细引听该价严龙飞';
+  const PUNCT = /^[，。、；：？！“”‘’（）《》,.;:!?—–]$/;
+  function tokenizeCJK(text, rnd) {
+    const out = [], re = /([，。、；：？！“”‘’（）《》,.;:!?]|[A-Za-z0-9\-./:]+|\s+|[^\s，。、；：？！“”‘’（）《》,.;:!?A-Za-z0-9]+)/g;
+    let m;
+    while ((m = re.exec(text))) {
+      const s = m[0];
+      if (/^[\u3040-\u30ff\u3400-\u9fff]+$/.test(s)) {
+        let i = 0; while (i < s.length) { const n = Math.min(s.length - i, 1 + Math.floor(rnd() * 2)); out.push(s.slice(i, i + n)); i += n; }
+      } else out.push(s);
+    }
+    return out;
+  }
+  const noiseFor = s => [...s].map(ch => /\s/.test(ch) || PUNCT.test(ch) ? ch : /[\u3400-\u9fff]/.test(ch) ? NOISE_CJK[(Math.random() * NOISE_CJK.length) | 0] : 'abcdefghijklmnopqrstuvwxyz'[(Math.random() * 26) | 0]).join('');
+  function diffusable(el, text, rounds, seed = 1) {
+    const rnd = rng(seed * 7919 + text.length), toks = tokenizeCJK(text, rnd);
+    el.innerHTML = ''; const words = [];
+    toks.forEach(tk => {
+      if (/^\s+$/.test(tk)) { el.append(tk); return; }
+      const sp = document.createElement('span'); sp.className = 'w m';
+      const r = PUNCT.test(tk) ? 1 + Math.floor(rnd() * 2) : 1 + Math.floor(rnd() * rounds);
+      const wrong = r >= 3 && rnd() < .12;
+      sp.textContent = noiseFor(tk); el.append(sp); words.push({ sp, t: tk, r, wrong });
+    });
+    let cur = 0;
+    const paint = () => words.forEach(o => {
+      if (cur >= o.r) {
+        if (o.sp.textContent !== o.t) { o.sp.textContent = o.t; o.sp.className = 'w f'; setTimeout(() => { if (o.sp.className === 'w f') o.sp.className = 'w'; }, 620); }
+      } else if (o.wrong && cur >= o.r - 2 && cur > 0) {
+        if (!o.sp.classList.contains('x')) { o.sp.className = 'w x'; o.sp.textContent = noiseFor(o.t); }
+      } else { o.sp.className = 'w m'; o.sp.textContent = noiseFor(o.t); }
+    });
+    return {
+      step(r) { cur = r; paint(); },
+      shimmer() { words.forEach(o => { if (o.sp.classList.contains('m')) o.sp.textContent = noiseFor(o.t); }); },
+      fill() { cur = 99; words.forEach(o => { o.sp.textContent = o.t; o.sp.className = 'w'; }); }
+    };
+  }
+  async function runRounds(blocks, rounds, ok, step = 420) {
+    const sh = setInterval(() => blocks.forEach(b => b.shimmer()), 105);
+    try { for (let r = 1; r <= rounds; r++) { if (!ok()) return false; blocks.forEach(b => b.step(r)); await sleep(step); } }
+    finally { clearInterval(sh); }
+    blocks.forEach(b => b.fill()); return true;
+  }
+
+  /* ---------- 4. 01 / 范式：4 会话可点击实时扩散对话 ---------- */
+  {
+    const root = $('#chatA');
+    root.setAttribute('data-i18n-managed', '1');
+    const CONV_ZH = [
+      { title: '西湖游记润色', q: '用三句话描写雨后的西湖。', sec: '0.42',
+        html: '<p data-dz="雨刚停，西湖的水面像一张刚铺开的宣纸。远山被雾气洗淡，只剩几笔起伏的墨线。雷峰塔静静立在岸边，倒影被微风轻轻揉碎，又慢慢拼回原样。"></p>' },
+      { title: '产品介绍初稿', q: '用一句话向工程师解释扩散语言模型为何适合长文本与代码编辑。', sec: '0.47',
+        html: '<p data-dz="扩散语言模型在每一轮去噪中同时更新整段序列，并结合双向完整上下文原地修正不确定的词元，因此在长篇结构化输出与跨函数代码编辑中兼具高吞吐与全局一致性。"></p>' },
+      { title: '推理架构评审', q: '总结 dInfer 扩散并行推理引擎的三项核心设计要点。', sec: '0.49',
+        html: '<p data-dz="一、采用块级并行解码调度器，按置信度动态解锁多位置词元；二、引入前缀 KV 缓存复用机制，降低多轮去噪中的重复注意力计算；三、支持 M2T 并行填充与 T2T 原地修正双模式切换。"></p>' },
+      { title: '行程表整理', q: '帮我安排一次半日西湖漫步，从断桥出发到雷峰塔。', sec: '0.52',
+        html: '<p data-dz="按顺时针湖岸线并行规划四站，避开折返路线："></p><table class="ct-table"><thead><tr><th>时间</th><th>地点</th><th>亮点</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="断桥残雪"></td><td data-dz="晨雾初散，远眺保俶塔"></td></tr><tr><td data-dz="10:00"></td><td data-dz="孤山与白堤"></td><td data-dz="印学文脉与平湖秋月"></td></tr><tr><td data-dz="11:30"></td><td data-dz="苏堤春晓"></td><td data-dz="六桥烟柳与三潭远景"></td></tr><tr><td data-dz="13:00"></td><td data-dz="雷峰夕照"></td><td data-dz="登塔俯瞰全湖山水格局"></td></tr></tbody></table>' }
+    ];
+    const CONV_EN = [
+      { title: 'West Lake Prose', q: 'Describe West Lake after rain in three sentences.', sec: '0.42',
+        html: '<p data-dz="Rain lifts, leaving West Lake as still as freshly unrolled rice paper. Mist softens the distant ridges into faint ink strokes. Along the shore, Leifeng Pagoda stands quietly while a gentle breeze fractures and reassembles its reflection."></p>' },
+      { title: 'Product Pitch Draft', q: 'Explain to an engineer in one sentence why diffusion LLMs excel at long text and code editing.', sec: '0.47',
+        html: '<p data-dz="Diffusion language models update the entire sequence in parallel each step and refine uncertain tokens in place with full bidirectional context—combining high throughput with global consistency for long-form writing and cross-function code edits."></p>' },
+      { title: 'Inference Review', q: 'Summarize three core design principles of the dInfer parallel diffusion engine.', sec: '0.49',
+        html: '<p data-dz="1. Block-level parallel decoding scheduler that commits high-confidence tokens across positions simultaneously; 2. Prefix KV-cache reuse to cut redundant attention across denoising rounds; 3. Unified M2T parallel unmasking and T2T in-place editing modes."></p>' },
+      { title: 'Half-Day Itinerary', q: 'Plan a half-day walk around West Lake from Broken Bridge to Leifeng Pagoda.', sec: '0.52',
+        html: '<p data-dz="Four stops scheduled clockwise along the lakeshore with zero backtracking:"></p><table class="ct-table"><thead><tr><th>Time</th><th>Stop</th><th>Highlight</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="Broken Bridge"></td><td data-dz="Clearing mist & Baochu Pagoda view"></td></tr><tr><td data-dz="10:00"></td><td data-dz="Solitary Hill"></td><td data-dz="Seal heritage & Autumn Moon pavilion"></td></tr><tr><td data-dz="11:30"></td><td data-dz="Su Causeway"></td><td data-dz="Six arched bridges & willow shore"></td></tr><tr><td data-dz="13:00"></td><td data-dz="Leifeng Pagoda"></td><td data-dz="Panoramic sunset view over the lake"></td></tr></tbody></table>' }
+    ];
+    const getConv = () => (isEn() ? CONV_EN : CONV_ZH);
+    let activeIdx = 0, runTok = 0, visible = false, lastLang = window.xcLang;
+    function renderShell(idx) {
+      const CONV = getConv();
+      const en = isEn();
+      root.innerHTML = `
+        <aside class="ct-side">
+          <div class="ct-brand"><i class="bsq"></i><span>${en ? 'Westlake Xinchen' : '西湖心辰'}</span></div>
+          <div class="ct-newbtn" id="ctReplay" title="${en ? 'Replay diffusion' : '重播扩散过程'}"><span class="pl"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></span>${en ? 'New Chat' : '新对话'}</div>
+          <div class="ct-lab">${en ? 'Recent' : '最近'}</div>
+          ${CONV.map((c, i) => `<button type="button" class="ct-it ${i === idx ? 'on' : ''}" data-ci="${i}">${esc(c.title)}</button>`).join('')}
+          <div class="ct-user"><span class="ct-uav">WL</span><span>Westlake Team</span></div>
+        </aside>
+        <div class="ct-main">
+          <div class="ct-top"><span>${esc(CONV[idx].title)}</span></div>
+          <div class="ct-scroll"><div class="ct-col"></div></div>
+          <div class="ct-comp">
+            <div class="ct-in"><span class="ph">${en ? 'Reply to Westlake…' : '回复 Westlake…'}</span></div>
+            <div class="ct-row">
+              <span style="font-size:11.5px;color:var(--ash)">${en ? 'Pick a chat on the left to watch parallel denoising' : '点击左侧切换会话，观察整段并行去噪'}</span>
+              <span class="ct-model">Westlake-DLM</span>
+              <button type="button" class="ct-send off" aria-label="${en ? 'Send' : '发送'}"><svg viewBox="0 0 16 16"><path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/></svg></button>
+            </div>
+          </div>
+        </div>`;
+      $$('.ct-it', root).forEach(b => b.addEventListener('click', () => playConv(+b.dataset.ci, true)));
+      $('#ctReplay', root)?.addEventListener('click', () => playConv(activeIdx, true));
+    }
+    async function playConv(idx, manual = false) {
+      activeIdx = idx;
+      const my = ++runTok;
+      const ok = () => my === runTok;
+      renderShell(idx);
+      const CONV = getConv();
+      const en = isEn();
+      const item = CONV[idx];
+      const col = $('.ct-col', root), inp = $('.ct-in', root), send = $('.ct-send', root);
+      await sleep(240); if (!ok()) return;
+      inp.innerHTML = '<span class="tx"></span><span class="caret2"></span>';
+      const tx = $('.tx', inp);
+      const stepMs = en ? (manual ? 9 : 14) : (manual ? 16 : 24);
+      for (let i = 1; i <= item.q.length; i++) { if (!ok()) return; tx.textContent = item.q.slice(0, i); await sleep(stepMs); }
+      send.classList.remove('off'); await sleep(220); if (!ok()) return;
+      inp.innerHTML = `<span class="ph">${en ? 'Reply to Westlake…' : '回复 Westlake…'}</span>`; send.classList.add('off');
+      const qEl = document.createElement('div'); qEl.className = 'ct-q'; qEl.textContent = item.q; col.append(qEl);
+      const aEl = document.createElement('div'); aEl.className = 'ct-a';
+      aEl.innerHTML = `<span class="ct-av"><i class="bsq"></i></span><div class="ct-body"><div class="ct-think"><i></i><i></i><i></i>${en ? 'Parallel diffusion denoising…' : '并行扩散去噪中…'}</div></div>`;
+      col.append(aEl);
+      await sleep(460); if (!ok()) return;
+      const body = $('.ct-body', aEl); body.innerHTML = item.html;
+      const blocks = $$('[data-dz]', body).map((el, k) => diffusable(el, el.dataset.dz, 5, k + idx * 7 + 1));
+      const done = await runRounds(blocks, 5, ok, 410);
+      if (!done || !ok()) return;
+      const meta = document.createElement('div'); meta.className = 'ct-meta';
+      meta.innerHTML = `<span>${en ? `5 steps · ${item.sec}s` : `5 轮 · ${item.sec} 秒`}</span><button type="button" id="ctRedoBtn">${en ? '↻ Replay' : '↻ 再次扩散'}</button>`;
+      body.append(meta);
+      $('#ctRedoBtn', body)?.addEventListener('click', () => playConv(activeIdx, true));
+      await sleep(4200);
+      if (ok() && visible) playConv((idx + 1) % CONV.length, false);
+    }
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && runTok === 0) playConv(0, false);
+    }, { threshold: 0.2 }).observe(root);
+    window.addEventListener('xc:langchange', () => {
+      if (window.xcLang === lastLang) return;
+      lastLang = window.xcLang;
+      if (visible || runTok > 0) playConv(activeIdx, true);
+      else renderShell(activeIdx);
+    });
+    renderShell(0);
+  }
+
+  /* ---------- 5. 02 / 模型矩阵动态交互：Westlake 发光球进度扩散 + 双暗卡物理水波 ---------- */
+  {
+    const toksZH = [
+      { t: '雨后', r: 1 }, { t: '的', r: 4 }, { t: '西湖', r: 1 }, { t: '，', r: 2 },
+      { t: '水面', r: 3 }, { t: '倒映着', r: 4 }, { t: '远山', r: 2 }, { t: '。', r: 1 }
+    ];
+    const toksEN = [
+      { t: 'After', r: 1 }, { t: 'rain,', r: 2 }, { t: 'West Lake', r: 1 }, { t: 'mirrors', r: 3 },
+      { t: 'distant', r: 4 }, { t: 'hills', r: 2 }, { t: 'and', r: 4 }, { t: 'mist.', r: 1 }
+    ];
+    const host = $('#wlStageSent'), lbl = $('#wlStageRound'), fill = $('#wlScrubFill'), orb = $('#wlScrubOrb'), scrub = $('#wlScrub');
+    if (host) {
+      host.setAttribute('data-i18n-managed', '1');
+      let toks = isEn() ? toksEN : toksZH;
+      let els = [];
+      let round = 3; // 首帧定格在 Figma 视觉同款第 3 轮（雨后 西湖 水面[亮蓝] 远山，其余柔雾）
+      const pcts = [8, 28, 52, 76, 100];
+      const buildToks = () => {
+        toks = isEn() ? toksEN : toksZH;
+        host.innerHTML = toks.map(o => `<span class="wl-tok">${o.t}</span>`).join(isEn() ? ' ' : '');
+        els = $$('.wl-tok', host);
+      };
+      const paint = r => {
+        round = r;
+        const p = pcts[r];
+        fill.style.width = p + '%';
+        orb.style.left = p + '%';
+        lbl.textContent = r === 0 ? t('MASK · 全遮蔽') : `Round ${r} / 4`;
+        els.forEach((el, i) => {
+          const need = toks[i].r;
+          el.className = 'wl-tok ' + (r < need ? 'blur' : r === need ? 'fresh' : 'done');
+        });
+      };
+      buildToks();
+      paint(3);
+      window.addEventListener('xc:langchange', () => { buildToks(); paint(round); });
+      let timer = REDUCED ? null : setInterval(() => { if (!document.hidden) paint((round + 1) % 5); }, 1450);
+      scrub?.addEventListener('click', e => {
+        const rect = scrub.getBoundingClientRect();
+        const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        const r = Math.min(4, Math.round(frac * 4));
+        if (timer) clearInterval(timer);
+        paint(r);
+        if (!REDUCED) timer = setInterval(() => { if (!document.hidden) paint((round + 1) % 5); }, 1450);
+      });
+    }
+    water($('#wlCardWater'), $('#mxWestlake'), { k: 1.05, cell: 4, tint: [130, 178, 255] });
+    water($('#duoCardWater'), $('#mxDuo'), { k: 1.05, cell: 4, tint: [110, 231, 183] });
+  }
+
+  /* ---------- 6. 03 / 演示：1:1 严格还原 Figma 4 大交互演示 ---------- */
+  function setProg(id, stepIdx) {
+    const el = $('#' + id); if (!el) return;
+    const pct = [10, 38, 68, 100][clamp(stepIdx, 0, 3)];
+    const fill = $('.ps-prog-fill', el), dot = $('.ps-prog-dot', el);
+    if (fill) fill.style.width = pct + '%';
+    if (dot) dot.style.left = pct + '%';
+    $$('.ps-prog-labs span', el).forEach((s, i) => s.classList.toggle('on', i === stepIdx));
+  }
+
+  // 演示 1: sort_by_distance 代码生成（原地 DOM 差量更新 + 悬停/选中暂停 + 可切换 sort.py / test_sort.py）
+  {
+    const root = $('#demoCode');
+    root.setAttribute('data-i18n-managed', '1');
+    const hlPy = s => esc(s)
+      .replace(/\b(def|return|import|from|assert)\b/g, '<span class="syn-kw">$1</span>')
+      .replace(/\b(sorted|sort_by_distance)\b/g, '<span class="syn-fn">$1</span>')
+      .replace(/(- ox|\+ ox)/g, '<span class="syn-fix">$1</span>')
+      .replace(/\b([012345])\b/g, '<span class="syn-num">$1</span>');
+    const STATES = [
+      { pIdx: 1, round: '第 2 / 6 轮 · 并行起草主体骨架', note: '第 2 轮 · 并行补全 dist() 骨架，待校验运算符置信度', pass: 0, pyStatus: 'pytest 8.3 · running…',
+        lines: [
+          ['def sort_by_distance(points, origin=(0, 0)):', ''],
+          ['    ox, oy = origin', ''],
+          [' ', ''],
+          ['    def dist(p):', 'hi'],
+          ['        return (p[0] + ox) ** 2 + (p[1] - oy) ** 2', 'err'],
+          [' ', ''],
+          ['    return sorted(points, key=dist)', 'hi']
+        ] },
+      { pIdx: 2, round: '第 4 / 6 轮 · Token Editing 原地修正', note: '第 4 轮 · Token 修正：p[0] + ox 改为 p[0] - ox', pass: 2, pyStatus: 'pytest 8.3 · 2 passed, 2 running…',
+        lines: [
+          ['def sort_by_distance(points, origin=(0, 0)):', ''],
+          ['    ox, oy = origin', ''],
+          [' ', ''],
+          ['    def dist(p):', 'hi'],
+          ['        return (p[0] - ox) ** 2 + (p[1] - oy) ** 2', 'hi'],
+          [' ', ''],
+          ['    return sorted(points, key=dist)', 'hi']
+        ] },
+      { pIdx: 3, round: '第 6 / 6 轮 · 补全 3 行 · 修正 1 处 · 校验通过', note: '第 4 轮 · Token 修正：p[0] + ox 改为 p[0] - ox', pass: 4, pyStatus: 'pytest 8.3 · 4 passed in 0.04s',
+        lines: [
+          ['def sort_by_distance(points, origin=(0, 0)):', ''],
+          ['    ox, oy = origin', ''],
+          [' ', ''],
+          ['    def dist(p):', 'hi'],
+          ['        return (p[0] - ox) ** 2 + (p[1] - oy) ** 2', 'hi'],
+          [' ', ''],
+          ['    return sorted(points, key=dist)', 'hi']
+        ] }
+    ];
+    const TEST_LINES = [
+      ['from sort import sort_by_distance', ''],
+      ['def test_empty_list():', ''],
+      ['    assert sort_by_distance([]) == []', 'hi'],
+      ['def test_single_point():', ''],
+      ['    assert sort_by_distance([(3, 4)]) == [(3, 4)]', 'hi'],
+      ['def test_custom_origin():', ''],
+      ['    assert sort_by_distance([(5, 0), (2, 0)], (1, 0)) == [(2, 0), (5, 0)]', 'hi']
+    ];
+    const TESTS = ['test_empty_list', 'test_single_point', 'test_basic_order', 'test_custom_origin'];
+    let si = 2, activeTab = 'sort', paused = false;
+
+    // 仅构建一次骨架 DOM，后续全部原地更新，防止拖拽复制代码时被重绘打断
+    root.innerHTML = `
+      <div class="dm-topbar v"><b data-k="req"></b><span data-k="desc"></span></div>
+      <div class="cd-split">
+        <div class="cd-left">
+          <div class="cd-tabs">
+            <button type="button" class="on" data-tab="sort">sort.py</button>
+            <button type="button" data-tab="test">test_sort.py</button>
+          </div>
+          <div class="cd-code" data-k="code">
+            ${Array.from({ length: 7 }, (_, i) => `<div class="cd-ln"><i>${i + 1}</i><code></code></div>`).join('')}
+          </div>
+          <div class="cd-fix-pill" data-k="note"></div>
+        </div>
+        <div class="cd-right">
+          <h5 data-k="resH"></h5>
+          <div class="cd-tlist">${TESTS.map(tn => `<div class="cd-t"><i>○</i><span>${tn}</span></div>`).join('')}</div>
+          <div class="cd-pass-box" data-k="passBox">
+            <b data-k="passCnt"></b>
+            <span data-k="passSub"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cd-st"><span data-k="round"></span><span>Python 3.12 · UTF-8</span></div>`;
+
+    const elReq = root.querySelector('[data-k="req"]');
+    const elDesc = root.querySelector('[data-k="desc"]');
+    const elNote = root.querySelector('[data-k="note"]');
+    const elResH = root.querySelector('[data-k="resH"]');
+    const elPassBox = root.querySelector('[data-k="passBox"]');
+    const elPassCnt = root.querySelector('[data-k="passCnt"]');
+    const elPassSub = root.querySelector('[data-k="passSub"]');
+    const elRound = root.querySelector('[data-k="round"]');
+    const lineEls = $$('.cd-ln', root);
+    const testEls = $$('.cd-t', root);
+    const tabBtns = $$('.cd-tabs button', root);
+
+    const updateCode = () => {
+      const st = STATES[si];
+      setProg('progCode', st.pIdx);
+      elReq.textContent = t('需求');
+      elDesc.textContent = t('实现 sort_by_distance(points, origin)：按到原点距离升序返回，并通过 4 个固定测试用例');
+      elResH.textContent = t('运行结果');
+      const srcLines = activeTab === 'sort' ? st.lines : TEST_LINES;
+      lineEls.forEach((ln, i) => {
+        const [txt, cls] = srcLines[i] || [' ', ''];
+        ln.className = 'cd-ln' + (cls ? ' ' + cls : '');
+        const codeEl = ln.querySelector('code');
+        const nextHtml = hlPy(txt);
+        if (codeEl.innerHTML !== nextHtml) codeEl.innerHTML = nextHtml;
+      });
+      elNote.textContent = t(st.note);
+      testEls.forEach((el, i) => {
+        const ok = i < st.pass;
+        el.classList.toggle('ok', ok);
+        el.querySelector('i').textContent = ok ? '✓' : '○';
+      });
+      elPassBox.style.opacity = st.pass === 4 ? '1' : '.55';
+      elPassCnt.textContent = t(`${st.pass} / 4 测试通过`);
+      elPassSub.textContent = st.pyStatus;
+      elRound.textContent = `✦ ${t(st.round)}`;
+      tabBtns.forEach(b => b.classList.toggle('on', b.dataset.tab === activeTab));
+    };
+
+    tabBtns.forEach(b => b.addEventListener('click', () => { activeTab = b.dataset.tab; updateCode(); }));
+    root.addEventListener('pointerenter', () => { paused = true; });
+    root.addEventListener('pointerleave', () => { paused = false; });
+    updateCode();
+    window.addEventListener('xc:langchange', updateCode);
+    if (!REDUCED) {
+      setInterval(() => {
+        if (document.hidden || paused) return;
+        const sel = window.getSelection && window.getSelection();
+        if (sel && sel.toString() && root.contains(sel.anchorNode)) return;
+        si = (si + 1) % STATES.length;
+        updateCode();
+      }, 3400);
+    }
+  }
+
+  // 演示 2: 4×4 数独求解（数学证明唯一解 7 提示盘面 + 100% 实时动态行/列/宫约束校验）
+  {
+    const root = $('#demoSudoku');
+    root.setAttribute('data-i18n-managed', '1');
+    // 经回溯验证存在唯一解：[1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,2,1]
+    const INIT = [1,0,0,4, 0,4,0,2, 0,0,4,0, 4,3,0,0];
+    const ROUNDS = [
+      { r: 1, pIdx: 0, board: [1,0,0,4, 0,4,0,2, 0,0,4,0, 4,3,0,0], conf: [],
+        msg: '轮次 1：锁定 7 个已知约束数字，准备全盘并行去噪' },
+      { r: 2, pIdx: 2, board: [1,2,3,4, 3,4,0,2, 4,0,4,3, 4,3,0,1], conf: [8],
+        msg: '⚠ 冲突：第 3 行、第 1 列均出现重复 4，下一轮全局重写' },
+      { r: 3, pIdx: 2, board: [1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,0,1], conf: [],
+        msg: '轮次 3：原地重写冲突格为 2，全盘仅剩 1 格末轮收敛' },
+      { r: 4, pIdx: 3, board: [1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,2,1], conf: [],
+        msg: '✓ 收敛完成：所有行、列与 2×2 宫均满足唯一约束' }
+    ];
+
+    function evalUnit(groups, labelZh, labelEn) {
+      let errs = [], complete = 0;
+      groups.forEach((idxs, gi) => {
+        const seen = new Set();
+        let dup = null, filled = 0;
+        idxs.forEach(i => {
+          const v = groups.board[i];
+          if (v > 0) {
+            filled++;
+            if (seen.has(v)) dup = v;
+            seen.add(v);
+          }
+        });
+        if (dup !== null) errs.push(isEn() ? `${labelEn} ${gi + 1}: dup ${dup}` : `第 ${gi + 1} ${labelZh}重复 ${dup}`);
+        else if (filled === 4) complete++;
+      });
+      return { err: errs[0] || '', complete };
+    }
+
+    function checkBoard(board) {
+      const rows = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15]];
+      const cols = [[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15]];
+      const boxes = [[0,1,4,5],[2,3,6,7],[8,9,12,13],[10,11,14,15]];
+      rows.board = cols.board = boxes.board = board;
+      const r = evalUnit(rows, '行', 'Row');
+      const c = evalUnit(cols, '列', 'Col');
+      const b = evalUnit(boxes, '宫', 'Box');
+      const solved = !r.err && !c.err && !b.err && r.complete === 4 && c.complete === 4 && b.complete === 4;
+      return { r, c, b, solved };
+    }
+
+    let curR = 1, userHoldUntil = 0, hovered = false;
+    const renderSdk = () => {
+      const st = ROUNDS[curR];
+      const chk = checkBoard(st.board);
+      setProg('progSudoku', st.pIdx);
+      const miniHtml = INIT.map((v, i) => `<div class="${v ? 'giv ' : ''}${i >= 4 && i < 8 ? 'br' : ''}">${v || ''}</div>`).join('');
+      const boardHtml = st.board.map((v, i) => {
+        const br = (i >= 4 && i < 8) ? ' br' : '';
+        if (INIT[i]) return `<div class="sdk4-cell given${br}">${v}</div>`;
+        if (st.conf.includes(i)) return `<div class="sdk4-cell conf${br}">${v}</div>`;
+        if (v === 0) return `<div class="sdk4-cell mask${br}"></div>`;
+        return `<div class="sdk4-cell new${br}">${v}</div>`;
+      }).join('');
+      const unitStatus = (u) => {
+        if (u.err) return u.err;
+        if (u.complete === 4) return t('4 / 4 通过');
+        return isEn() ? `${u.complete} / 4 complete` : `${u.complete} / 4 已填满`;
+      };
+      root.innerHTML = `
+        <div class="dm-topbar c"><b>${t('题面')}</b><span>${t('4×4 数独 · 同一道题：已知数字保持不变，待填格按轮次同时更新')}</span></div>
+        <div class="sdk4-layout">
+          <div>
+            <div class="sdk4-col-t">${t('初始题面')}</div>
+            <div class="sdk4-mini">${miniHtml}</div>
+            <div class="sdk4-col-t" style="margin-top:12px">${t('轮次')}</div>
+            <div class="sdk4-rounds">${[1,2,3,4].map((n, idx) => `<button type="button" class="sdk4-rbtn ${idx === curR ? 'on' : ''}" data-sr="${idx}">${n}</button>`).join('')}</div>
+          </div>
+          <div>
+            <div class="sdk4-board">${boardHtml}</div>
+            <div class="sdk4-banner ${st.conf.length ? 'err' : 'ok'}">${esc(t(st.msg))}</div>
+            <div class="sdk4-legend">
+              <span><i style="background:#e9edf3"></i>${t('已知')}</span>
+              <span><i style="background:#dbe6ff"></i>${t('本轮写入')}</span>
+              <span><i style="background:#f7dada"></i>${t('冲突')}</span>
+              <span><i style="border:1px dashed #cbd5e1;background:#fff"></i>${t('待预测')}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <div class="sdk4-col-t">${t('约束校验')}</div>
+            <div class="sdk4-checks">
+              <div class="sdk4-chk ${chk.r.err ? 'err' : 'ok'}"><b>${t(chk.r.err ? '⚠ 行约束' : '✓ 行约束')}</b>${esc(unitStatus(chk.r))}</div>
+              <div class="sdk4-chk ${chk.c.err ? 'err' : 'ok'}"><b>${t(chk.c.err ? '⚠ 列约束' : '✓ 列约束')}</b>${esc(unitStatus(chk.c))}</div>
+              <div class="sdk4-chk ${chk.b.err ? 'err' : 'ok'}"><b>${t(chk.b.err ? '⚠ 宫约束' : '✓ 宫约束')}</b>${esc(unitStatus(chk.b))}</div>
+              <div class="sdk4-chk ${chk.solved ? 'ok' : 'neu'}"><b>${t('最终解')}</b>${t(chk.solved ? '已验证唯一解' : '行、列、宫全通过后显示')}</div>
+            </div>
+          </div>
+        </div>`;
+      $$('.sdk4-rbtn', root).forEach(b => b.addEventListener('click', () => {
+        curR = +b.dataset.sr;
+        userHoldUntil = performance.now() + 10000;
+        renderSdk();
+      }));
+    };
+    root.addEventListener('pointerenter', () => { hovered = true; });
+    root.addEventListener('pointerleave', () => { hovered = false; });
+    renderSdk();
+    window.addEventListener('xc:langchange', renderSdk);
+    if (!REDUCED) {
+      setInterval(() => {
+        if (document.hidden || hovered || performance.now() < userHoldUntil) return;
+        curR = (curR + 1) % ROUNDS.length;
+        renderSdk();
+      }, 3400);
+    }
+  }
+
+  // 演示 3: 具身动作（真·3D 固定基座 6-DOF CAD 机械臂 IK + 物理旋转转轴螺栓 + 夹爪开合 + 杯子杯垫底座联动 + 桌面投影虚线）
+  {
+    const mount = $('#embSvgMount'), stepBtns = $$('#embSteps .emb-step'), bars = $$('#embBars i'), cntEl = $('#embCount');
+    if (mount && window.XC_DEMO_SVGS?.embodied) {
+      mount.innerHTML = window.XC_DEMO_SVGS.embodied;
+      const svg = mount.querySelector('svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const elNS = (tag, attrs = {}) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        return el;
+      };
+
+      const cad = svg.querySelector('#cad-bezier-6dof-arm-coaxial');
+      const defs = svg.querySelector('defs') || svg.insertBefore(elNS('defs'), svg.firstChild);
+
+      // 注入随机械臂运动自适应的 CAD 金属渐变（与 Figma 原版 #paint2~#paint8 同一色标）
+      const dynGrads = document.createElementNS(ns, 'g');
+      dynGrads.innerHTML = `
+        <linearGradient id="embCadSide" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#E6ECF3"/><stop offset="100%" stop-color="#CFD8E3"/>
+        </linearGradient>
+        <linearGradient id="embCadFace" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="78%" stop-color="#F6F9FC"/><stop offset="100%" stop-color="#EAEFF5"/>
+        </linearGradient>
+        <linearGradient id="embCadDrum" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="52%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>`;
+      while (dynGrads.firstChild) defs.appendChild(dynGrads.firstChild);
+
+      // 获取原版 Figma 矢量部件
+      const startGhost = svg.querySelector('#Group_2');
+      const shadowGrp = svg.querySelector('#Vector_37');
+      ['Vector_38', 'Vector_39', 'Vector_40'].forEach(id => svg.querySelector('#' + id)?.remove());
+      ['Group_17', 'Group_18', 'Group_19', 'Group_20', 'Group_21'].forEach(id => svg.querySelector('#' + id)?.remove());
+
+      const leaderDot = svg.querySelector('#Vector_127');
+      const leaderLine = svg.querySelector('#Vector_128');
+      const callout = svg.querySelector('#callout-active');
+      const calloutTspan = callout?.querySelector('tspan');
+      const wpDots = [svg.querySelector('#Vector_32'), svg.querySelector('#Vector_34'), svg.querySelector('#Vector_36')];
+
+      // 构建严格按 3D 前后遮挡顺序排列的联动图层：
+      // 1) 桌面垂直投影虚线 -> 2) 大臂与肘部转轴 + 腕部后鼓 -> 3) 后侧左夹爪 -> 4) 杯子 + 杯垫整体 -> 5) 前侧右夹爪 -> 6) 夹爪导轨与腕柱 -> 7) 小臂与前侧腕转轴
+      const dropLinesGrp = elNS('g', { id: 'embDropLines', 'pointer-events': 'none' });
+      const armBackGrp = elNS('g', { id: 'embArmBack' });
+      const jawLeftGrp = elNS('g', { id: 'embJawLeft' });
+      const cupUnitGrp = elNS('g', { id: 'embCupUnit' });
+      const jawRightGrp = elNS('g', { id: 'embJawRight' });
+      const wristHeadGrp = elNS('g', { id: 'embWristHead' });
+      const armFrontGrp = elNS('g', { id: 'embArmFront' });
+
+      const insertRef = svg.querySelector('#Group_4') || leaderDot;
+      [dropLinesGrp, armBackGrp, jawLeftGrp, cupUnitGrp, jawRightGrp, wristHeadGrp, armFrontGrp].forEach(g => {
+        cad.insertBefore(g, insertRef);
+      });
+
+      // 把原版 Figma 零件分别编入各联动刚体组（保留 100% 原版精工 CAD 矢量！）
+      ['Group_4', 'Group_5', 'Group_6'].forEach(id => { const el = svg.querySelector('#' + id); if (el) jawLeftGrp.appendChild(el); });
+      ['Group_7', 'Group_8'].forEach(id => { const el = svg.querySelector('#' + id); if (el) cupUnitGrp.appendChild(el); }); // 杯垫 + 蓝杯刚性锁定联动！
+      ['Group_9', 'Group_10', 'Group_11', 'Vector_63', 'Vector_64'].forEach(id => { const el = svg.querySelector('#' + id); if (el) jawRightGrp.appendChild(el); });
+      ['Group_12', 'Group_13', 'Vector_74', 'Group_14', 'Vector_78', 'Group_15', 'Vector_89', 'Group_16', 'Vector_91'].forEach(id => {
+        const el = svg.querySelector('#' + id); if (el) wristHeadGrp.appendChild(el);
+      });
+
+      // 垂直投影三虚线（左、中蓝、右，实时随杯子高度伸缩至桌面阴影）
+      const dLineL = elNS('line', { stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.5' });
+      const dLineC = elNS('line', { stroke: '#0048FF', 'stroke-width': '0.42', 'stroke-dasharray': '1.7 1.5', opacity: '0.52' });
+      const dLineR = elNS('line', { stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.5' });
+      dropLinesGrp.append(dLineL, dLineC, dLineR);
+
+      // 托盘落点脉冲环 + 轨迹光球
+      const fx = elNS('g', { 'pointer-events': 'none' });
+      fx.innerHTML = `<ellipse cx="229.2" cy="181.2" rx="10" ry="5.8" fill="none" stroke="#0048FF" stroke-width="0.9" class="emb-pulse-ring"/>`;
+      cad.insertBefore(fx, shadowGrp);
+
+      // ---------- 真·3D ISO 30° 投影与固定基座 6-DOF 逆运动学（IK）引擎 ----------
+      const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
+      const OX = 135.35, OY = 147.08; // 世界原点 = 起始位桌面中心 (0, 0, 0)
+      const proj = p => [OX + (p[0] - p[1]) * C30, OY + (p[0] + p[1]) * S30 - p[2]];
+      const add3 = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+      const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const norm3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+      const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const quint = x => { x = clamp(x, 0, 1); return x * x * x * (10 + x * (-15 + 6 * x)); };
+
+      // 100% 固定在 3D 空间中的肩部基座 B（经逆解验证全程零奇异点、连杆绝对定长 L1=125, L2=150）
+      const BASE = [-130, -90, 155];
+      const L1 = 125, L2 = 150;
+      const WRIST_DZ = 59.17; // Figma 腕柱顶到杯底的精确高度差 (123.46 - 64.29)
+      const REF_CUP_X = 161.63, REF_CUP_Y = 123.46; // Figma 原版杯子/杯垫参考中心
+      const REF_SHAD_X = 161.63, REF_SHAD_Y = 157.92; // Figma 原版阴影参考中心
+
+      function solveIK3D(W) {
+        const dx = W[0] - BASE[0], dy = W[1] - BASE[1], dz = W[2] - BASE[2];
+        const yaw = Math.atan2(dy, dx);
+        const r = Math.hypot(dx, dy);
+        const d = clamp(Math.hypot(r, dz), Math.abs(L1 - L2) + 2, L1 + L2 - 1);
+        const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+        const phi = Math.atan2(dz, r);
+        const th1 = phi - Math.acos(cosA); // 肘部向下左折（与 Figma 构图一致）
+        const er = L1 * Math.cos(th1), ez = L1 * Math.sin(th1);
+        const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+        const E = [BASE[0] + er * cyw, BASE[1] + er * syw, BASE[2] + ez];
+        const th12 = Math.atan2(dz - ez, r - er);
+        const ax = [-syw, cyw, 0]; // 旋转关节轴（垂直于机械臂运动平面，指向镜头前左侧）
+        const e1 = [cyw, syw, 0];
+        const e2 = [0, 0, 1];
+        return { E, W, yaw, th1, th12, th2: th12 - th1, ax, e1, e2 };
+      }
+
+      // 凸多边形精确 3D 等轴挤出外壳路径生成器（零伪影、任意角度严丝合缝）
+      const polyStr = pts => 'M' + pts.map(p => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('L') + 'Z';
+      function extrudedSidePath(ptsB, ptsF) {
+        const n = ptsF.length;
+        const ex = ptsF[0][0] - ptsB[0][0], ey = ptsF[0][1] - ptsB[0][1];
+        const px = -ey, py = ex;
+        let iMin = 0, iMax = 0, vMin = Infinity, vMax = -Infinity;
+        for (let i = 0; i < n; i++) {
+          const v = ptsF[i][0] * px + ptsF[i][1] * py;
+          if (v < vMin) { vMin = v; iMin = i; }
+          if (v > vMax) { vMax = v; iMax = i; }
+        }
+        const walk = (from, to) => {
+          const arr = [];
+          for (let i = from; ; i = (i + 1) % n) { arr.push(i); if (i === to) break; }
+          return arr;
+        };
+        const arcA = walk(iMin, iMax), arcB = walk(iMax, iMin);
+        const mA = arcA[arcA.length >> 1], mB = arcB[arcB.length >> 1];
+        const backArc = (ptsF[mA][0] * ex + ptsF[mA][1] * ey) < (ptsF[mB][0] * ex + ptsF[mB][1] * ey) ? arcA : arcB;
+        const out = [];
+        for (let k = 0; k < backArc.length; k++) out.push(ptsB[backArc[k]]);
+        for (let k = backArc.length - 1; k >= 0; k--) out.push(ptsF[backArc[k]]);
+        return polyStr(out);
+      }
+
+      // 生成真·3D 跑道形机械臂连杆（大臂 / 小臂，带 3D 侧壳 + 亮面 + 内凹倒角）
+      function renderLinkSVG(P0, P1, rad, ax, offBack, offFront) {
+        const u = norm3(sub3(P1, P0));
+        const v = norm3(cross3(ax, u));
+        const seg = 11, pts3 = [], ptsIn = [];
+        for (let i = 0; i <= seg; i++) {
+          const a = -Math.PI * 0.5 + (Math.PI * i) / seg;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          pts3.push(add3(add3(P1, u, ca * rad), v, sa * rad));
+          ptsIn.push(add3(add3(P1, u, ca * rad * 0.72), v, sa * rad * 0.72));
+        }
+        for (let i = 0; i <= seg; i++) {
+          const a = Math.PI * 0.5 + (Math.PI * i) / seg;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          pts3.push(add3(add3(P0, u, ca * rad), v, sa * rad));
+          ptsIn.push(add3(add3(P0, u, ca * rad * 0.72), v, sa * rad * 0.72));
+        }
+        const ptsB = pts3.map(p => proj(add3(p, ax, offBack)));
+        const ptsF = pts3.map(p => proj(add3(p, ax, offFront)));
+        const ptsFI = ptsIn.map(p => proj(add3(p, ax, offFront)));
+        return `
+          <path d="${extrudedSidePath(ptsB, ptsF)}" fill="url(#embCadSide)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(ptsF)}" fill="url(#embCadFace)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(ptsFI)}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>`;
+      }
+
+      // 生成真·3D 同轴伺服转轴鼓（肘部 8 螺栓 / 腕部 6 螺栓，随物理关节角实时旋转！）
+      function renderServoDrumSVG(C, R, ax, e1, e2, offBack, offFront, rotAngle, nBolts, showDetails = true) {
+        const seg = 24;
+        const ring = (rad, off) => {
+          const arr = [];
+          for (let i = 0; i < seg; i++) {
+            const a = (Math.PI * 2 * i) / seg;
+            arr.push(proj(add3(add3(add3(C, e1, Math.cos(a) * rad), e2, Math.sin(a) * rad), ax, off)));
+          }
+          return arr;
+        };
+        const outerB = ring(R, offBack), outerF = ring(R, offFront);
+        const midSeam = ring(R, (offBack + offFront) * 0.5);
+        let html = `
+          <path d="${extrudedSidePath(outerB, outerF)}" fill="url(#embCadDrum)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(midSeam)}" fill="none" stroke="#94A3B8" stroke-width="0.24" opacity="0.65"/>
+          <path d="${polyStr(outerF)}" fill="#FFFFFF" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>`;
+        if (!showDetails) return html;
+
+        const rRace = ring(R * 0.85, offFront);
+        const rHub = ring(R * 0.56, offFront);
+        const rCore = ring(R * 0.28, offFront);
+        html += `
+          <path d="${polyStr(rRace)}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>
+          <path d="${polyStr(rHub)}" fill="#F1F5F9" stroke="#64748B" stroke-width="0.32"/>
+          <path d="${polyStr(rCore)}" fill="#334155" stroke="#1E293B" stroke-width="0.32"/>`;
+
+        // 旋转编码刻度线（让转轴角位移一眼清晰可读）
+        const pTick0 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.08), e2, Math.sin(rotAngle) * R * 0.08), ax, offFront));
+        const pTick1 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.50), e2, Math.sin(rotAngle) * R * 0.50), ax, offFront));
+        html += `<line x1="${pTick0[0].toFixed(2)}" y1="${pTick0[1].toFixed(2)}" x2="${pTick1[0].toFixed(2)}" y2="${pTick1[1].toFixed(2)}" stroke="#0048FF" stroke-width="0.7" stroke-linecap="round"/>`;
+
+        // 随转轴真实物理旋转的法兰螺栓圈
+        const bRad = R * 0.71;
+        for (let k = 0; k < nBolts; k++) {
+          const a = rotAngle + (Math.PI * 2 * k) / nBolts;
+          const bp = proj(add3(add3(add3(C, e1, Math.cos(a) * bRad), e2, Math.sin(a) * bRad), ax, offFront));
+          html += `<circle cx="${bp[0].toFixed(2)}" cy="${bp[1].toFixed(2)}" r="${(R * 0.072).toFixed(2)}" fill="#FFFFFF" stroke="#64748B" stroke-width="0.28"/>`;
+        }
+        return html;
+      }
+
+      // 沿 Figma 原版 5 个精确关键点做平滑三次样条插值（严格贴合蓝色抛物虚线 #Vector_30）
+      const ARC_KEYS = [
+        [0.00, 0.00],
+        [0.28, 34.46],
+        [0.55, 56.26],
+        [0.78, 42.28],
+        [1.00, 16.00]
+      ];
+      function sampleArcZ(s) {
+        s = clamp(s, 0, 1);
+        let i = 0;
+        while (i < ARC_KEYS.length - 2 && s > ARC_KEYS[i + 1][0]) i++;
+        const p0 = ARC_KEYS[Math.max(0, i - 1)];
+        const p1 = ARC_KEYS[i];
+        const p2 = ARC_KEYS[i + 1];
+        const p3 = ARC_KEYS[Math.min(ARC_KEYS.length - 1, i + 2)];
+        const h = p2[0] - p1[0];
+        const t = clamp((s - p1[0]) / h, 0, 1);
+        const m1 = (p2[1] - p0[1]) / (p2[0] - p0[0] || 1) * h;
+        const m2 = (p3[1] - p1[1]) / (p3[0] - p1[0] || 1) * h;
+        const t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * p1[1] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[1] + (t3 - t2) * m2;
+      }
+
+      // 8 时刻连续物理动作规划：输入连续时间 u ∈ [0, 8]，输出杯子+杯垫 3D 位姿、机械臂腕心 3D 位姿、夹爪开度
+      const TX = 92.88, TY = -15.48, TRAY_Z = 4.73;
+      function evalPlan(u) {
+        u = clamp(u, 0, 8);
+        let cup = [0, 0, 0], grip = [0, 0, 23], jaw = 4.6, ghostOp = 0;
+        if (u < 1.2) {
+          // 识别：杯子+杯垫稳放起始位，机械臂张开夹爪从上方就位扫描
+          const f = quint(u / 1.2);
+          cup = [0, 0, 0];
+          grip = [lerp(12, 0, f), lerp(-2, 0, f), lerp(34, 22, f)];
+          jaw = 4.6;
+          ghostOp = 0;
+        } else if (u < 2.0) {
+          // 垂直下降套住杯身
+          const f = quint((u - 1.2) / 0.8);
+          cup = [0, 0, 0];
+          grip = [0, 0, lerp(22, 0, f)];
+          jaw = 4.6;
+          ghostOp = 0;
+        } else if (u < 2.5) {
+          // 平行夹爪沿 30° 等轴导轨精准闭合夹稳
+          const f = quint((u - 2.0) / 0.5);
+          cup = [0, 0, 0];
+          grip = [0, 0, 0];
+          jaw = lerp(4.6, 0, f);
+          ghostOp = 0;
+        } else if (u < 3.4) {
+          // 抓取并提起至 Figma t=3 标定位 (s=0.28, z=34.46)
+          const f = quint((u - 2.5) / 0.9);
+          const s = f * 0.28;
+          const z = sampleArcZ(s);
+          cup = [TX * s, TY * s, z];
+          grip = cup;
+          jaw = 0;
+          ghostOp = clamp(f * 1.4, 0, 0.65);
+        } else if (u < 6.4) {
+          // 沿抛物线轨迹平滑搬运至托盘正上方
+          const f = quint((u - 3.4) / 3.0);
+          const s = 0.28 + f * 0.72;
+          const z = sampleArcZ(s);
+          cup = [TX * s, TY * s, z];
+          grip = cup;
+          jaw = 0;
+          ghostOp = 0.65;
+        } else if (u < 7.1) {
+          // 垂直下降，将杯子与杯垫平稳落入托盘中心
+          const f = quint((u - 6.4) / 0.7);
+          const z = lerp(16.0, TRAY_Z, f);
+          cup = [TX, TY, z];
+          grip = cup;
+          jaw = 0;
+          ghostOp = 0.65;
+        } else if (u < 7.5) {
+          // 平行夹爪张开松脱
+          const f = quint((u - 7.1) / 0.4);
+          cup = [TX, TY, TRAY_Z];
+          grip = [TX, TY, TRAY_Z];
+          jaw = lerp(0, 4.6, f);
+          ghostOp = 0.65;
+        } else {
+          // 机械臂垂直轻盈抬离，杯子与杯垫留在托盘中心
+          const f = quint((u - 7.5) / 0.5);
+          cup = [TX, TY, TRAY_Z];
+          grip = [TX, TY, lerp(TRAY_Z, 23.0, f)];
+          jaw = 4.6;
+          ghostOp = 0.65;
+        }
+        return { cup, grip, jaw, ghostOp };
+      }
+
+      const ICO_DONE = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.8" stroke="#059669" stroke-width="1.25"/><path d="M4.5 7.1 6.2 8.8 9.6 5.3" stroke="#059669" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ICO_ON = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.8" stroke="#0048FF" stroke-width="1.4"/><circle cx="7" cy="7" r="2.6" fill="#0048FF"/></svg>';
+      const ICO_IDLE = '<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#94A3B8" stroke-width="1.2"/></svg>';
+      const NAMES = ['识别', '抓取', '移动', '放置'];
+      const STAGE_U = [1.0, 3.0, 5.4, 7.95];
+
+      let lastStage = -1, lastBars = -1;
+      function syncUI(u) {
+        const s = u < 1.35 ? 0 : u < 3.45 ? 1 : u < 6.45 ? 2 : 3;
+        const doneBars = clamp(Math.round(u), 1, 8);
+        if (s !== lastStage) {
+          lastStage = s;
+          setProg('progRobot', s);
+          stepBtns.forEach((b, i) => {
+            const isOn = i === s, isDone = i < s;
+            b.classList.toggle('on', isOn);
+            b.classList.toggle('done', isDone);
+            const ico = b.querySelector('.emb-ico'), em = b.querySelector('em');
+            if (ico) ico.innerHTML = isOn ? ICO_ON : isDone ? ICO_DONE : ICO_IDLE;
+            if (em) em.textContent = isOn ? t(`${NAMES[i]} · 当前`) : t(NAMES[i]);
+          });
+        }
+        if (doneBars !== lastBars) {
+          lastBars = doneBars;
+          cntEl.textContent = t(`${doneBars} / 8 已执行`);
+          bars.forEach((el, i) => el.classList.toggle('on', i < doneBars));
+        }
+        if (calloutTspan) {
+          const lbl = s === 0 ? '识别中' : s === 1 ? '抓取中' : s === 2 ? '移动中' : '已放置';
+          calloutTspan.textContent = t(`${lbl} · t=${doneBars}`);
+        }
+      }
+      window.addEventListener('xc:langchange', () => { lastStage = -1; lastBars = -1; });
+
+      function renderPose(u) {
+        const { cup, grip, jaw, ghostOp } = evalPlan(u);
+        const cupScr = proj(cup);
+        const gripScr = proj(grip);
+        const groundScr = proj([cup[0], cup[1], 0]);
+
+        // 1. 求解固定基座 3D 6-DOF 逆运动学
+        const W = [grip[0], grip[1], grip[2] + WRIST_DZ];
+        const ik = solveIK3D(W);
+
+        // 2. 重绘物理联动的大臂、肘部伺服转轴（8 螺栓真旋转）、腕部后鼓、小臂、前侧腕部伺服转轴（6 螺栓真旋转）
+        armBackGrp.innerHTML =
+          renderLinkSVG(BASE, ik.E, 7.6, ik.ax, -9.8, -2.6) +
+          renderServoDrumSVG(ik.E, 9.6, ik.ax, ik.e1, ik.e2, -2.8, 5.2, ik.th1, 8, true) +
+          renderServoDrumSVG(ik.W, 7.0, ik.ax, ik.e1, ik.e2, -2.5, 5.2, ik.th12, 6, false);
+
+        armFrontGrp.innerHTML =
+          renderLinkSVG(ik.E, ik.W, 6.2, ik.ax, 5.2, 11.8) +
+          renderServoDrumSVG(ik.W, 6.5, ik.ax, ik.e1, ik.e2, 11.8, 14.2, ik.th12, 6, true);
+
+        // 3. 刚性平移腕部法兰 + 夹爪导轨主体 + 左右夹爪沿精确 30° 等轴导轨开合
+        const wdx = gripScr[0] - REF_CUP_X, wdy = gripScr[1] - REF_CUP_Y;
+        const jx = jaw * C30, jy = jaw * S30;
+        wristHeadGrp.setAttribute('transform', `translate(${wdx.toFixed(2)},${wdy.toFixed(2)})`);
+        jawLeftGrp.setAttribute('transform', `translate(${(wdx - jx).toFixed(2)},${(wdy - jy).toFixed(2)})`);
+        jawRightGrp.setAttribute('transform', `translate(${(wdx + jx).toFixed(2)},${(wdy + jy).toFixed(2)})`);
+
+        // 4. 杯子 (#Group_8) + 杯垫 (#Group_7) 严密锁定同步运动！
+        const cdx = cupScr[0] - REF_CUP_X, cdy = cupScr[1] - REF_CUP_Y;
+        cupUnitGrp.setAttribute('transform', `translate(${cdx.toFixed(2)},${cdy.toFixed(2)})`);
+        if (startGhost) startGhost.setAttribute('opacity', ghostOp.toFixed(2));
+
+        // 5. 桌面投影阴影 & 三条垂直虚线随杯子高度 Z 实时联动
+        const liftH = Math.max(0, groundScr[1] - cupScr[1]);
+        if (shadowGrp) {
+          const sdx = groundScr[0] - REF_SHAD_X, sdy = groundScr[1] - REF_SHAD_Y;
+          shadowGrp.setAttribute('transform', `translate(${sdx.toFixed(2)},${sdy.toFixed(2)})`);
+          shadowGrp.setAttribute('opacity', liftH < 1.5 ? '0' : clamp(liftH / 14, 0.2, 1).toFixed(2));
+        }
+        if (liftH > 2.2) {
+          dropLinesGrp.setAttribute('opacity', clamp((liftH - 2) / 10, 0, 1).toFixed(2));
+          dLineL.setAttribute('x1', (cupScr[0] - 6.7).toFixed(1)); dLineL.setAttribute('y1', (cupScr[1] - 3.9).toFixed(1));
+          dLineL.setAttribute('x2', (groundScr[0] - 6.7).toFixed(1)); dLineL.setAttribute('y2', (groundScr[1] - 3.9).toFixed(1));
+          dLineC.setAttribute('x1', cupScr[0].toFixed(1)); dLineC.setAttribute('y1', cupScr[1].toFixed(1));
+          dLineC.setAttribute('x2', groundScr[0].toFixed(1)); dLineC.setAttribute('y2', groundScr[1].toFixed(1));
+          dLineR.setAttribute('x1', (cupScr[0] + 6.7).toFixed(1)); dLineR.setAttribute('y1', (cupScr[1] + 3.9).toFixed(1));
+          dLineR.setAttribute('x2', (groundScr[0] + 6.7).toFixed(1)); dLineR.setAttribute('y2', (groundScr[1] + 3.9).toFixed(1));
+        } else {
+          dropLinesGrp.setAttribute('opacity', '0');
+        }
+
+        // 6. 路径关键点按机械臂经过顺序实时点亮
+        const progS = clamp(cup[0] / TX, 0, 1);
+        wpDots.forEach((d, i) => {
+          if (!d) return;
+          const th = [0.54, 0.77, 0.98][i];
+          d.setAttribute('fill', progS >= th ? '#0048FF' : 'white');
+        });
+
+        // 7. 蓝点引线与状态胶囊随末端执行器流畅跟随（自动约束在画幅边界内不裁切）
+        const axDot = gripScr[0] + 12.8, ayDot = gripScr[1] - 8.1;
+        const pillX = clamp(axDot + 26, 208, 256);
+        const pillY = clamp(ayDot - 24, 24, 118);
+        if (leaderDot) leaderDot.setAttribute('transform', `translate(${(axDot - 174.44).toFixed(2)},${(ayDot - 115.38).toFixed(2)})`);
+        if (leaderLine) leaderLine.setAttribute('d', `M${(axDot + 1.8).toFixed(1)} ${ayDot.toFixed(1)}L${(pillX - 12).toFixed(1)} ${(pillY + 9.8).toFixed(1)}H${(pillX - 2).toFixed(1)}`);
+        if (callout) callout.setAttribute('transform', `translate(${(pillX - 210.375).toFixed(2)},${(pillY - 94.375).toFixed(2)})`);
+
+        syncUI(u);
+      }
+
+      // 连续顺滑 60fps 物理时钟：初始位于 Figma t=3 姿态，支持点击右侧 4 阶段平滑过渡不瞬移
+      let curU = 3.0;
+      let targetU = null;
+      let holdUntil = 0;
+      let lastNow = performance.now();
+
+      stepBtns.forEach(b => b.addEventListener('click', () => {
+        targetU = STAGE_U[+b.dataset.st];
+        holdUntil = performance.now() + 5500;
+      }));
+
+      renderPose(curU);
+
+      rafWhileVisible(mount, now => {
+        const dt = Math.min(0.05, (now - lastNow) / 1000);
+        lastNow = now;
+        if (targetU !== null) {
+          const diff = targetU - curU;
+          if (Math.abs(diff) < 0.015) {
+            curU = targetU;
+            if (now > holdUntil) targetU = null;
+          } else {
+            curU += diff * Math.min(1, dt * 4.5);
+          }
+        } else {
+          // 自然连续循环：8 拍动作 ~9.6 秒 + 落杯停顿 1.8 秒 + 轻盈复位 1.0 秒
+          curU += dt * 0.82;
+          if (curU > 10.6) curU = 0;
+        }
+        renderPose(curU <= 8 ? curU : curU <= 9.6 ? 8 : lerp(8, 0, quint((curU - 9.6) / 1.0)));
+      });
+    }
+  }
+
+  // 演示 4: 未来状态预测（1:1 嵌入式 Figma 原版矢量 CAD 推演与 4 帧等轴缩略图 + A/B/C 实时切换）
+  {
+    const svgMount = $('#prdSvgMount'), frMount = $('#prdFramesMount');
+    const actBtns = $$('#prdActs .prd-act'), resCards = $$('#prdResList .prd-res'), badgeEls = $$('#prdBadges span');
+    const titleEl = $('#prdMidTitle'), tagEl = $('#prdMidTag');
+    if (svgMount && frMount && window.XC_DEMO_SVGS?.rollout) {
+      svgMount.innerHTML = window.XC_DEMO_SVGS.rollout;
+      frMount.innerHTML = window.XC_DEMO_SVGS.keyframes;
+
+      const svg = svgMount.querySelector('svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const cad = svg.querySelector('#cad-bezier-predict-rollout');
+
+      // 定位 Figma 原版 动作 A 专属矢量元素（切换 B/C 时隐去，切回 A 时 100% 原样复现）
+      const aOnlyIds = ['Vector_21','Vector_25','Vector_26','Group_4','Vector_32','Vector_33','Group_5','Group_6','Vector_44','Vector_45','Vector_48','Vector_49'];
+      const aOnlyEls = [
+        ...aOnlyIds.map(id => svg.querySelector('#' + id)).filter(Boolean),
+        ...Array.from(svg.querySelectorAll('text')).filter(t => ['t+1','t+2','t+3'].includes(t.textContent.trim()))
+      ];
+      const trayRing = svg.querySelector('#Vector_18');
+      const amberPath = svg.querySelector('#Vector_20');
+
+      // 复用 Figma 原版 Group_6 5 层精工等轴圆柱 CAD 几何生成同源 动作 B（琥珀偏移）与 动作 C（赤红碰撞）矢量层
+      const cupBodyTpl = (dx, dy, bodyFill, sideFill, innerFill, strokeCol, op = 1) => `
+        <g transform="translate(${dx},${dy})" opacity="${op}">
+          <path d="M136.83 84.87V98.14C136.83 100.63 140.33 102.65 144.64 102.65C148.95 102.65 152.44 100.63 152.44 98.14V84.87C152.44 87.36 148.95 89.38 144.64 89.38C140.33 89.38 136.83 87.36 136.83 84.87Z" fill="${bodyFill}" stroke="${strokeCol}" stroke-width="0.52" stroke-linejoin="round"/>
+          <path opacity="0.34" d="M146.66 89.22V102.5C150.07 101.97 152.44 100.18 152.44 98.14V84.87C152.44 86.91 150.07 88.69 146.66 89.22Z" fill="${sideFill}"/>
+          <path opacity="0.72" d="M137.92 87.16V100.44C138.5 101.01 139.3 101.5 140.25 101.87V88.6C139.3 88.22 138.5 87.73 137.92 87.16Z" fill="white"/>
+          <path d="M150.15 88.06C147.11 89.82 142.16 89.82 139.12 88.06C136.07 86.3 136.07 83.44 139.12 81.68C142.16 79.92 147.11 79.92 150.15 81.68C153.2 83.44 153.2 86.3 150.15 88.06Z" fill="white" stroke="${strokeCol}" stroke-width="0.52" stroke-linejoin="round"/>
+          <path d="M148.94 87.36C146.56 88.73 142.71 88.73 140.33 87.36C137.95 85.98 137.95 83.76 140.33 82.38C142.71 81.01 146.56 81.01 148.94 82.38C151.32 83.76 151.32 85.98 148.94 87.36Z" fill="${innerFill}" stroke="${strokeCol}" stroke-width="0.38"/>
+        </g>`;
+
+      const grpB = document.createElementNS(ns, 'g');
+      grpB.style.display = 'none';
+      grpB.innerHTML = `
+        <path d="M73.1 72.2 L113.2 95.3" fill="none" stroke="#D97706" stroke-width="1.35" stroke-dasharray="3.2 2.4"/>
+        ${cupBodyTpl(-54, -18, '#FEF3C7', '#D97706', '#FDE68A', '#D97706', 0.52)}
+        ${cupBodyTpl(-42, -10, '#FEF3C7', '#D97706', '#FDE68A', '#D97706', 0.72)}
+        ${cupBodyTpl(-31.5, -3.5, '#FEF3C7', '#D97706', '#FDE68A', '#D97706', 1)}
+        <text x="86" y="60" fill="#B45309" font-family="IBM Plex Mono" font-size="8" font-weight="500">t+1</text>
+        <text x="100" y="67" fill="#B45309" font-family="IBM Plex Mono" font-size="8" font-weight="500">t+2</text>
+        <path d="M108 106 L96 117" stroke="#D97706" stroke-width="0.8"/>
+        <circle cx="109" cy="105" r="1.6" fill="white" stroke="#D97706" stroke-width="0.8"/>
+        <text x="74" y="126" fill="#C26B1F" font-family="IBM Plex Mono" font-size="8.2" font-weight="600">t+3 偏移</text>`;
+
+      const grpC = document.createElementNS(ns, 'g');
+      grpC.style.display = 'none';
+      grpC.innerHTML = `
+        <path d="M73.1 68.9 Q104 49 124.5 92.5" fill="none" stroke="#DC2626" stroke-width="1.35" stroke-dasharray="3.2 2.4"/>
+        <path d="M100 66 V86" stroke="#F87171" stroke-width="0.7" stroke-dasharray="2 2"/>
+        ${cupBodyTpl(-45, -26, '#FEE2E2', '#DC2626', '#FECACA', '#DC2626', 0.68)}
+        ${cupBodyTpl(-22, -6, '#FEE2E2', '#DC2626', '#FECACA', '#DC2626', 1)}
+        <circle cx="123" cy="96" r="8" fill="none" stroke="#DC2626" stroke-width="1.1" class="emb-pulse-ring"/>
+        <circle cx="123" cy="96" r="2.2" fill="#DC2626"/>
+        <text x="93" y="48" fill="#DC2626" font-family="IBM Plex Mono" font-size="8" font-weight="500">t+1</text>
+        <path d="M123 106 L112 120" stroke="#DC2626" stroke-width="0.8"/>
+        <text x="86" y="129" fill="#DC2626" font-family="IBM Plex Mono" font-size="8.2" font-weight="600">t+3 边缘碰撞</text>`;
+
+      // 动作 A 的微光脉冲环（在托盘绿杯落点处轻盈呼吸）
+      const grpAFx = document.createElementNS(ns, 'g');
+      grpAFx.innerHTML = `<ellipse cx="144.6" cy="98.6" rx="9" ry="5.2" fill="none" stroke="#0A9765" stroke-width="0.9" class="emb-pulse-ring"/>`;
+
+      cad?.appendChild(grpAFx);
+      cad?.appendChild(grpB);
+      cad?.appendChild(grpC);
+
+      const META = {
+        A: { title: '动作 A · 状态演进推演', tagBg: '#e5f5ee', tagCol: '#0a9765', pIdx: 2 },
+        B: { title: '动作 B · 桌面直推推演', tagBg: '#fef3dc', tagCol: '#c26b1f', pIdx: 1 },
+        C: { title: '动作 C · 抬高越缘推演', tagBg: '#fdeaea', tagCol: '#c0392b', pIdx: 3 }
+      };
+
+      let curAct = 'A', userLock = 0; // 首帧 100% 定格为 Figma demo4_hi.png 动作 A
+      const setAct = a => {
+        curAct = a;
+        const m = META[a];
+        titleEl.textContent = t(m.title);
+        if (tagEl) { tagEl.style.background = m.tagBg; tagEl.style.color = m.tagCol; }
+        actBtns.forEach(b => b.classList.toggle('on', b.dataset.act === a));
+        resCards.forEach(r => r.classList.toggle('on', r.dataset.act === a));
+        badgeEls.forEach(p => p.classList.toggle('on', p.dataset.act === a));
+        setProg('progWorld', m.pIdx);
+
+        aOnlyEls.forEach(el => { el.style.display = a === 'A' ? '' : 'none'; });
+        grpAFx.style.display = a === 'A' ? '' : 'none';
+        grpB.style.display = a === 'B' ? '' : 'none';
+        grpC.style.display = a === 'C' ? '' : 'none';
+        if (amberPath) amberPath.style.opacity = a === 'B' ? '0' : '0.55';
+        if (trayRing) trayRing.style.opacity = a === 'A' ? '1' : '0.35';
+      };
+
+      const bindPick = el => el.addEventListener('click', () => { userLock = performance.now() + 9000; setAct(el.dataset.act); });
+      actBtns.forEach(bindPick);
+      resCards.forEach(bindPick);
+      badgeEls.forEach(bindPick);
+      setAct('A');
+      window.addEventListener('xc:langchange', () => setAct(curAct));
+
+      // 4 帧缩略图支持点击切换步态高亮（A 态下依次凸显 t -> t+1 -> t+2 -> t+3）
+      const kfSvg = frMount.querySelector('svg');
+      const kfFrames = ['Frame', 'Frame_3', 'Frame_5', 'Frame_7'].map(id => kfSvg?.querySelector('#' + id)).filter(Boolean);
+      const aCupSteps = [svg.querySelector('#Group_3'), svg.querySelector('#Group_4'), svg.querySelector('#Group_5'), svg.querySelector('#Group_6')];
+      kfFrames.forEach((fg, idx) => {
+        fg.style.cursor = 'pointer';
+        fg.addEventListener('click', () => {
+          userLock = performance.now() + 9000;
+          if (curAct !== 'A') setAct('A');
+          aCupSteps.forEach((c, ci) => { if (c) c.style.opacity = ci <= idx ? '1' : '0.24'; });
+          setTimeout(() => aCupSteps.forEach(c => { if (c) c.style.opacity = '1'; }), 2400);
+        });
+      });
+
+      const order = ['A', 'B', 'C'];
+      if (!REDUCED) {
+        setInterval(() => {
+          if (!document.hidden && performance.now() > userLock) {
+            const next = order[(order.indexOf(curAct) + 1) % 3];
+            setAct(next);
+          }
+        }, 4800);
+      }
+    }
+  }
+
+  // 版本 B：Z 轴空间微缩完全覆压（当下一张卡片向上叠加时，上一张卡片围绕中心向 Z 轴后层微缩柔暗，落位后完全被下一张压住不留顶部小底）
+  {
+    const stepsWrap = $('.plat-steps'), steps = $$('.ps'), links = $$('.plat-ix a');
+    const BASE_TOP = 88, CARD_MARGIN = 40;
+    scrollHooks.push(() => {
+      if (!desktop()) {
+        steps.forEach(s => {
+          s.style.transform = '';
+          s.style.opacity = '';
+          s.style.setProperty('--dim', '0');
+        });
+        return;
+      }
+      const rects = steps.map(s => s.getBoundingClientRect());
+      const vh = innerHeight;
+      let act = 0;
+      rects.forEach((r, i) => {
+        if (r.top <= Math.min(vh * 0.42, BASE_TOP + 140)) act = i;
+      });
+      steps.forEach((s, i) => {
+        const myH = Math.max(420, s.offsetHeight);
+        let cover = 0;
+        for (let j = i + 1; j < steps.length; j++) {
+          const p = clamp((BASE_TOP + myH - rects[j].top) / myH, 0, 1);
+          if (p > cover) cover = p;
+        }
+        if (cover > 0.002) {
+          const scale = 1 - cover * 0.08;
+          const dim = clamp(cover * 0.28, 0, 0.28);
+          const op = cover >= 0.995 ? 0 : (cover > 0.88 ? clamp(1 - (cover - 0.88) / 0.115, 0, 1) : 1);
+          s.style.transform = `scale(${scale.toFixed(4)})`;
+          s.style.opacity = op.toFixed(3);
+          s.style.setProperty('--dim', dim.toFixed(3));
+        } else {
+          s.style.transform = '';
+          s.style.opacity = '';
+          s.style.setProperty('--dim', '0');
+        }
+      });
+      links.forEach((a, i) => {
+        if (i === act) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    });
+    links.forEach((a, i) => a.addEventListener('click', e => {
+      e.preventDefault();
+      if (!stepsWrap || !steps[i]) return;
+      if (!desktop()) { steps[i].scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const wrapTop = stepsWrap.getBoundingClientRect().top + scrollY;
+      let offset = 0;
+      for (let k = 0; k < i; k++) offset += steps[k].offsetHeight + CARD_MARGIN;
+      window.scrollTo({ top: Math.max(0, wrapTop + offset - BASE_TOP), behavior: 'smooth' });
+    }));
+    onScroll();
+    $$('.ps-copy .water').forEach(cv => {
+      const wt = (getComputedStyle(cv.closest('.ps')).getPropertyValue('--wt') || '170,186,255').split(',').map(Number);
+      water(cv, cv.parentElement, { k: 1.2, cell: 4, tint: wt.length === 3 ? wt : [170, 186, 255] });
+    });
+  }
+
+  /* ---------- 7. 真实官网上线数据包：首页代表研究 + 置顶精选双语新闻 ---------- */
+  {
+    const papersHost = $('#homeFeaturedPapers');
+    const newsHost = $('#homeFeaturedNews');
+    const renderFeaturedPapers = () => {
+      if (!papersHost || !Array.isArray(window.XC_PAPERS)) return;
+      const featured = window.XC_PAPERS.filter(p => p.is_home_featured).slice(0, 3);
+      if (!featured.length) return;
+      const langSuffix = isEn() ? '&lang=en' : '';
+      papersHost.innerHTML = featured.map(p => {
+        const snippet = (p.abstract || '').length > 142 ? p.abstract.slice(0, 140).replace(/\s+\S*$/, '') + '…' : (p.abstract || '');
+        return `
+          <a class="paper-glass" href="research-detail.html?id=${encodeURIComponent(p.id)}${langSuffix}">
+            <div class="pg-meta"><span>${esc(p.publish_month)}</span><b>${esc(p.venue)}</b></div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(snippet)}</p>
+            <span class="pg-go"><span>${esc(t('阅读详情'))}</span><span class="mx-circ-arr">→</span></span>
+          </a>`;
+      }).join('');
+    };
+
+    const renderFeaturedNews = () => {
+      if (!newsHost || !Array.isArray(window.XC_NEWS)) return;
+      const en = isEn();
+      const pool = en ? window.XC_NEWS.filter(n => n.has_en) : window.XC_NEWS;
+      const featured = pool.filter(n => n.is_home_featured).slice(0, 3);
+      const list = featured.length >= 3 ? featured : pool.slice(0, 3);
+      const langSuffix = en ? '&lang=en' : '';
+      newsHost.innerHTML = list.map(n => {
+        const title = en ? (n.title_en || n.title_zh) : n.title_zh;
+        const summary = en ? (n.summary_en || n.summary_zh) : n.summary_zh;
+        const cat = en ? t(n.category_label) : n.category_label;
+        return `
+          <a class="news-card" href="news-detail.html?id=${encodeURIComponent(n.id)}${langSuffix}">
+            <div class="nc-cover"><img src="${esc(n.cover_url)}" alt="${esc(title)}" loading="lazy" decoding="async"></div>
+            <div class="nc-body">
+              <div class="nc-meta"><b>${esc(cat)}</b><span>${esc(n.publish_date)}</span></div>
+              <h3>${esc(title)}</h3>
+              <p>${esc(summary)}</p>
+            </div>
+          </a>`;
+      }).join('');
+    };
+
+    renderFeaturedPapers();
+    renderFeaturedNews();
+    window.addEventListener('xc:langchange', () => {
+      renderFeaturedPapers();
+      renderFeaturedNews();
+    });
+  }
+
+  /* ---------- 8. 收尾 CTA 物理水波 ---------- */
+  water($('#ctaWater'), $('.cta4'), { k: 1.25, cell: 4, tint: [158, 186, 255] });
+})();
+</script>
+</body>
+</html>

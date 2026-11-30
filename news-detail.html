@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新闻详情 · 西湖心辰</title>
+<meta name="description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="新闻详情 · 西湖心辰">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xinchenai.com/news-detail.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.nd-hd { padding: 118px 0 34px; text-align: center; }
+.nd-back-wrap { max-width: 820px; margin: 0 auto 20px; text-align: left; }
+.nd-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: var(--muted); transition: color .2s; }
+.nd-back:hover { color: var(--cobalt); }
+.nd-meta { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ash); flex-wrap: wrap; justify-content: center; }
+.nd-meta b { padding: 3px 11px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); font-weight: 600; }
+.nd-hd h1 {
+  margin: 16px auto 0; max-width: 920px;
+  font-size: clamp(24px, 2.7vw, 36px); font-weight: 700;
+  line-height: 1.32; letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+}
+.nd-hd .nd-sub { margin: 14px auto 0; max-width: 740px; font-size: 15.5px; line-height: 1.74; color: var(--graphite); }
+.nd-byline { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--graphite); font-weight: 500; }
+.nd-byline i { width: 20px; height: 20px; border-radius: 999px; background: conic-gradient(from 140deg, #1fd5cb, #0048ff, #6b38fb, #ff8a3d, #ffd147, #1fd5cb); display: inline-block; }
+
+.nd-cover-fig { margin: 0; text-align: center; }
+.nd-cover {
+  position: relative; border-radius: 20px; overflow: hidden;
+  max-height: 480px; background: #f1f5f9;
+  border: 1px solid var(--card-border); box-shadow: 0 24px 60px -28px rgba(15, 23, 42, .18);
+}
+.nd-cover img { width: 100%; height: 100%; max-height: 480px; object-fit: cover; display: block; }
+.nd-cover-cap {
+  margin: 12px auto 0; max-width: 92%;
+  font-size: 13px; line-height: 1.55;
+  color: var(--ink); opacity: 0.6; text-align: center;
+}
+
+.nd-layout {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 184px minmax(0, 740px);
+  gap: 52px;
+  align-items: start;
+}
+.nd-layout.no-toc { grid-template-columns: minmax(0, 780px); justify-content: center; }
+.nd-layout > * { min-width: 0; }
+.toc-col { position: sticky; top: 104px; }
+.toc-title { font-size: 12px; font-weight: 600; color: var(--ash); letter-spacing: .06em; margin-bottom: 12px; }
+.toc-list { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #e6ebf2; }
+.toc-link {
+  padding: 8px 0 8px 14px; font-size: 13px; color: var(--muted);
+  border-left: 2px solid transparent; margin-left: -1.5px; line-height: 1.45;
+  transition: color .2s, border-color .2s;
+}
+.toc-link:hover { color: var(--ink); }
+.toc-link.active { color: var(--cobalt); font-weight: 600; border-left-color: var(--cobalt); }
+
+.nd-body { min-width: 0; }
+.nd-article-content { font-size: 15.5px; line-height: 1.9; color: var(--ink-2); overflow-wrap: anywhere; }
+.nd-article-content h1,
+.nd-article-content h2 { margin: 34px 0 14px; font-size: 21px; font-weight: 700; color: var(--ink); letter-spacing: -.015em; line-height: 1.38; scroll-margin-top: 104px; }
+.nd-article-content h3 { margin: 26px 0 10px; font-size: 17.5px; font-weight: 700; color: var(--ink); line-height: 1.42; scroll-margin-top: 104px; }
+.nd-article-content p { margin: 0 0 16px; }
+.nd-article-content ul, .nd-article-content ol { margin: 0 0 18px; padding-left: 22px; }
+.nd-article-content li { margin: 6px 0; }
+.nd-article-content blockquote {
+  margin: 20px 0; padding: 14px 18px; border-radius: 12px;
+  background: #f6f8fc; border-left: 3px solid var(--cobalt);
+  color: var(--graphite); font-size: 14.5px;
+}
+.nd-article-content figure {
+  margin: 26px auto 28px;
+  text-align: center;
+}
+.nd-article-content img {
+  max-width: 100%; height: auto; border-radius: 14px; margin: 22px auto; display: block;
+  border: 1px solid #eef2f7;
+}
+.nd-article-content figure img {
+  margin: 0 auto;
+}
+.nd-article-content figcaption {
+  margin: 10px auto 0;
+  max-width: 92%;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0.6;
+  text-align: center;
+}
+.nd-article-content a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+.nd-lang-note {
+  margin-bottom: 22px; padding: 12px 16px; border-radius: 12px;
+  background: #f6f8fc; border: 1px solid #e2e8f0; font-size: 13px; color: #475569;
+}
+
+.share-row {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.share-row span { font-size: 13px; color: var(--ash); }
+.share-btns { display: flex; gap: 8px; }
+.share-ic {
+  width: 34px; height: 34px; border-radius: 999px;
+  border: 1px solid #e2e8f0; background: #fff; color: var(--graphite);
+  display: grid; place-items: center; cursor: pointer; transition: all .2s;
+}
+.share-ic:hover { border-color: var(--cobalt); color: var(--cobalt); background: #f4f8ff; }
+
+.prev-next { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pn-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 104px; padding: 18px 20px; border-radius: 16px;
+  border: 1px solid #e6ebf2; background: #fafbfd;
+  transition: border-color .22s, transform .22s var(--ease), background .22s;
+  min-width: 0;
+}
+.pn-card:hover { border-color: var(--cobalt); background: #fff; transform: translateY(-2px); }
+.pn-card.r { text-align: right; }
+.pn-card span { font-size: 12px; color: var(--ash); }
+.pn-card strong { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.rel-sec { margin-top: 72px; padding: 60px 0 88px; border-top: 1px solid var(--line); }
+.rel-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+.rel-hd h2 { margin: 0; font-size: 22px; font-weight: 700; }
+.rel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rel-card {
+  display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+  border: 1px solid #e6ebf2; background: #fff;
+  transition: transform .24s var(--ease), box-shadow .24s, border-color .24s;
+}
+.rel-card:hover { transform: translateY(-3px); border-color: #cbd5e1; box-shadow: 0 18px 36px -20px rgba(15, 23, 42, .14); }
+.rel-cov { aspect-ratio: 16 / 10; overflow: hidden; background: #f1f5f9; }
+.rel-cov img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.rel-card:hover .rel-cov img { transform: scale(1.03); }
+.rel-body { padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.rel-body .rm { font-size: 12px; color: var(--ash); display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.rel-body .rm b { padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); font-size: 11px; }
+.rel-body h3 { margin: 10px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rel-body p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 1024px) {
+  .nd-layout { grid-template-columns: 1fr; gap: 28px; }
+  .toc-col { position: static; }
+  .prev-next, .rel-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nd-hd { padding: 98px 0 24px; }
+}
+</style>
+</head>
+<body data-nav="news">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main>
+  <article>
+    <header class="nd-hd">
+      <div class="xc-wrap">
+        <div class="nd-back-wrap">
+          <a class="nd-back" href="news.html">← 返回新闻列表</a>
+        </div>
+        <div class="nd-meta" id="ndMeta" data-i18n-managed="1"></div>
+        <h1 id="ndTitle" data-i18n-managed="1"></h1>
+        <p class="nd-sub" id="ndSub" data-i18n-managed="1"></p>
+        <div class="nd-byline" id="ndByline" data-i18n-managed="1"></div>
+      </div>
+    </header>
+
+    <div class="xc-wrap">
+      <figure class="nd-cover-fig" id="ndCoverFig" data-i18n-managed="1">
+        <div class="nd-cover" id="ndCover"></div>
+        <figcaption class="nd-cover-cap" id="ndCoverCap" style="display:none"></figcaption>
+      </figure>
+
+      <div class="nd-layout" id="ndLayout">
+        <aside class="toc-col" id="ndTocCol" aria-label="本文目录">
+          <div class="toc-title">本文目录</div>
+          <nav class="toc-list" id="ndToc" data-i18n-managed="1"></nav>
+        </aside>
+
+        <div class="nd-body">
+          <div id="ndLangNote" class="nd-lang-note" style="display:none" data-i18n-managed="1"></div>
+          <div class="nd-article-content" id="ndContent" data-i18n-managed="1"></div>
+
+          <div class="share-row">
+            <span>分享这篇文章</span>
+            <div class="share-btns">
+              <button type="button" class="share-ic" data-share="copy" title="复制链接" aria-label="复制链接">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 9.5 9.5 6.5M7 5l1.8-1.8a2.5 2.5 0 0 1 3.5 3.5L10.5 8.5M9 11l-1.8 1.8a2.5 2.5 0 0 1-3.5-3.5L5.5 7.5" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="share-ic" data-share="wechat" title="分享到微信" aria-label="分享到微信">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.4 11.2c-2.6 0-4.6-1.7-4.6-3.8S3.8 3.6 6.4 3.6s4.6 1.7 4.6 3.8-2 3.8-4.6 3.8Z"/><path d="M10.8 12.6c1.9 0 3.4-1.2 3.4-2.8 0-1.1-.8-2.1-2-2.5"/></svg>
+              </button>
+              <button type="button" class="share-ic" data-share="x" title="分享到 X" aria-label="分享到 X">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <nav class="prev-next" id="ndPrevNext" aria-label="新闻翻页" data-i18n-managed="1"></nav>
+        </div>
+      </div>
+    </div>
+
+    <section class="rel-sec">
+      <div class="xc-wrap">
+        <div class="rel-hd">
+          <h2>相关新闻</h2>
+          <a class="xc-more" href="news.html"><span>查看全部新闻</span><span class="xc-circ-arr"></span></a>
+        </div>
+        <div class="rel-grid" id="ndRelGrid" data-i18n-managed="1"></div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/site-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const isEn = () => window.xcLang === 'en';
+  const CAT_EN = { model_product: 'Models & Products', company: 'Company', tech: 'Engineering' };
+
+  const ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
+  const params = new URLSearchParams(window.location.search);
+  const reqId = params.get('id') || 'A005';
+  let rawIdx = ALL_NEWS.findIndex(n => n.id === reqId);
+  if (rawIdx < 0) rawIdx = 0;
+  const item = ALL_NEWS[rawIdx];
+  if (!item) return;
+
+  // 注入 NewsArticle JSON-LD
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: item.title_zh,
+    datePublished: item.publish_date,
+    author: { '@type': 'Organization', name: item.author || '西湖心辰' },
+    description: item.summary_zh
+  });
+  document.head.appendChild(ld);
+
+  function render() {
+    const en = isEn();
+    const langQ = en ? '&lang=en' : '';
+    const useEnContent = en && item.has_en;
+    const title = useEnContent ? item.title_en : item.title_zh;
+    const summary = useEnContent ? item.summary_en : item.summary_zh;
+    const htmlBody = useEnContent ? item.content_html_en : item.content_html_zh;
+    const catText = en ? (CAT_EN[item.category] || item.category_label) : item.category_label;
+    const authorText = en ? 'Westlake Xinchen Team' : (item.author || '西湖心辰团队');
+
+    document.title = `${title} · ${en ? 'News · Westlake Xinchen' : '新闻详情 · 西湖心辰'}`;
+    document.getElementById('ndMeta').innerHTML = `<b>${esc(catText)}</b><span>${esc(item.publish_date)}</span>`;
+    document.getElementById('ndTitle').textContent = title;
+    document.getElementById('ndSub').textContent = summary;
+    document.getElementById('ndByline').innerHTML = `<i></i><span>${esc(authorText)}</span>`;
+    document.getElementById('ndCover').innerHTML = `<img src="${esc(item.cover_url)}" alt="${esc(title)}" loading="eager" decoding="async">`;
+
+    const noteEl = document.getElementById('ndLangNote');
+    if (en && !item.has_en) {
+      noteEl.style.display = 'block';
+      noteEl.textContent = 'This press release is currently published in Simplified Chinese only.';
+    } else {
+      noteEl.style.display = 'none';
+    }
+
+    const contentEl = document.getElementById('ndContent');
+    contentEl.innerHTML = htmlBody || `<p>${esc(summary)}</p>`;
+
+    // 头图 / 封面不重复展示在正文部分（若正文中包含与封面相同的图片则移除，并复用其图配文展示于头图下方）
+    let coverCaption = '';
+    const normSrc = s => {
+      try { return decodeURIComponent(String(s || '').trim()).replace(/^\.\//, ''); }
+      catch (_) { return String(s || '').trim().replace(/^\.\//, ''); }
+    };
+    const coverKey = normSrc(item.cover_url);
+    if (coverKey) {
+      Array.from(contentEl.querySelectorAll('img')).forEach(img => {
+        if (normSrc(img.getAttribute('src')) !== coverKey) return;
+        const fig = img.closest('figure');
+        if (fig) {
+          const fc = fig.querySelector('figcaption');
+          if (!coverCaption && fc && fc.textContent.trim()) coverCaption = fc.textContent.trim();
+          fig.remove();
+        } else {
+          const p = img.closest('p');
+          img.remove();
+          if (p && !p.textContent.trim() && !p.querySelector('img,video,iframe')) p.remove();
+        }
+      });
+    }
+    const capEl = document.getElementById('ndCoverCap');
+    if (capEl) {
+      if (coverCaption) {
+        capEl.textContent = coverCaption;
+        capEl.style.display = '';
+      } else {
+        capEl.textContent = '';
+        capEl.style.display = 'none';
+      }
+    }
+
+    // 从正文标题自动构建左侧 TOC（若文章无小标题则优雅居中单栏排版）
+    const headings = Array.from(contentEl.querySelectorAll('h2, h3')).filter(h => h.textContent.trim().length > 0);
+    const layout = document.getElementById('ndLayout');
+    const tocCol = document.getElementById('ndTocCol');
+    const tocList = document.getElementById('ndToc');
+    if (headings.length >= 2) {
+      layout.classList.remove('no-toc');
+      tocCol.style.display = '';
+      headings.forEach((h, i) => { h.id = `nd-sec-${i}`; });
+      tocList.innerHTML = headings.map((h, i) =>
+        `<a class="toc-link${i === 0 ? ' active' : ''}" href="#nd-sec-${i}">${esc(h.textContent.trim())}</a>`
+      ).join('');
+      const links = Array.from(tocList.querySelectorAll('.toc-link'));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+            }
+          });
+        }, { rootMargin: '-18% 0px -65% 0px' });
+        headings.forEach(h => io.observe(h));
+      }
+    } else {
+      layout.classList.add('no-toc');
+      tocCol.style.display = 'none';
+    }
+
+    // 上一篇 / 下一篇（英文模式下自动在完整英文稿池中翻页）
+    const navPool = en ? ALL_NEWS.filter(n => n.has_en) : ALL_NEWS;
+    let pIdx = navPool.findIndex(n => n.id === item.id);
+    if (pIdx < 0) pIdx = 0;
+    const prevN = navPool[(pIdx - 1 + navPool.length) % navPool.length];
+    const nextN = navPool[(pIdx + 1) % navPool.length];
+    document.getElementById('ndPrevNext').innerHTML = `
+      <a class="pn-card" href="news-detail.html?id=${encodeURIComponent(prevN.id)}${langQ}">
+        <span>${en ? '← Previous Article' : '← 上一篇新闻'}</span>
+        <strong>${esc(en ? (prevN.title_en || prevN.title_zh) : prevN.title_zh)}</strong>
+      </a>
+      <a class="pn-card r" href="news-detail.html?id=${encodeURIComponent(nextN.id)}${langQ}">
+        <span>${en ? 'Next Article →' : '下一篇新闻 →'}</span>
+        <strong>${esc(en ? (nextN.title_en || nextN.title_zh) : nextN.title_zh)}</strong>
+      </a>`;
+
+    // 相关新闻（同分类优先，补齐 3 篇）
+    const candidates = navPool.filter(n => n.id !== item.id);
+    const sameCat = candidates.filter(n => n.category === item.category);
+    const otherCat = candidates.filter(n => n.category !== item.category);
+    const rel = sameCat.concat(otherCat).slice(0, 3);
+    document.getElementById('ndRelGrid').innerHTML = rel.map(n => {
+      const rTitle = en ? (n.title_en || n.title_zh) : n.title_zh;
+      const rSum = en ? (n.summary_en || n.summary_zh) : n.summary_zh;
+      const rCat = en ? (CAT_EN[n.category] || n.category_label) : n.category_label;
+      return `
+        <a class="rel-card" href="news-detail.html?id=${encodeURIComponent(n.id)}${langQ}">
+          <div class="rel-cov"><img src="${esc(n.cover_url)}" alt="${esc(rTitle)}" loading="lazy" decoding="async"></div>
+          <div class="rel-body">
+            <div class="rm"><b>${esc(rCat)}</b><span>${esc(n.publish_date)}</span></div>
+            <h3>${esc(rTitle)}</h3>
+            <p>${esc(rSum)}</p>
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  render();
+  window.addEventListener('xc:langchange', render);
+})();
+</script>
+</body>
+</html>

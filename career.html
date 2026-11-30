@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>加入我们 · 西湖心辰</title>
+<meta name="description" content="加入西湖心辰，与顶尖研究者和工程师共同研发扩散语言模型 LLaDA、Westlake 与全双工双向世界模型 Duo。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="加入我们 · 西湖心辰">
+<meta property="og:description" content="在这里，定义下一代模型范式。浏览西湖心辰全部开放岗位并在线投递。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xinchenai.com/career.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.cr-hero {
+  padding: 138px 0 64px;
+  background: linear-gradient(180deg, #f5f7fc 0%, #ffffff 100%);
+  border-bottom: 1px solid #eef2f7;
+  position: relative; z-index: 2;
+}
+.cr-kicker {
+  display: inline-block;
+  font: 600 11.5px/1 var(--f-mono);
+  letter-spacing: .1em;
+  color: var(--cobalt);
+  margin-bottom: 12px;
+}
+.cr-hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700; letter-spacing: -.025em; color: var(--ink); line-height: 1.18;
+}
+.cr-hero p {
+  margin: 14px 0 0; max-width: 660px;
+  font-size: 16px; line-height: 1.74; color: var(--graphite);
+}
+
+.cr-sec { padding: 64px 0 96px; position: relative; z-index: 2; }
+.culture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cul-card {
+  padding: 24px 26px; border-radius: 16px; background: #fff; border: 1px solid #ebeff5;
+}
+.cul-ico {
+  width: 34px; height: 34px; border-radius: 9px; background: #edf3ff; color: var(--cobalt);
+  display: grid; place-items: center; margin-bottom: 14px;
+}
+.cul-card h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.cul-card p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.72; color: var(--muted); }
+
+.job-split {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.job-side { display: flex; flex-direction: column; gap: 12px; }
+.job-side input {
+  width: 100%; height: 42px; padding: 0 12px 0 36px;
+  border-radius: 10px; border: 1px solid #d7e0eb; background: #fff;
+  font-size: 13.5px; color: var(--ink); outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.6'%3E%3Ccircle cx='7.2' cy='7.2' r='4.8'/%3E%3Cpath d='m11 11 3 3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 12px center;
+}
+.job-side input:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(0, 72, 255, .09); }
+.job-search-btn {
+  width: 100%; height: 40px; border-radius: 10px; border: 0;
+  background: #141926; color: #fff; font-size: 13.5px; font-weight: 600;
+  cursor: pointer; transition: background .2s;
+}
+.job-search-btn:hover { background: #262f45; }
+.job-cat-head { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ash); padding-left: 4px; }
+.job-cat-list { display: flex; flex-direction: column; gap: 4px; }
+.job-cat-btn {
+  width: 100%; text-align: left; border: 0; background: transparent;
+  padding: 9px 12px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 500; color: var(--graphite);
+  cursor: pointer; transition: background .18s, color .18s;
+}
+.job-cat-btn:hover { background: #f1f5f9; color: var(--ink); }
+.job-cat-btn.on { background: #eaf0ff; color: var(--cobalt); font-weight: 600; }
+
+.job-list { display: grid; gap: 14px; }
+.job-card {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  padding: 24px 28px; border-radius: 16px; background: #fff;
+  border: 1px solid #e6ebf2;
+  transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+}
+.job-card:hover { transform: translateY(-2px); border-color: rgba(0, 72, 255, .36); box-shadow: 0 16px 36px -22px rgba(0, 72, 255, .16); }
+.job-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.job-title-row a { text-decoration: none; }
+.job-title-row h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); transition: color .2s; }
+.job-card:hover .job-title-row h3 { color: var(--cobalt); }
+/* WCAG AA 合规对比度（#525f72 >= 6.4:1，#be123c on #fff1f2 >= 5.9:1） */
+.job-id { font: 500 12px/1 var(--f-mono); color: #525f72; }
+.job-hot { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); }
+.job-urgent { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #fff1f2; color: #be123c; }
+.job-meta { margin-top: 8px; font-size: 12.5px; color: var(--ash); }
+.job-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
+.job-share {
+  flex: none; border: 1px solid transparent; background: transparent; color: #525f72;
+  font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.job-share:hover { background: #f1f5f9; border-color: #e2e8f0; color: var(--ink); }
+
+.hr-bar {
+  margin-top: 32px; padding: 18px 24px; border-radius: 14px;
+  background: #f8fafd; border: 1px solid #e6ebf2;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-size: 13.5px; color: var(--graphite);
+}
+.hr-bar a { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hr-copy-btn {
+  height: 36px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #d5dfeb; background: #fff; color: var(--ink);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.hr-copy-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+@media (max-width: 1024px) {
+  .culture-grid, .job-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cr-hero { padding: 108px 0 44px; }
+  .job-card { flex-direction: column; padding: 20px; }
+}
+</style>
+</head>
+<body data-nav="career">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main>
+  <section class="cr-hero">
+    <div class="xc-wrap">
+      <span class="cr-kicker rv in">CAREERS · 开放岗位</span>
+      <h1 class="rv in">加入我们</h1>
+      <p class="rv in">在这里，定义下一代模型范式。我们寻找对基础模型保持长期好奇的研究者与工程师，一起推进扩散语言模型与全双工世界模型的边界。</p>
+    </div>
+  </section>
+
+  <section class="cr-sec">
+    <div class="xc-wrap">
+      <div class="culture-grid rv in">
+        <div class="cul-card">
+          <div class="cul-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/></svg></div>
+          <h2>前沿研究自由度</h2>
+          <p>直接参与 LLaDA、Westlake 与 Duo 底层范式创新，鼓励长期探索、国际顶会发表与社区开源贡献</p>
+        </div>
+        <div class="cul-card">
+          <div class="cul-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="3.5" rx="1"/><rect x="3" y="9" width="10" height="3.5" rx="1"/><rect x="3" y="14" width="14" height="3.5" rx="1"/></svg></div>
+          <h2>算力与自研引擎支撑</h2>
+          <p>依托大规模算力集群与 dInfer 专用推理引擎，让算法构想迅速闭环为可验证的大模型与交互原型</p>
+        </div>
+        <div class="cul-card">
+          <div class="cul-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7.5" r="2.6"/><circle cx="13.5" cy="7.5" r="2.6"/><path d="M2.8 16c.6-2.5 2.3-3.8 4.2-3.8s3.6 1.3 4.2 3.8M11.6 12.6c1.8-.3 4 .8 4.8 3.4"/></svg></div>
+          <h2>扁平纯粹的科研文化</h2>
+          <p>脱胎于西湖大学深度学习实验室，团队扁平透明，以真实问题本身与研究成果密度为核心衡量标准</p>
+        </div>
+      </div>
+
+      <div class="job-split rv in">
+        <aside class="job-side">
+          <input type="search" id="jobKeyword" placeholder="输入职位关键字" aria-label="输入职位关键字">
+          <button type="button" class="job-search-btn" id="jobSearchBtn">搜索职位</button>
+          <div class="job-cat-head">职位类别</div>
+          <div class="job-cat-list" id="jobCatPills">
+            <button type="button" class="job-cat-btn on" data-jcat="all">全部</button>
+            <button type="button" class="job-cat-btn" data-jcat="算法研发">算法研发</button>
+            <button type="button" class="job-cat-btn" data-jcat="工程研发">工程研发</button>
+            <button type="button" class="job-cat-btn" data-jcat="产品设计">产品设计</button>
+            <button type="button" class="job-cat-btn" data-jcat="职能运营">职能运营</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="job-list" id="jobList">
+            <article class="job-card" data-jcat="算法研发">
+              <div>
+                <div class="job-title-row">
+                  <a href="career-detail.html?id=J10033"><h3>扩散语言模型算法研究员</h3></a>
+                  <span class="job-id">J10033</span>
+                  <span class="job-hot">热招</span>
+                </div>
+                <div class="job-meta">杭州市 &nbsp;|&nbsp; 算法研发 &nbsp;|&nbsp; 研发部</div>
+                <p class="job-desc">负责大规模掩码扩散语言模型预训练、并行思维链（Parallel CoT）与 Token Editing 后训练算法研发，探索下一代非自回归语言建模边界…</p>
+              </div>
+              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10033">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
+              </button>
+            </article>
+
+            <article class="job-card" data-jcat="算法研发">
+              <div>
+                <div class="job-title-row">
+                  <a href="career-detail.html?id=J10038"><h3>双向世界模型研究员（多模态视听）</h3></a>
+                  <span class="job-id">J10038</span>
+                  <span class="job-urgent">急招</span>
+                </div>
+                <div class="job-meta">杭州市 &nbsp;|&nbsp; 算法研发 &nbsp;|&nbsp; 研发部</div>
+                <p class="job-desc">参与全双工实时视听交互世界模型架构设计与训练优化，提升意图理解、自然打断与多模态同步生成体验…</p>
+              </div>
+              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10038">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
+              </button>
+            </article>
+
+            <article class="job-card" data-jcat="工程研发">
+              <div>
+                <div class="job-title-row">
+                  <a href="career-detail.html?id=J10041"><h3>大模型推理引擎工程师（dInfer / CUDA）</h3></a>
+                  <span class="job-id">J10041</span>
+                  <span class="job-hot">热招</span>
+                </div>
+                <div class="job-meta">杭州市 &nbsp;|&nbsp; 工程研发 &nbsp;|&nbsp; 研发部</div>
+                <p class="job-desc">负责扩散语言模型专用推理引擎 dInfer 的并行解码调度、高性能 CUDA/Triton 算子与分布式推理框架优化…</p>
+              </div>
+              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10041">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
+              </button>
+            </article>
+
+            <article class="job-card" data-jcat="产品设计">
+              <div>
+                <div class="job-title-row">
+                  <a href="career-detail.html?id=J10045"><h3>AI 产品设计师（Web 与交互体验）</h3></a>
+                  <span class="job-id">J10045</span>
+                </div>
+                <div class="job-meta">杭州市 &nbsp;|&nbsp; 产品设计 &nbsp;|&nbsp; 产品部</div>
+                <p class="job-desc">负责官网、模型交互演示台及多模态产品核心体验设计，将前沿基础模型能力转化为克制直观的交互表达…</p>
+              </div>
+              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10045">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
+              </button>
+            </article>
+          </div>
+          <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:14px">当前类别暂无匹配岗位，欢迎直接投递简历至 hr@xinchenai.com。</div>
+        </div>
+      </div>
+
+      <div class="hr-bar rv">
+        <span>未找到完全匹配的岗位？欢迎直接将简历、论文或代表作发送至 <a href="mailto:hr@xinchenai.com">hr@xinchenai.com</a>，邮件标题注明关注方向</span>
+        <button type="button" class="hr-copy-btn" data-copy-email="hr@xinchenai.com">复制投递邮箱</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  let curCat = 'all', kw = '';
+  const cards = Array.from(document.querySelectorAll('#jobList .job-card'));
+  const empty = document.getElementById('jobEmpty');
+  const inp = document.getElementById('jobKeyword');
+
+  function render() {
+    const q = kw.trim().toLowerCase();
+    let n = 0;
+    cards.forEach(c => {
+      const ok = (curCat === 'all' || c.dataset.jcat === curCat) && (!q || c.textContent.toLowerCase().includes(q));
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    empty.style.display = n ? 'none' : 'block';
+  }
+  document.querySelectorAll('#jobCatPills .job-cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#jobCatPills .job-cat-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      curCat = btn.dataset.jcat;
+      render();
+    });
+  });
+  inp?.addEventListener('input', e => { kw = e.target.value; render(); });
+  document.getElementById('jobSearchBtn')?.addEventListener('click', render);
+})();
+</script>
+</body>
+</html>

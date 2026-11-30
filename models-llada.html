@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LLaDA 2.2 · 西湖心辰开源扩散语言模型</title>
+<meta name="description" content="LLaDA 2.2 是西湖心辰与蚂蚁集团联合研发的大规模 Agentic 扩散语言模型，融合 M2T 并行解码、T2T 原地修正与开源推理引擎 dInfer。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="LLaDA 2.2 · 西湖心辰开源扩散语言模型">
+<meta property="og:description" content="首个大规模 Agentic 扩散语言模型，实现并行生成与复杂代码编辑能力跃升。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xinchenai.com/models-llada.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231fd5cb'/%3E%3Cstop offset='.52' stop-color='%230048ff'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l7 15H9l7-15z' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<link rel="stylesheet" href="assets/css/models.css">
+<style>
+.tl-strip {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--card-border);
+}
+.tl-card {
+  padding: 20px 18px 22px;
+  background: #fff;
+  border-left: 1px solid #eef1f6;
+  display: flex; flex-direction: column;
+  transition: background-color .22s var(--ease);
+  color: inherit;
+}
+.tl-card:first-child { border-left: 0; }
+.tl-card:hover { background: #fafbff; }
+.tl-card.cur {
+  background: #f5f0ff;
+  border-left: 2px solid #5900ff;
+}
+.tl-card .dt { font: 500 11.5px/1 var(--f-mono); color: var(--ash); }
+.tl-card.cur .dt { color: #5900ff; font-weight: 600; }
+.tl-card h4 { margin: 10px 0 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.tl-card p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); flex: 1; }
+.tl-card.cur p { color: #3c3657; }
+.tl-card .tl-go { margin-top: 12px; font: 600 11.5px/1 var(--f-mono); color: #5900ff; }
+@media (max-width: 1024px) {
+  .tl-strip { grid-template-columns: 1fr; }
+  .tl-card { border-left: 0; border-top: 1px solid #eef1f6; }
+  .tl-card:first-child { border-top: 0; }
+  .tl-card.cur { border-left: 3px solid #5900ff; }
+}
+
+/* 交互式 M2T + T2T 解码演示（规范多行缩进 Python LRU 实现，WCAG AA 高对比度） */
+.te-body { padding: 22px 24px; background: #0e1021; color: #e2e8f0; font: 13px/1.85 var(--f-mono); }
+.te-lines { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
+.te-line { display: flex; align-items: center; gap: 6px; min-height: 30px; white-space: nowrap; }
+.te-ln { width: 22px; flex: none; text-align: right; color: #94a3b8; font-size: 11.5px; user-select: none; margin-right: 6px; }
+.te-ind-1 { margin-left: 18px; }
+.te-ind-2 { margin-left: 36px; }
+.te-tok {
+  padding: 3px 9px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06); color: #f1f5f9; transition: all .3s var(--ease);
+}
+.te-tok.m2t { background: rgba(109, 40, 217, .48); border-color: #c4b5fd; color: #ffffff; }
+.te-tok.t2t { background: rgba(5, 150, 105, .30); border-color: #6ee7b7; color: #ecfdf5; }
+.te-tok.err { background: rgba(225, 29, 72, .24); border-color: #fda4af; color: #ffe4e6; }
+.te-tok.mask { color: #cbd5e1; border-style: dashed; border-color: rgba(203, 213, 225, .40); background: rgba(255, 255, 255, .04); }
+.te-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 12px; color: #cbd5e1; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body class="md-page v" data-nav="models">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main>
+  <section class="md-hero v">
+    <div class="xc-wrap">
+      <div class="md-badges rv in">
+        <span class="md-pill">LLaDA 系列 · 与蚂蚁集团联合研发</span>
+        <span class="md-date">2026-07</span>
+      </div>
+      <h1 class="md-h1 rv in">LLaDA 2.2</h1>
+      <p class="md-lead rv in">首个大规模 Agentic 扩散语言模型，实现并行生成与复杂代码编辑能力跃升</p>
+      <div class="md-actions rv in">
+        <a class="xc-btn xc-btn-violet" href="research-detail.html?id=P022"><span>Technical Report</span><span class="xc-arr-inline">↗</span></a>
+        <a class="xc-btn xc-btn-outline" href="https://github.com/inclusionAI/LLaDA2.X" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="xc-arr-inline">↗</span></a>
+        <a class="xc-btn xc-btn-outline" href="https://huggingface.co/inclusionAI" target="_blank" rel="noopener noreferrer"><span>HuggingFace</span><span class="xc-arr-inline">↗</span></a>
+      </div>
+
+      <div class="md-metrics rv in">
+        <div class="md-metric">
+          <b>M2T + T2T</b>
+          <strong>代码与代理编辑跃升</strong>
+          <span>多轮并行生成与原地修正</span>
+        </div>
+        <div class="md-metric">
+          <b>100B MoE</b>
+          <strong>稀疏扩散架构</strong>
+          <span>MoE 稀疏专家扩散语言模型</span>
+        </div>
+        <div class="md-metric">
+          <b>Open Source</b>
+          <strong>开放开源权重</strong>
+          <span>社区生态持续演进</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 核心突破 -->
+  <section class="md-sec">
+    <div class="xc-wrap">
+      <div class="md-sec-hd rv">
+        <div class="md-sec-l"><span class="md-num">01</span><h2>LLaDA 2.2 核心突破</h2></div>
+        <span class="md-mat-tag">架构交互示意</span>
+      </div>
+      <p class="md-sec-desc rv">在掩码扩散并行生成（Mask-to-Token）与词元原地编辑（Token-to-Token）之上，进一步强化多步骤 Agentic 任务规划与复杂代码库编辑能力，实现更快收敛与更高修复通过率</p>
+
+      <div class="md-grid-3 rv">
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M6.5 6 2.5 10l4 4M13.5 6l4 4-4 4M11.5 4.5l-3 11"/></svg></div>
+          <h3>Agentic 并行代码编辑</h3>
+          <p>面对跨函数代码需求，同时预测多处修改并逐轮自纠错，无需从头逐词重吐</p>
+        </article>
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3.5 13.5a6.5 6.5 0 1 1 13 0"/><path d="M10 13.5 13.6 8.5"/><circle cx="10" cy="13.5" r="1.3"/></svg></div>
+          <h3>速度 / 质量双模式解码</h3>
+          <p>支持按任务复杂度调节去噪轮次，兼顾高吞吐草拟与精细化代码修复</p>
+        </article>
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/><path d="m7.2 10 2 2 3.8-4"/></svg></div>
+          <h3>强化学习后训练对齐</h3>
+          <p>针对扩散解码轨迹配套强化学习训练方法，提升复杂指令与工具调用稳定性</p>
+        </article>
+      </div>
+
+      <!-- 交互式 M2T + T2T 原地修正演示台 -->
+      <div class="md-stage rv">
+        <div class="md-stage-bar">
+          <div style="font-size:13px;font-weight:600;color:var(--ink)">交互演示：M2T 并行填充 &amp; T2T 原地词元修正</div>
+          <div class="md-tabs" id="lladaModeTabs">
+            <button type="button" class="md-tab on" data-mode="speed">速度优先模式（4 轮）</button>
+            <button type="button" class="md-tab" data-mode="quality">质量优先模式（6 轮 · T2T 自纠错）</button>
+            <button type="button" class="md-tab" id="lladaReplay">↻ 重播解码</button>
+          </div>
+        </div>
+        <div class="te-body">
+          <div style="display:flex;justify-content:space-between;color:#c7d2fe;font-size:12px;flex-wrap:wrap;gap:8px">
+            <span>TASK: OrderedDict LRU put(self, key, val)</span>
+            <span id="teStatus">Round 1 / 4 · M2T 并行去噪</span>
+          </div>
+          <div class="te-lines" id="teToks" data-no-i18n="1"></div>
+          <div class="te-foot">
+            <span><b style="color:#c4b5fd">■</b> M2T 并行生成 &nbsp;&nbsp; <b style="color:#6ee7b7">■</b> T2T 原地修正</span>
+            <span id="teMetric">架构交互示意 · 仅展示并行去噪与原地编辑机制</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 演进脉络 -->
+  <section class="md-sec soft" id="timeline">
+    <div class="xc-wrap">
+      <div class="md-sec-hd rv">
+        <div class="md-sec-l"><span class="md-num">02</span><h2>LLaDA 系列演进脉络</h2></div>
+      </div>
+      <p class="md-sec-desc rv">从 8B 掩码扩散基座到稀疏混合专家、千亿参数扩展与 Token Editing 原地修正，完整研究论文均已收录于研究页。</p>
+
+      <div class="tl-strip rv">
+        <a class="tl-card" href="research.html">
+          <span class="dt">2025-02</span>
+          <h4>LLaDA (8B)</h4>
+          <p>从零训练大规模遮蔽扩散语言模型（arXiv 2502.09992）</p>
+          <span class="tl-go">Paper ↗</span>
+        </a>
+        <a class="tl-card" href="research-detail.html?id=P030">
+          <span class="dt">2025-09</span>
+          <h4>LLaDA-MoE</h4>
+          <p>7B 总参 / 1.4B 激活，引入稀疏混合专家架构（arXiv 2509.24389）</p>
+          <span class="tl-go">Paper ↗</span>
+        </a>
+        <a class="tl-card" href="research-detail.html?id=P025">
+          <span class="dt">2025-12</span>
+          <h4>LLaDA 2.0</h4>
+          <p>将扩散语言模型扩展至 100B 千亿参数规模（arXiv 2512.15745）</p>
+          <span class="tl-go">Paper ↗</span>
+        </a>
+        <a class="tl-card" href="research-detail.html?id=P011">
+          <span class="dt">2026-02</span>
+          <h4>LLaDA 2.1</h4>
+          <p>引入 Token Editing（M2T + T2T）原地修正机制（arXiv 2602.08676）</p>
+          <span class="tl-go">Paper ↗</span>
+        </a>
+        <a class="tl-card cur" href="research-detail.html?id=P022">
+          <span class="dt">2026-07</span>
+          <h4>LLaDA 2.2</h4>
+          <p>首个大规模 Agentic 扩散语言模型，编辑能力显著增强</p>
+          <span class="tl-go">Report ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 开源推理引擎 dInfer -->
+  <section class="md-sec">
+    <div class="xc-wrap">
+      <div class="md-sec-hd rv">
+        <div class="md-sec-l"><span class="md-num">03</span><h2>开源推理引擎 dInfer</h2></div>
+        <a class="md-mat-tag" href="research-detail.html?id=P029" style="text-decoration:none">dInfer Paper ↗</a>
+      </div>
+      <p class="md-sec-desc rv">面向扩散语言模型（dLLM）的专用开源推理引擎，提供并行解码调度、KV 缓存复用与高性能算子优化，与 LLaDA 开源权重协同加速扩散模型部署。</p>
+
+      <div class="md-grid-2 rv">
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="3.2" rx="1"/><rect x="3" y="8.8" width="10" height="3.2" rx="1"/><rect x="3" y="13.6" width="14" height="3.2" rx="1"/></svg></div>
+          <h3>专用并行解码调度</h3>
+          <p>针对扩散模型多位置同步去噪特点优化批处理与调度策略，最大化显卡并行吞吐</p>
+        </article>
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="6" cy="6" r="2.2"/><circle cx="14" cy="6" r="2.2"/><circle cx="10" cy="14.5" r="2.2"/><path d="M7.8 7.4 9.2 12.5M12.2 7.4 10.8 12.5M8.2 6h3.6"/></svg></div>
+          <h3>开源生态协同</h3>
+          <p>与 LLaDA 开源权重配套提供，降低研究与工程团队部署扩散语言模型的推理门槛</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部探索其他核心模型 -->
+  <section class="md-switch">
+    <div class="xc-wrap">
+      <h2 class="rv">探索其他核心模型</h2>
+      <div class="md-sw-grid rv">
+        <a class="md-sw-card" href="models-westlake.html">
+          <div class="md-sw-body">
+            <span class="sw-ey" style="color:var(--cobalt)">Westlake 系列 · 西湖心辰自研</span>
+            <h3>Westlake 扩散语言模型</h3>
+            <p>西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
+          </div>
+          <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
+        </a>
+        <a class="md-sw-card" href="models-duo.html">
+          <div class="md-sw-body">
+            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院共同发布</span>
+            <h3>Duo 双向世界模型</h3>
+            <p>面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</p>
+          </div>
+          <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  const t = s => (window.xcT ? window.xcT(s) : s);
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // 合法、可运行的 Python OrderedDict LRU 淘汰逻辑，展示 M2T 并行填充与 T2T 原地修正边界条件
+  const CODE_LINES = [
+    { ind: 0, toks: [{ s: 'def put(self, key, val):', r: 1 }] },
+    { ind: 1, toks: [{ s: 'if key in self.cache:', r: 1 }, { s: 'self.cache.move_to_end(key)', r: 2 }] },
+    { ind: 1, toks: [{ s: 'elif len(self.cache)', r: 2 }, { s: '>=', draft: '>', fix: true, r: 3 }, { s: 'self.cap:', r: 2 }] },
+    { ind: 2, toks: [{ s: 'self.cache.popitem(last=False)', r: 4 }] },
+    { ind: 1, toks: [{ s: 'self.cache[key] = val', r: 3 }] }
+  ];
+  const host = document.getElementById('teToks');
+  const stEl = document.getElementById('teStatus');
+  const metEl = document.getElementById('teMetric');
+  let mode = 'speed', timer = null, step = REDUCED ? 4 : 0;
+
+  function render() {
+    const total = mode === 'speed' ? 4 : 6;
+    const isFix = mode === 'quality' && step >= 5;
+    stEl.textContent = step === 0 ? 'Initial [MASK] Sequence' : isFix ? t(`Round ${step} / ${total} · T2T 原地修正边界条件`) : t(`Round ${step} / ${total} · M2T 并行去噪`);
+    metEl.textContent = t(mode === 'speed' ? '架构交互示意 · 速度优先模式（4 轮并行去噪）' : '架构交互示意 · 质量优先模式（含 T2T 边界条件原地自纠错）');
+    host.innerHTML = CODE_LINES.map((line, li) => {
+      const indCls = line.ind === 2 ? ' te-ind-2' : line.ind === 1 ? ' te-ind-1' : '';
+      const toksHtml = line.toks.map((tk, ti) => {
+        if (step < tk.r) return `<span class="te-tok mask${ti === 0 ? indCls : ''}">[MASK]</span>`;
+        if (tk.fix && mode === 'quality' && step === 4) {
+          return `<span class="te-tok err${ti === 0 ? indCls : ''}">${tk.draft}</span>`;
+        }
+        if (tk.fix && isFix) {
+          return `<span class="te-tok t2t${ti === 0 ? indCls : ''}">${tk.s} ✓</span>`;
+        }
+        return `<span class="te-tok ${step === tk.r ? 'm2t' : ''}${ti === 0 ? indCls : ''}">${tk.s}</span>`;
+      }).join('');
+      return `<div class="te-line"><span class="te-ln">${li + 1}</span>${toksHtml}</div>`;
+    }).join('');
+  }
+  function start() {
+    clearInterval(timer);
+    step = REDUCED ? (mode === 'speed' ? 4 : 6) : 0;
+    render();
+    if (!REDUCED) {
+      timer = setInterval(() => {
+        if (document.hidden) return;
+        const maxS = mode === 'speed' ? 4 : 6;
+        step = step >= maxS ? 0 : step + 1;
+        render();
+      }, 1050);
+    }
+  }
+  document.querySelectorAll('#lladaModeTabs [data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#lladaModeTabs [data-mode]').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      mode = btn.dataset.mode;
+      start();
+    });
+  });
+  document.getElementById('lladaReplay')?.addEventListener('click', () => {
+    clearInterval(timer);
+    step = 0;
+    render();
+    timer = setInterval(() => {
+      if (document.hidden) return;
+      const maxS = mode === 'speed' ? 4 : 6;
+      step++;
+      render();
+      if (step >= maxS && REDUCED) clearInterval(timer);
+      else if (step >= maxS) step = -1;
+    }, 1050);
+  });
+  window.addEventListener('xc:langchange', render);
+  start();
+})();
+</script>
+</body>
+</html>
