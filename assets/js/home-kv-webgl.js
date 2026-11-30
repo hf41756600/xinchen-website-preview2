@@ -12,7 +12,7 @@ const kvGot = new Set();
 function kvReady(k){ kvGot.add(k); if (k === 'all' || (kvGot.has('layers') && kvGot.has('lantern'))) requestAnimationFrame(() => requestAnimationFrame(() => kv.classList.add('ready'))); }
 setTimeout(() => kv.classList.add('ready'), 4000);
 const hctx = hud.getContext('2d');
-const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const reduced = false;
 const autoplay = !reduced && location.hash === '#autoplay';
 
 // Graceful 2D static ink painting fallback when WebGL2 is unavailable, fails to compile, or loses context

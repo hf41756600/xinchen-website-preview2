@@ -15,11 +15,11 @@
 
   const activeKey = document.body.dataset.nav || '';
   const isHome = activeKey === 'home';
-  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReduced = () => false;
 
   function getLogoSvg() {
     if (window.xcLang === 'en' && window.XC_BRAND_SVG_EN) return window.XC_BRAND_SVG_EN;
-    return window.XC_BRAND_SVG || '<span style="font-weight:700;font-size:17px">西湖心辰</span>';
+    return window.XC_BRAND_SVG || '<span style="font-weight:700;font-size:var(--fs-base)">西湖心辰</span>';
   }
 
   function syncBrandLogos() {
@@ -51,7 +51,7 @@
                 <div class="nv-drop-grid">
                   <div class="nv-drop-col">
                     <div class="nv-drop-group">LLaDA 系列 · 与蚂蚁集团联合研发</div>
-                    <a class="nv-drop-item feat" href="models-llada.html" role="menuitem">
+                    <a class="nv-drop-item" href="models-llada.html" role="menuitem">
                       <div>
                         <div class="nv-drop-t">LLaDA 2.2 <span class="nv-drop-tag v">2026-07</span></div>
                         <div class="nv-drop-d">大规模 Agentic 扩散语言模型（含 8B 至 2.2 演进与 dInfer 推理框架）</div>

@@ -85,7 +85,7 @@
     const sinLat0 = Math.sin(centerLat);
     const cosLat0 = Math.cos(centerLat);
 
-    const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const REDUCED_MOTION = false;
     const AUTO_SPEED = REDUCED_MOTION ? 0 : -(Math.PI * 2) / 120;
     let vel = AUTO_SPEED;
     let dragging = false;

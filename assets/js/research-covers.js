@@ -9,7 +9,7 @@
 
   const isEn = () => window.xcLang === 'en';
   const rcT = s => (window.xcT ? window.xcT(s) : s);
-  const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const REDUCED_MOTION = false;
 
   /* 恒定 10 槽（英文）并行扩散去噪示意 */
   const STEP_ROUNDS_EN = [
@@ -387,7 +387,7 @@
                 <span class="rc-step-pill">R3</span>
                 <span class="rc-step-pill">R4</span>
               </div>
-              <span class="rc-mono" style="font-size:10px;color:#64748b" data-lbl>Round 1 / 4</span>
+              <span class="rc-mono" style="font-size:var(--fs-xs);color:#64748b" data-lbl>Round 1 / 4</span>
             </div>
             <div class="rc-par-board">
               <div class="rc-par-tokens" data-toks></div>

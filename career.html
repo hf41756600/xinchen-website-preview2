@@ -25,19 +25,19 @@
 }
 .cr-kicker {
   display: inline-block;
-  font: 600 11.5px/1 var(--f-mono);
+  font: 600 var(--fs-xs)/1 var(--f-mono);
   letter-spacing: .1em;
   color: var(--cobalt);
   margin-bottom: 12px;
 }
 .cr-hero h1 {
   margin: 0;
-  font-size: clamp(32px, 3.6vw, 48px);
+  font-size: var(--fs-3xl);
   font-weight: 700; letter-spacing: -.025em; color: var(--ink); line-height: 1.18;
 }
 .cr-hero p {
   margin: 14px 0 0; max-width: 660px;
-  font-size: 16px; line-height: 1.74; color: var(--graphite);
+  font-size: var(--fs-base); line-height: 1.74; color: var(--graphite);
 }
 
 .cr-sec { padding: 64px 0 96px; position: relative; z-index: 2; }
@@ -49,8 +49,8 @@
   width: 34px; height: 34px; border-radius: 9px; background: #edf3ff; color: var(--cobalt);
   display: grid; place-items: center; margin-bottom: 14px;
 }
-.cul-card h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
-.cul-card p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.72; color: var(--muted); }
+.cul-card h2 { margin: 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); }
+.cul-card p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.72; color: var(--muted); }
 
 .job-split {
   margin-top: 40px;
@@ -63,23 +63,23 @@
 .job-side input {
   width: 100%; height: 42px; padding: 0 12px 0 36px;
   border-radius: 10px; border: 1px solid #d7e0eb; background: #fff;
-  font-size: 13.5px; color: var(--ink); outline: none;
+  font-size: var(--fs-sm); color: var(--ink); outline: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.6'%3E%3Ccircle cx='7.2' cy='7.2' r='4.8'/%3E%3Cpath d='m11 11 3 3' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: 12px center;
 }
 .job-side input:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(0, 72, 255, .09); }
 .job-search-btn {
   width: 100%; height: 40px; border-radius: 10px; border: 0;
-  background: #141926; color: #fff; font-size: 13.5px; font-weight: 600;
+  background: #141926; color: #fff; font-size: var(--fs-sm); font-weight: 600;
   cursor: pointer; transition: background .2s;
 }
 .job-search-btn:hover { background: #262f45; }
-.job-cat-head { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--ash); padding-left: 4px; }
+.job-cat-head { margin-top: 10px; font-size: var(--fs-xs); font-weight: 600; color: var(--ash); padding-left: 4px; }
 .job-cat-list { display: flex; flex-direction: column; gap: 4px; }
 .job-cat-btn {
   width: 100%; text-align: left; border: 0; background: transparent;
   padding: 9px 12px; border-radius: 9px;
-  font-size: 13.5px; font-weight: 500; color: var(--graphite);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--graphite);
   cursor: pointer; transition: background .18s, color .18s;
 }
 .job-cat-btn:hover { background: #f1f5f9; color: var(--ink); }
@@ -95,17 +95,17 @@
 .job-card:hover { transform: translateY(-2px); border-color: rgba(0, 72, 255, .36); box-shadow: 0 16px 36px -22px rgba(0, 72, 255, .16); }
 .job-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .job-title-row a { text-decoration: none; }
-.job-title-row h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); transition: color .2s; }
+.job-title-row h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); transition: color .2s; }
 .job-card:hover .job-title-row h3 { color: var(--cobalt); }
 /* WCAG AA 合规对比度（#525f72 >= 6.4:1，#be123c on #fff1f2 >= 5.9:1） */
-.job-id { font: 500 12px/1 var(--f-mono); color: #525f72; }
-.job-hot { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); }
-.job-urgent { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #fff1f2; color: #be123c; }
-.job-meta { margin-top: 8px; font-size: 12.5px; color: var(--ash); }
-.job-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
+.job-id { font: 500 var(--fs-xs)/1 var(--f-mono); color: #525f72; }
+.job-hot { font-size: var(--fs-xs); font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); }
+.job-urgent { font-size: var(--fs-xs); font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #fff1f2; color: #be123c; }
+.job-meta { margin-top: 8px; font-size: var(--fs-xs); color: var(--ash); }
+.job-desc { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.68; color: var(--muted); }
 .job-share {
   flex: none; border: 1px solid transparent; background: transparent; color: #525f72;
-  font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 10px; border-radius: 8px; cursor: pointer;
   transition: background .18s, color .18s, border-color .18s;
 }
@@ -115,13 +115,13 @@
   margin-top: 32px; padding: 18px 24px; border-radius: 14px;
   background: #f8fafd; border: 1px solid #e6ebf2;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  font-size: 13.5px; color: var(--graphite);
+  font-size: var(--fs-sm); color: var(--graphite);
 }
 .hr-bar a { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hr-copy-btn {
   height: 36px; padding: 0 18px; border-radius: 999px;
   border: 1px solid #d5dfeb; background: #fff; color: var(--ink);
-  font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .2s;
+  font-size: var(--fs-sm); font-weight: 600; cursor: pointer; transition: all .2s;
 }
 .hr-copy-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
 
@@ -242,7 +242,7 @@
               </button>
             </article>
           </div>
-          <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:14px">当前类别暂无匹配岗位，欢迎直接投递简历至 hr@xinchenai.com。</div>
+          <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:var(--fs-sm)">当前类别暂无匹配岗位，欢迎直接投递简历至 hr@xinchenai.com。</div>
         </div>
       </div>
 

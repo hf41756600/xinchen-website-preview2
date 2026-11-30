@@ -541,7 +541,7 @@
     const ctx = cv.getContext('2d');
     if (!ctx) return;
 
-    const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const REDUCED_MOTION = false;
     let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let visible = true;
     let rafId = 0;

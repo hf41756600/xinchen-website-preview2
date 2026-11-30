@@ -25,14 +25,14 @@
   border: 1px solid #e2e8f0; transition: border-color .3s, background-color .3s;
 }
 .pcot-br.active { background: #eef4ff; border-color: rgba(0, 72, 255, .36); }
-.pcot-br-hd { display: flex; justify-content: space-between; font: 600 11.5px/1 var(--f-mono); color: var(--cobalt); margin-bottom: 10px; }
-.pcot-br-txt { font-size: 13px; line-height: 1.78; color: var(--ink-2); min-height: 68px; }
+.pcot-br-hd { display: flex; justify-content: space-between; font: 600 var(--fs-xs)/1 var(--f-mono); color: var(--cobalt); margin-bottom: 10px; }
+.pcot-br-txt { font-size: var(--fs-sm); line-height: 1.78; color: var(--ink-2); min-height: 68px; }
 .pcot-merge {
   padding: 16px 20px; border-radius: 14px; background: #0f172a; color: #f8fafc;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
-.pcot-merge b { color: #93c5fd; font-family: var(--f-mono); font-size: 12px; }
-.pcot-merge p { margin: 4px 0 0; font-size: 14px; line-height: 1.65; }
+.pcot-merge b { color: #93c5fd; font-family: var(--f-mono); font-size: var(--fs-xs); }
+.pcot-merge p { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.65; }
 .tok-blur { color: transparent; text-shadow: 0 0 6px rgba(71, 85, 105, .82); transition: color .35s, text-shadow .35s; }
 .tok-hi { color: var(--cobalt); font-weight: 600; transition: color .35s; }
 .tok-ok { color: var(--ink-2); transition: color .35s; }
@@ -154,7 +154,7 @@
             <button type="button" class="md-tab" data-sc="1">多约束行程规划</button>
             <button type="button" class="md-tab" data-sc="2">JSON 结构化抽取</button>
           </div>
-          <span id="wlRoundBadge" style="font:600 12px/1 var(--f-mono);color:var(--cobalt)">Round 4 / 4 · 全局双向校准完成</span>
+          <span id="wlRoundBadge" style="font:600 var(--fs-xs)/1 var(--f-mono);color:var(--cobalt)">Round 4 / 4 · 全局双向校准完成</span>
         </div>
         <div class="pcot-stage">
           <div class="pcot-branches" id="pcotBranches" data-i18n-managed="1"></div>
@@ -163,7 +163,7 @@
               <b>CONVERGED OUTPUT · 双向校准定稿</b>
               <p id="pcotFinal" data-i18n-managed="1"></p>
             </div>
-            <button type="button" class="xc-btn xc-btn-primary" style="height:38px;padding:0 18px;font-size:13px" id="wlReplayBtn">↻ 重播并行推理</button>
+            <button type="button" class="xc-btn xc-btn-primary" style="height:38px;padding:0 18px;font-size:var(--fs-sm)" id="wlReplayBtn">↻ 重播并行推理</button>
           </div>
         </div>
       </div>

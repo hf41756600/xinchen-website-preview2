@@ -41,12 +41,12 @@
   background: #f5f0ff;
   border-left: 2px solid #5900ff;
 }
-.tl-card .dt { font: 500 11.5px/1 var(--f-mono); color: var(--ash); }
+.tl-card .dt { font: 500 var(--fs-xs)/1 var(--f-mono); color: var(--ash); }
 .tl-card.cur .dt { color: #5900ff; font-weight: 600; }
-.tl-card h4 { margin: 10px 0 0; font-size: 16px; font-weight: 700; color: var(--ink); }
-.tl-card p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); flex: 1; }
+.tl-card h4 { margin: 10px 0 0; font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
+.tl-card p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--muted); flex: 1; }
 .tl-card.cur p { color: #3c3657; }
-.tl-card .tl-go { margin-top: 12px; font: 600 11.5px/1 var(--f-mono); color: #5900ff; }
+.tl-card .tl-go { margin-top: 12px; font: 600 var(--fs-xs)/1 var(--f-mono); color: #5900ff; }
 @media (max-width: 1024px) {
   .tl-strip { grid-template-columns: 1fr; }
   .tl-card { border-left: 0; border-top: 1px solid #eef1f6; }
@@ -55,10 +55,10 @@
 }
 
 /* 交互式 M2T + T2T 解码演示（规范多行缩进 Python LRU 实现，WCAG AA 高对比度） */
-.te-body { padding: 22px 24px; background: #0e1021; color: #e2e8f0; font: 13px/1.85 var(--f-mono); }
+.te-body { padding: 22px 24px; background: #0e1021; color: #e2e8f0; font: var(--fs-xs)/1.85 var(--f-mono); }
 .te-lines { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; overflow-x: auto; }
 .te-line { display: flex; align-items: center; gap: 6px; min-height: 30px; white-space: nowrap; }
-.te-ln { width: 22px; flex: none; text-align: right; color: #94a3b8; font-size: 11.5px; user-select: none; margin-right: 6px; }
+.te-ln { width: 22px; flex: none; text-align: right; color: #94a3b8; font-size: var(--fs-xs); user-select: none; margin-right: 6px; }
 .te-ind-1 { margin-left: 18px; }
 .te-ind-2 { margin-left: 36px; }
 .te-tok {
@@ -69,7 +69,7 @@
 .te-tok.t2t { background: rgba(5, 150, 105, .30); border-color: #6ee7b7; color: #ecfdf5; }
 .te-tok.err { background: rgba(225, 29, 72, .24); border-color: #fda4af; color: #ffe4e6; }
 .te-tok.mask { color: #cbd5e1; border-style: dashed; border-color: rgba(203, 213, 225, .40); background: rgba(255, 255, 255, .04); }
-.te-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 12px; color: #cbd5e1; flex-wrap: wrap; gap: 10px; }
+.te-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: var(--fs-xs); color: #cbd5e1; flex-wrap: wrap; gap: 10px; }
 </style>
 </head>
 <body class="md-page v" data-nav="models">
@@ -141,7 +141,7 @@
       <!-- 交互式 M2T + T2T 原地修正演示台 -->
       <div class="md-stage rv">
         <div class="md-stage-bar">
-          <div style="font-size:13px;font-weight:600;color:var(--ink)">交互演示：M2T 并行填充 &amp; T2T 原地词元修正</div>
+          <div style="font-size:var(--fs-sm);font-weight:600;color:var(--ink)">交互演示：M2T 并行填充 &amp; T2T 原地词元修正</div>
           <div class="md-tabs" id="lladaModeTabs">
             <button type="button" class="md-tab on" data-mode="speed">速度优先模式（4 轮）</button>
             <button type="button" class="md-tab" data-mode="quality">质量优先模式（6 轮 · T2T 自纠错）</button>
@@ -149,7 +149,7 @@
           </div>
         </div>
         <div class="te-body">
-          <div style="display:flex;justify-content:space-between;color:#c7d2fe;font-size:12px;flex-wrap:wrap;gap:8px">
+          <div style="display:flex;justify-content:space-between;color:#c7d2fe;font-size:var(--fs-xs);flex-wrap:wrap;gap:8px">
             <span>TASK: OrderedDict LRU put(self, key, val)</span>
             <span id="teStatus">Round 1 / 4 · M2T 并行去噪</span>
           </div>
@@ -263,7 +263,7 @@
 <script>
 (() => {
   const t = s => (window.xcT ? window.xcT(s) : s);
-  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const REDUCED = false;
   // 合法、可运行的 Python OrderedDict LRU 淘汰逻辑，展示 M2T 并行填充与 T2T 原地修正边界条件
   const CODE_LINES = [
     { ind: 0, toks: [{ s: 'def put(self, key, val):', r: 1 }] },

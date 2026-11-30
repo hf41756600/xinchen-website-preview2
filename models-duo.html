@@ -23,9 +23,9 @@
 .duo-hud-row {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   padding: 16px 22px; background: #071e16; border-top: 1px solid rgba(16, 214, 148, .18);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
 }
-.duo-hud-cell b { display: block; font: 600 11px/1 var(--f-mono); color: #34d399; letter-spacing: .06em; }
+.duo-hud-cell b { display: block; font: 600 var(--fs-xs)/1 var(--f-mono); color: #34d399; letter-spacing: .06em; }
 .duo-hud-cell span { display: block; margin-top: 6px; color: rgba(255, 255, 255, .86); }
 .duo-paper-card {
   margin-top: 24px;
@@ -35,8 +35,8 @@
 }
 .duo-paper-card:hover { transform: translateY(-2px); border-color: rgba(4, 108, 78, .35); box-shadow: 0 18px 40px -22px rgba(4, 108, 78, .22); }
 .duo-paper-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
-.duo-paper-card h3 { margin: 8px 0 0; font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.duo-paper-card p { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.duo-paper-card h3 { margin: 8px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.4; }
+.duo-paper-card p { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.65; }
 @media (max-width: 800px) {
   .duo-hud-row { grid-template-columns: 1fr; }
   .duo-paper-card { grid-template-columns: 1fr; }
@@ -148,7 +148,7 @@
             <button type="button" class="md-tab" data-state="bargein">⚡ 模拟用户自然打断</button>
             <button type="button" class="md-tab" data-state="empathy">切换共情安慰语气</button>
           </div>
-          <span style="font:500 12px/1 var(--f-mono);color:var(--accent)">CONCEPTUAL FLOW · FULL-DUPLEX</span>
+          <span style="font:500 var(--fs-xs)/1 var(--f-mono);color:var(--accent)">CONCEPTUAL FLOW · FULL-DUPLEX</span>
         </div>
         <div class="duo-sim">
           <canvas id="duoLiveCanvas"></canvas>
@@ -203,7 +203,7 @@
 <script>
 (() => {
   const t = s => (window.xcT ? window.xcT(s) : s);
-  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const REDUCED = false;
   const cv = document.getElementById('duoLiveCanvas');
   const ctx = cv.getContext('2d');
   const inTxt = document.getElementById('duoInTxt');

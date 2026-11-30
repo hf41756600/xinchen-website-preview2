@@ -18,20 +18,20 @@
 .md-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .md-pill {
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent);
+  font-size: var(--fs-xs); font-weight: 600; background: var(--accent-soft); color: var(--accent);
 }
 .md-date {
   display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px;
-  font: 500 12px/1 var(--f-mono); background: rgba(15, 23, 42, .05); color: var(--graphite);
+  font: 500 var(--fs-xs)/1 var(--f-mono); background: rgba(15, 23, 42, .05); color: var(--graphite);
 }
 .md-h1 {
   margin: 18px 0 0;
   font-family: var(--f-display); font-weight: 600;
-  font-size: clamp(34px, 4vw, 52px); letter-spacing: -.02em; line-height: 1.18; color: var(--ink);
+  font-size: var(--fs-3xl); letter-spacing: -.02em; line-height: 1.18; color: var(--ink);
 }
 .md-lead {
   margin: 14px 0 0; max-width: 720px;
-  font-size: 16.5px; line-height: 1.72; color: var(--graphite);
+  font-size: var(--fs-base); line-height: 1.72; color: var(--graphite);
 }
 .md-actions { margin-top: 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
@@ -46,22 +46,22 @@
   box-shadow: 0 12px 30px -18px rgba(15, 23, 42, .12);
   display: flex; flex-direction: column;
 }
-.md-metric b { font: 700 32px/1.1 var(--f-body); color: var(--accent); letter-spacing: -.02em; }
-.md-metric strong { margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
-.md-metric span { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.md-metric b { font: 700 var(--fs-2xl)/1.1 var(--f-body); color: var(--accent); letter-spacing: -.02em; }
+.md-metric strong { margin-top: 10px; font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+.md-metric span { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.55; color: var(--muted); }
 
 /* 章节头：IBM Plex Mono 22px 编号 + 标题 + 内联素材标签（对齐 Figma 01/02/03） */
 .md-sec { padding: 72px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
 .md-sec.soft { background: #fafbfd; }
 .md-sec-hd { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
 .md-sec-l { display: flex; align-items: baseline; gap: 12px; }
-.md-num { font: 600 22px/1 var(--f-mono); color: var(--accent); letter-spacing: -.02em; }
-.md-sec-l h2 { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+.md-num { font: 600 var(--fs-xl)/1 var(--f-mono); color: var(--accent); letter-spacing: -.02em; }
+.md-sec-l h2 { margin: 0; font-size: var(--fs-2xl); font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
 .md-mat-tag {
-  font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 6px;
+  font-size: var(--fs-xs); font-weight: 500; padding: 4px 10px; border-radius: 6px;
   background: #f1f4f9; color: #64748b;
 }
-.md-sec-desc { margin: 14px 0 0; max-width: 820px; font-size: 15px; line-height: 1.78; color: var(--graphite); }
+.md-sec-desc { margin: 14px 0 0; max-width: 820px; font-size: var(--fs-base); line-height: 1.78; color: var(--graphite); }
 
 /* 通用等高特性卡（含 36×36 主题淡底专属图标） */
 .md-grid-3 { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -83,9 +83,9 @@
   flex-shrink: 0; margin-bottom: 16px;
 }
 .md-ico svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.md-card h3 { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-.md-card p { margin: 9px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--muted); flex: 1; }
-.md-card .md-tag-sm { display: inline-flex; margin-top: 12px; font: 500 11px/1 var(--f-mono); color: var(--accent); }
+.md-card h3 { margin: 0; font-size: var(--fs-base); font-weight: 700; color: var(--ink); line-height: 1.4; }
+.md-card p { margin: 9px 0 0; font-size: var(--fs-sm); line-height: 1.68; color: var(--muted); flex: 1; }
+.md-card .md-tag-sm { display: inline-flex; margin-top: 12px; font: 500 var(--fs-xs)/1 var(--f-mono); color: var(--accent); }
 
 /* 交互演示台容器 */
 .md-stage {
@@ -101,13 +101,13 @@
 .md-tab {
   height: 32px; padding: 0 14px; border-radius: 999px;
   border: 1px solid #dbe2ec; background: #fff; color: var(--graphite);
-  font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all .2s;
+  font-size: var(--fs-sm); font-weight: 500; cursor: pointer; transition: all .2s;
 }
 .md-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 /* 底部探索其他核心模型（严格对齐 Figma 01/02/03 紧凑横向双栏 + 右侧圆形箭头） */
 .md-switch { padding: 68px 0 84px; position: relative; z-index: 2; background: #fafbfd; }
-.md-switch h2 { margin: 0 0 22px; font-size: 20px; font-weight: 700; color: var(--ink); }
+.md-switch h2 { margin: 0 0 22px; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); }
 .md-sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .md-sw-card {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
@@ -117,9 +117,9 @@
 }
 .md-sw-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -20px rgba(15, 23, 42, .14); border-color: #cbd5e1; }
 .md-sw-body { min-width: 0; flex: 1; }
-.md-sw-card .sw-ey { display: block; font-size: 12px; font-weight: 500; }
-.md-sw-card h3 { margin: 7px 0 0; font-size: 19px; font-weight: 700; color: var(--ink); }
-.md-sw-card p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--muted); }
+.md-sw-card .sw-ey { display: block; font-size: var(--fs-xs); font-weight: 500; }
+.md-sw-card h3 { margin: 7px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); }
+.md-sw-card p { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.62; color: var(--muted); }
 .md-sw-card .sw-go {
   flex: none;
   color: var(--ink);
