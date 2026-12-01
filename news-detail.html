@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>新闻详情 · 西湖心辰</title>
+<title>新闻详情 - 西湖心辰</title>
 <meta name="description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="新闻详情 · 西湖心辰">
+<meta property="og:title" content="新闻详情 - 西湖心辰">
 <meta property="og:description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
 <meta property="og:url" content="https://xinchenai.com/news-detail.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="新闻详情 · 西湖心辰">
+<meta name="twitter:title" content="新闻详情 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/news-detail.html">
@@ -254,7 +254,7 @@ html:not([lang="en"]) .nd-hd h1,
     const htmlBody = useEnContent ? item.content_html_en : item.content_html_zh;
     const catText = en ? (CAT_EN[item.category] || item.category_label) : item.category_label;
 
-    const pageTitle = `${title} · ${en ? 'News · Westlake Xinchen' : '新闻详情 · 西湖心辰'}`;
+    const pageTitle = `${title} - ${en ? 'News - Westlake Xinchen' : '西湖心辰'}`;
     if (window.xcSetSeo) {
       window.xcSetSeo({
         title: pageTitle,

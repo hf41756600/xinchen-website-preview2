@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>研究 · 语言模型与扩散生成 · 西湖心辰</title>
+<title>研究 - 西湖心辰</title>
 <meta name="description" content="探索西湖心辰在扩散语言模型 LLaDA、双向世界模型 Duo、基础架构 ALBERT 及情感计算领域的 30 篇精选研究论文与技术成果。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="研究 · 语言模型与扩散生成 · 西湖心辰">
+<meta property="og:title" content="研究 - 西湖心辰">
 <meta property="og:description" content="西湖心辰在扩散语言模型、双向世界模型与基础架构领域的 30 篇代表论文与技术博客。">
 <meta property="og:url" content="https://xinchenai.com/research.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="研究 · 语言模型与扩散生成 · 西湖心辰">
+<meta name="twitter:title" content="研究 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰在扩散语言模型、双向世界模型与基础架构领域的 30 篇代表论文与技术博客。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/research.html">
@@ -315,22 +315,22 @@
 
         <div class="sch-tracks" id="trackQuickBtns">
           <button type="button" class="sch-track" data-topic="diffusion">
-            <span class="st-k">01 · DIFFUSION</span>
+            <span class="st-k">01</span>
             <h4>扩散语言模型</h4>
             <p>LLaDA 系列、dInfer 推理引擎与并行解码算法</p>
           </button>
           <button type="button" class="sch-track" data-topic="foundation">
-            <span class="st-k">02 · FOUNDATION</span>
+            <span class="st-k">02</span>
             <h4>基础架构与表示</h4>
             <p>ALBERT、Grove MoE、Value Residual 与评测基准</p>
           </button>
           <button type="button" class="sch-track" data-topic="world">
-            <span class="st-k">03 · WORLD &amp; AGENT</span>
+            <span class="st-k">03</span>
             <h4>世界模型与智能体</h4>
             <p>Duo 双向世界模型、WebVoyager 与多模态智能体</p>
           </button>
           <button type="button" class="sch-track" data-topic="empathy">
-            <span class="st-k">04 · EMPATHY</span>
+            <span class="st-k">04</span>
             <h4>情感与心理交互</h4>
             <p>PsyCLIENT、PsyDial、SMILE 与共情对话建模</p>
           </button>
@@ -517,7 +517,7 @@
     pillsHost.innerHTML = ['all', 'diffusion', 'foundation', 'world', 'empathy'].map(key => {
       const label = en ? TOPIC_META[key].en : TOPIC_META[key].zh;
       const on = curTopic === key ? ' on' : '';
-      return `<button type="button" class="rs-pill${on}" data-topic="${key}">${esc(label)} · ${counts[key] || 0}</button>`;
+      return `<button type="button" class="rs-pill${on}" data-topic="${key}">${esc(label)} ${counts[key] || 0}</button>`;
     }).join('');
     pillsHost.querySelectorAll('.rs-pill').forEach(btn => {
       btn.addEventListener('click', () => {

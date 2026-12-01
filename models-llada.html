@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LLaDA 系列 · 西湖心辰开源扩散语言模型</title>
-<meta name="description" content="LLaDA 系列是西湖心辰与蚂蚁集团联合研发的开源扩散语言模型家族，涵盖 8B 从零预训练、LLaDA-MoE、100B 千亿扩展、Token Editing、LLaDA 2.2 Levenshtein 编辑与 dInfer 推理引擎。">
+<title>LLaDA 系列 - 西湖心辰</title>
+<meta name="description" content="LLaDA 系列是西湖心辰与蚂蚁集团联合研发的开源扩散语言模型家族，涵盖 8B 从零预训练、LLaDA-MoE、100B 千亿扩展、词元原地编辑、LLaDA 2.2 与 dInfer 推理引擎。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="LLaDA 系列 · 西湖心辰开源扩散语言模型">
-<meta property="og:description" content="从 8B 掩码扩散基座、稀疏 MoE 与 100B 千亿规模转换，到 Token Editing、Levenshtein 编辑与 dInfer 推理引擎，完整呈现 LLaDA 全系技术演进路径。">
+<meta property="og:title" content="LLaDA 系列 - 西湖心辰">
+<meta property="og:description" content="从 8B 掩码扩散基座、稀疏 MoE 与千亿规模转换，到词元原地编辑与 dInfer 推理引擎，完整呈现 LLaDA 全系技术演进路径。">
 <meta property="og:url" content="https://xinchenai.com/models-llada.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LLaDA 系列 · 西湖心辰开源扩散语言模型">
+<meta name="twitter:title" content="LLaDA 系列 - 西湖心辰">
 <meta name="twitter:description" content="从 8B 掩码扩散基座、稀疏 MoE 与 100B 千亿规模转换，到 Token Editing、Levenshtein 编辑与 dInfer 推理引擎，完整呈现 LLaDA 全系技术演进路径。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/models-llada.html">
@@ -281,7 +281,7 @@
         <span class="md-date">2025.02 – 2026.07</span>
       </div>
       <h1 class="md-h1 rv in">LLaDA 系列</h1>
-      <p class="md-lead rv in">从 8B 从零预训练掩码扩散基座、稀疏 MoE 与 100B 千亿转换，到词元原地编辑（Token Editing）与 Levenshtein 编辑，系统探索开源扩散语言模型的完整演进路径</p>
+      <p class="md-lead rv in">从 8B 从零预训练掩码扩散基座、稀疏 MoE 与 100B 千亿转换，到词元原地编辑与 Levenshtein 编辑，系统探索开源扩散语言模型的完整演进路径</p>
       <div class="md-actions rv in">
         <a class="xc-btn xc-btn-violet xc-arr-link on-dark" href="#evolution"><span>查看全系演进</span><span class="xc-circ-arr"></span></a>
         <a class="xc-btn xc-btn-outline xc-arr-link" href="research.html"><span>探索相关研究</span><span class="xc-circ-arr"></span></a>
@@ -294,9 +294,9 @@
           <span>稠密从零训练 → 稀疏 MoE → 千亿级扩散基座</span>
         </div>
         <div class="md-metric">
-          <b>M2T → Levenshtein</b>
+          <b>原地自由编辑</b>
           <strong>解码与编辑范式升级</strong>
-          <span>并行填充 → 原地替换 → 增删改全自由编辑与 128K 上下文</span>
+          <span>并行填充 → 原地替换 → 增删改自由编辑与 128K 上下文</span>
         </div>
         <div class="md-metric">
           <b>1,100+ tok/s</b>
@@ -328,26 +328,26 @@
         <div class="md-sec-l"><span class="md-num">02</span><h2>核心机制：并行解码与原地编辑</h2></div>
         <span class="md-mat-tag">交互示意</span>
       </div>
-      <p class="md-sec-desc rv">从 LLaDA 2.1 引入的 Mask-to-Token (M2T) 并行填充与 Token-to-Token (T2T) 原地修正，到 LLaDA 2.2 的 Levenshtein 四原语编辑，模型可在速度优先与质量优先模式间灵活切换</p>
+      <p class="md-sec-desc rv">从 LLaDA 2.1 的并行填充与原地修正，到 LLaDA 2.2 的增删改四原语编辑，模型可在速度优先与质量优先模式间灵活切换</p>
 
       <div class="md-stage rv">
         <div class="md-stage-bar">
-          <div style="font-size:var(--fs-sm);font-weight:600;color:var(--ink)">交互演示：M2T 并行填充 &amp; T2T 原地词元修正</div>
+          <div style="font-size:var(--fs-sm);font-weight:600;color:var(--ink)">并行填充与原地修正</div>
           <div class="md-tabs" id="lladaModeTabs">
-            <button type="button" class="md-tab on" data-mode="speed">速度优先模式（4 轮）</button>
-            <button type="button" class="md-tab" data-mode="quality">质量优先模式（6 轮 · T2T 自纠错）</button>
+            <button type="button" class="md-tab on" data-mode="speed">速度优先（4 轮）</button>
+            <button type="button" class="md-tab" data-mode="quality">质量优先（6 轮）</button>
             <button type="button" class="md-tab" id="lladaReplay">↻ 重播解码</button>
           </div>
         </div>
         <div class="te-body">
           <div style="display:flex;justify-content:space-between;color:#c7d2fe;font-size:var(--fs-xs);flex-wrap:wrap;gap:8px">
-            <span data-no-i18n="1">TASK: OrderedDict LRU put(self, key, val)</span>
-            <span id="teStatus" data-i18n-managed="1">第 1 / 4 轮 · M2T 并行去噪</span>
+            <span data-no-i18n="1">OrderedDict LRU put(self, key, val)</span>
+            <span id="teStatus" data-i18n-managed="1">第 1/4 轮 并行去噪</span>
           </div>
           <div class="te-lines" id="teToks" data-no-i18n="1"></div>
           <div class="te-foot">
-            <span><b style="color:#c4b5fd">■</b> M2T 并行生成 &nbsp;&nbsp; <b style="color:#6ee7b7">■</b> T2T 原地修正</span>
-            <span id="teMetric" data-i18n-managed="1">交互示意 · 仅展示并行去噪与原地编辑机制</span>
+            <span><b style="color:#c4b5fd">■</b> 并行生成 &nbsp;&nbsp; <b style="color:#6ee7b7">■</b> 原地修正</span>
+            <span id="teMetric" data-i18n-managed="1">速度优先（4 轮并行去噪）</span>
           </div>
         </div>
       </div>
@@ -361,7 +361,7 @@
         <div class="md-sec-l"><span class="md-num">03</span><h2>开源推理引擎 dInfer</h2></div>
         <span class="md-mat-tag" data-no-i18n="1">arXiv 2510.08666</span>
       </div>
-      <p class="md-sec-desc rv">面向扩散语言模型（dLLM）的专用开源推理框架，将模型执行、迭代管理、解码策略与 KV 缓存解耦优化，充分释放扩散并行解码的真实吞吐潜力</p>
+      <p class="md-sec-desc rv">面向扩散语言模型的专用开源推理框架，将模型执行、迭代管理、解码策略与 KV 缓存解耦优化，充分释放扩散并行解码的真实吞吐潜力</p>
 
       <div class="md-grid-3 rv">
         <article class="md-card">
@@ -390,7 +390,7 @@
       <div class="md-sw-grid rv">
         <a class="md-sw-card" href="models-westlake.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--cobalt)">Westlake 系列 · 西湖心辰自研</span>
+            <span class="sw-ey" style="color:var(--cobalt)">西湖心辰自研</span>
             <h3>Westlake 扩散语言模型</h3>
             <p>并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
           </div>
@@ -398,7 +398,7 @@
         </a>
         <a class="md-sw-card" href="models-duo.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院联合研发</span>
+            <span class="sw-ey" style="color:var(--jade)">与蚂蚁技术研究院联合研发</span>
             <h3>Duo 双向世界模型</h3>
             <p>将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
           </div>
@@ -425,37 +425,37 @@
       latest: true,
       date: '2026.07',
       name: 'LLaDA 2.2',
-      subZh: 'Levenshtein 编辑 · 128K Agentic',
-      subEn: 'Levenshtein Editing · 128K Agentic',
-      specZh: '128K 上下文 · Levenshtein 四原语编辑',
-      specEn: '128K Context · Levenshtein 4-Op Editing',
-      leadZh: '在离散扩散语言模型中引入完整的 Levenshtein 编辑能力，让模型在并行解码中不仅能填词与替换，还能动态增删词元、自主控制序列长度，全面解锁长上下文工具调用与多轮 Agentic 代码编辑。',
+      subZh: '128K 长上下文编辑',
+      subEn: '128K Agentic Editing',
+      specZh: '128K 上下文，四原语自由编辑',
+      specEn: '128K Context, 4-Op Editing',
+      leadZh: '在离散扩散语言模型中引入完整的 Levenshtein 编辑能力，让模型在并行解码中不仅能填词与替换，还能动态增删词元、自主控制序列长度，全面解锁长上下文工具调用与多轮智能体代码编辑。',
       leadEn: 'Equips discrete diffusion language models with full Levenshtein editing—going beyond unmasking and substitution to dynamically insert, delete, and restructure tokens for 128K tool calling and multi-turn agentic coding.',
       deltaLabelZh: '突破瓶颈',
       deltaLabelEn: 'Key Leap',
-      deltaZh: '打破传统扩散模型固定序列长度与难以删除冗余词元的限制，实现真正可伸缩的 Agentic 并行生成控制。',
+      deltaZh: '打破传统扩散模型固定序列长度与难以删除冗余词元的限制，实现可伸缩的并行生成控制。',
       deltaEn: 'Overcomes the fixed-length and redundancy constraints of prior dLLMs, unlocking flexible sequence-length control for complex agentic workflows.',
       cards: [
         {
           tZh: '四类词元编辑原语',
-          dZh: '原生支持 KEEP、SUBSTITUTE、DELETE、INSERT 四种编辑操作，在每轮迭代中自由增删改。',
+          dZh: '原生支持保留、替换、删除、插入四种编辑操作，在每轮迭代中自由增删改。',
           tEn: 'Four Primitive Edit Operations',
           dEn: 'Natively supports KEEP, SUBSTITUTE, DELETE, and INSERT operations to refine drafts flexibly each step.'
         },
         {
-          tZh: 'LCS 最长公共子序列对齐训练',
-          dZh: '通过中间草稿与目标真值的最长公共子序列（LCS）对齐自动构建编辑监督信号，稳定收敛。',
+          tZh: '最长公共子序列对齐训练',
+          dZh: '通过中间草稿与目标真值的最长公共子序列对齐自动构建编辑监督信号，稳定收敛。',
           tEn: 'LCS-Aligned Supervision',
           dEn: 'Derives clean edit training labels via longest common subsequence (LCS) alignment between intermediate drafts and ground truth.'
         },
         {
-          tZh: '128K 长上下文与 Agentic 交互',
+          tZh: '128K 长上下文与工具调用',
           dZh: '将上下文窗口扩展至 128K，胜任多轮工具调用、跨文件代码库修改与长程任务执行。',
           tEn: '128K Context & Agentic Workflows',
           dEn: 'Extends context length to 128K tokens for long-context tool use, multi-file code editing, and multi-turn agentic loops.'
         }
       ],
-      paperLabelZh: 'Technical Report ↗',
+      paperLabelZh: '技术报告 ↗',
       paperLabelEn: 'Technical Report ↗',
       paperUrl: 'https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf',
       codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
@@ -465,11 +465,11 @@
       id: 'v21',
       date: '2026.02',
       name: 'LLaDA 2.1',
-      subZh: 'Token Editing · 词元原地修正',
-      subEn: 'Token Editing · In-Place Refinement',
-      specZh: '100B MoE · M2T + T2T 双模式 + RL',
-      specEn: '100B MoE · M2T + T2T Dual Modes + RL',
-      leadZh: '首次将词元到词元（T2T）原地编辑无缝融入传统掩码到词元（M2T）解码流程，通过可配置阈值解码在速度与质量之间突破权衡，并构建首个面向扩散语言模型的大规模强化学习框架。',
+      subZh: '词元原地修正',
+      subEn: 'In-Place Token Editing',
+      specZh: '100B MoE，双模式解码与强化学习',
+      specEn: '100B MoE, Dual Modes & RL',
+      leadZh: '首次将词元原地编辑无缝融入掩码并行解码流程，通过可配置阈值解码在速度与质量之间突破权衡，并构建首个面向扩散语言模型的大规模强化学习框架。',
       leadEn: 'Weaves Token-to-Token (T2T) in-place editing directly into Mask-to-Token (M2T) decoding via configurable thresholds—transcending the speed–quality trade-off alongside the first large-scale RL framework for dLLMs.',
       deltaLabelZh: '突破瓶颈',
       deltaLabelEn: 'Key Leap',
@@ -477,20 +477,20 @@
       deltaEn: 'Solves irreversible early-token errors during aggressive parallel decoding in LLaDA 2.0, breaking the speed–quality trade-off.',
       cards: [
         {
-          tZh: 'M2T + T2T 联合阈值解码',
+          tZh: '并行填充与原地修正联合解码',
           dZh: '在并行填充空位的同时，对已生成的低置信度词元执行原地替换修正，错误不再一路累积。',
           tEn: 'Joint M2T + T2T Threshold Decoding',
           dEn: 'Unmasks open slots in parallel while refining low-confidence committed tokens in place so mistakes do not compound.'
         },
         {
-          tZh: '速度（S）与质量（Q）双模式',
-          dZh: 'S 模式降低阈值冲刺吞吐并靠 T2T 兜底纠错；Q 模式保守收敛，兼顾顶尖榜单精度与高效率。',
+          tZh: '速度与质量双模式',
+          dZh: '速度模式降低阈值冲刺吞吐并靠原地修正兜底；质量模式保守收敛，兼顾榜单精度与高效率。',
           tEn: 'Speedy (S) & Quality (Q) Modes',
           dEn: 'S Mode maximizes decoding speed with T2T self-repair; Q Mode uses tighter thresholds for peak benchmark accuracy.'
         },
         {
-          tZh: '首个大规模 dLLM 强化学习框架',
-          dZh: '引入稳定梯度估计的大规模 RL 后训练管线，显著增强扩散模型的复杂推理与指令遵循能力。',
+          tZh: '首个大规模扩散强化学习框架',
+          dZh: '引入稳定梯度估计的大规模强化学习后训练管线，显著增强扩散模型的复杂推理与指令遵循能力。',
           tEn: 'First Large-Scale dLLM RL Framework',
           dEn: 'Implements stable gradient estimation for large-scale diffusion RL post-training, sharpening reasoning and instruction fidelity.'
         }
@@ -505,10 +505,10 @@
       id: 'v20',
       date: '2025.12',
       name: 'LLaDA 2.0',
-      subZh: '100B 稀疏 MoE · 扩展至千亿规模',
-      subEn: '100B Sparse MoE · 100B-Scale Diffusion',
-      specZh: '16B Mini / 100B Flash · AR → dLLM 转换',
-      specEn: '16B Mini / 100B Flash · AR-to-dLLM Conversion',
+      subZh: '千亿稀疏架构',
+      subEn: '100B Sparse MoE',
+      specZh: '16B Mini / 100B Flash',
+      specEn: '16B Mini / 100B Flash',
       leadZh: '提出从预训练自回归模型系统转换为千亿级离散扩散语言模型的新范式，无需高昂的从零重训成本即可将扩散模型推进至 100B 规模，并开源 16B Mini 与 100B Flash 两档模型。',
       leadEn: 'Establishes a systematic autoregressive-to-diffusion conversion paradigm that scales discrete diffusion LLMs up to 100B parameters without training from scratch, releasing open-source 16B Mini and 100B Flash MoE models.',
       deltaLabelZh: '突破瓶颈',
@@ -517,8 +517,8 @@
       deltaEn: 'Overcomes the prohibitive compute barrier of training 100B-scale diffusion models from scratch via knowledge inheritance and progressive adaptation.',
       cards: [
         {
-          tZh: '三阶段块级 WSD 转换训练',
-          dZh: 'Warm-up 渐增块扩散尺寸 → Stable 全序列扩散训练 → Decay 回归紧凑块扩散，平滑继承 AR 知识。',
+          tZh: '三阶段块级转换训练',
+          dZh: '渐增块扩散尺寸 → 全序列扩散训练 → 回归紧凑块扩散，平滑继承自回归知识。',
           tEn: '3-Phase Block-Level WSD Conversion',
           dEn: 'Progressively expands block size (Warm-up), trains full-sequence diffusion (Stable), then decays to compact block diffusion.'
         },
@@ -545,11 +545,11 @@
       id: 'moe',
       date: '2025.09',
       name: 'LLaDA-MoE',
-      subZh: '7B / 1.4B MoE · 稀疏专家架构',
-      subEn: '7B / 1.4B MoE · Sparse Expert Architecture',
-      specZh: '7B 总参 / 1.4B 激活 · 20T Token 从零训练',
-      specEn: '7B Total / 1.4B Active · 20T Tokens from Scratch',
-      leadZh: '首次将稀疏混合专家（MoE）架构引入从零预训练的掩码扩散语言模型，在约 20T token 上训练，仅激活 1.4B 参数即在多项基准上超越更大稠密扩散模型。',
+      subZh: '7B 稀疏专家架构',
+      subEn: '7B Sparse MoE',
+      specZh: '7B 总参，1.4B 激活',
+      specEn: '7B Total, 1.4B Active',
+      leadZh: '首次将稀疏混合专家架构引入从零预训练的掩码扩散语言模型，在约 20T token 上训练，仅激活 1.4B 参数即在多项基准上超越更大稠密扩散模型。',
       leadEn: 'Brings sparse Mixture-of-Experts to masked diffusion language models trained from scratch on ~20T tokens—activating only 1.4B of 7B parameters while outperforming larger dense diffusion models.',
       deltaLabelZh: '突破瓶颈',
       deltaLabelEn: 'Key Leap',
@@ -557,7 +557,7 @@
       deltaEn: 'Proves sparse MoE routing pairs effectively with masked diffusion objectives, laying the architectural foundation for 100B-scale efficiency.',
       cards: [
         {
-          tZh: '7B 总参 · 1.4B 极低推理激活',
+          tZh: '1.4B 极低推理激活',
           dZh: '每次推理仅激活 1.4B 参数，以大幅降低的计算开销保留 7B 级模型容量与知识覆盖。',
           tEn: '7B Capacity, 1.4B Active Compute',
           dEn: 'Maintains 7B-parameter capacity while activating only 1.4B parameters per step for sharply lower inference cost.'
@@ -585,10 +585,10 @@
       id: 'v1',
       date: '2025.02',
       name: 'LLaDA',
-      subZh: '8B 稠密架构 · 从零预训练验证',
-      subEn: '8B Dense · Pretrained from Scratch',
-      specZh: '8B 稠密掩码扩散 · 从零预训练与 SFT',
-      specEn: '8B Dense Masked Diffusion · Pretrained from Scratch',
+      subZh: '8B 从零预训练',
+      subEn: '8B Pretrained from Scratch',
+      specZh: '8B 稠密掩码扩散',
+      specEn: '8B Dense Masked Diffusion',
       leadZh: '系列起点：从零预训练的 8B 大规模掩码扩散语言模型，以正向随机掩码与反向双向预测取代自回归逐词建模，首次在 8B 规模上系统证明扩散范式可与主流自回归 LLM 正面竞争。',
       leadEn: 'Where the series began: an 8B dense masked diffusion LLM trained from scratch, replacing left-to-right autoregressive modeling with bidirectional mask prediction and proving diffusion LLMs can rival strong 8B AR baselines.',
       deltaLabelZh: '范式起点',
@@ -732,15 +732,15 @@
     const total = mode === 'speed' ? 4 : 6;
     const isFix = mode === 'quality' && step >= 5;
     if (step === 0) {
-      stEl.textContent = en ? 'Initial [MASK] Sequence' : '初始 [MASK] 全遮蔽序列';
+      stEl.textContent = en ? 'Initial Masked Sequence' : '初始全遮蔽序列';
     } else if (isFix) {
-      stEl.textContent = en ? `Round ${step} / ${total} · T2T In-Place Boundary Fix` : `第 ${step} / ${total} 轮 · T2T 原地修正边界条件`;
+      stEl.textContent = en ? `Round ${step}/${total} In-Place Boundary Fix` : `第 ${step}/${total} 轮 原地修正边界条件`;
     } else {
-      stEl.textContent = en ? `Round ${step} / ${total} · M2T Parallel Denoising` : `第 ${step} / ${total} 轮 · M2T 并行去噪`;
+      stEl.textContent = en ? `Round ${step}/${total} Parallel Denoising` : `第 ${step}/${total} 轮 并行去噪`;
     }
     metEl.textContent = mode === 'speed'
-      ? (en ? 'Interactive Demo · Speed Mode (4-step parallel denoising)' : '交互示意 · 速度优先模式（4 轮并行去噪）')
-      : (en ? 'Interactive Demo · Quality Mode (includes T2T in-place boundary repair)' : '交互示意 · 质量优先模式（含 T2T 边界条件原地自纠错）');
+      ? (en ? 'Speed Mode (4-step parallel denoising)' : '速度优先（4 轮并行去噪）')
+      : (en ? 'Quality Mode (with in-place boundary repair)' : '质量优先（含边界条件原地修正）');
     host.innerHTML = CODE_LINES.map((line, li) => {
       const indCls = line.ind === 2 ? ' te-ind-2' : line.ind === 1 ? ' te-ind-1' : '';
       const toksHtml = line.toks.map((tk, ti) => {

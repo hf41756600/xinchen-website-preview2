@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>研究详情 · 西湖心辰</title>
+<title>研究详情 - 西湖心辰</title>
 <meta name="description" content="西湖心辰研究详情：深度技术解读、完整论文摘要、官方配图与 BibTeX 引用信息。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="研究详情 · 西湖心辰">
+<meta property="og:title" content="研究详情 - 西湖心辰">
 <meta property="og:description" content="西湖心辰研究详情：深度技术解读、完整论文摘要、官方配图与 BibTeX 引用信息。">
 <meta property="og:url" content="https://xinchenai.com/research-detail.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="研究详情 · 西湖心辰">
+<meta name="twitter:title" content="研究详情 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰研究详情：深度技术解读、完整论文摘要、官方配图与 BibTeX 引用信息。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/research-detail.html">
@@ -271,7 +271,7 @@ html:not([lang="en"]) .art-hd h1,
 
           <section id="sec-citation">
             <div class="rd-cite-hd">
-              <h2 id="citeTitle" data-i18n-managed="1">引用格式（BibTeX）</h2>
+              <h2 id="citeTitle" data-i18n-managed="1">引用格式</h2>
               <div class="rd-source-links" id="paperSourceLinks" data-i18n-managed="1"></div>
             </div>
             <div class="rd-code-box">
@@ -403,7 +403,7 @@ html:not([lang="en"]) .art-hd h1,
   function renderPage() {
     const en = isEn();
     const langQ = en ? '&lang=en' : '';
-    const pageTitle = `${paper.title} · ${en ? 'Research · Westlake Xinchen' : '研究详情 · 西湖心辰'}`;
+    const pageTitle = `${paper.title} - ${en ? 'Research - Westlake Xinchen' : '西湖心辰'}`;
     if (window.xcSetSeo) {
       window.xcSetSeo({
         title: pageTitle,
@@ -478,7 +478,7 @@ html:not([lang="en"]) .art-hd h1,
 
     // 引用标题与文末极克制灰色小字原文溯源
     const citeTitle = document.getElementById('citeTitle');
-    if (citeTitle) citeTitle.textContent = en ? 'Citation (BibTeX)' : '引用格式（BibTeX）';
+    if (citeTitle) citeTitle.textContent = en ? 'Citation' : '引用格式';
 
     const srcLinks = [];
     if (paper.paper_url) {
@@ -490,7 +490,7 @@ html:not([lang="en"]) .art-hd h1,
     if (paper.demo_url) {
       srcLinks.push(`<a href="${esc(paper.demo_url)}" target="_blank" rel="noopener noreferrer">Demo ↗</a>`);
     }
-    document.getElementById('paperSourceLinks').innerHTML = srcLinks.join('<span class="rd-source-sep" aria-hidden="true">·</span>');
+    document.getElementById('paperSourceLinks').innerHTML = srcLinks.join('<span class="rd-source-sep" aria-hidden="true">/</span>');
     document.getElementById('paperBibtex').textContent = paper.bibtex;
 
     // 仅在论文包含真实配图时展示头图

@@ -50,17 +50,17 @@
               <div class="nv-drop" role="menu">
                 <div class="nv-drop-grid">
                   <div class="nv-drop-col">
-                    <div class="nv-drop-group">LLaDA 系列 · 与蚂蚁集团联合研发</div>
+                    <div class="nv-drop-group">与蚂蚁集团联合研发</div>
                     <a class="nv-drop-item" href="models-llada.html" role="menuitem">
                       <div>
                         <div class="nv-drop-t">LLaDA 系列 <span class="nv-drop-tag v">2026.07</span></div>
-                        <div class="nv-drop-d">从 8B 到 100B 千亿规模与 Levenshtein 编辑的开源扩散模型家族（含 dInfer 推理框架）</div>
+                        <div class="nv-drop-d">从 8B 到千亿规模与原地编辑的开源扩散模型家族（含 dInfer 推理框架）</div>
                       </div>
                     </a>
                   </div>
                   <div class="nv-drop-col nv-drop-col-r">
                     <div class="nv-drop-block">
-                      <div class="nv-drop-group">Westlake 系列 · 西湖心辰自研</div>
+                      <div class="nv-drop-group">西湖心辰自研</div>
                       <a class="nv-drop-item" href="models-westlake.html" role="menuitem">
                         <div>
                           <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2024.09</span></div>
@@ -69,7 +69,7 @@
                       </a>
                     </div>
                     <div class="nv-drop-block">
-                      <div class="nv-drop-group">世界模型 · 与蚂蚁技术研究院联合研发</div>
+                      <div class="nv-drop-group">与蚂蚁技术研究院联合研发</div>
                       <a class="nv-drop-item" href="models-duo.html" role="menuitem">
                         <div>
                           <div class="nv-drop-t">Duo 双向世界模型 <span class="nv-drop-tag j">2026.11</span></div>
@@ -113,9 +113,9 @@
             <svg class="nv-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
           </button>
           <div class="nv-mob-sub" id="nvMobModelsSub">
-            <a href="models-llada.html"><b>LLaDA 系列</b><small>与蚂蚁集团联合研发 · 开源扩散模型家族</small></a>
-            <a href="models-westlake.html"><b>Westlake 扩散语言模型</b><small>西湖心辰自研 · 并行思维链</small></a>
-            <a href="models-duo.html"><b>Duo 双向世界模型</b><small>与蚂蚁技术研究院联合研发 · 全双工视听</small></a>
+            <a href="models-llada.html"><b>LLaDA 系列</b><small>开源扩散模型家族</small></a>
+            <a href="models-westlake.html"><b>Westlake 扩散语言模型</b><small>自研并行思维链</small></a>
+            <a href="models-duo.html"><b>Duo 双向世界模型</b><small>全双工视听交互</small></a>
             <a href="index.html#models"><b>查看全部模型 →</b></a>
           </div>
         </div>
@@ -140,7 +140,7 @@
             <div class="xc-ft-copy">
               <span>西湖心辰(杭州)科技有限公司</span><br>
               <span data-no-i18n="1">Copyright © www.xinchenai.com, All Rights Reserved</span>
-              <span class="xc-ft-icp-wrap" data-no-i18n="1"><br><a class="xc-ft-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2021033514号</a><br><a class="xc-ft-icp" href="https://beian.cac.gov.cn/" target="_blank" rel="noopener noreferrer">网信算备330106313612201230011号</a> · 西湖大模型内容生成算法</span>
+              <span class="xc-ft-icp-wrap" data-no-i18n="1"><br><a class="xc-ft-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2021033514号</a><br><a class="xc-ft-icp" href="https://beian.cac.gov.cn/" target="_blank" rel="noopener noreferrer">网信算备330106313612201230011号</a>（西湖大模型内容生成算法）</span>
             </div>
           </div>
           <div class="xc-ft-cols">

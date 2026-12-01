@@ -218,7 +218,7 @@
         <p>整个框架包含三个有机环节：（1）构建结构化来访者画像库 <strong>PsyCLIENT-CP</strong>；（2）从真实中文心理咨询语料中抽取带行为标注的对话轨迹；（3）在每轮生成中，将<strong>来访者画像 + 历史对话上下文 + 当前轮对话轨迹（目标行为标签与去敏参考内容）</strong>联合注入模拟模型。</p>
         <figure>
           <img src="assets/data/paper_img/psyclient/framework.png" alt="PsyCLIENT 三阶段自动来访者模拟框架示意图" loading="lazy">
-          <figcaption>图 1 · Qiu 等，PsyCLIENT，EMNLP 2026（CC BY 4.0）：从画像构建、12 类来访者行为轨迹抽取到逐轮受控模拟的完整框架。</figcaption>
+          <figcaption>图 1：Qiu 等，PsyCLIENT，EMNLP 2026（CC BY 4.0），从画像构建、12 类来访者行为轨迹抽取到逐轮受控模拟的完整框架。</figcaption>
         </figure>
         <p>在轨迹抽取环节，团队基于真实中文咨询对话语料（原 550 段对话），筛选出对话轮次<strong>超过 30 轮</strong>的长程会话，去除了全部个人身份隐私信息后提炼出 <strong>324 条真实对话轨迹</strong>，并保留 <strong>12 类细粒度来访者行为标签</strong>（包括信息提供 <code>pi</code>、确认 <code>co</code>、表达困惑 <code>ec</code>、防御阻抗 <code>de</code> 等）。</p>
 
@@ -230,7 +230,7 @@
         </ul>
         <figure>
           <img src="assets/data/paper_img/psyclient/topics.png" alt="PsyCLIENT-CP 60 类咨询议题分布图" loading="lazy">
-          <figcaption>图 2 · Qiu 等，PsyCLIENT，EMNLP 2026（CC BY 4.0）：PsyCLIENT-CP 在 60 类心理咨询议题上的画像分布（单份画像可涵盖多个议题）。</figcaption>
+          <figcaption>图 2：Qiu 等，PsyCLIENT，EMNLP 2026（CC BY 4.0），PsyCLIENT-CP 在 60 类心理咨询议题上的画像分布（单份画像可涵盖多个议题）。</figcaption>
         </figure>
 
         <h2>专业咨询师评测与消融发现</h2>
@@ -270,7 +270,7 @@
         <p>The framework comprises three components: (1) the structured <strong>PsyCLIENT-CP</strong> profile dataset, (2) real-world behavior-annotated conversational trajectories, and (3) an LLM simulator jointly conditioned on the <strong>client profile, dialogue history, and turn-level trajectory</strong> (target behavior labels plus de-identified reference content).</p>
         <figure>
           <img src="assets/data/paper_img/psyclient/framework.png" alt="Illustration of the PsyCLIENT conversational trajectory simulation framework" loading="lazy">
-          <figcaption>Figure 1 · Qiu et al., PsyCLIENT, EMNLP 2026 (CC BY 4.0): Three-step client simulation pipeline from profile construction and 12-class behavior trajectory extraction to turn-by-turn conditioned simulation.</figcaption>
+          <figcaption>Figure 1: Qiu et al., PsyCLIENT, EMNLP 2026 (CC BY 4.0): Three-step client simulation pipeline from profile construction and 12-class behavior trajectory extraction to turn-by-turn conditioned simulation.</figcaption>
         </figure>
         <p>To build realistic trajectories, the authors filter dialogues exceeding <strong>30 turns</strong> from a 550-dialogue Chinese counseling corpus, strip personally identifiable information, and extract <strong>324 real-world conversational trajectories</strong> annotated with <strong>12 client behavior labels</strong> (such as <code>pi: Providing Information</code>, <code>co: Confirming</code>, <code>ec: Expressing Confusion</code>, and <code>de: Defending</code>).</p>
 
@@ -282,7 +282,7 @@
         </ul>
         <figure>
           <img src="assets/data/paper_img/psyclient/topics.png" alt="Distribution of 60 counseling topics across PsyCLIENT-CP profiles" loading="lazy">
-          <figcaption>Figure 2 · Qiu et al., PsyCLIENT, EMNLP 2026 (CC BY 4.0): Topic distribution across the 120 client profiles in PsyCLIENT-CP.</figcaption>
+          <figcaption>Figure 2: Qiu et al., PsyCLIENT, EMNLP 2026 (CC BY 4.0) — Topic distribution across the 120 client profiles in PsyCLIENT-CP.</figcaption>
         </figure>
 
         <h2>Counselor Evaluations &amp; Ablation Insights</h2>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>隐私政策 · 西湖心辰</title>
+<title>隐私政策 - 西湖心辰</title>
 <meta name="description" content="西湖心辰(杭州)科技有限公司官网隐私政策与个人信息保护声明。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="隐私政策 · 西湖心辰">
+<meta property="og:title" content="隐私政策 - 西湖心辰">
 <meta property="og:description" content="西湖心辰(杭州)科技有限公司官网隐私政策与个人信息保护声明。">
 <meta property="og:url" content="https://xinchenai.com/privacy.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="隐私政策 · 西湖心辰">
+<meta name="twitter:title" content="隐私政策 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰(杭州)科技有限公司官网隐私政策与个人信息保护声明。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/privacy.html">
@@ -60,9 +60,8 @@
   const mount = document.getElementById('pvMount');
 
   const ZH_HTML = `
-    <span class="pv-kicker">LEGAL · PRIVACY POLICY</span>
     <h1>隐私政策</h1>
-    <div class="pv-date">更新日期：2026 年 11 月 · 西湖心辰(杭州)科技有限公司</div>
+    <div class="pv-date">更新日期：2026 年 11 月</div>
     <div class="pv-body">
       <h2>一、引言与适用范围</h2>
       <p>西湖心辰(杭州)科技有限公司（以下简称“西湖心辰”或“我们”）深知个人信息对您的重要性，并严格遵守《中华人民共和国个人信息保护法》（PIPL）及相关法律法规。本政策适用于您访问西湖心辰官方网站（xinchenai.com）以及通过“加入我们”页面向我们投递求职申请时我们所收集与处理的个人信息。</p>
@@ -94,9 +93,8 @@
     </div>`;
 
   const EN_HTML = `
-    <span class="pv-kicker">LEGAL · PRIVACY POLICY</span>
     <h1>Privacy Policy</h1>
-    <div class="pv-date">Last Updated: November 2026 · Westlake Xinchen (Hangzhou) Technology Co., Ltd.</div>
+    <div class="pv-date">Last Updated: November 2026</div>
     <div class="pv-body">
       <h2>1. Scope &amp; Commitment</h2>
       <p>Westlake Xinchen (Hangzhou) Technology Co., Ltd. (“Westlake Xinchen”, “we”, or “us”) respects your privacy and handles personal data in accordance with the Personal Information Protection Law (PIPL) and applicable data protection regulations. This policy applies when you visit xinchenai.com or submit a career application through our Careers portal.</p>
@@ -128,7 +126,7 @@
 
   function render() {
     const en = window.xcLang === 'en';
-    document.title = en ? 'Privacy Policy · Westlake Xinchen' : '隐私政策 · 西湖心辰';
+    document.title = en ? 'Privacy Policy - Westlake Xinchen' : '隐私政策 - 西湖心辰';
     mount.innerHTML = en ? EN_HTML : ZH_HTML;
   }
   render();

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Duo 双向世界模型 · 西湖心辰 × 蚂蚁技术研究院</title>
-<meta name="description" content="Duo 是西湖心辰与蚂蚁技术研究院联合研发的双向世界模型（Reciprocal World Model），将意图理解、情感感知与视听生成融入同一时间线，面向全双工实时交互。">
+<title>Duo 双向世界模型 - 西湖心辰</title>
+<meta name="description" content="Duo 是西湖心辰与蚂蚁技术研究院联合研发的双向世界模型，将意图理解、情感感知与视听生成融入同一时间线，面向全双工实时交互。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="Duo 双向世界模型 · 西湖心辰 × 蚂蚁技术研究院">
+<meta property="og:title" content="Duo 双向世界模型 - 西湖心辰">
 <meta property="og:description" content="将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。">
 <meta property="og:url" content="https://xinchenai.com/models-duo.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Duo 双向世界模型 · 西湖心辰 × 蚂蚁技术研究院">
+<meta name="twitter:title" content="Duo 双向世界模型 - 西湖心辰">
 <meta name="twitter:description" content="将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/models-duo.html">
@@ -36,7 +36,7 @@
   padding: 16px 22px; background: #071e16; border-top: 1px solid rgba(16, 214, 148, .18);
   font-size: var(--fs-xs);
 }
-.duo-hud-cell b { display: block; font: 600 var(--fs-xs)/1 var(--f-mono); color: #34d399; letter-spacing: .06em; }
+.duo-hud-cell b { display: block; font: 600 var(--fs-xs)/1.2 var(--f-body); color: #34d399; }
 .duo-hud-cell span { display: block; margin-top: 6px; color: rgba(255, 255, 255, .86); }
 .duo-paper-card {
   margin-top: 24px;
@@ -74,47 +74,47 @@
 
       <div class="md-metrics rv in">
         <div class="md-metric">
-          <b>Full-Duplex</b>
-          <strong>全双工实时交互</strong>
-          <span>边听、边看、边回应，支持自然打断</span>
+          <b>全双工交互</b>
+          <strong>边听边看边回应</strong>
+          <span>无需等待说完，支持自然打断</span>
         </div>
         <div class="md-metric">
-          <b>Intent Module</b>
-          <strong>交互意图实时决策</strong>
-          <span>实时理解用户显性与隐性交互意图</span>
+          <b>实时意图决策</b>
+          <strong>理解显性与隐性意图</strong>
+          <span>实时判断何时倾听、何时介入</span>
         </div>
         <div class="md-metric">
-          <b>Audiovisual</b>
-          <strong>多模态视听联合生成</strong>
-          <span>视觉画面与语音表情同步一致生成</span>
+          <b>视听联合生成</b>
+          <strong>音画同步一致</strong>
+          <span>语音韵律、口型与微表情协同生成</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 核心架构：双向世界模型（RWM） -->
+  <!-- 01 核心架构：双向世界模型 -->
   <section class="md-sec">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">01</span><h2>核心架构：双向世界模型（RWM）</h2></div>
+        <div class="md-sec-l"><span class="md-num">01</span><h2>核心架构：双向世界模型</h2></div>
       </div>
-      <p class="md-sec-desc rv">将智能体的内部认知（Intent）与视听行为表达（Realization）视为构成交互世界的同等核心要素，而非把推理剥离为外部控制模块，从而实现连续、低延迟的双向实时信息流</p>
+      <p class="md-sec-desc rv">将智能体的内部认知与视听行为表达视为构成交互世界的同等核心要素，而非把推理剥离为外部控制模块，从而实现连续、低延迟的双向实时信息流</p>
 
       <div class="md-grid-3 rv">
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.8"/><path d="M3.2 10h13.6M10 3.2c2.2 2 2.2 11.6 0 13.6M10 3.2c-2.2 2-2.2 11.6 0 13.6"/></svg></div>
-          <h3>自回归 Intent 持续决策</h3>
+          <h3>自回归意图持续决策</h3>
           <p>将自回归建模用于连续交互推理与参与时机判断，实时决定何时倾听、何时介入，而非局限于静态指令理解</p>
         </article>
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3 7h14M13.5 3.8 17 7l-3.5 3.2M17 13H3M6.5 9.8 3 13l3.5 3.2"/></svg></div>
-          <h3>Intent × Realization 统一时间线</h3>
+          <h3>意图与视听统一时间线</h3>
           <p>构建块级条件与模块专属注意力掩码，在统一时间线上精准同步交互意图与音视频联合生成流</p>
         </article>
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.7-4.2"/><path d="M16 3.5v3.2h-3.2"/><path d="M7.5 10.2 9.4 12l3.4-3.6"/></svg></div>
           <h3>双路滚动蒸馏</h3>
-          <p>基于自回归生成的意图轨迹与合成视听历史开展 Dual Rollout Distillation，显著缓解长时交互中的分布偏移</p>
+          <p>基于自回归生成的意图轨迹与合成视听历史开展双路滚动蒸馏，显著缓解长时交互中的分布偏移</p>
         </article>
       </div>
     </div>
@@ -132,7 +132,7 @@
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3.5 10h2.2l1.8-4.5 3 9 2-4.5h4"/></svg></div>
           <h3>自然打断与即时接话</h3>
-          <p>在模型回应过程中用户可随时插话或转换话题，Intent Module 实时感知并平滑切换回应</p>
+          <p>在模型回应过程中用户可随时插话或转换话题，意图模块实时感知并平滑切换回应</p>
         </article>
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7.2 12.2c.8 1.2 1.8 1.8 2.8 1.8s2-.6 2.8-1.8"/><circle cx="7.5" cy="8.2" r=".9" fill="currentColor"/><circle cx="12.5" cy="8.2" r=".9" fill="currentColor"/></svg></div>
@@ -164,14 +164,14 @@
             <button type="button" class="md-tab" data-state="bargein">模拟用户自然打断</button>
             <button type="button" class="md-tab" data-state="empathy">切换共情安慰语气</button>
           </div>
-          <span style="font:500 var(--fs-xs)/1 var(--f-mono);color:var(--accent)">全双工交互流程示意</span>
+          <span style="font:500 var(--fs-xs)/1 var(--f-body);color:var(--accent)">实时交互流程</span>
         </div>
         <div class="duo-sim">
           <canvas id="duoLiveCanvas"></canvas>
           <div class="duo-hud-row">
-            <div class="duo-hud-cell"><b data-no-i18n="1">INPUT PERCEPTION</b><span id="duoInTxt" data-i18n-managed="1">交互示意 · 持续监听语音韵律与面部表情关键点</span></div>
-            <div class="duo-hud-cell"><b data-no-i18n="1">INTENT MODULE</b><span id="duoIntentTxt" data-i18n-managed="1">状态：稳定倾听 · 保持温和视线接触与点头微反馈</span></div>
-            <div class="duo-hud-cell"><b data-no-i18n="1">AV GENERATION</b><span id="duoOutTxt" data-i18n-managed="1">同步生成语音流、自然口型与轻松上扬嘴角微表情</span></div>
+            <div class="duo-hud-cell"><b>输入感知</b><span id="duoInTxt" data-i18n-managed="1">持续监听语音韵律与面部表情关键点</span></div>
+            <div class="duo-hud-cell"><b>意图决策</b><span id="duoIntentTxt" data-i18n-managed="1">稳定倾听，保持温和视线接触与点头反馈</span></div>
+            <div class="duo-hud-cell"><b>视听生成</b><span id="duoOutTxt" data-i18n-managed="1">同步生成语音流、自然口型与轻松微笑</span></div>
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@
       <a class="duo-paper-card rv" href="research-detail.html?id=P002">
         <img src="assets/data/paper_img/duo.jpg" alt="Duo Reciprocal World Model Demo" loading="lazy" decoding="async">
         <div>
-          <span class="md-pill" style="display:inline-flex" data-no-i18n="1">arXiv · 2026.11</span>
+          <span class="md-pill" style="display:inline-flex" data-no-i18n="1">arXiv 2026.11</span>
           <h3 data-no-i18n="1">Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
           <p>深入阅读 Duo 技术论文、开源项目主页与交互演示详情，了解双向世界模型如何统一意图理解与实时音视频协同生成。</p>
         </div>
@@ -193,15 +193,15 @@
       <div class="md-sw-grid rv">
         <a class="md-sw-card" href="models-llada.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--violet)">LLaDA 系列 · 与蚂蚁集团联合研发</span>
+            <span class="sw-ey" style="color:var(--violet)">与蚂蚁集团联合研发</span>
             <h3>LLaDA 系列</h3>
-            <p>从 8B 稠密基座与稀疏 MoE 到 100B 千亿扩展、Token Editing 与 128K Agentic 的开源扩散模型家族</p>
+            <p>从 8B 基座与稀疏 MoE 到千亿规模与词元原地编辑的开源扩散模型家族</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
         <a class="md-sw-card" href="models-westlake.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--cobalt)">Westlake 系列 · 西湖心辰自研</span>
+            <span class="sw-ey" style="color:var(--cobalt)">西湖心辰自研</span>
             <h3>Westlake 扩散语言模型</h3>
             <p>并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
           </div>
@@ -229,9 +229,9 @@
   let visible = true, rafId = 0;
 
   const COPY = {
-    normal: ['交互示意 · 持续监听语音韵律与面部表情关键点', '状态：稳定倾听 · 保持温和视线接触与点头微反馈', '同步生成语音流、自然口型与轻松上扬嘴角微表情'],
-    bargein: ['交互示意 · 检测到用户突然插话与抬手打断姿态', '状态：Barge-In 实时决策 · 平滑衰减原语音并切换话题', '即时衔接新语境回答，无机械截断感与半双工卡顿'],
-    empathy: ['交互示意 · 识别到低沉语速、长停顿与微微皱眉信号', '状态：情绪共鸣 · 主动放缓响应语速并提升语气温润度', '同步输出柔和声线与关切倾听神态，保持真实在场感']
+    normal: ['持续监听语音韵律与面部表情关键点', '稳定倾听，保持温和视线接触与点头反馈', '同步生成语音流、自然口型与轻松微笑'],
+    bargein: ['检测到用户突然插话与抬手打断姿态', '实时感知打断，平滑衰减原语音并切换话题', '即时衔接新语境回答，无机械截断与卡顿'],
+    empathy: ['识别到低沉语速、长停顿与微微皱眉信号', '进入情绪共鸣，放缓语速并提升语气温润度', '同步输出柔和声线与关切神态，保持真实在场感']
   };
 
   function drawFrame(now) {
@@ -269,13 +269,19 @@
       }
     }
 
+    const en = window.xcLang === 'en';
     ctx.strokeStyle = mode === 'bargein' ? 'rgba(73,169,247,0.85)' : 'rgba(16,214,148,0.8)';
     ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '600 11.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
-    ctx.fillText('INTENT MODULE', cx, cy - 3);
-    ctx.fillStyle = '#34d399'; ctx.font = '500 10px "IBM Plex Mono", monospace';
-    ctx.fillText(mode === 'bargein' ? 'BARGE-IN SWITCH' : mode === 'empathy' ? 'EMPATHY TONE' : 'FULL-DUPLEX LOCK', cx, cy + 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '600 12px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(en ? 'Intent Core' : '意图决策', cx, cy - 3);
+    ctx.fillStyle = '#34d399'; ctx.font = '500 11px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(
+      mode === 'bargein' ? (en ? 'Barge-In Pivot' : '打断切换')
+        : mode === 'empathy' ? (en ? 'Empathy Tone' : '共情回应')
+        : (en ? 'Full-Duplex' : '全双工'),
+      cx, cy + 15
+    );
     ctx.textAlign = 'left';
   }
 

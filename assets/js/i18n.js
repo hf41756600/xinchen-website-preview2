@@ -1040,7 +1040,156 @@
     '验证码输入错误，请重新输入': 'Incorrect verification code. Please try again.',
     '请先阅读并勾选同意《隐私政策》': 'Please read and agree to the Privacy Policy first.',
     '暂不支持该文件格式，请上传允许的文档或图片类型': 'Unsupported file format. Please upload an allowed document or image type.',
-    '跨层参数共享与词嵌入因式分解，开创高效自监督语言表示范式': 'Cross-layer parameter sharing and factorized embeddings for efficient self-supervised language representation'
+    '跨层参数共享与词嵌入因式分解，开创高效自监督语言表示范式': 'Cross-layer parameter sharing and factorized embeddings for efficient self-supervised language representation',
+
+    /* Clean non-dot copy additions */
+    '西湖心辰 - 让信息，在心灵之海中涌现': 'Westlake Xinchen - Where Intelligence Emerges in Parallel',
+    'Westlake 扩散语言模型 - 西湖心辰': 'Westlake Diffusion LLM - Westlake Xinchen',
+    'LLaDA 系列 - 西湖心辰': 'LLaDA Series - Westlake Xinchen',
+    'Duo 双向世界模型 - 西湖心辰': 'Duo Bidirectional World Model - Westlake Xinchen',
+    '研究 - 西湖心辰': 'Research - Westlake Xinchen',
+    '研究详情 - 西湖心辰': 'Research Detail - Westlake Xinchen',
+    '新闻 - 西湖心辰': 'News - Westlake Xinchen',
+    '新闻详情 - 西湖心辰': 'News Detail - Westlake Xinchen',
+    '关于我们 - 西湖心辰': 'About - Westlake Xinchen',
+    '加入我们 - 西湖心辰': 'Careers - Westlake Xinchen',
+    '职位详情 - 西湖心辰': 'Role Details - Westlake Xinchen',
+    '隐私政策 - 西湖心辰': 'Privacy Policy - Westlake Xinchen',
+
+    '30.2455°N 120.1440°E 西湖': '30.2455°N 120.1440°E  West Lake',
+    '从 8B 稠密模型到稀疏 MoE 与词元原地编辑，持续验证扩散语言模型的可扩展性与修正能力': 'From 8B dense models to sparse MoE and in-place token editing, advancing scalable diffusion language models',
+    '从 8B 到千亿规模与原地编辑的开源扩散模型家族（含 dInfer 推理框架）': 'Open-source diffusion LLM family scaling from 8B to 100B with in-place editing and the dInfer engine',
+    '从 8B 基座与稀疏 MoE 到千亿规模与词元原地编辑的开源扩散模型家族': 'Open-source diffusion LLM family from 8B base and sparse MoE to 100B scale and in-place token editing',
+    '开源扩散模型家族': 'Open Diffusion LLM Family',
+    '自研并行思维链': 'Proprietary Parallel CoT',
+    '全双工视听交互': 'Full-Duplex Audiovisual',
+    '128K 长上下文编辑': '128K Agentic Editing',
+    '技术报告': 'Technical Report',
+    '词元原地修正': 'In-Place Token Editing',
+    '千亿稀疏架构': '100B Sparse MoE',
+    '7B 稀疏专家架构': '7B Sparse MoE',
+    '8B 从零预训练': '8B Pretrained from Scratch',
+    '全遮蔽': 'Masked',
+    '链间并行思维链推理': 'Multi-path parallel reasoning',
+    '全双工交互': 'Full-Duplex',
+    '边听边看边回应，支持随时打断': 'Listen, see, and respond with natural barge-in',
+    '实时意图决策': 'Live Intent',
+    '理解显性与隐性交互意图': 'Understands explicit and implicit user intent',
+    '视听联合生成': 'Audiovisual Sync',
+    '声音、口型与微表情同步一致': 'Coherent voice, lip-sync, and micro-expressions',
+    '一次预测 8 个控制时刻': '8 control steps predicted at once',
+    '动作 A 状态推演': 'Action A Rollout',
+    '动作 B 桌面直推': 'Action B Direct Slide',
+    '动作 C 低弧切入': 'Action C Low-Arc Cut',
+    '动作 A 成功': 'Action A Success',
+    '动作 B 偏移': 'Action B Drift',
+    '动作 C 碰撞': 'Action C Collision',
+    '西湖心辰创始人，ALBERT 第一作者': 'Founder of Westlake Xinchen, First Author of ALBERT',
+    '4×4 数独：已知数字锁定，待填格每轮并行更新': '4×4 Sudoku: fixed clues locked while open cells update in parallel each step',
+    '目标托盘': 'Target Tray',
+    '第 2/6 轮 并行起草主体骨架': 'Step 2/6 Drafting core function in parallel',
+    '第 4/6 轮 词元原地修正': 'Step 4/6 In-place token refinement',
+    '第 6/6 轮 补全 3 行，修正 1 处，校验通过': 'Step 6/6 3 lines filled, 1 edit, tests passed',
+    '第 2 轮：并行补全 dist() 骨架，待校验运算符': 'Step 2: Drafted dist() in parallel; verifying operator',
+    '第 4 轮：原地修正 p[0] + ox → p[0] - ox': 'Step 4: In-place edit p[0] + ox → p[0] - ox',
+    'pytest 运行中…': 'pytest running…',
+    'pytest 已通过 2/4…': 'pytest 2/4 passed…',
+
+    '并行思维链': 'Parallel CoT',
+    '多路径同步推演': 'Multi-Path Reasoning',
+    '打破单链串行，支持全局双向修正': 'Parallel reasoning branches with bidirectional calibration',
+    '双向全局': 'Bidirectional',
+    '上下文联合建模': 'Full-Context Modeling',
+    '同时感知前后文，消除逻辑冲突': 'Attends past and future context jointly to resolve conflicts',
+    '多轮修正': 'Iterative Repair',
+    '原地迭代收敛': 'In-Place Convergence',
+    '对存疑步骤重采样并局部重写': 'Resamples and rewrites uncertain tokens in place',
+    '并行思维链核心机制': 'How Parallel Chain-of-Thought Works',
+    '展示 Westlake 在典型任务中的多轮并行生成过程，点击下方场景查看三路同步推演': 'Explore multi-round parallel generation across representative tasks. Select a scenario to trigger 3-path parallel denoising.',
+    '最终输出': 'Final Output',
+    '空间换时间': 'Time-Space Tradeoff',
+    '边界条件校验': 'Edge-Case Checks',
+    '并行向量化': 'Vectorized Implementation',
+    '起终点锚定': 'Endpoint Anchoring',
+    '交通耗时约束': 'Transit Time Bounds',
+    '体验密度均衡': 'Pacing Balance',
+    '结构骨架': 'Schema Skeleton',
+    '实体指代消解': 'Entity Coreference',
+    '类型强校验': 'Strict Type Validation',
+    '对数值、日期与枚举值执行原地重采样，保证字段格式完全合规。': 'Resamples numbers, dates, and enums in place for full format compliance.',
+    '已收敛': 'Converged',
+
+    '从 8B 从零预训练掩码扩散基座、稀疏 MoE 与 100B 千亿转换，到词元原地编辑与 Levenshtein 编辑，系统探索开源扩散语言模型的完整演进路径': 'From an 8B masked diffusion model trained from scratch, sparse MoE, and 100B-scale conversion to in-place token editing and Levenshtein editing—charting the evolution of open diffusion LLMs.',
+    '原地自由编辑': 'Flexible Editing',
+    '并行填充 → 原地替换 → 增删改自由编辑与 128K 上下文': 'Parallel unmasking → in-place replacement → insert/delete editing with 128K context',
+    '从 LLaDA 2.1 的并行填充与原地修正，到 LLaDA 2.2 的增删改四原语编辑，模型可在速度优先与质量优先模式间灵活切换': 'From parallel unmasking and in-place repair in LLaDA 2.1 to four-op editing in LLaDA 2.2, switch flexibly between Speed and Quality modes.',
+    '并行填充与原地修正': 'Parallel Unmasking & In-Place Repair',
+    '速度优先（4 轮）': 'Speed Mode (4 steps)',
+    '质量优先（6 轮）': 'Quality Mode (6 steps)',
+    '并行生成': 'Parallel Generation',
+    '原地修正': 'In-Place Repair',
+    '面向扩散语言模型的专用开源推理框架，将模型执行、迭代管理、解码策略与 KV 缓存解耦优化，充分释放扩散并行解码的真实吞吐潜力': 'A purpose-built open-source inference framework for diffusion LLMs, decoupling model execution, iteration management, decoding policies, and KV caching.',
+
+    '边听边看边回应': 'Listen, See & Respond',
+    '无需等待说完，支持自然打断': 'Continuous interaction with natural barge-in',
+    '理解显性与隐性意图': 'Explicit & Implicit Intent',
+    '实时判断何时倾听、何时介入': 'Decides in real time when to listen and when to engage',
+    '音画同步一致': 'Synchronized Audio & Video',
+    '语音韵律、口型与微表情协同生成': 'Coherent voice prosody, lip-sync, and micro-expressions',
+    '核心架构：双向世界模型': 'Core Architecture: Reciprocal World Model',
+    '将智能体的内部认知与视听行为表达视为构成交互世界的同等核心要素，而非把推理剥离为外部控制模块，从而实现连续、低延迟的双向实时信息流': 'Treats agent cognition and audiovisual expression as equally fundamental parts of the interactive world, enabling continuous, low-latency bidirectional interaction.',
+    '自回归意图持续决策': 'Autoregressive Intent Modeling',
+    '意图与视听统一时间线': 'Unified Intent & Audiovisual Timeline',
+    '基于自回归生成的意图轨迹与合成视听历史开展双路滚动蒸馏，显著缓解长时交互中的分布偏移': 'Applies dual rollout distillation over intent trajectories and synthesized audiovisual history to curb long-horizon drift.',
+    '在模型回应过程中用户可随时插话或转换话题，意图模块实时感知并平滑切换回应': 'Users can interrupt or change topics mid-response while the intent module pivots smoothly in real time.',
+    '实时交互流程': 'Real-Time Flow',
+    '输入感知': 'Input Perception',
+    '意图决策': 'Intent Decision',
+    '视听生成': 'AV Generation',
+    '持续监听语音韵律与面部表情关键点': 'Continuously tracking vocal prosody and facial keypoints',
+    '稳定倾听，保持温和视线接触与点头反馈': 'Steady listening with gentle eye contact and subtle nods',
+    '同步生成语音流、自然口型与轻松微笑': 'Synchronized speech, natural lip-sync, and subtle smile',
+    '检测到用户突然插话与抬手打断姿态': 'Detected live user barge-in and raised-hand cue',
+    '实时感知打断，平滑衰减原语音并切换话题': 'Detected barge-in; smoothly fading prior speech to pivot topic',
+    '即时衔接新语境回答，无机械截断与卡顿': 'Pivots seamlessly into the new context with zero abrupt cutoffs',
+    '识别到低沉语速、长停顿与微微皱眉信号': 'Detected slower cadence, pauses, and subtle furrowed brow',
+    '进入情绪共鸣，放缓语速并提升语气温润度': 'Affective resonance: slowing tempo with a warmer tone',
+    '同步输出柔和声线与关切神态，保持真实在场感': 'Warm voice paired with attentive expression for genuine presence',
+
+    'Westlake 并行推理': 'Westlake Parallel Studio',
+    '第 1 轮': 'Step 1',
+    '第 2 轮': 'Step 2',
+    '第 3 轮': 'Step 3',
+    '并行去噪中…': 'Denoising blocks in parallel…',
+    '评估词元置信度…': 'Evaluating token confidence…',
+    '校验双向一致性…': 'Verifying bidirectional context…',
+    '✓ 全部块已校验收敛': '✓ All blocks converged',
+    '4 轮全局收敛': '4-Round Converged',
+    '并行词元画布': 'Parallel Token Canvas',
+    '并行全位置预测与原地修正': 'All-position parallel prediction & in-place editing',
+    'dInfer 开源推理引擎': 'dInfer Open-Source Engine',
+    'dInfer 并行调度': 'dInfer Parallel Scheduler',
+    '解码模式控制': 'Decoding Controls',
+    '✓ 原地修正完成': '✓ In-place repair complete',
+    '补充缺失分支判断…': 'Guarding cache miss branch…',
+    '更新最近访问序…': 'Refreshing recency order…',
+    '研究脉络 2020–2026': 'Research Timeline 2020–2026',
+    '30 篇论文': '30 Papers',
+    '全双工': 'Full-Duplex',
+    '音视频流': 'Stream A/V',
+    '双向建模': 'Bidirectional',
+    '音画同步': 'Joint A/V',
+    '引用格式': 'Citation',
+    '扩散解码档位': 'Decoding Profile',
+    '参数量': 'PARAMS',
+    '范式': 'PARADIGM',
+    '激活参数': 'ACTIVE',
+    '规模': 'SCALE',
+    '解码': 'DECODE',
+    '并行编辑': 'Parallel Edit',
+    '智能体扩散语言模型': 'Agentic Diffusion LLM',
+    '融合并行解码、原地修正与强化学习对齐，显著跃升代码与代理能力': 'Unites parallel decoding, in-place repair, and RL alignment for agentic coding',
+    '扩展至 100B 规模，系统验证扩散语言模型的扩展规律': 'Scales to 100B parameters, systematically validating diffusion LLM scaling laws'
   };
 
   const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1095,22 +1244,22 @@
 
     let m;
     if ((m = norm.match(/^第\s*(\d+)\s*轮$/))) return `Step ${m[1]}`;
-    if ((m = norm.match(/^第\s*(\d+)\s*\/\s*(\d+)\s*轮\s*·\s*(.+)$/))) return `Step ${m[1]} / ${m[2]} · ${translateCore(m[3])}`;
-    if ((m = norm.match(/^Round\s*(\d+)\s*\/\s*(\d+)\s*·\s*(.+)$/))) return `Round ${m[1]} / ${m[2]} · ${translateCore(m[3])}`;
-    if ((m = norm.match(/^(并行解码|原地修正)\s*·\s*Round\s*(\d+)\s*\/\s*(\d+)$/))) return `${translateCore(m[1])} · Round ${m[2]} / ${m[3]}`;
-    if ((m = norm.match(/^(\d+)\s*轮写定完成\s*·\s*([\d.]+s)\s*✓$/))) return `${m[1]} steps settled · ${m[2]} ✓`;
-    if ((m = norm.match(/^(\d+)\s*轮\s*·\s*([\d.]+)\s*秒$/))) return `${m[1]} steps · ${m[2]}s`;
-    if ((m = norm.match(/^(Fast|Balanced|Quality)\s*·\s*(\d+)\s*轮$/))) return `${m[1]} · ${m[2]} steps`;
-    if ((m = norm.match(/^全部\s*·\s*(\d+)$/))) return `All · ${m[1]}`;
+    if ((m = norm.match(/^第\s*(\d+)\s*\/\s*(\d+)\s*轮\s*[·\s]\s*(.+)$/))) return `Step ${m[1]}/${m[2]} ${translateCore(m[3])}`;
+    if ((m = norm.match(/^Round\s*(\d+)\s*\/\s*(\d+)\s*·\s*(.+)$/))) return `Round ${m[1]}/${m[2]} ${translateCore(m[3])}`;
+    if ((m = norm.match(/^(并行解码|原地修正)\s*(?:·\s*Round\s*)?(\d+)\s*\/\s*(\d+)$/))) return `${translateCore(m[1])} ${m[2]}/${m[3]}`;
+    if ((m = norm.match(/^(\d+)\s*轮写定完成\s*·\s*([\d.]+s)\s*✓$/))) return `${m[1]} steps settled (${m[2]}) ✓`;
+    if ((m = norm.match(/^(\d+)\s*轮\s*[·\s]\s*([\d.]+)\s*秒$/))) return `${m[1]} steps, ${m[2]}s`;
+    if ((m = norm.match(/^(Fast|Balanced|Quality)\s*·\s*(\d+)\s*轮$/))) return `${m[1]} (${m[2]} steps)`;
+    if ((m = norm.match(/^全部\s*[·\s]\s*(\d+)$/))) return `All ${m[1]}`;
     if ((m = norm.match(/^(\d+)\s*篇$/))) return m[1] === '1' ? '1 paper' : `${m[1]} papers`;
     if ((m = norm.match(/^(\d+)\s*\/\s*(\d+)\s*测试通过$/))) return `${m[1]} / ${m[2]} tests passed`;
     if ((m = norm.match(/^(\d+)\s*\/\s*(\d+)\s*已执行$/))) return `${m[1]} / ${m[2]} executed`;
     if ((m = norm.match(/^(\d+)\s*\/\s*(\d+)\s*通过$/))) return `${m[1]} / ${m[2]} passed`;
     if ((m = norm.match(/^(\d+)\s*\/\s*(\d+)\s*待填$/))) return `${m[1]} / ${m[2]} pending`;
-    if ((m = norm.match(/^(识别|抓取|移动|放置)\s*·\s*当前$/))) return `${translateCore(m[1])} · Active`;
-    if ((m = norm.match(/^(识别中|抓取中|移动中|已放置)\s*·\s*t=(\d+)$/))) return `${translateCore(m[1])} · t=${m[2]}`;
-    if ((m = norm.match(/^申请职位【(.+)】$/))) return `Apply · ${translateCore(m[1])}`;
-    if ((m = norm.match(/^(.+?)\s*\((J\d+)\)\s*·\s*加入西湖心辰$/))) return `${translateCore(m[1])} (${m[2]}) · Careers at Westlake Xinchen`;
+    if ((m = norm.match(/^(识别|抓取|移动|放置)\s*·\s*当前$/))) return translateCore(m[1]);
+    if ((m = norm.match(/^(识别中|抓取中|移动中|已放置)\s*[·\s]\s*t=(\d+)$/))) return `${translateCore(m[1])} t=${m[2]}`;
+    if ((m = norm.match(/^申请职位[【：](.+?)】?$/))) return `Apply: ${translateCore(m[1])}`;
+    if ((m = norm.match(/^(.+?)\s*\((J\d+)\)\s*[·-]\s*加入西湖心辰$/))) return `${translateCore(m[1])} (${m[2]}) - Careers at Westlake Xinchen`;
     if ((m = norm.match(/^(\d+)s\s*后重发$/))) return `Resend (${m[1]}s)`;
     if ((m = norm.match(/^✓\s*已选择简历：(.+)$/))) return `✓ Resume selected: ${m[1]}`;
     if ((m = norm.match(/^✓\s*已添加\s*(\d+)\s*个附件：(.+)$/))) return `✓ ${m[1]} attachment(s): ${m[2].replace(/、/g, ', ')}`;

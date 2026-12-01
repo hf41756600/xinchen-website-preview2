@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Westlake 扩散语言模型 · 西湖心辰自研</title>
+<title>Westlake 扩散语言模型 - 西湖心辰</title>
 <meta name="description" content="Westlake 是西湖心辰自研的并行思维链扩散语言模型，支持多路径并行思考、双向全局建模与多轮迭代原地修正。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="Westlake 扩散语言模型 · 西湖心辰自研">
+<meta property="og:title" content="Westlake 扩散语言模型 - 西湖心辰">
 <meta property="og:description" content="西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成。">
 <meta property="og:url" content="https://xinchenai.com/models-westlake.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Westlake 扩散语言模型 · 西湖心辰自研">
+<meta name="twitter:title" content="Westlake 扩散语言模型 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/models-westlake.html">
@@ -36,13 +36,13 @@
   border: 1px solid #e2e8f0; transition: border-color .3s, background-color .3s;
 }
 .pcot-br.active { background: #eef4ff; border-color: rgba(0, 72, 255, .36); }
-.pcot-br-hd { display: flex; justify-content: space-between; font: 600 var(--fs-xs)/1 var(--f-mono); color: var(--cobalt); margin-bottom: 10px; }
+.pcot-br-hd { display: flex; justify-content: space-between; font: 600 var(--fs-xs)/1.2 var(--f-body); color: var(--cobalt); margin-bottom: 10px; }
 .pcot-br-txt { font-size: var(--fs-sm); line-height: 1.78; color: var(--ink-2); min-height: 68px; }
 .pcot-merge {
   padding: 16px 20px; border-radius: 14px; background: #0f172a; color: #f8fafc;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
-.pcot-merge b { color: #93c5fd; font-family: var(--f-mono); font-size: var(--fs-xs); }
+.pcot-merge b { color: #93c5fd; font-family: var(--f-body); font-size: var(--fs-xs); font-weight: 600; }
 .pcot-merge p { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.65; }
 .tok-blur { color: transparent; text-shadow: 0 0 6px rgba(71, 85, 105, .82); transition: color .35s, text-shadow .35s; }
 .tok-hi { color: var(--cobalt); font-weight: 600; transition: color .35s; }
@@ -58,7 +58,7 @@
   <section class="md-hero c">
     <div class="xc-wrap">
       <div class="md-badges rv in">
-        <span class="md-pill">Westlake 系列 · 西湖心辰自研</span>
+        <span class="md-pill">西湖心辰自研</span>
         <span class="md-date">2024.09</span>
       </div>
       <h1 class="md-h1 rv in">Westlake 扩散语言模型</h1>
@@ -70,29 +70,29 @@
 
       <div class="md-metrics rv in">
         <div class="md-metric">
-          <b>Parallel CoT</b>
-          <strong>链间并行思维链推理</strong>
-          <span>支持多路径并行思考与全局双向修正</span>
+          <b>并行思维链</b>
+          <strong>多路径同步推演</strong>
+          <span>打破单链串行，支持全局双向修正</span>
         </div>
         <div class="md-metric">
-          <b>Bidirectional</b>
-          <strong>双向全局建模</strong>
-          <span>前后文联合建模与全局校准</span>
+          <b>双向全局</b>
+          <strong>上下文联合建模</strong>
+          <span>同时感知前后文，消除逻辑冲突</span>
         </div>
         <div class="md-metric">
-          <b>Multi-Step</b>
-          <strong>多轮迭代修正</strong>
-          <span>多轮并行生成与原地修正</span>
+          <b>多轮修正</b>
+          <strong>原地迭代收敛</strong>
+          <span>对存疑步骤重采样并局部重写</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 Parallel CoT 核心机制 -->
+  <!-- 01 并行思维链核心机制 -->
   <section class="md-sec">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">01</span><h2>并行思维链（Parallel CoT）核心机制</h2></div>
+        <div class="md-sec-l"><span class="md-num">01</span><h2>并行思维链核心机制</h2></div>
       </div>
       <p class="md-sec-desc rv">打破自回归模型从左到右逐字推理的串行瓶颈，在同一生成轮次中并行展开多条推理路径并结合双向全局上下文实时校准，在长程推理与结构化输出中保持清晰逻辑</p>
 
@@ -156,7 +156,7 @@
         <div class="md-sec-l"><span class="md-num">03</span><h2>能力演示与并行思维链交互台</h2></div>
         <span class="md-mat-tag">交互示意</span>
       </div>
-      <p class="md-sec-desc rv">展示 Westlake 扩散语言模型在典型任务中的多轮并行生成过程，点击不同场景可即时触发 3 路 Parallel CoT 全句同步去噪推演</p>
+      <p class="md-sec-desc rv">展示 Westlake 在典型任务中的多轮并行生成过程，点击下方场景查看三路同步推演</p>
 
       <div class="md-stage rv">
         <div class="md-stage-bar">
@@ -165,13 +165,13 @@
             <button type="button" class="md-tab" data-sc="1">多约束行程规划</button>
             <button type="button" class="md-tab" data-sc="2">JSON 结构化抽取</button>
           </div>
-          <span id="wlRoundBadge" data-i18n-managed="1" style="font:600 var(--fs-xs)/1 var(--f-mono);color:var(--cobalt)">第 4 / 4 轮 · 全局双向校准完成</span>
+          <span id="wlRoundBadge" data-i18n-managed="1" style="font:600 var(--fs-xs)/1 var(--f-body);color:var(--cobalt)">第 4/4 轮完成</span>
         </div>
         <div class="pcot-stage">
           <div class="pcot-branches" id="pcotBranches" data-i18n-managed="1"></div>
           <div class="pcot-merge">
             <div>
-              <b>CONVERGED OUTPUT · 双向校准定稿</b>
+              <b>最终输出</b>
               <p id="pcotFinal" data-i18n-managed="1"></p>
             </div>
             <button type="button" class="xc-btn xc-btn-primary" style="height:38px;padding:0 18px;font-size:var(--fs-sm)" id="wlReplayBtn">↻ 重播并行推理</button>
@@ -187,15 +187,15 @@
       <div class="md-sw-grid rv">
         <a class="md-sw-card" href="models-llada.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--violet)">LLaDA 系列 · 与蚂蚁集团联合研发</span>
+            <span class="sw-ey" style="color:var(--violet)">与蚂蚁集团联合研发</span>
             <h3>LLaDA 系列</h3>
-            <p>从 8B 稠密基座与稀疏 MoE 到 100B 千亿扩展、Token Editing 与 128K Agentic 的开源扩散模型家族</p>
+            <p>从 8B 基座与稀疏 MoE 到千亿规模与词元原地编辑的开源扩散模型家族</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
         <a class="md-sw-card" href="models-duo.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院联合研发</span>
+            <span class="sw-ey" style="color:var(--jade)">与蚂蚁技术研究院联合研发</span>
             <h3>Duo 双向世界模型</h3>
             <p>将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
           </div>
@@ -217,25 +217,25 @@
   const SCENES = [
     {
       branches: [
-        { k: 'PATH A · 空间换时间', txt: '构建哈希索引表，将嵌套循环 O(N²) 降为单次线性扫描 O(N)，辅助空间 O(N)。' },
-        { k: 'PATH B · 边界条件校验', txt: '验证空数组、重复键与极端负数输入，确保原地更新无越界访问。' },
-        { k: 'PATH C · 并行向量化', txt: '检查循环间数据独立性，输出可直接运行且通过全部 pytest 用例的 Python 实现。' }
+        { k: '空间换时间', txt: '构建哈希索引表，将嵌套循环 O(N²) 降为单次线性扫描 O(N)，辅助空间 O(N)。' },
+        { k: '边界条件校验', txt: '验证空数组、重复键与极端负数输入，确保原地更新无越界访问。' },
+        { k: '并行向量化', txt: '检查循环间数据独立性，输出可直接运行且通过全部 pytest 用例的 Python 实现。' }
       ],
       final: '已同步收敛 3 条推理路径：返回 O(N) 哈希映射方案并附带 4 项边界单元测试。'
     },
     {
       branches: [
-        { k: 'PATH A · 起终点锚定', txt: '同时锁定 08:30 断桥出发与 13:00 雷峰塔终点，避免半程折返。' },
-        { k: 'PATH B · 交通耗时约束', txt: '按步行 4.5 km/h 与苏堤遮荫时段校准中段孤山—苏堤衔接窗口。' },
-        { k: 'PATH C · 体验密度均衡', txt: '自动分配观景、茶歇与拍照停留时长，确保整体节奏松弛有序。' }
+        { k: '起终点锚定', txt: '同时锁定 08:30 断桥出发与 13:00 雷峰塔终点，避免半程折返。' },
+        { k: '交通耗时约束', txt: '按步行 4.5 km/h 与苏堤遮荫时段校准中段孤山—苏堤衔接窗口。' },
+        { k: '体验密度均衡', txt: '自动分配观景、茶歇与拍照停留时长，确保整体节奏松弛有序。' }
       ],
       final: '已同步收敛 4 站逆时针无折返路线（总步程 6.2 km），所有时间窗零冲突。'
     },
     {
       branches: [
-        { k: 'PATH A · Schema 骨架锁', txt: '第一轮直接写定全部 JSON 键名与嵌套数组类型，零语法括号缺失。' },
-        { k: 'PATH B · 实体指代消解', txt: '双向对照整段工单文本，同步提取订单号、日期、诉求与紧急度。' },
-        { k: 'PATH C · 类型强校验', txt: '对数值、ISO 日期与枚举值执行原地重采样，保证 100% Schema 合规。' }
+        { k: '结构骨架', txt: '第一轮直接写定全部 JSON 键名与嵌套数组类型，零语法括号缺失。' },
+        { k: '实体指代消解', txt: '双向对照整段工单文本，同步提取订单号、日期、诉求与紧急度。' },
+        { k: '类型强校验', txt: '对数值、日期与枚举值执行原地重采样，保证字段格式完全合规。' }
       ],
       final: '{"intent": "refund_expedite", "priority": "P1", "schema_valid": true, "rounds": 4}'
     }
@@ -262,15 +262,15 @@
     const sc = SCENES[curSc];
     const en = window.xcLang === 'en';
     badge.textContent = round === 0
-      ? (en ? 'Initial · 3-Path Parallel Mask' : '初始 · 3 路并行遮蔽')
+      ? (en ? 'Masking' : '准备中')
       : round < 4
-        ? (en ? `Round ${round} / 4 · Parallel CoT Denoising` : `第 ${round} / 4 轮 · Parallel CoT 同步去噪`)
-        : (en ? 'Round 4 / 4 · Global Calibration Complete' : '第 4 / 4 轮 · 全局双向校准完成');
+        ? (en ? `Round ${round}/4` : `第 ${round}/4 轮推演中`)
+        : (en ? 'Completed (4/4)' : '第 4/4 轮完成');
     brHost.innerHTML = sc.branches.map((b, bi) => {
       const done = round >= 3;
       const txt = t(b.txt);
       const shown = round >= 4 ? esc(txt) : renderParallelTokens(txt, round, curSc * 11 + bi + 1);
-      return `<div class="pcot-br ${done ? 'active' : ''}"><div class="pcot-br-hd"><span>${esc(t(b.k))}</span><span>${done ? esc(t('✓ 收敛')) : `R${round}`}</span></div><div class="pcot-br-txt">${shown}</div></div>`;
+      return `<div class="pcot-br ${done ? 'active' : ''}"><div class="pcot-br-hd"><span>${esc(t(b.k))}</span><span>${done ? esc(t('已收敛')) : `${round}/4`}</span></div><div class="pcot-br-txt">${shown}</div></div>`;
     }).join('');
     finEl.innerHTML = round < 4 ? `<span style="opacity:.55">${esc(t('等待 3 条思维链完成双向一致性校验…'))}</span>` : esc(t(sc.final));
   }

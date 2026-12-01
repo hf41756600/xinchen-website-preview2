@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>职位详情 · 加入西湖心辰</title>
+<title>职位详情 - 西湖心辰</title>
 <meta name="description" content="查看西湖心辰开放职位详情、岗位职责与任职要求，支持在线简历投递。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="职位详情 · 加入西湖心辰">
+<meta property="og:title" content="职位详情 - 西湖心辰">
 <meta property="og:description" content="查看西湖心辰开放职位详情、岗位职责与任职要求，支持在线简历投递。">
 <meta property="og:url" content="https://xinchenai.com/career-detail.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="职位详情 · 加入西湖心辰">
+<meta name="twitter:title" content="职位详情 - 西湖心辰">
 <meta name="twitter:description" content="查看西湖心辰开放职位详情、岗位职责与任职要求，支持在线简历投递。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/career-detail.html">
@@ -341,7 +341,7 @@ html:not([lang="en"]) .cd-title-row h1,
     const langQ = en ? '&lang=en' : '';
     const locLabel = en ? 'Hangzhou' : '杭州市';
     const catText = catLabel(job.category, en);
-    const pageTitle = `${job.title} · ${en ? 'Careers · Westlake Xinchen' : '加入西湖心辰'}`;
+    const pageTitle = `${job.title} - ${en ? 'Careers - Westlake Xinchen' : '加入西湖心辰'}`;
     if (window.xcSetSeo) {
       window.xcSetSeo({
         title: pageTitle,
@@ -353,7 +353,7 @@ html:not([lang="en"]) .cd-title-row h1,
     }
 
     const modalTitle = document.getElementById('applyModalTitle');
-    if (modalTitle) modalTitle.textContent = en ? `Apply · ${job.title}` : `申请职位【${job.title}】`;
+    if (modalTitle) modalTitle.textContent = en ? `Apply: ${job.title}` : `申请职位：${job.title}`;
     const doneRole = document.getElementById('doneRoleName');
     if (doneRole) doneRole.textContent = job.title;
 

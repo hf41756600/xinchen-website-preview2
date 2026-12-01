@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>新闻 · 最新动态与发布 · 西湖心辰</title>
+<title>新闻 - 西湖心辰</title>
 <meta name="description" content="西湖心辰官方新闻中心：模型发布、科研进展、融资动态、国际峰会与行业报道。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="新闻 · 最新动态与发布 · 西湖心辰">
+<meta property="og:title" content="新闻 - 西湖心辰">
 <meta property="og:description" content="西湖心辰的最新动态、重要发布与行业声音。">
 <meta property="og:url" content="https://xinchenai.com/news.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="新闻 · 最新动态与发布 · 西湖心辰">
+<meta name="twitter:title" content="新闻 - 西湖心辰">
 <meta name="twitter:description" content="西湖心辰的最新动态、重要发布与行业声音。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/news.html">
@@ -279,7 +279,7 @@
     pillsHost.innerHTML = CATS.map(c => {
       const cnt = counts[c.key] || 0;
       const on = curCat === c.key ? ' on' : '';
-      return `<button type="button" class="nw-tab${on}" data-cat="${c.key}">${esc(en ? c.en : c.zh)} · ${cnt}</button>`;
+      return `<button type="button" class="nw-tab${on}" data-cat="${c.key}">${esc(en ? c.en : c.zh)} ${cnt}</button>`;
     }).join('');
     pillsHost.querySelectorAll('.nw-tab').forEach(btn => {
       btn.addEventListener('click', () => {

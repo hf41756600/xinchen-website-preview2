@@ -14,7 +14,7 @@
   /* 恒定 10 槽（英文）并行扩散去噪示意 */
   const STEP_ROUNDS_EN = [
     {
-      label: 'Round 1 / 4 · Confidence Anchoring',
+      label: 'Round 1/4: Anchoring',
       conf: '0.84',
       pct: 28,
       tokens: [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      label: 'Round 2 / 4 · Parallel Expansion',
+      label: 'Round 2/4: Parallel Fill',
       conf: '0.91',
       pct: 58,
       tokens: [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      label: 'Round 3 / 4 · In-Place Token Edit',
+      label: 'Round 3/4: In-Place Edit',
       conf: '0.96',
       pct: 84,
       tokens: [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      label: 'Round 4 / 4 · Global Convergence',
+      label: 'Round 4/4: Converged',
       conf: '0.99',
       pct: 100,
       tokens: [
@@ -86,7 +86,7 @@
   /* 恒定 11 槽（中文）并行扩散去噪示意：槽位数量四轮严格一致 */
   const STEP_ROUNDS = [
     {
-      label: 'Round 1 / 4 · 置信度锚定',
+      label: '第 1/4 轮 置信度锚定',
       conf: '0.84',
       pct: 28,
       tokens: [
@@ -104,7 +104,7 @@
       ]
     },
     {
-      label: 'Round 2 / 4 · 并行展开句干',
+      label: '第 2/4 轮 并行展开句干',
       conf: '0.91',
       pct: 58,
       tokens: [
@@ -122,7 +122,7 @@
       ]
     },
     {
-      label: 'Round 3 / 4 · 原地词元修正',
+      label: '第 3/4 轮 原地词元修正',
       conf: '0.96',
       pct: 84,
       tokens: [
@@ -140,7 +140,7 @@
       ]
     },
     {
-      label: 'Round 4 / 4 · 全局写定完成',
+      label: '第 4/4 轮 全局写定',
       conf: '0.99',
       pct: 100,
       tokens: [
@@ -184,8 +184,8 @@
 
   const INTRO_STEPS = [
     {
-      think: '并行解码 · Round 1 / 4',
-      badge: 'Parallel CoT · Step 1',
+      think: '并行解码 1/4',
+      badge: '第 1 轮',
       toks: [
         { t: '并行', cls: 'fresh' }, { t: '···', cls: 'mask' },
         { t: '块级', cls: 'fresh' }, { t: '···', cls: 'mask' },
@@ -193,11 +193,11 @@
       ],
       codeStates: ['lit', 'dim', 'dim', 'lit', 'dim', 'dim', 'lit', 'dim'],
       statusCls: 'run',
-      statusTxt: '● Denoising blocks in parallel…'
+      statusTxt: '并行去噪中…'
     },
     {
-      think: '并行解码 · Round 2 / 4',
-      badge: 'Parallel CoT · Step 2',
+      think: '并行解码 2/4',
+      badge: '第 2 轮',
       toks: [
         { t: '并行', cls: 'locked' }, { t: '去噪', cls: 'fresh' },
         { t: '块级', cls: 'locked' }, { t: '调度', cls: 'fresh' },
@@ -205,11 +205,11 @@
       ],
       codeStates: ['done', 'lit', 'lit', 'done', 'lit', 'dim', 'done', 'lit'],
       statusCls: 'run',
-      statusTxt: '● Evaluating token confidence…'
+      statusTxt: '评估词元置信度…'
     },
     {
-      think: '原地修正 · Round 3 / 4',
-      badge: 'Token Editing · Step 3',
+      think: '原地修正 3/4',
+      badge: '第 3 轮',
       toks: [
         { t: '并行', cls: 'locked' }, { t: '去噪', cls: 'locked' },
         { t: '块级', cls: 'locked' }, { t: '原地修正', cls: 'edited' },
@@ -217,11 +217,11 @@
       ],
       codeStates: ['done', 'done', 'done', 'done', 'done', 'lit', 'done', 'done'],
       statusCls: 'run',
-      statusTxt: '● Verifying bidirectional context…'
+      statusTxt: '校验双向一致性…'
     },
     {
-      think: '4 轮全局收敛 ✓',
-      badge: 'Parallel CoT · Converged',
+      think: '4 轮全局收敛',
+      badge: '已收敛',
       toks: [
         { t: '并行', cls: 'locked' }, { t: '去噪', cls: 'locked' },
         { t: '块级', cls: 'locked' }, { t: '原地修正', cls: 'locked' },
@@ -229,23 +229,23 @@
       ],
       codeStates: ['done', 'done', 'done', 'done', 'done', 'done', 'done', 'done'],
       statusCls: 'ok',
-      statusTxt: '✓ All blocks verified · Converged'
+      statusTxt: '✓ 全部块已校验收敛'
     }
   ];
 
   const STEPS_PRESETS = [
     {
-      idx: 0, steps: 'Fast Mode', mode: '速度优先', pct: 24,
+      idx: 0, steps: '速度优先', mode: '速度优先', pct: 24,
       lat: '低延迟', latPct: 28, latCol: '#10b981',
       qual: '基础修正', qualPct: 68, qualCol: '#3b82f6'
     },
     {
-      idx: 1, steps: 'Balanced', mode: '均衡模式', pct: 56,
+      idx: 1, steps: '均衡模式', mode: '均衡模式', pct: 56,
       lat: '均衡响应', latPct: 54, latCol: '#0ea5e9',
       qual: '标准修正', qualPct: 84, qualCol: '#0048ff'
     },
     {
-      idx: 2, steps: 'Quality Mode', mode: '质量优先', pct: 88,
+      idx: 2, steps: '质量优先', mode: '质量优先', pct: 88,
       lat: '深度推理', latPct: 82, latCol: '#6366f1',
       qual: '多轮自纠错', qualPct: 96, qualCol: '#0048ff'
     }
@@ -256,31 +256,31 @@
       yr: '2020.04', short: 'ALBERT', badge: 'ICLR 2020',
       title: 'ALBERT 轻量化预训练',
       desc: '跨层参数共享与词嵌入因式分解，开创高效自监督语言表示范式',
-      k: 'PARAMS', v: '18× 压缩'
+      k: '参数量', v: '18× 压缩'
     },
     {
       yr: '2025.02', short: 'LLaDA 8B', badge: 'arXiv 2502',
       title: 'LLaDA 掩码扩散基座',
       desc: '从零训练 8B 掩码扩散语言模型，能力比肩同规模自回归模型',
-      k: 'PARADIGM', v: '非自回归'
+      k: '范式', v: '非自回归'
     },
     {
       yr: '2025.09', short: 'LLaDA-MoE', badge: 'arXiv 2509',
       title: '稀疏混合专家扩散',
       desc: '首次引入 MoE 稀疏激活，以 1.4B 激活参数实现高效并行生成',
-      k: 'ACTIVE', v: '1.4B MoE'
+      k: '激活参数', v: '1.4B MoE'
     },
     {
       yr: '2025.12', short: 'LLaDA 2.0', badge: 'arXiv 2512',
       title: '千亿参数扩散扩展律',
-      desc: '扩展至 100B 规模，系统验证扩散语言模型的 Scaling Law',
-      k: 'SCALE', v: '100B 参数'
+      desc: '扩展至 100B 规模，系统验证扩散语言模型的扩展规律',
+      k: '规模', v: '100B 参数'
     },
     {
-      yr: '2026.07', short: 'LLaDA 2.2', badge: 'Open Source',
-      title: 'Agentic 扩散语言模型',
-      desc: '融合 M2T 并行解码、T2T 原地修正与 RL 对齐，显著跃升代码与代理能力',
-      k: 'DECODE', v: 'M2T + T2T'
+      yr: '2026.07', short: 'LLaDA 2.2', badge: '开源',
+      title: '智能体扩散语言模型',
+      desc: '融合并行解码、原地修正与强化学习对齐，显著跃升代码与代理能力',
+      k: '解码', v: '并行编辑'
     }
   ];
 
@@ -302,16 +302,16 @@
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
               <span class="rc-orb-sm"></span>
-              <span class="rc-title">Diffusion Studio · Parallel CoT</span>
+              <span class="rc-title" data-rc-t="Westlake 并行推理">${rcT('Westlake 并行推理')}</span>
             </div>
-            <span class="rc-pill blue"><span class="rc-pulse-dot"></span><span data-speed>Parallel CoT</span></span>
+            <span class="rc-pill blue"><span class="rc-pulse-dot"></span><span data-speed>${rcT('并行思维链')}</span></span>
           </div>
           <div class="rc-intro-split">
             <div class="rc-intro-chat">
               <div class="rc-user-msg" data-user-msg>${rcT(USER_MSG_ZH)}</div>
               <div class="rc-ai-block">
                 <div class="rc-ai-hd"><span class="rc-orb-sm"></span><span>Westlake</span></div>
-                <div class="rc-think-chip" data-think>${rcT('并行解码 · Round 1 / 4')}</div>
+                <div class="rc-think-chip" data-think>${rcT('并行解码 1/4')}</div>
                 <div class="rc-intro-tokens" data-toks></div>
                 <div class="rc-intro-note" data-intro-note>${rcT(NOTE_ZH)}</div>
               </div>
@@ -323,7 +323,7 @@
             <div class="rc-intro-code">
               <div class="rc-art-bar">
                 <span>denoise.py</span>
-                <span>Artifact · Python</span>
+                <span>Python</span>
               </div>
               <div class="rc-code-body" data-code>
                 <div class="rc-cline"><span class="rc-ln">1</span><span><span class="rc-kw">import</span> asyncio</span></div>
@@ -359,14 +359,14 @@
         elUserMsg.textContent = rcT(USER_MSG_ZH);
         elNote.textContent = rcT(NOTE_ZH);
         elInputHint.textContent = rcT(INPUT_ZH);
-        elSpeed.textContent = st.badge;
+        elSpeed.textContent = rcT(st.badge);
         elThink.textContent = rcT(st.think);
         elToks.innerHTML = renderTokens(isEn() ? INTRO_TOKS_EN[kIdx] : st.toks);
         lines.forEach((ln, k) => {
           ln.className = 'rc-cline ' + (st.codeStates[k] || 'done');
         });
         elStatus.className = 'rc-art-status ' + st.statusCls;
-        elStatus.textContent = st.statusTxt;
+        elStatus.textContent = rcT(st.statusTxt);
       };
       apply(idx);
       return {
@@ -379,13 +379,13 @@
     /* 2. 并行生成四轮写定：恒定槽位长度的掩码扩散画板 */
     'parallel-decode'(stage) {
       stage.classList.add('rc-bg-warm', 'rc-grid-dot', 'rc-s-parallel');
-      const META_ZH = '并行全位置预测 · 原地词元修正';
+      const META_ZH = '并行全位置预测与原地修正';
       stage.innerHTML = `
         <div class="rc-win light">
           <div class="rc-bar">
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
-              <span class="rc-title">Parallel Diffusion · Token Canvas</span>
+              <span class="rc-title" data-rc-t="并行词元画布">${rcT('并行词元画布')}</span>
             </div>
             <span class="rc-pill blue" data-conf>conf 0.96</span>
           </div>
@@ -445,7 +445,7 @@
           <div class="rc-bar">
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
-              <span class="rc-title">terminal — dInfer · Open-Source Engine</span>
+              <span class="rc-title" data-rc-t="dInfer 开源推理引擎">${rcT('dInfer 开源推理引擎')}</span>
             </div>
             <span class="rc-pill green" data-badge><span class="rc-pulse-dot"></span>Block Decode Ready</span>
           </div>
@@ -457,8 +457,8 @@
             </div>
             <div class="rc-resp-box" data-resp>
               <div class="rc-resp-hd">
-                <span>DINFER · PARALLEL SCHEDULER</span>
-                <span data-ms style="color:#34d399">M2T + T2T Active</span>
+                <span data-rc-t="dInfer 并行调度">${rcT('dInfer 并行调度')}</span>
+                <span data-ms style="color:#34d399">M2T + T2T</span>
               </div>
               <div class="rc-json-line" data-jl>{ <span class="rc-jk">"engine"</span>: <span class="rc-jv">"dInfer"</span>, <span class="rc-jk">"mode"</span>: <span class="rc-jv">"block-diffusion"</span>,</div>
               <div class="rc-json-line" data-jl>&nbsp;&nbsp;<span class="rc-jk">"kv_cache"</span>: <span class="rc-jv">"prefix-reuse"</span>, <span class="rc-jk">"t2t_edit"</span>: <span class="rc-jn">true</span>,</div>
@@ -498,20 +498,20 @@
           <div class="rc-bar">
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
-              <span class="rc-title">Decoding Controls · Conceptual</span>
+              <span class="rc-title" data-rc-t="解码模式控制">${rcT('解码模式控制')}</span>
             </div>
             <span class="rc-pill blue" data-mode>${rcT('均衡模式')}</span>
           </div>
           <div class="rc-steps-body">
             <div class="rc-seg-row" data-segs>
-              <div class="rc-seg">Fast</div>
-              <div class="rc-seg on">Balanced</div>
-              <div class="rc-seg">Quality</div>
+              <div class="rc-seg" data-rc-t="速度优先">${rcT('速度优先')}</div>
+              <div class="rc-seg on" data-rc-t="均衡模式">${rcT('均衡模式')}</div>
+              <div class="rc-seg" data-rc-t="质量优先">${rcT('质量优先')}</div>
             </div>
             <div class="rc-slider-wrap">
               <div class="rc-slider-lbl">
-                <span>Diffusion Decoding Profile</span>
-                <strong class="rc-mono" style="color:#0048ff" data-sval>Balanced</strong>
+                <span data-rc-t="扩散解码档位">${rcT('扩散解码档位')}</span>
+                <strong class="rc-mono" style="color:#0048ff" data-sval>${rcT('均衡模式')}</strong>
               </div>
               <div class="rc-slider-track">
                 <div class="rc-slider-fill" data-sfill style="width:56%"></div>
@@ -550,7 +550,7 @@
         const p = STEPS_PRESETS[i % STEPS_PRESETS.length];
         segs.forEach((s, k) => s.classList.toggle('on', k === p.idx));
         elMode.textContent = rcT(p.mode);
-        elSval.textContent = p.steps;
+        elSval.textContent = rcT(p.steps);
         elFill.style.width = p.pct + '%';
         elThumb.style.left = p.pct + '%';
         elLatK.textContent = rcT(LAT_K_ZH);
@@ -590,7 +590,7 @@
             <div class="rc-dline add" data-add><span class="rc-dnum">4</span><span class="rc-dsign">+</span><span>  self.store.move_to_end(key); return self.store[key]</span></div>
             <div class="rc-dline ctx"><span class="rc-dnum">5</span><span class="rc-dsign"></span><span># Token-to-Token in-place repair</span></div>
             <div class="rc-diff-foot">
-              <span data-dfst style="color:#34d399">✓ T2T 原地修正访问序 · 无需从头重生成</span>
+              <span data-dfst style="color:#34d399">✓ 原地修正完成</span>
               <span style="color:#64748b">Python 3.12</span>
             </div>
           </div>
@@ -602,8 +602,8 @@
       const paint = () => {
         adds.forEach((a, k) => a.classList.toggle('flash', tick === k + 1));
         elSt.textContent = tick === 0
-          ? rcT('✓ T2T 原地修正访问序 · 无需从头重生成')
-          : (tick === 1 ? '● Guarding cache miss branch…' : '● Refreshing recency via move_to_end()…');
+          ? rcT('✓ 原地修正完成')
+          : (tick === 1 ? rcT('补充缺失分支判断…') : rcT('更新最近访问序…'));
         elSt.style.color = tick === 0 ? '#34d399' : '#60a5fa';
       };
       paint();
@@ -622,9 +622,9 @@
           <div class="rc-bar">
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
-              <span class="rc-title">Research Explorer · 2020–2026</span>
+              <span class="rc-title" data-rc-t="研究脉络 2020–2026">${rcT('研究脉络 2020–2026')}</span>
             </div>
-            <span class="rc-pill slate">30 Papers</span>
+            <span class="rc-pill slate" data-rc-t="30 篇论文">${rcT('30 篇论文')}</span>
           </div>
           <div class="rc-tl-body">
             <div class="rc-tl-list" data-list>
@@ -660,10 +660,10 @@
       const apply = (i) => {
         const p = PAPERS_DATA[i % PAPERS_DATA.length];
         items.forEach((el, k) => el.classList.toggle('on', k === i));
-        elBadge.textContent = p.badge;
+        elBadge.textContent = rcT(p.badge);
         elName.textContent = rcT(p.title);
         elDesc.textContent = rcT(p.desc);
-        elMk.textContent = p.k;
+        elMk.textContent = rcT(p.k);
         elMv.textContent = rcT(p.v);
       };
       apply(idx);
@@ -687,29 +687,29 @@
           <div class="rc-bar">
             <div class="rc-bar-l">
               <span class="rc-dots"><i></i><i></i><i></i></span>
-              <span class="rc-title">Duo · Reactive World Model</span>
+              <span class="rc-title" data-rc-t="Duo 双向世界模型">${rcT('Duo 双向世界模型')}</span>
             </div>
-            <span class="rc-pill green"><span class="rc-pulse-dot"></span>Full-Duplex</span>
+            <span class="rc-pill green"><span class="rc-pulse-dot"></span><span data-rc-t="全双工">${rcT('全双工')}</span></span>
           </div>
           <div class="rc-cl-body" data-rows>
             <div class="rc-cl-row on">
               <div class="rc-cl-top">
-                <span class="rc-cl-ver">Perception <span class="rc-cl-tag new">IN</span></span>
-                <span class="rc-cl-date">Stream A/V</span>
+                <span class="rc-cl-ver" data-rc-t="输入感知">${rcT('输入感知')}</span>
+                <span class="rc-cl-date" data-rc-t="音视频流">${rcT('音视频流')}</span>
               </div>
               <div class="rc-cl-txt" data-cl-txt="0">${rcT(DUO_TXTS[0])}</div>
             </div>
             <div class="rc-cl-row">
               <div class="rc-cl-top">
-                <span class="rc-cl-ver">Intent Module <span class="rc-cl-tag api">CORE</span></span>
-                <span class="rc-cl-date">Bidirectional</span>
+                <span class="rc-cl-ver" data-rc-t="意图决策">${rcT('意图决策')}</span>
+                <span class="rc-cl-date" data-rc-t="双向建模">${rcT('双向建模')}</span>
               </div>
               <div class="rc-cl-txt" data-cl-txt="1">${rcT(DUO_TXTS[1])}</div>
             </div>
             <div class="rc-cl-row">
               <div class="rc-cl-top">
-                <span class="rc-cl-ver">Synthesis <span class="rc-cl-tag perf">OUT</span></span>
-                <span class="rc-cl-date">Joint A/V</span>
+                <span class="rc-cl-ver" data-rc-t="视听生成">${rcT('视听生成')}</span>
+                <span class="rc-cl-date" data-rc-t="音画同步">${rcT('音画同步')}</span>
               </div>
               <div class="rc-cl-txt" data-cl-txt="2">${rcT(DUO_TXTS[2])}</div>
             </div>
@@ -775,6 +775,12 @@
       window.addEventListener('resize', fit);
     }
 
+    window.addEventListener('xc:langchange', () => {
+      stage.querySelectorAll('[data-rc-t]').forEach(el => {
+        el.textContent = rcT(el.dataset.rcT);
+      });
+      if (ctrl && typeof ctrl.refresh === 'function') ctrl.refresh();
+    });
     if (ctrl.step && ctrl.interval && !REDUCED_MOTION) {
       let visible = true;
       let timer = null;

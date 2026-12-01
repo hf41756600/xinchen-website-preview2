@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>加入我们 · 西湖心辰</title>
+<title>加入我们 - 西湖心辰</title>
 <meta name="description" content="加入西湖心辰，与顶尖研究者和工程师共同研发扩散语言模型 LLaDA、Westlake 与全双工双向世界模型 Duo。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="加入我们 · 西湖心辰">
+<meta property="og:title" content="加入我们 - 西湖心辰">
 <meta property="og:description" content="在这里，定义下一代模型范式。浏览西湖心辰全部开放岗位并在线投递。">
 <meta property="og:url" content="https://xinchenai.com/career.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="加入我们 · 西湖心辰">
+<meta name="twitter:title" content="加入我们 - 西湖心辰">
 <meta name="twitter:description" content="在这里，定义下一代模型范式。浏览西湖心辰全部开放岗位并在线投递。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/career.html">
@@ -243,7 +243,7 @@
     catHost.innerHTML = CATS.map(c => {
       const cnt = counts[c.key] || 0;
       const on = curCat === c.key ? ' on' : '';
-      return `<button type="button" class="job-cat-btn${on}" data-jcat="${esc(c.key)}">${esc(en ? c.en : c.zh)} · ${cnt}</button>`;
+      return `<button type="button" class="job-cat-btn${on}" data-jcat="${esc(c.key)}">${esc(en ? c.en : c.zh)} ${cnt}</button>`;
     }).join('');
     catHost.querySelectorAll('.job-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -311,8 +311,8 @@
       } else {
         pagerHost.style.display = 'flex';
         const info = en
-          ? `Page ${curPage} of ${totalPages} · ${filtered.length} open roles`
-          : `第 ${curPage} / ${totalPages} 页 · 共 ${filtered.length} 个岗位`;
+          ? `Page ${curPage} of ${totalPages} (${filtered.length} open roles)`
+          : `第 ${curPage}/${totalPages} 页，共 ${filtered.length} 个岗位`;
         const nums = Array.from({ length: totalPages }, (_, i) => {
           const p = i + 1;
           return `<button type="button" class="job-pg-btn${p === curPage ? ' on' : ''}" data-page="${p}" aria-current="${p === curPage ? 'page' : 'false'}">${p}</button>`;
