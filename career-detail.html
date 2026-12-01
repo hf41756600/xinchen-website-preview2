@@ -67,16 +67,21 @@ html:not([lang="en"]) .cd-title-row h1,
 .cd-share-btn:hover { border-color: #94a3b8; background: #f8fafc; }
 .cd-share-btn svg { width: 15px; height: 15px; display: block; flex: none; }
 
-.cd-others { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
-.cd-others h2 { margin: 0 0 16px; font-size: var(--fs-lg); font-weight: 600; color: var(--ash); }
-.cd-other-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.cd-other-chip {
-  padding: 16px 18px; border-radius: 14px; background: #fafbfd; border: 1px solid #e6ebf2;
-  transition: border-color .2s, background .2s, transform .2s var(--ease);
+.prev-next {
+  margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
 }
-.cd-other-chip:hover { border-color: var(--cobalt); background: #fff; transform: translateY(-2px); }
-.cd-other-chip b { display: block; font-size: var(--fs-sm); color: var(--ink); }
-.cd-other-chip span { display: block; margin-top: 5px; font-size: var(--fs-xs); color: var(--muted); }
+.pn-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 98px; padding: 18px 20px; border-radius: 16px;
+  border: 1px solid #e6ebf2; background: #fafbfd;
+  transition: border-color .22s, transform .22s var(--ease), background .22s;
+  min-width: 0;
+}
+.pn-card:hover { border-color: var(--cobalt); background: #fff; transform: translateY(-2px); }
+.pn-card.r { text-align: right; }
+.pn-card span { font-size: var(--fs-xs); color: var(--ash); }
+.pn-card strong { margin-top: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 职位申请弹窗（国际区号选择器 + Canvas 图形验证码 + 20MB 合并附件校验） */
 .phone-grp { display: flex; gap: 8px; }
@@ -125,7 +130,7 @@ html:not([lang="en"]) .cd-title-row h1,
 }
 
 @media (max-width: 820px) {
-  .cd-other-row { grid-template-columns: 1fr; }
+  .prev-next { grid-template-columns: 1fr; }
   .cap-grp { flex-wrap: wrap; }
 }
 @media (max-width: 640px) {
@@ -143,10 +148,7 @@ html:not([lang="en"]) .cd-title-row h1,
 
     <article class="cd-card rv in" id="jdRoot" data-i18n-managed="1"></article>
 
-    <section class="cd-others rv" id="otherJobsSec">
-      <h2>浏览其他开放岗位</h2>
-      <div class="cd-other-row" id="otherJobsRow" data-i18n-managed="1"></div>
-    </section>
+    <nav class="prev-next" id="jobPrevNext" aria-label="职位翻页" data-i18n-managed="1"></nav>
   </div>
 </main>
 
@@ -401,14 +403,18 @@ html:not([lang="en"]) .cd-title-row h1,
     `;
     document.getElementById('openApplyBtn')?.addEventListener('click', openModal);
 
-    const sameCat = JOBS.filter(j => j.id !== job.id && j.category === job.category);
-    const others = JOBS.filter(j => j.id !== job.id && j.category !== job.category);
-    const picks = sameCat.concat(others).slice(0, 3);
-    document.getElementById('otherJobsRow').innerHTML = picks.map(j => `
-      <a class="cd-other-chip" href="career-detail.html?id=${encodeURIComponent(j.id)}${langQ}">
-        <b data-no-i18n="1">${esc(j.title)}</b>
-        <span>${esc(locLabel)} · ${esc(catLabel(j.category, en))}</span>
-      </a>`).join('');
+    const curIdx = JOBS.findIndex(j => j.id === job.id);
+    const prevJ = JOBS[(curIdx - 1 + JOBS.length) % JOBS.length];
+    const nextJ = JOBS[(curIdx + 1) % JOBS.length];
+    document.getElementById('jobPrevNext').innerHTML = `
+      <a class="pn-card" href="career-detail.html?id=${encodeURIComponent(prevJ.id)}${langQ}">
+        <span>${en ? '← Previous Role' : '← 上一个职位'}</span>
+        <strong data-no-i18n="1">${esc(prevJ.title)}</strong>
+      </a>
+      <a class="pn-card r" href="career-detail.html?id=${encodeURIComponent(nextJ.id)}${langQ}">
+        <span>${en ? 'Next Role →' : '下一个职位 →'}</span>
+        <strong data-no-i18n="1">${esc(nextJ.title)}</strong>
+      </a>`;
   }
 
   let lastLang = window.xcLang;

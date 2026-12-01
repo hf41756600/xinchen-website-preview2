@@ -382,9 +382,6 @@
           window.xcCopy(shareUrl, '已复制当前页面链接');
         } else if (mode === 'wechat') {
           window.xcCopy(`${document.title} ${shareUrl}`, '已复制标题与链接，可直接粘贴到微信分享');
-        } else if (mode === 'x') {
-          const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(document.title)}&url=${encodeURIComponent(shareUrl)}`;
-          window.open(tweetUrl, '_blank', 'noopener,noreferrer');
         } else {
           window.xcCopy(shareUrl, '已复制分享链接');
         }
