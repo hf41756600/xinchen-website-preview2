@@ -9,17 +9,27 @@
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="加入我们 · 西湖心辰">
 <meta property="og:description" content="在这里，定义下一代模型范式。浏览西湖心辰全部开放岗位并在线投递。">
+<meta property="og:url" content="https://xinchenai.com/career.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="加入我们 · 西湖心辰">
+<meta name="twitter:description" content="在这里，定义下一代模型范式。浏览西湖心辰全部开放岗位并在线投递。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/career.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
 .cr-hero {
-  padding: 138px 0 64px;
+  padding: 106px 0 32px;
   background: linear-gradient(180deg, #f5f7fc 0%, #ffffff 100%);
   border-bottom: 1px solid #eef2f7;
   position: relative; z-index: 2;
@@ -41,7 +51,7 @@
   font-size: var(--fs-base); line-height: 1.74; color: var(--graphite);
 }
 
-.cr-sec { padding: 64px 0 96px; position: relative; z-index: 2; }
+.cr-sec { padding: 28px 0 88px; position: relative; z-index: 2; }
 .culture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .cul-card {
   padding: 24px 26px; border-radius: 16px; background: #fff; border: 1px solid #ebeff5;
@@ -54,7 +64,7 @@
 .cul-card p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.72; color: var(--muted); }
 
 .job-split {
-  margin-top: 40px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   gap: 28px;
@@ -88,6 +98,7 @@
 
 .job-list { display: grid; gap: 14px; }
 .job-card {
+  position: relative; cursor: pointer;
   display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
   padding: 24px 28px; border-radius: 16px; background: #fff;
   border: 1px solid #e6ebf2;
@@ -96,6 +107,7 @@
 .job-card:hover { transform: translateY(-2px); border-color: rgba(0, 72, 255, .36); box-shadow: 0 16px 36px -22px rgba(0, 72, 255, .16); }
 .job-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .job-title-row a { text-decoration: none; }
+.job-title-row a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .job-title-row h3 { margin: 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); transition: color .2s; }
 .job-card:hover .job-title-row h3 { color: var(--cobalt); }
 /* WCAG AA 合规对比度（#525f72 >= 6.4:1，#be123c on #fff1f2 >= 5.9:1） */
@@ -105,12 +117,29 @@
 .job-meta { margin-top: 8px; font-size: var(--fs-xs); color: var(--ash); }
 .job-desc { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.68; color: var(--muted); }
 .job-share {
+  position: relative; z-index: 2;
   flex: none; border: 1px solid transparent; background: transparent; color: #525f72;
   font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 10px; border-radius: 8px; cursor: pointer;
   transition: background .18s, color .18s, border-color .18s;
 }
 .job-share:hover { background: #f1f5f9; border-color: #e2e8f0; color: var(--ink); }
+
+.job-pager {
+  margin-top: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.job-pager-info { font-size: var(--fs-xs); color: var(--ash); }
+.job-pager-btns { display: flex; align-items: center; gap: 6px; }
+.job-pg-btn {
+  min-width: 36px; height: 36px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid #e2e8f0; background: #fff; color: var(--graphite);
+  font-size: var(--fs-sm); font-weight: 500; cursor: pointer;
+  transition: border-color .18s, color .18s, background-color .18s;
+}
+.job-pg-btn:hover:not(:disabled) { border-color: var(--cobalt); color: var(--cobalt); background: #f7faff; }
+.job-pg-btn.on { background: #141926; border-color: #141926; color: #fff; font-weight: 600; }
+.job-pg-btn:disabled { opacity: .4; cursor: not-allowed; }
 
 .hr-bar {
   margin-top: 32px; padding: 18px 24px; border-radius: 14px;
@@ -173,83 +202,14 @@
           <input type="search" id="jobKeyword" placeholder="输入职位关键字" aria-label="输入职位关键字">
           <button type="button" class="job-search-btn" id="jobSearchBtn">搜索职位</button>
           <div class="job-cat-head">职位类别</div>
-          <div class="job-cat-list" id="jobCatPills">
-            <button type="button" class="job-cat-btn on" data-jcat="all">全部</button>
-            <button type="button" class="job-cat-btn" data-jcat="算法研发">算法研发</button>
-            <button type="button" class="job-cat-btn" data-jcat="工程研发">工程研发</button>
-            <button type="button" class="job-cat-btn" data-jcat="产品设计">产品设计</button>
-            <button type="button" class="job-cat-btn" data-jcat="职能运营">职能运营</button>
-          </div>
+          <div class="job-cat-list" id="jobCatPills" data-i18n-managed="1"></div>
         </aside>
 
         <div>
-          <div class="job-list" id="jobList">
-            <article class="job-card" data-jcat="算法研发">
-              <div>
-                <div class="job-title-row">
-                  <a href="career-detail.html?id=J10033"><h3>扩散语言模型算法研究员</h3></a>
-                  <span class="job-id">J10033</span>
-                  <span class="job-hot">热招</span>
-                </div>
-                <div class="job-meta">杭州市 &nbsp;|&nbsp; 算法研发 &nbsp;|&nbsp; 研发部</div>
-                <p class="job-desc">负责大规模掩码扩散语言模型预训练、并行思维链（Parallel CoT）与 Token Editing 后训练算法研发，探索下一代非自回归语言建模边界…</p>
-              </div>
-              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10033">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
-              </button>
-            </article>
-
-            <article class="job-card" data-jcat="算法研发">
-              <div>
-                <div class="job-title-row">
-                  <a href="career-detail.html?id=J10038"><h3>双向世界模型研究员（多模态视听）</h3></a>
-                  <span class="job-id">J10038</span>
-                  <span class="job-urgent">急招</span>
-                </div>
-                <div class="job-meta">杭州市 &nbsp;|&nbsp; 算法研发 &nbsp;|&nbsp; 研发部</div>
-                <p class="job-desc">参与全双工实时视听交互世界模型架构设计与训练优化，提升意图理解、自然打断与多模态同步生成体验…</p>
-              </div>
-              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10038">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
-              </button>
-            </article>
-
-            <article class="job-card" data-jcat="工程研发">
-              <div>
-                <div class="job-title-row">
-                  <a href="career-detail.html?id=J10041"><h3>大模型推理引擎工程师（dInfer / CUDA）</h3></a>
-                  <span class="job-id">J10041</span>
-                  <span class="job-hot">热招</span>
-                </div>
-                <div class="job-meta">杭州市 &nbsp;|&nbsp; 工程研发 &nbsp;|&nbsp; 研发部</div>
-                <p class="job-desc">负责扩散语言模型专用推理引擎 dInfer 的并行解码调度、高性能 CUDA/Triton 算子与分布式推理框架优化…</p>
-              </div>
-              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10041">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
-              </button>
-            </article>
-
-            <article class="job-card" data-jcat="产品设计">
-              <div>
-                <div class="job-title-row">
-                  <a href="career-detail.html?id=J10045"><h3>AI 产品设计师（Web 与交互体验）</h3></a>
-                  <span class="job-id">J10045</span>
-                </div>
-                <div class="job-meta">杭州市 &nbsp;|&nbsp; 产品设计 &nbsp;|&nbsp; 产品部</div>
-                <p class="job-desc">负责官网、模型交互演示台及多模态产品核心体验设计，将前沿基础模型能力转化为克制直观的交互表达…</p>
-              </div>
-              <button type="button" class="job-share" data-share="copy" data-share-url="career-detail.html?id=J10045">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>分享
-              </button>
-            </article>
-          </div>
-          <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:var(--fs-sm)">当前类别暂无匹配岗位，欢迎直接投递简历至 hr@xinchenai.com。</div>
+          <div class="job-list" id="jobList" data-i18n-managed="1"></div>
+          <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:var(--fs-sm)">当前暂无匹配岗位，请尝试切换类别或调整关键词。</div>
+          <nav class="job-pager" id="jobPager" aria-label="职位分页" data-i18n-managed="1" style="display:none"></nav>
         </div>
-      </div>
-
-      <div class="hr-bar rv">
-        <span>未找到完全匹配的岗位？欢迎直接将简历、论文或代表作发送至 <a href="mailto:hr@xinchenai.com">hr@xinchenai.com</a>，邮件标题注明关注方向</span>
-        <button type="button" class="hr-copy-btn" data-copy-email="hr@xinchenai.com">复制投递邮箱</button>
       </div>
     </div>
   </section>
@@ -259,33 +219,148 @@
 <script src="assets/js/brand-svg.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
+<script src="assets/js/career-data.js"></script>
 <script>
 (() => {
-  let curCat = 'all', kw = '';
-  const cards = Array.from(document.querySelectorAll('#jobList .job-card'));
+  'use strict';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const isEn = () => window.xcLang === 'en';
+  const JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
+  const CATS = Array.isArray(window.XC_JOB_CATS) ? window.XC_JOB_CATS : [];
+
+  const catLabel = (key, en) => {
+    const f = CATS.find(c => c.key === key);
+    return f ? (en ? f.en : f.zh) : key;
+  };
+
+  const PAGE_SIZE = 8;
+  let curCat = 'all';
+  let kw = '';
+  let curPage = 1;
+  const catHost = document.getElementById('jobCatPills');
+  const listHost = document.getElementById('jobList');
+  const pagerHost = document.getElementById('jobPager');
   const empty = document.getElementById('jobEmpty');
   const inp = document.getElementById('jobKeyword');
+  const splitSec = document.querySelector('.job-split');
 
-  function render() {
-    const q = kw.trim().toLowerCase();
-    let n = 0;
-    cards.forEach(c => {
-      const ok = (curCat === 'all' || c.dataset.jcat === curCat) && (!q || c.textContent.toLowerCase().includes(q));
-      c.style.display = ok ? '' : 'none';
-      if (ok) n++;
+  function renderCats() {
+    const en = isEn();
+    const counts = { all: JOBS.length };
+    JOBS.forEach(j => { counts[j.category] = (counts[j.category] || 0) + 1; });
+    catHost.innerHTML = CATS.map(c => {
+      const cnt = counts[c.key] || 0;
+      const on = curCat === c.key ? ' on' : '';
+      return `<button type="button" class="job-cat-btn${on}" data-jcat="${esc(c.key)}">${esc(en ? c.en : c.zh)} · ${cnt}</button>`;
+    }).join('');
+    catHost.querySelectorAll('.job-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curCat = btn.dataset.jcat;
+        curPage = 1;
+        renderCats();
+        renderList();
+      });
     });
-    empty.style.display = n ? 'none' : 'block';
   }
-  document.querySelectorAll('#jobCatPills .job-cat-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#jobCatPills .job-cat-btn').forEach(b => b.classList.remove('on'));
-      btn.classList.add('on');
-      curCat = btn.dataset.jcat;
-      render();
-    });
+
+  function matches(j, q) {
+    if (curCat !== 'all' && j.category !== curCat) return false;
+    if (!q) return true;
+    const hay = [
+      j.title, j.category, j.location, j.summary,
+      ...(j.duties || []), ...(j.reqs || []), ...(j.bonus || []), j.note || ''
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
+  }
+
+  function renderList(scrollToTop) {
+    const en = isEn();
+    const langQ = en ? '&lang=en' : '';
+    const q = kw.trim().toLowerCase();
+    const filtered = JOBS.filter(j => matches(j, q));
+    if (!filtered.length) {
+      listHost.innerHTML = '';
+      empty.style.display = 'block';
+      if (pagerHost) pagerHost.style.display = 'none';
+      return;
+    }
+    empty.style.display = 'none';
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (curPage > totalPages) curPage = totalPages;
+    const start = (curPage - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+    const locLabel = en ? 'Hangzhou' : '杭州市';
+    const shareLbl = en ? 'Share' : '分享';
+
+    listHost.innerHTML = pageItems.map(j => {
+      const url = `career-detail.html?id=${encodeURIComponent(j.id)}${langQ}`;
+      const catText = catLabel(j.category, en);
+      return `
+        <article class="job-card" data-jcat="${esc(j.category)}">
+          <div>
+            <div class="job-title-row">
+              <a href="${url}"><h3 data-no-i18n="1">${esc(j.title)}</h3></a>
+            </div>
+            <div class="job-meta">${esc(locLabel)} &nbsp;|&nbsp; ${esc(catText)}</div>
+            <p class="job-desc" data-no-i18n="1">${esc(j.summary)}</p>
+          </div>
+          <button type="button" class="job-share" data-share="copy" data-share-url="${url}">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(shareLbl)}
+          </button>
+        </article>`;
+    }).join('');
+
+    if (pagerHost) {
+      if (totalPages <= 1) {
+        pagerHost.style.display = 'none';
+        pagerHost.innerHTML = '';
+      } else {
+        pagerHost.style.display = 'flex';
+        const info = en
+          ? `Page ${curPage} of ${totalPages} · ${filtered.length} open roles`
+          : `第 ${curPage} / ${totalPages} 页 · 共 ${filtered.length} 个岗位`;
+        const nums = Array.from({ length: totalPages }, (_, i) => {
+          const p = i + 1;
+          return `<button type="button" class="job-pg-btn${p === curPage ? ' on' : ''}" data-page="${p}" aria-current="${p === curPage ? 'page' : 'false'}">${p}</button>`;
+        }).join('');
+        pagerHost.innerHTML = `
+          <span class="job-pager-info">${esc(info)}</span>
+          <div class="job-pager-btns">
+            <button type="button" class="job-pg-btn" data-page="${curPage - 1}" ${curPage <= 1 ? 'disabled' : ''}>${en ? 'Prev' : '上一页'}</button>
+            ${nums}
+            <button type="button" class="job-pg-btn" data-page="${curPage + 1}" ${curPage >= totalPages ? 'disabled' : ''}>${en ? 'Next' : '下一页'}</button>
+          </div>`;
+        pagerHost.querySelectorAll('.job-pg-btn[data-page]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const next = parseInt(btn.dataset.page, 10);
+            if (!next || next < 1 || next > totalPages || next === curPage) return;
+            curPage = next;
+            renderList(true);
+          });
+        });
+      }
+    }
+
+    if (scrollToTop && splitSec) {
+      const top = splitSec.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  inp?.addEventListener('input', e => { kw = e.target.value; curPage = 1; renderList(); });
+  document.getElementById('jobSearchBtn')?.addEventListener('click', () => { curPage = 1; renderList(); });
+
+  let lastLang = window.xcLang;
+  renderCats();
+  renderList();
+  window.addEventListener('xc:langchange', () => {
+    if (window.xcLang === lastLang) return;
+    lastLang = window.xcLang;
+    renderCats();
+    renderList();
   });
-  inp?.addEventListener('input', e => { kw = e.target.value; render(); });
-  document.getElementById('jobSearchBtn')?.addEventListener('click', render);
 })();
 </script>
 </body>

@@ -293,6 +293,9 @@
     /* 1. 并行扩散推理工作台（合法可运行 asyncio 代码，零 Phase-2 API 文案） */
     'westlake-intro'(stage) {
       stage.classList.add('rc-bg-studio', 'rc-grid-dot', 'rc-s-intro');
+      const USER_MSG_ZH = '编写异步块级并行去噪调度函数，按置信度阈值提交词元';
+      const NOTE_ZH = '多位置并行预测与原地词元校准已在右侧模块同步收敛，可直接运行验证。';
+      const INPUT_ZH = '输入推理目标或调整并行解码步数…';
       stage.innerHTML = `
         <div class="rc-win light">
           <div class="rc-bar">
@@ -305,15 +308,15 @@
           </div>
           <div class="rc-intro-split">
             <div class="rc-intro-chat">
-              <div class="rc-user-msg">编写异步块级并行去噪调度函数，按置信度阈值提交词元</div>
+              <div class="rc-user-msg" data-user-msg>${rcT(USER_MSG_ZH)}</div>
               <div class="rc-ai-block">
                 <div class="rc-ai-hd"><span class="rc-orb-sm"></span><span>Westlake</span></div>
-                <div class="rc-think-chip" data-think>并行解码 · Round 1 / 4</div>
+                <div class="rc-think-chip" data-think>${rcT('并行解码 · Round 1 / 4')}</div>
                 <div class="rc-intro-tokens" data-toks></div>
-                <div class="rc-intro-note">多位置并行预测与原地词元校准已在右侧模块同步收敛，可直接运行验证。</div>
+                <div class="rc-intro-note" data-intro-note>${rcT(NOTE_ZH)}</div>
               </div>
               <div class="rc-chat-input">
-                <span>输入推理目标或调整并行解码步数…</span>
+                <span data-input-hint>${rcT(INPUT_ZH)}</span>
                 <span class="rc-send-btn">↑</span>
               </div>
             </div>
@@ -340,6 +343,9 @@
           </div>
         </div>
       `;
+      const elUserMsg = stage.querySelector('[data-user-msg]');
+      const elNote = stage.querySelector('[data-intro-note]');
+      const elInputHint = stage.querySelector('[data-input-hint]');
       const elSpeed = stage.querySelector('[data-speed]');
       const elThink = stage.querySelector('[data-think]');
       const elToks = stage.querySelector('[data-toks]');
@@ -350,6 +356,9 @@
       const apply = (i) => {
         const kIdx = i % INTRO_STEPS.length;
         const st = INTRO_STEPS[kIdx];
+        elUserMsg.textContent = rcT(USER_MSG_ZH);
+        elNote.textContent = rcT(NOTE_ZH);
+        elInputHint.textContent = rcT(INPUT_ZH);
         elSpeed.textContent = st.badge;
         elThink.textContent = rcT(st.think);
         elToks.innerHTML = renderTokens(isEn() ? INTRO_TOKS_EN[kIdx] : st.toks);
@@ -370,6 +379,7 @@
     /* 2. 并行生成四轮写定：恒定槽位长度的掩码扩散画板 */
     'parallel-decode'(stage) {
       stage.classList.add('rc-bg-warm', 'rc-grid-dot', 'rc-s-parallel');
+      const META_ZH = '并行全位置预测 · 原地词元修正';
       stage.innerHTML = `
         <div class="rc-win light">
           <div class="rc-bar">
@@ -392,7 +402,7 @@
             <div class="rc-par-board">
               <div class="rc-par-tokens" data-toks></div>
               <div class="rc-par-meta">
-                <span>并行全位置预测 · 原地词元修正</span>
+                <span data-par-meta>${rcT(META_ZH)}</span>
                 <div class="rc-par-bar-track"><div class="rc-par-bar-fill" data-fill style="width:28%"></div></div>
               </div>
             </div>
@@ -404,6 +414,7 @@
       const elConf = stage.querySelector('[data-conf]');
       const elToks = stage.querySelector('[data-toks]');
       const elFill = stage.querySelector('[data-fill]');
+      const elMeta = stage.querySelector('[data-par-meta]');
 
       let idx = 1;
       const apply = (i) => {
@@ -416,6 +427,7 @@
         elConf.textContent = 'conf ' + r.conf;
         elToks.innerHTML = renderTokens(r.tokens);
         elFill.style.width = r.pct + '%';
+        elMeta.textContent = rcT(META_ZH);
       };
       apply(idx);
       return {
@@ -479,6 +491,8 @@
     /* 4. 速度 / 质量双模式解码权衡（定性滑块，零虚构跑分） */
     'steps-tradeoff'(stage) {
       stage.classList.add('rc-bg-ice', 'rc-grid-dot', 'rc-s-steps');
+      const LAT_K_ZH = '响应节奏（示意）';
+      const QUAL_K_ZH = '原地修正深度';
       stage.innerHTML = `
         <div class="rc-win light">
           <div class="rc-bar">
@@ -486,7 +500,7 @@
               <span class="rc-dots"><i></i><i></i><i></i></span>
               <span class="rc-title">Decoding Controls · Conceptual</span>
             </div>
-            <span class="rc-pill blue" data-mode>均衡模式</span>
+            <span class="rc-pill blue" data-mode>${rcT('均衡模式')}</span>
           </div>
           <div class="rc-steps-body">
             <div class="rc-seg-row" data-segs>
@@ -506,13 +520,13 @@
             </div>
             <div class="rc-metrics-grid">
               <div class="rc-metric-card">
-                <span class="rc-metric-k">响应节奏（示意）</span>
-                <div class="rc-metric-v" data-lat>均衡响应</div>
+                <span class="rc-metric-k" data-latk>${rcT(LAT_K_ZH)}</span>
+                <div class="rc-metric-v" data-lat>${rcT('均衡响应')}</div>
                 <div class="rc-metric-bar"><i data-latb style="width:54%;background:#0ea5e9"></i></div>
               </div>
               <div class="rc-metric-card">
-                <span class="rc-metric-k">原地修正深度</span>
-                <div class="rc-metric-v" data-qual>标准修正</div>
+                <span class="rc-metric-k" data-qualk>${rcT(QUAL_K_ZH)}</span>
+                <div class="rc-metric-v" data-qual>${rcT('标准修正')}</div>
                 <div class="rc-metric-bar"><i data-qualb style="width:84%;background:#0048ff"></i></div>
               </div>
             </div>
@@ -524,6 +538,8 @@
       const elSval = stage.querySelector('[data-sval]');
       const elFill = stage.querySelector('[data-sfill]');
       const elThumb = stage.querySelector('[data-sthumb]');
+      const elLatK = stage.querySelector('[data-latk]');
+      const elQualK = stage.querySelector('[data-qualk]');
       const elLat = stage.querySelector('[data-lat]');
       const elLatB = stage.querySelector('[data-latb]');
       const elQual = stage.querySelector('[data-qual]');
@@ -537,6 +553,8 @@
         elSval.textContent = p.steps;
         elFill.style.width = p.pct + '%';
         elThumb.style.left = p.pct + '%';
+        elLatK.textContent = rcT(LAT_K_ZH);
+        elQualK.textContent = rcT(QUAL_K_ZH);
         elLat.textContent = rcT(p.lat);
         elLatB.style.width = p.latPct + '%';
         elLatB.style.background = p.latCol;
@@ -659,6 +677,11 @@
     /* 7. Duo 双向世界模型（RWM）：全双工实时交互管线面板（替代原虚构更新日志） */
     'duo-world-model'(stage) {
       stage.classList.add('rc-bg-obsidian', 'rc-grid-dot-dark', 'rc-s-changelog');
+      const DUO_TXTS = [
+        '实时感知语音韵律、停顿与面部微表情变化',
+        '显性与隐性交互意图实时决策，支持自然打断接话',
+        '声音韵律、口型、表情与画面状态同步联合生成'
+      ];
       stage.innerHTML = `
         <div class="rc-win dark">
           <div class="rc-bar">
@@ -674,33 +697,38 @@
                 <span class="rc-cl-ver">Perception <span class="rc-cl-tag new">IN</span></span>
                 <span class="rc-cl-date">Stream A/V</span>
               </div>
-              <div class="rc-cl-txt">实时感知语音韵律、停顿与面部微表情变化</div>
+              <div class="rc-cl-txt" data-cl-txt="0">${rcT(DUO_TXTS[0])}</div>
             </div>
             <div class="rc-cl-row">
               <div class="rc-cl-top">
                 <span class="rc-cl-ver">Intent Module <span class="rc-cl-tag api">CORE</span></span>
                 <span class="rc-cl-date">Bidirectional</span>
               </div>
-              <div class="rc-cl-txt">显性与隐性交互意图实时决策，支持自然打断接话</div>
+              <div class="rc-cl-txt" data-cl-txt="1">${rcT(DUO_TXTS[1])}</div>
             </div>
             <div class="rc-cl-row">
               <div class="rc-cl-top">
                 <span class="rc-cl-ver">Synthesis <span class="rc-cl-tag perf">OUT</span></span>
                 <span class="rc-cl-date">Joint A/V</span>
               </div>
-              <div class="rc-cl-txt">声音韵律、口型、表情与画面状态同步联合生成</div>
+              <div class="rc-cl-txt" data-cl-txt="2">${rcT(DUO_TXTS[2])}</div>
             </div>
           </div>
         </div>
       `;
       const rows = Array.from(stage.querySelectorAll('[data-rows] .rc-cl-row'));
+      const txts = Array.from(stage.querySelectorAll('[data-cl-txt]'));
       let idx = 0;
+      const syncLang = () => {
+        txts.forEach((el, k) => { el.textContent = rcT(DUO_TXTS[k]); });
+      };
       return {
         interval: 2100,
         step() {
           idx = (idx + 1) % rows.length;
           rows.forEach((r, k) => r.classList.toggle('on', k === idx));
-        }
+        },
+        refresh() { syncLang(); }
       };
     }
   };

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xinchenai.com/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-llada.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-llada.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-westlake.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-westlake.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-westlake.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-westlake.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-duo.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-duo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-duo.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-duo.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/about.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/privacy.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/privacy.html"/>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>

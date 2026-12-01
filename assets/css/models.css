@@ -3,7 +3,7 @@
    ========================================================================== */
 .md-hero {
   position: relative;
-  padding: 132px 0 64px;
+  padding: 108px 0 40px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -51,7 +51,7 @@
 .md-metric span { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.55; color: var(--muted); }
 
 /* 章节头：IBM Plex Mono 22px 编号 + 标题 + 内联素材标签（对齐 Figma 01/02/03） */
-.md-sec { padding: 72px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+.md-sec { padding: 52px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
 .md-sec.soft { background: #fafbfd; }
 .md-sec-hd { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
 .md-sec-l { display: flex; align-items: baseline; gap: 12px; }

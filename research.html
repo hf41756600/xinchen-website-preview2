@@ -8,11 +8,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="研究 · 语言模型与扩散生成 · 西湖心辰">
-<meta property="og:description" content="蓝振忠及西湖心辰研究团队在扩散语言模型、双向世界模型与预训练表示学习领域的 30 篇代表论文。">
+<meta property="og:description" content="西湖心辰在扩散语言模型、双向世界模型与基础架构领域的 30 篇代表论文与技术博客。">
+<meta property="og:url" content="https://xinchenai.com/research.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="研究 · 语言模型与扩散生成 · 西湖心辰">
+<meta name="twitter:description" content="西湖心辰在扩散语言模型、双向世界模型与基础架构领域的 30 篇代表论文与技术博客。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/research.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/research.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
@@ -23,14 +33,15 @@
   position: relative;
   z-index: 3;
   background: transparent;
-  padding-top: 44px;
+  padding-top: 0;
+  margin-top: -32px;
   padding-bottom: 72px;
   overflow: hidden;
 }
 .rs-articles-lift {
   position: relative;
   z-index: 6;
-  margin-top: clamp(136px, 10.4vw, 188px);
+  margin-top: clamp(56px, 4.8vw, 84px);
 }
 .rs-top-bar h2 { margin: 0; font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -.02em; color: var(--ink); line-height: 1.3; }
 .rs-top-bar p { margin: 8px 0 0; font-size: var(--fs-base); color: var(--ash); }
@@ -122,10 +133,11 @@
   border-radius: 12px; overflow: hidden; aspect-ratio: 342 / 200;
   background: #f5f7fb; border: 1px solid rgba(15, 23, 42, .04);
 }
+.rs-card-cov img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 10px; display: block; transition: transform .55s var(--ease); }
+.rs-card:hover .rs-card-cov img { transform: scale(1.03); }
 .rs-card-body { padding: 16px 6px 0; display: flex; flex-direction: column; flex: 1; }
 .rs-card-body h4 { margin: 12px 0 0; font-size: var(--fs-base); font-weight: 700; line-height: 1.46; color: var(--ink); }
 .rs-card-body p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.68; color: var(--muted); flex: 1; }
-.rs-card-foot { margin-top: 16px; padding-top: 2px; display: flex; align-items: center; }
 
 /* 研究带头人与研究方向 */
 .rs-scholars { padding: 64px 0 72px; border-top: 1px solid var(--line); background: transparent; position: relative; z-index: 2; }
@@ -136,11 +148,9 @@
 .scholar-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch; }
 .sch-lead {
   padding: 28px 30px; border-radius: 20px; background: #fafafa;
-  border: 1px solid #e6ebf2; cursor: pointer; text-align: left;
+  border: 1px solid #e6ebf2; text-align: left;
   display: flex; align-items: center; gap: 22px;
-  transition: border-color .22s, box-shadow .22s, background-color .22s;
 }
-.sch-lead:hover, .sch-lead.active { border-color: rgba(0, 72, 255, .42); background: #f8faff; box-shadow: 0 16px 36px -22px rgba(0, 72, 255, .18); }
 .sch-av {
   width: 72px; height: 72px; border-radius: 999px; overflow: hidden;
   background: #e9f0ff; flex: none; border: 2px solid #fff;
@@ -181,39 +191,22 @@
 .paper-year-lbl span { display: block; margin-top: 4px; font-size: var(--fs-xs); font-weight: 400; color: var(--ash); }
 .paper-list { display: grid; gap: 18px; }
 .paper-row {
+  display: block; color: inherit;
   padding: 24px 28px; border-radius: 20px; background: #fff;
   border: 1px solid #eaeef4;
-  transition: border-color .24s, box-shadow .24s;
+  transition: border-color .24s, box-shadow .24s, transform .24s var(--ease);
 }
-.paper-row:hover, .paper-row.hl { border-color: var(--cobalt); box-shadow: 0 18px 40px -24px rgba(0, 72, 255, .18); }
+.paper-row:hover, .paper-row.hl { border-color: var(--cobalt); box-shadow: 0 18px 40px -24px rgba(0, 72, 255, .18); transform: translateY(-2px); }
 .paper-row-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--fs-xs); }
 .paper-row-hd .p-cat { padding: 3px 10px; border-radius: 999px; background: #eef4ff; color: var(--cobalt); font-weight: 600; font-size: var(--fs-xs); }
 .paper-row-hd .p-topic { padding: 3px 10px; border-radius: 999px; background: #f3f5f8; color: #475569; font-weight: 500; font-size: var(--fs-xs); }
-.paper-row-hd .p-date { font-family: var(--f-mono); color: var(--ash); font-size: var(--fs-xs); }
-.paper-row h3 { margin: 12px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.01em; }
-.paper-row h3 a { color: inherit; transition: color .2s; }
-.paper-row h3 a:hover { color: var(--cobalt); }
-.paper-row .p-auth { margin: 10px 0 0; font-size: var(--fs-sm); color: var(--graphite); line-height: 1.6; }
-.paper-row .p-auth b { color: var(--cobalt); font-weight: 600; }
+.paper-row-hd .p-date { font-family: var(--f-mono); color: var(--ash); font-size: var(--fs-xs); margin-left: auto; }
+.paper-row h3 { margin: 12px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.01em; transition: color .2s; }
+.paper-row:hover h3 { color: var(--cobalt); }
 .paper-abs {
-  margin-top: 12px; font-size: var(--fs-sm); line-height: 1.72; color: var(--muted);
+  margin-top: 10px; font-size: var(--fs-sm); line-height: 1.72; color: var(--muted);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.paper-row-ft {
-  margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f4f8;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-}
-.paper-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.paper-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 34px; padding: 0 15px; border-radius: 999px;
-  font-size: var(--fs-xs); font-weight: 600; cursor: pointer;
-  border: 1px solid #e2e8f0; background: #fff; color: var(--ink);
-  transition: border-color .2s, background-color .2s, color .2s;
-}
-.paper-btn.dark { background: #141414; color: #fff; border-color: #141414; }
-.paper-btn.dark:hover { background: #2c2c34; color: #fff; }
-.paper-btn:not(.dark):hover { border-color: var(--cobalt); color: var(--cobalt); }
 .rs-load-more { margin-top: 38px; text-align: center; }
 .rs-more-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -264,105 +257,49 @@
     </div>
   </section>
 
-  <!-- 02 · 学术脉络 + 精选研究解读 -->
+  <!-- 02 · 学术脉络 + 代表研究（与首页同规格 6 节点弧形时间线 + 后台数据驱动精选卡） -->
   <section class="rs-earth-sec" id="articles">
     <div class="arc-timeline rv">
-      <div class="arc-end l">
-        <div class="yr">2020</div>
-        <div class="nm">ALBERT</div>
-        <div class="sub">ICLR 2020 · 语言理解</div>
-      </div>
-      <div class="arc-end r">
-        <div class="yr">2026</div>
-        <div class="nm">LLaDA / Westlake</div>
-        <div class="sub">扩散式语言生成</div>
-      </div>
       <svg viewBox="0 0 1136 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <path d="M 8 156 Q 568 58 1128 156" fill="none" stroke="#dbe3ef" stroke-width="1.35"/>
-        <circle cx="8" cy="156" r="5" fill="#0048ff"/>
-        <circle cx="568" cy="107" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-        <circle cx="718" cy="110.51" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-        <circle cx="852" cy="119.61" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-        <circle cx="968" cy="132" r="4.5" fill="#fff" stroke="#0048ff" stroke-width="2"/>
-        <circle cx="1128" cy="156" r="5" fill="#0048ff"/>
+        <path d="M 8 136 Q 568 38 1128 136" fill="none" stroke="#dbe3ef" stroke-width="1.35"/>
+        <circle cx="64" cy="126.69" r="5" fill="#0048ff"/>
+        <circle cx="265.6" cy="101.29" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+        <circle cx="467.2" cy="88.59" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+        <circle cx="668.8" cy="88.59" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+        <circle cx="870.4" cy="101.29" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+        <circle cx="1072" cy="126.69" r="5" fill="#0048ff"/>
       </svg>
-      <div class="arc-ms" style="left:50%;top:118px"><div class="yr">2025.02</div><div class="nm">LLaDA</div></div>
-      <div class="arc-ms" style="left:63.2%;top:122px"><div class="yr">2025.09</div><div class="nm">LLaDA-MoE</div></div>
-      <div class="arc-ms" style="left:75%;top:131px"><div class="yr">2025.12</div><div class="nm">LLaDA 2.0</div></div>
-      <div class="arc-ms" style="left:85.2%;top:144px"><div class="yr" style="color:var(--cobalt)">2026.07</div><div class="nm" style="color:var(--cobalt)">LLaDA 2.2</div></div>
+      <div class="arc-ms" style="left:5.63%;top:138px"><div class="yr" style="color:var(--cobalt)">2020</div><div class="nm">ALBERT</div></div>
+      <div class="arc-ms" style="left:23.38%;top:113px"><div class="yr">2024.09</div><div class="nm">Westlake</div></div>
+      <div class="arc-ms" style="left:41.13%;top:100px"><div class="yr">2025.02</div><div class="nm">LLaDA</div></div>
+      <div class="arc-ms" style="left:58.87%;top:100px"><div class="yr">2025.12</div><div class="nm">LLaDA 2.0</div></div>
+      <div class="arc-ms" style="left:76.62%;top:113px"><div class="yr">2026.07</div><div class="nm">LLaDA 2.2</div></div>
+      <div class="arc-ms" style="left:94.37%;top:138px"><div class="yr" style="color:var(--cobalt)">2026.11</div><div class="nm" style="color:var(--cobalt)">Duo</div></div>
     </div>
 
-    <div class="earth-canvas-wrap" data-dot-earth style="top:198px;height:740px" aria-label="按住左右拖动可旋转点阵地球">
+    <div class="earth-canvas-wrap" data-dot-earth style="top:148px;height:740px" aria-label="按住左右拖动可旋转点阵地球">
       <canvas class="earth-canvas"></canvas>
     </div>
 
     <div class="xc-wrap rs-articles-lift">
       <div class="rs-top-bar rv">
-        <h2>精选研究解读</h2>
-        <p>聚焦扩散语言模型、双向世界模型与高效并行推理的代表性工作，点击查看完整论文摘要、配图与引用信息</p>
+        <h2>代表研究</h2>
       </div>
 
-      <!-- 置顶代表研究：Duo 双向世界模型 -->
-      <a class="rs-featured rv" id="artFeatured" href="research-detail.html?id=P002">
-        <div class="rs-feat-cov">
-          <img src="assets/data/paper_img/duo.jpg" alt="Duo: A Reciprocal World Model for Full-Duplex Interaction" loading="eager">
-        </div>
-        <div class="rs-feat-body">
-          <div class="rs-meta"><b class="c-blue">arXiv · 2026</b><span>2026-11</span></div>
-          <h3>Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
-          <p>面向全双工实时视听交互的双向世界模型（Reciprocal World Model），统一实时感知、显隐意图决策与音视频同步联合生成，探索更接近人类直觉的实时智能交互范式。</p>
-          <div class="rs-tags">
-            <span>Full-Duplex</span><span>Intent Module</span><span>Audiovisual</span>
-          </div>
-          <div class="rs-feat-foot">
-            <span class="rs-author"><i class="rs-orb"></i><span>西湖心辰研究团队</span></span>
-            <strong class="xc-arr-link"><span>查看完整详情</span><span class="xc-circ-arr"></span></strong>
-          </div>
-        </div>
-      </a>
-
-      <!-- 3 篇核心技术亮点（直链各自真实论文详情页） -->
-      <div class="rs-grid rv" id="artGrid">
-        <a class="rs-card" href="research-detail.html?id=P022">
-          <div class="rs-card-cov"><div class="rc-host" data-research-cover="westlake-intro" aria-label="LLaDA 2.2 Agentic 扩散语言模型封面"></div></div>
-          <div class="rs-card-body">
-            <div class="rs-meta"><b class="c-blue">Technical Report</b><span>2026-07</span></div>
-            <h4>LLaDA 2.2: Enabling Agentic Diffusion Language Models via Levenshtein Editing</h4>
-            <p>结合 Levenshtein 原地编辑与并行去噪，显著跃升扩散语言模型的多步代理规划与复杂代码编辑能力。</p>
-            <div class="rs-card-foot"><span class="rs-author"><i class="rs-orb"></i><span>西湖心辰研究团队</span></span></div>
-          </div>
-        </a>
-        <a class="rs-card" href="research-detail.html?id=P011">
-          <div class="rs-card-cov"><div class="rc-host" data-research-cover="token-editing" aria-label="LLaDA 2.1 Token Editing 封面"></div></div>
-          <div class="rs-card-body">
-            <div class="rs-meta"><b class="c-gray">arXiv · 2026</b><span>2026-02</span></div>
-            <h4>LLaDA 2.1: Speeding Up Text Diffusion via Token Editing</h4>
-            <p>引入 M2T 并行填充与 T2T 词元级原地编辑双模式，配以扩散轨迹强化学习对齐，兼顾高吞吐与高质量。</p>
-            <div class="rs-card-foot"><span class="rs-author"><i class="rs-orb"></i><span>西湖心辰研究团队</span></span></div>
-          </div>
-        </a>
-        <a class="rs-card" href="research-detail.html?id=P029">
-          <div class="rs-card-cov"><div class="rc-host" data-research-cover="dinfer-engine" aria-label="dInfer 推理引擎封面"></div></div>
-          <div class="rs-card-body">
-            <div class="rs-meta"><b class="c-gray">arXiv · 2025</b><span>2025-10</span></div>
-            <h4>dInfer: An Efficient Inference Framework for Diffusion Language Models</h4>
-            <p>面向扩散语言模型打造的开源并行推理引擎，融合块级解码调度、前缀 KV 缓存复用与算子优化。</p>
-            <div class="rs-card-foot"><span class="rs-author"><i class="rs-orb"></i><span>西湖心辰研究团队</span></span></div>
-          </div>
-        </a>
-      </div>
+      <!-- 置顶代表研究 + 3 篇代表工作（由 XC_PAPERS / 后台数据驱动渲染） -->
+      <div id="artFeaturedMount" class="rv" data-i18n-managed="1"></div>
+      <div class="rs-grid rv" id="artGrid" data-i18n-managed="1"></div>
     </div>
   </section>
 
-  <!-- 03 · 学术带头人与四大研究方向 -->
+  <!-- 03 · 研究团队与方向 -->
   <section class="rs-scholars" id="researchers">
     <div class="xc-wrap">
       <div class="rs-sec-hd rv">
-        <h2>研究者</h2>
-        <span>点击方向卡片可快速筛选下方 30 篇完整论文档案</span>
+        <h2>研究方向</h2>
       </div>
       <div class="scholar-grid rv">
-        <div class="sch-lead" role="button" tabindex="0" id="founderFilterCard" aria-pressed="false">
+        <div class="sch-lead">
           <div class="sch-av"><img src="assets/logos/founder_lan_200.png" alt="蓝振忠" width="72" height="72" loading="lazy"></div>
           <div class="sch-lead-body">
             <div class="sch-lead-top">
@@ -371,7 +308,7 @@
             </div>
             <p>ALBERT 论文第一作者，西湖大学深度学习实验室负责人。长期致力于预训练语言模型、扩散生成模型与双向世界模型的前沿探索。</p>
             <div class="sch-lead-links">
-              <a class="xc-arr-link" href="about.html#founder" onclick="event.stopPropagation()"><span>简介与研究主页</span><span class="xc-circ-arr"></span></a>
+              <a class="xc-arr-link" href="about.html#founder"><span>简介与研究主页</span><span class="xc-circ-arr"></span></a>
             </div>
           </div>
         </div>
@@ -390,28 +327,28 @@
           <button type="button" class="sch-track" data-topic="world">
             <span class="st-k">03 · WORLD &amp; AGENT</span>
             <h4>世界模型与智能体</h4>
-            <p>WebVoyager、OpenWebVoyager 与多模态交互</p>
+            <p>Duo 双向世界模型、WebVoyager 与多模态智能体</p>
           </button>
           <button type="button" class="sch-track" data-topic="empathy">
-            <span class="st-k">04 · ALIGNMENT</span>
+            <span class="st-k">04 · EMPATHY</span>
             <h4>情感与心理交互</h4>
-            <p>PsyDial、PsyCLIENT、SMILE 与共情对话建模</p>
+            <p>PsyCLIENT、PsyDial、SMILE 与共情对话建模</p>
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 · 完整 30 篇论文档案（由 site-data.js 实时渲染） -->
+  <!-- 04 · 研究论文（由 site-data.js / 后台接口实时渲染） -->
   <section class="rs-papers" id="papers">
     <div class="xc-wrap">
       <div class="rs-papers-hd rv">
         <div>
-          <h2>完整论文库</h2>
-          <p id="papersSummary">共收录 30 篇研究论文 · 按发表年份倒序排列</p>
+          <h2>研究论文</h2>
+          <p id="papersSummary" data-i18n-managed="1" style="display:none"></p>
         </div>
         <div class="rs-search-wrap">
-          <input type="search" class="rs-search" id="paperSearch" placeholder="搜索论文标题、作者或 arXiv 编号…" aria-label="搜索论文标题、作者或 arXiv 编号">
+          <input type="search" class="rs-search" id="paperSearch" placeholder="搜索论文、作者或关键词" aria-label="搜索论文、作者或关键词">
           <span class="rs-kbd" id="searchKbd">⌘K</span>
         </div>
       </div>
@@ -462,22 +399,115 @@
   const ALL_PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
   const PAGE_SIZE = 12;
   let curTopic = 'all';
-  let founderOnly = false;
   let query = '';
   let shownLimit = PAGE_SIZE;
 
   const pillsHost = document.getElementById('paperTopicPills');
+  const featMount = document.getElementById('artFeaturedMount');
+  const gridMount = document.getElementById('artGrid');
   const container = document.getElementById('papersContainer');
   const emptyEl = document.getElementById('papersEmpty');
   const loadWrap = document.getElementById('papersLoadWrap');
   const loadBtn = document.getElementById('papersLoadMore');
   const summaryEl = document.getElementById('papersSummary');
   const searchInp = document.getElementById('paperSearch');
-  const founderCard = document.getElementById('founderFilterCard');
   const trackBtns = Array.from(document.querySelectorAll('#trackQuickBtns .sch-track'));
 
-  function highlightAuthors(str) {
-    return esc(str).replace(/\b(Zhenzhong Lan)\b/gi, '<b>$1</b>');
+  const fmtDate = s => String(s || '').replace(/-/g, '.');
+  const cleanVenue = v => String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
+  const FEATURED_SNIPPETS = {
+    P002: 'We introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time.',
+    P022: 'LLaDA2.2 equips discrete diffusion language models with flexible Levenshtein editing—KEEP, SUBSTITUTE, DELETE, and INSERT—enabling long-context tool calling and multi-turn agentic interactions up to 128K tokens.',
+    P016: 'We propose PsyCLIENT, a framework that conditions simulated-client responses on client profiles, dialogue histories, and conversational trajectories specifying target behaviors and content constraints at each turn.',
+    P094: 'We present two parameter-reduction techniques to lower memory consumption and accelerate BERT training, establishing new state-of-the-art results on GLUE, RACE, and SQuAD with far fewer parameters than BERT-large.'
+  };
+  const FEATURED_TAGS = {
+    P002: ['Full-Duplex', 'Intent Module', 'Audiovisual']
+  };
+  const pickCoverKey = p => {
+    if (p.id === 'P022') return 'token-editing';
+    if (p.id === 'P011') return 'token-editing';
+    if (p.id === 'P029') return 'dinfer-engine';
+    if (p.topic === 'diffusion') return 'parallel-decode';
+    return 'research-timeline';
+  };
+  const getSnippet = p => FEATURED_SNIPPETS[p.id] || ((p.abstract || '').match(/^[^.!?]+[.!?]/)?.[0] || p.abstract || '');
+
+  function pickFeaturedPapers() {
+    const primary = ALL_PAPERS.filter(p => p.is_research_featured || p.is_home_featured);
+    const chosen = primary.slice(0, 4);
+    if (chosen.length < 4) {
+      const seenIds = new Set(chosen.map(p => p.id));
+      const seenTopics = new Set(chosen.map(p => p.topic));
+      // 优先补齐尚未露面的研究方向（例如情感与心理交互）
+      for (const p of ALL_PAPERS) {
+        if (chosen.length >= 4) break;
+        if (!seenIds.has(p.id) && !seenTopics.has(p.topic)) {
+          chosen.push(p);
+          seenIds.add(p.id);
+          seenTopics.add(p.topic);
+        }
+      }
+      for (const p of ALL_PAPERS) {
+        if (chosen.length >= 4) break;
+        if (!seenIds.has(p.id)) {
+          chosen.push(p);
+          seenIds.add(p.id);
+        }
+      }
+    }
+    return chosen;
+  }
+
+  function renderFeatured() {
+    if (!featMount || !gridMount || !ALL_PAPERS.length) return;
+    const en = isEn();
+    const langQ = en ? '&lang=en' : '';
+    const picks = pickFeaturedPapers();
+    const [lead, ...rest] = picks;
+    if (lead) {
+      const url = `research-detail.html?id=${encodeURIComponent(lead.id)}${langQ}`;
+      const fig = Array.isArray(lead.figures) && lead.figures[0];
+      const covHtml = fig
+        ? `<img src="${esc(fig.src)}" alt="${esc(lead.title)}" loading="eager">`
+        : `<div class="rc-host" data-research-cover="${pickCoverKey(lead)}" aria-label="${esc(lead.title)}"></div>`;
+      const tags = FEATURED_TAGS[lead.id] || [];
+      const topicLbl = TOPIC_META[lead.topic] ? (en ? TOPIC_META[lead.topic].en : TOPIC_META[lead.topic].zh) : lead.topic;
+      featMount.innerHTML = `
+        <a class="rs-featured" id="artFeatured" href="${url}">
+          <div class="rs-feat-cov">${covHtml}</div>
+          <div class="rs-feat-body">
+            <div class="rs-meta"><b class="c-blue">${esc(cleanVenue(lead.venue))}</b><b class="c-gray">${esc(topicLbl)}</b><span>${esc(fmtDate(lead.publish_month))}</span></div>
+            <h3>${esc(lead.title)}</h3>
+            <p>${esc(getSnippet(lead))}</p>
+            ${tags.length ? `<div class="rs-tags">${tags.map(tg => `<span>${esc(tg)}</span>`).join('')}</div>` : ''}
+            <div class="rs-feat-foot" style="justify-content:flex-end">
+              <strong class="xc-arr-link"><span>${en ? 'Read Paper' : '阅读详情'}</span><span class="xc-circ-arr"></span></strong>
+            </div>
+          </div>
+        </a>`;
+      if (!fig && window.xcMountResearchCovers) window.xcMountResearchCovers(featMount);
+    }
+
+    const sortedRest = rest.slice().sort((a, b) => String(b.publish_month || '').localeCompare(String(a.publish_month || '')));
+    gridMount.innerHTML = sortedRest.map(p => {
+      const url = `research-detail.html?id=${encodeURIComponent(p.id)}${langQ}`;
+      const fig = Array.isArray(p.figures) && p.figures[0];
+      const covHtml = fig
+        ? `<img src="${esc(fig.src)}" alt="${esc(p.title)}" loading="lazy" decoding="async">`
+        : `<div class="rc-host" data-research-cover="${pickCoverKey(p)}" aria-label="${esc(p.title)}"></div>`;
+      const topicLbl = TOPIC_META[p.topic] ? (en ? TOPIC_META[p.topic].en : TOPIC_META[p.topic].zh) : p.topic;
+      return `
+        <a class="rs-card" href="${url}">
+          <div class="rs-card-cov">${covHtml}</div>
+          <div class="rs-card-body">
+            <div class="rs-meta"><b class="c-blue">${esc(cleanVenue(p.venue))}</b><b class="c-gray">${esc(topicLbl)}</b><span>${esc(fmtDate(p.publish_month))}</span></div>
+            <h4>${esc(p.title)}</h4>
+            <p>${esc(getSnippet(p))}</p>
+          </div>
+        </a>`;
+    }).join('');
+    if (window.xcMountResearchCovers) window.xcMountResearchCovers(gridMount);
   }
 
   function renderPills() {
@@ -492,7 +522,6 @@
     pillsHost.querySelectorAll('.rs-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         curTopic = btn.dataset.topic;
-        founderOnly = false;
         shownLimit = PAGE_SIZE;
         syncControls();
         renderPapers();
@@ -501,9 +530,7 @@
   }
 
   function syncControls() {
-    founderCard?.classList.toggle('active', founderOnly);
-    founderCard?.setAttribute('aria-pressed', founderOnly ? 'true' : 'false');
-    trackBtns.forEach(b => b.classList.toggle('active', !founderOnly && b.dataset.topic === curTopic));
+    trackBtns.forEach(b => b.classList.toggle('active', b.dataset.topic === curTopic));
     renderPills();
   }
 
@@ -511,7 +538,6 @@
     const q = query.trim().toLowerCase();
     return ALL_PAPERS.filter(p => {
       if (curTopic !== 'all' && p.topic !== curTopic) return false;
-      if (founderOnly && !(p.authors || '').toLowerCase().includes('zhenzhong lan')) return false;
       if (q) {
         const hay = `${p.id} ${p.title} ${p.authors} ${p.venue} ${p.publish_month} ${p.abstract} ${p.paper_url || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -526,9 +552,16 @@
     const filtered = getFiltered();
     const visible = filtered.slice(0, shownLimit);
 
-    summaryEl.textContent = en
-      ? `Showing ${visible.length} of ${filtered.length} publications · Sorted by year descending`
-      : `共匹配 ${filtered.length} 篇研究论文（当前展示 ${visible.length} 篇）· 按发表年份倒序排列`;
+    const qTrim = query.trim();
+    if (qTrim) {
+      summaryEl.style.display = '';
+      summaryEl.textContent = en
+        ? `${filtered.length} ${filtered.length === 1 ? 'result' : 'results'}`
+        : `找到 ${filtered.length} 篇`;
+    } else {
+      summaryEl.style.display = 'none';
+      summaryEl.textContent = '';
+    }
 
     if (!filtered.length) {
       container.innerHTML = '';
@@ -559,40 +592,22 @@
             const topicLbl = TOPIC_META[p.topic] ? (en ? TOPIC_META[p.topic].en : TOPIC_META[p.topic].zh) : p.topic;
             const detailUrl = `research-detail.html?id=${encodeURIComponent(p.id)}${langQ}`;
             return `
-              <article class="paper-row${founderOnly ? ' hl' : ''}">
+              <a class="paper-row" href="${detailUrl}">
                 <div class="paper-row-hd">
-                  <span class="p-cat">${esc(p.venue)}</span>
+                  <span class="p-cat">${esc(cleanVenue(p.venue))}</span>
                   <span class="p-topic">${esc(topicLbl)}</span>
-                  <span class="p-date">${esc(p.publish_month)}</span>
+                  <span class="p-date">${esc(fmtDate(p.publish_month))}</span>
                 </div>
-                <h3><a href="${detailUrl}">${esc(p.title)}</a></h3>
-                <div class="p-auth">${highlightAuthors(p.authors)}</div>
+                <h3>${esc(p.title)}</h3>
                 <p class="paper-abs">${esc(p.abstract)}</p>
-                <div class="paper-row-ft">
-                  <div class="paper-btns">
-                    <a class="paper-btn dark" href="${detailUrl}"><span>${en ? 'Read Details' : '阅读详情'}</span><span>→</span></a>
-                    ${p.paper_url ? `<a class="paper-btn" href="${esc(p.paper_url)}" target="_blank" rel="noopener noreferrer"><span>Paper</span><span>↗</span></a>` : ''}
-                    ${p.code_url ? `<a class="paper-btn" href="${esc(p.code_url)}" target="_blank" rel="noopener noreferrer"><span>Code</span><span>↗</span></a>` : ''}
-                    ${p.demo_url ? `<a class="paper-btn" href="${esc(p.demo_url)}" target="_blank" rel="noopener noreferrer"><span>Demo</span><span>↗</span></a>` : ''}
-                    <button type="button" class="paper-btn" data-bib-id="${esc(p.id)}">BibTeX</button>
-                  </div>
-                </div>
-              </article>`;
+              </a>`;
           }).join('')}
         </div>
       </div>`).join('');
 
-    container.querySelectorAll('[data-bib-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const paper = ALL_PAPERS.find(x => x.id === btn.dataset.bibId);
-        if (paper && paper.bibtex) window.xcCopy(paper.bibtex, '已复制 BibTeX 引用格式');
-      });
-    });
-
     if (visible.length < filtered.length) {
       loadWrap.style.display = 'block';
-      const rem = filtered.length - visible.length;
-      loadBtn.textContent = en ? `Load More Papers (${rem} remaining)` : `加载更多论文（还有 ${rem} 篇）`;
+      loadBtn.textContent = en ? 'Load More' : '查看更多';
     } else {
       loadWrap.style.display = 'none';
     }
@@ -617,24 +632,8 @@
     }
   });
 
-  const toggleFounder = () => {
-    founderOnly = !founderOnly;
-    if (founderOnly) curTopic = 'all';
-    shownLimit = PAGE_SIZE;
-    syncControls();
-    renderPapers();
-    if (founderOnly) {
-      document.getElementById('papers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-  founderCard?.addEventListener('click', toggleFounder);
-  founderCard?.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFounder(); }
-  });
-
   trackBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      founderOnly = false;
       curTopic = curTopic === btn.dataset.topic ? 'all' : btn.dataset.topic;
       shownLimit = PAGE_SIZE;
       syncControls();
@@ -644,10 +643,12 @@
   });
 
   window.addEventListener('xc:langchange', () => {
+    renderFeatured();
     renderPills();
     renderPapers();
   });
 
+  renderFeatured();
   syncControls();
   renderPapers();
 })();

@@ -9,12 +9,20 @@
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="西湖心辰 · 让信息，在心灵之海中涌现">
 <meta property="og:description" content="以扩散范式，重构语言推理与实时世界交互。探索 LLaDA 开源扩散基座、Westlake 与 Duo 双向世界模型。">
+<meta property="og:url" content="https://xinchenai.com/">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="西湖心辰 · 让信息，在心灵之海中涌现">
 <meta name="twitter:description" content="以扩散范式，重构语言推理与实时世界交互。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com","description":"专注下一代基础模型范式的人工智能研究公司，研发扩散语言模型 LLaDA、Westlake 与双向世界模型 Duo。","founder":{"@type":"Person","name":"蓝振忠 Zhenzhong Lan"}}</script>
@@ -972,8 +980,8 @@ html[lang^="zh"] .copy h1 {
           <h1>让信息，<br class="m-br">在心灵之海中涌现</h1>
           <p class="sub">以扩散范式，重构语言推理与实时世界交互</p>
           <div class="btns">
-            <a class="btn-ink" href="#models">探索模型</a>
-            <a class="btn-ghost" href="research.html">阅读研究</a>
+            <a class="btn-ink" href="#models">了解模型</a>
+            <a class="btn-ghost" href="research.html">探索研究</a>
           </div>
         </section>
         <div class="scroll-cue" aria-hidden="true"></div>
@@ -992,7 +1000,7 @@ html[lang^="zh"] .copy h1 {
       <div class="hwrap">
         <header class="hd c rv">
           <h2 class="h2" style="margin-top:0">语言生成的另一种方式，<em>扩散让整句同时成形</em></h2>
-          <p class="ld">自回归模型从左到右，每一步只写一个词元。扩散语言模型从一整段被遮蔽的序列出发，每一轮对所有位置同时预测，先写定把握最大的部分，再用前后文补全其余，几轮之内写完整句。</p>
+          <p class="ld">不同于自回归模型逐字接龙，扩散语言模型每轮对所有位置并行预测，结合上下文边写边改，几轮之内整段成形。</p>
         </header>
 
         <div class="shot rv">
@@ -1051,36 +1059,36 @@ html[lang^="zh"] .copy h1 {
           <article class="mx-llada-card rv">
             <div class="mx-badges">
               <span class="mx-badge muted">与蚂蚁集团联合研发</span>
-              <span class="mx-badge v">开源模型系列</span>
+              <span class="mx-badge v">开源</span>
             </div>
             <h3>LLaDA 系列</h3>
             <p class="mx-sub">从 8B 稠密模型到 MoE 架构与 Token Editing，持续验证扩散语言模型的可扩展性与修正能力</p>
 
             <div class="llada-list">
-              <a class="llada-row" href="models-llada.html#timeline">
-                <div class="llada-row-l"><b>LLaDA</b><span>8B 稠密 · 从零训练</span></div>
-                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2502.09992 ↗</span><span class="llada-dt">2025.02</span></div>
+              <a class="llada-row" href="models-llada.html#v22">
+                <div class="llada-row-l"><b>LLaDA 2.2</b><span>Levenshtein 编辑 · 128K Agentic</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">Technical Report</span><span class="llada-dt">2026.07</span></div>
               </a>
-              <a class="llada-row" href="research-detail.html?id=P030">
-                <div class="llada-row-l"><b>LLaDA-MoE</b><span>7B 总参 / 1.4B 激活 · MoE</span></div>
-                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2509.24389 ↗</span><span class="llada-dt">2025.09</span></div>
+              <a class="llada-row" href="models-llada.html#v21">
+                <div class="llada-row-l"><b>LLaDA 2.1</b><span>Token Editing · 词元原地修正</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2602.08676</span><span class="llada-dt">2026.02</span></div>
               </a>
-              <a class="llada-row" href="research-detail.html?id=P025">
-                <div class="llada-row-l"><b>LLaDA 2.0</b><span>100B · MoE</span></div>
-                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2512.15745 ↗</span><span class="llada-dt">2025.12</span></div>
+              <a class="llada-row" href="models-llada.html#v20">
+                <div class="llada-row-l"><b>LLaDA 2.0</b><span>100B 稀疏 MoE · 扩展至千亿规模</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2512.15745</span><span class="llada-dt">2025.12</span></div>
               </a>
-              <a class="llada-row" href="research-detail.html?id=P011">
-                <div class="llada-row-l"><b>LLaDA 2.1</b><span>Token Editing · M2T + T2T</span></div>
-                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2602.08676 ↗</span><span class="llada-dt">2026.02</span></div>
+              <a class="llada-row" href="models-llada.html#moe">
+                <div class="llada-row-l"><b>LLaDA-MoE</b><span>7B / 1.4B MoE · 稀疏专家架构</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2509.24389</span><span class="llada-dt">2025.09</span></div>
               </a>
-              <a class="llada-row" href="research-detail.html?id=P022">
-                <div class="llada-row-l"><b>LLaDA 2.2</b><span>Agentic 与代码编辑能力跃升</span></div>
-                <div class="llada-row-r"><span class="llada-arxiv">Technical Report ↗</span><span class="llada-dt">2026.07</span></div>
+              <a class="llada-row" href="models-llada.html#v1">
+                <div class="llada-row-l"><b>LLaDA</b><span>8B 稠密架构 · 从零预训练验证</span></div>
+                <div class="llada-row-r"><span class="llada-arxiv">arXiv 2502.09992</span><span class="llada-dt">2025.02</span></div>
               </a>
             </div>
 
             <div class="mx-llada-foot">
-              <a class="mx-link-dark" href="models-llada.html"><span>了解 LLaDA 2.2 详情</span><span class="mx-circ-arr">→</span></a>
+              <a class="mx-link-dark" href="models-llada.html"><span>了解 LLaDA 全系演进</span><span class="mx-circ-arr">→</span></a>
             </div>
           </article>
 
@@ -1090,15 +1098,15 @@ html[lang^="zh"] .copy h1 {
             <div class="mx-card-inner">
               <div class="mx-badges">
                 <span class="mx-badge wl-a">西湖心辰自研</span>
-                <span class="mx-badge wl-b">2026-10</span>
+                <span class="mx-badge wl-b">2024.09</span>
               </div>
               <h3>Westlake 扩散语言模型</h3>
-              <p class="mx-sub">西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
+              <p class="mx-sub">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
 
               <div class="wl-stage-box">
                 <div class="wl-stage-prompt">
-                  <span><i></i>用一句话写西湖的倒影</span>
-                  <span id="wlStageRound" style="font-family:var(--f-mono);font-size:var(--fs-xs);color:#93c5fd">Round 3 / 4</span>
+                  <span><i></i>并行思考如何兼顾速度与准确？</span>
+                  <span id="wlStageRound" style="font-family:var(--f-mono);font-size:var(--fs-xs);color:#93c5fd">第 3 / 4 轮</span>
                 </div>
                 <div class="wl-stage-sent" id="wlStageSent"></div>
                 <div class="wl-scrub" id="wlScrub" title="点击可切换扩散进度">
@@ -1111,7 +1119,7 @@ html[lang^="zh"] .copy h1 {
 
               <div class="wl-spec-list">
                 <div class="wl-spec-row"><span>Parallel CoT · 链间并行思维链推理</span><span class="wl-spec-pill hi">核心能力</span></div>
-                <div class="wl-spec-row"><span>长上下文双向全局建模</span><span class="wl-spec-pill">长上下文建模</span></div>
+                <div class="wl-spec-row"><span>长上下文双向全局建模</span><span class="wl-spec-pill">基础架构</span></div>
                 <div class="wl-spec-row"><span>具身动作生成 / 世界模型状态预测</span><span class="wl-spec-pill">研究探索</span></div>
               </div>
 
@@ -1126,11 +1134,11 @@ html[lang^="zh"] .copy h1 {
           <div class="mx-duo-inner">
             <div class="mx-duo-left">
               <div class="mx-badges">
-                <span class="mx-badge duo-a">世界模型</span>
-                <span class="mx-badge duo-b">与蚂蚁技术研究院共同发布 · 2026-11</span>
+                <span class="mx-badge duo-a">与蚂蚁技术研究院联合研发</span>
+                <span class="mx-badge duo-b">2026.11</span>
               </div>
               <h3>Duo 双向世界模型</h3>
-              <p>面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</p>
+              <p>将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
               <a class="mx-btn-white" href="models-duo.html"><span>了解 Duo 详情</span><span class="mx-circ-arr">→</span></a>
             </div>
             <div class="mx-duo-feats">
@@ -1179,9 +1187,9 @@ html[lang^="zh"] .copy h1 {
             <div class="ps-copy">
               <canvas class="water" aria-hidden="true"></canvas>
               <div class="ps-body">
-                <div class="ps-top-tags"><span class="ps-k">代码生成</span><span class="ps-mat">架构交互示意</span></div>
+                <div class="ps-top-tags"><span class="ps-k">代码生成</span><span class="ps-mat">交互示意</span></div>
                 <h3 class="ps-t">一条需求，逐轮补全与修改，直到测试通过</h3>
-                <p class="ps-d">并行补全核心函数逻辑，并在多轮迭代中自动定位、原地修正边界错误，最终完整通过单元测试</p>
+                <p class="ps-d">并行补全核心函数逻辑，并在多轮迭代中自动定位、原地修正逻辑错误，最终完整通过单元测试</p>
                 <div class="ps-prog" id="progCode">
                   <div class="ps-prog-track"><div class="ps-prog-fill" style="width:100%"></div><div class="ps-prog-dot" style="left:100%"></div></div>
                   <div class="ps-prog-labs"><span>需求</span><span>起草</span><span>修正</span><span class="on">校验</span></div>
@@ -1257,7 +1265,7 @@ html[lang^="zh"] .copy h1 {
               <div class="ps-body">
                 <div class="ps-top-tags"><span class="ps-k">具身动作</span><span class="ps-mat">研究探索</span></div>
                 <h3 class="ps-t">识别、抓取、移动、放置，一次规划整段动作</h3>
-                <p class="ps-d">以「把杯子移至托盘」为例，扩散策略一次预测整段连续动作块，兼顾空间避障与末端平滑抓取</p>
+                <p class="ps-d">以「把杯子移至托盘」为例，扩散策略一次预测整段连续动作块，兼顾空间避障与末端平滑控制</p>
                 <div class="ps-prog" id="progRobot">
                   <div class="ps-prog-track"><div class="ps-prog-fill" style="width:36%"></div><div class="ps-prog-dot" style="left:36%"></div></div>
                   <div class="ps-prog-labs"><span>识别</span><span class="on">抓取</span><span>移动</span><span>放置</span></div>
@@ -1284,7 +1292,7 @@ html[lang^="zh"] .copy h1 {
                         <div class="prd-acts" id="prdActs">
                           <button type="button" class="prd-act on" data-act="A"><i>A</i><span>先抓取，再平移</span></button>
                           <button type="button" class="prd-act" data-act="B"><i>B</i><span>直接推向托盘</span></button>
-                          <button type="button" class="prd-act" data-act="C"><i>C</i><span>抬高后越过边缘</span></button>
+                          <button type="button" class="prd-act" data-act="C"><i>C</i><span>贴边低弧切入</span></button>
                         </div>
                       </div>
                       <div class="prd-mid">
@@ -1313,7 +1321,7 @@ html[lang^="zh"] .copy h1 {
             <div class="ps-copy">
               <canvas class="water" aria-hidden="true"></canvas>
               <div class="ps-body">
-                <div class="ps-top-tags"><span class="ps-k">未来状态预测</span><span class="ps-mat">研究探索 · 预测</span></div>
+                <div class="ps-top-tags"><span class="ps-k">未来状态预测</span><span class="ps-mat">研究探索</span></div>
                 <h3 class="ps-t">先看当前场景，再比较三种动作的可能结果</h3>
                 <p class="ps-d">切换不同候选动作即可推演 t+1 至 t+3 的物理轨迹演进，在真实执行前预判落点稳定性与碰撞风险</p>
                 <div class="ps-prog" id="progWorld">
@@ -1338,31 +1346,23 @@ html[lang^="zh"] .copy h1 {
         <a class="mx-link-dark" href="research.html"><span>查看全部研究</span><span class="mx-circ-arr">→</span></a>
       </div>
 
-      <!-- 与地球同心的等弧演进时间线（严格位于点阵地球地平线之上，绝不重叠） -->
+      <!-- 与地球同心的等弧演进时间线（全部里程碑统一排列于弧线下方） -->
       <div class="arc-timeline rv">
-        <div class="arc-end l">
-          <div class="yr">2020</div>
-          <div class="nm">ALBERT</div>
-          <div class="sub">ICLR 2020 · 语言理解</div>
-        </div>
-        <div class="arc-end r">
-          <div class="yr">2026</div>
-          <div class="nm">LLaDA / Westlake</div>
-          <div class="sub">扩散式语言生成</div>
-        </div>
         <svg viewBox="0 0 1136 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <path d="M 8 156 Q 568 58 1128 156" fill="none" stroke="#dbe3ef" stroke-width="1.35"/>
-          <circle cx="8" cy="156" r="5" fill="#0048ff"/>
-          <circle cx="568" cy="107" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-          <circle cx="718" cy="110.51" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-          <circle cx="852" cy="119.61" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
-          <circle cx="968" cy="132" r="4.5" fill="#fff" stroke="#0048ff" stroke-width="2"/>
-          <circle cx="1128" cy="156" r="5" fill="#0048ff"/>
+          <path d="M 8 136 Q 568 38 1128 136" fill="none" stroke="#dbe3ef" stroke-width="1.35"/>
+          <circle cx="64" cy="126.69" r="5" fill="#0048ff"/>
+          <circle cx="265.6" cy="101.29" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="467.2" cy="88.59" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="668.8" cy="88.59" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="870.4" cy="101.29" r="4" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+          <circle cx="1072" cy="126.69" r="5" fill="#0048ff"/>
         </svg>
-        <div class="arc-ms" style="left:50%;top:118px"><div class="yr">2025.02</div><div class="nm">LLaDA</div></div>
-        <div class="arc-ms" style="left:63.2%;top:122px"><div class="yr">2025.09</div><div class="nm">LLaDA-MoE</div></div>
-        <div class="arc-ms" style="left:75%;top:131px"><div class="yr">2025.12</div><div class="nm">LLaDA 2.0</div></div>
-        <div class="arc-ms" style="left:85.2%;top:144px"><div class="yr" style="color:var(--cobalt)">2026.02</div><div class="nm" style="color:var(--cobalt)">LLaDA 2.1</div></div>
+        <div class="arc-ms" style="left:5.63%;top:138px"><div class="yr" style="color:var(--cobalt)">2020</div><div class="nm">ALBERT</div></div>
+        <div class="arc-ms" style="left:23.38%;top:113px"><div class="yr">2024.09</div><div class="nm">Westlake</div></div>
+        <div class="arc-ms" style="left:41.13%;top:100px"><div class="yr">2025.02</div><div class="nm">LLaDA</div></div>
+        <div class="arc-ms" style="left:58.87%;top:100px"><div class="yr">2025.12</div><div class="nm">LLaDA 2.0</div></div>
+        <div class="arc-ms" style="left:76.62%;top:113px"><div class="yr">2026.07</div><div class="nm">LLaDA 2.2</div></div>
+        <div class="arc-ms" style="left:94.37%;top:138px"><div class="yr" style="color:var(--cobalt)">2026.11</div><div class="nm" style="color:var(--cobalt)">Duo</div></div>
       </div>
 
       <!-- 实时自转可拖拽纯单色点阵地球（严格从弧线下方 top:392px 起绘，透明渐隐与全页水痕柔顺衔接） -->
@@ -1371,23 +1371,23 @@ html[lang^="zh"] .copy h1 {
       </div>
 
       <!-- 悬浮在点阵地球中腹之上的 3 篇代表研究卡（真实官方数据） -->
-      <div class="res-earth-cards rv" id="homeFeaturedPapers">
+      <div class="res-earth-cards rv" id="homeFeaturedPapers" data-i18n-managed="1">
         <a class="paper-glass" href="research-detail.html?id=P002">
-          <div class="pg-meta"><span>2026-11</span><b>arXiv · 2026</b></div>
+          <div class="pg-meta"><span>2026.11</span></div>
           <h3>Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
-          <p>A reciprocal world model unifying real-time audiovisual perception, live intent decisioning, and synchronized full-duplex generation.</p>
+          <p>We introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time.</p>
           <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
         </a>
         <a class="paper-glass" href="research-detail.html?id=P022">
-          <div class="pg-meta"><span>2026-07</span><b>Technical Report · 2026</b></div>
+          <div class="pg-meta"><span>2026.07</span></div>
           <h3>LLaDA2.2: Enabling Agentic Diffusion Language Models via Levenshtein Editing</h3>
-          <p>Advances agentic planning and complex code editing through parallel masked diffusion and token-level Levenshtein editing.</p>
+          <p>LLaDA2.2 equips discrete diffusion language models with flexible Levenshtein editing—KEEP, SUBSTITUTE, DELETE, and INSERT—enabling long-context tool calling and multi-turn agentic interactions up to 128K tokens.</p>
           <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
         </a>
         <a class="paper-glass" href="research-detail.html?id=P094">
-          <div class="pg-meta"><span>2020-04</span><b>ICLR 2020</b></div>
+          <div class="pg-meta"><span>2020.04</span></div>
           <h3>ALBERT: A Lite BERT for Self-supervised Learning of Language Representations</h3>
-          <p>Presents factorized embedding parameterization and cross-layer parameter sharing with sentence-order prediction (SOP).</p>
+          <p>We present two parameter-reduction techniques to lower memory consumption and accelerate BERT training, establishing new state-of-the-art results on GLUE, RACE, and SQuAD with far fewer parameters than BERT-large.</p>
           <span class="pg-go"><span>阅读详情</span><span class="mx-circ-arr">→</span></span>
         </a>
       </div>
@@ -1411,7 +1411,7 @@ html[lang^="zh"] .copy h1 {
             </div>
             <div>
               <h4>团队研究者</h4>
-              <p>汇聚全球顶尖高校与科技实验室的研究者与工程师</p>
+              <p>深耕预训练、扩散生成与多模态交互的研究者与工程师</p>
             </div>
           </div>
           <span class="fb-link"><span>查看团队</span><span class="mx-circ-arr">→</span></span>
@@ -1425,7 +1425,7 @@ html[lang^="zh"] .copy h1 {
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap" class="rv">
           <div>
             <h2 class="h2" style="margin-top:0">最新动态，<em>持续更新</em></h2>
-            <p class="ld">西湖心辰的最新动态、重要发布与行业声音</p>
+            <p class="ld">模型发布、学术交流与公司进展</p>
           </div>
           <a class="mx-link-dark" href="news.html"><span>查看全部新闻</span><span class="mx-circ-arr">→</span></a>
         </div>
@@ -1775,24 +1775,24 @@ html[lang^="zh"] .copy h1 {
     const root = $('#chatA');
     root.setAttribute('data-i18n-managed', '1');
     const CONV_ZH = [
-      { title: '西湖游记润色', q: '用三句话描写雨后的西湖。', sec: '0.42',
+      { title: '西湖雨后写景', q: '用三句话描写雨后的西湖。', sec: '0.42',
         html: '<p data-dz="雨刚停，西湖的水面像一张刚铺开的宣纸。远山被雾气洗淡，只剩几笔起伏的墨线。雷峰塔静静立在岸边，倒影被微风轻轻揉碎，又慢慢拼回原样。"></p>' },
-      { title: '产品介绍初稿', q: '用一句话向工程师解释扩散语言模型为何适合长文本与代码编辑。', sec: '0.47',
-        html: '<p data-dz="扩散语言模型在每一轮去噪中同时更新整段序列，并结合双向完整上下文原地修正不确定的词元，因此在长篇结构化输出与跨函数代码编辑中兼具高吞吐与全局一致性。"></p>' },
-      { title: '推理架构评审', q: '总结 dInfer 扩散并行推理引擎的三项核心设计要点。', sec: '0.49',
-        html: '<p data-dz="一、采用块级并行解码调度器，按置信度动态解锁多位置词元；二、引入前缀 KV 缓存复用机制，降低多轮去噪中的重复注意力计算；三、支持 M2T 并行填充与 T2T 原地修正双模式切换。"></p>' },
+      { title: '产品介绍初稿', q: '帮我起草一段 Westlake 扩散语言模型的一句话产品介绍，面向企业开发者。', sec: '0.47',
+        html: '<p data-dz="Westlake 基于并行扩散生成架构，支持长文高速输出与跨函数代码原地修正，帮助开发者在复杂推理与结构化生成场景中兼顾效率与全局一致。"></p>' },
+      { title: '推理架构评审', q: '评审 dInfer 扩散并行推理架构的关键取舍与性能瓶颈。', sec: '0.49',
+        html: '<p data-dz="一、块级并行调度器按置信度同时解锁多位置词元，直接拉高单请求吞吐；二、前缀 KV 缓存复用大幅降低多轮去噪的重复计算；三、核心取舍在于低置信度步的 T2T 修正开销，需按任务动态控制重写轮次。"></p>' },
       { title: '行程表整理', q: '帮我安排一次半日西湖漫步，从断桥出发到雷峰塔。', sec: '0.52',
-        html: '<p data-dz="按顺时针湖岸线并行规划四站，避开折返路线："></p><table class="ct-table"><thead><tr><th>时间</th><th>地点</th><th>亮点</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="断桥残雪"></td><td data-dz="晨雾初散，远眺保俶塔"></td></tr><tr><td data-dz="10:00"></td><td data-dz="孤山与白堤"></td><td data-dz="印学文脉与平湖秋月"></td></tr><tr><td data-dz="11:30"></td><td data-dz="苏堤春晓"></td><td data-dz="六桥烟柳与三潭远景"></td></tr><tr><td data-dz="13:00"></td><td data-dz="雷峰夕照"></td><td data-dz="登塔俯瞰全湖山水格局"></td></tr></tbody></table>' }
+        html: '<p data-dz="沿西湖逆时针串联四站，不走回头路："></p><table class="ct-table"><thead><tr><th>时间</th><th>地点</th><th>亮点</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="断桥残雪"></td><td data-dz="晨雾初散，远眺保俶塔"></td></tr><tr><td data-dz="10:00"></td><td data-dz="孤山与白堤"></td><td data-dz="印学文脉与平湖秋月"></td></tr><tr><td data-dz="11:30"></td><td data-dz="苏堤春晓"></td><td data-dz="六桥烟柳与三潭远景"></td></tr><tr><td data-dz="13:00"></td><td data-dz="雷峰夕照"></td><td data-dz="登塔俯瞰全湖山水格局"></td></tr></tbody></table>' }
     ];
     const CONV_EN = [
       { title: 'West Lake Prose', q: 'Describe West Lake after rain in three sentences.', sec: '0.42',
         html: '<p data-dz="Rain lifts, leaving West Lake as still as freshly unrolled rice paper. Mist softens the distant ridges into faint ink strokes. Along the shore, Leifeng Pagoda stands quietly while a gentle breeze fractures and reassembles its reflection."></p>' },
-      { title: 'Product Pitch Draft', q: 'Explain to an engineer in one sentence why diffusion LLMs excel at long text and code editing.', sec: '0.47',
-        html: '<p data-dz="Diffusion language models update the entire sequence in parallel each step and refine uncertain tokens in place with full bidirectional context—combining high throughput with global consistency for long-form writing and cross-function code edits."></p>' },
-      { title: 'Inference Review', q: 'Summarize three core design principles of the dInfer parallel diffusion engine.', sec: '0.49',
-        html: '<p data-dz="1. Block-level parallel decoding scheduler that commits high-confidence tokens across positions simultaneously; 2. Prefix KV-cache reuse to cut redundant attention across denoising rounds; 3. Unified M2T parallel unmasking and T2T in-place editing modes."></p>' },
+      { title: 'Product Pitch Draft', q: 'Draft a one-sentence product overview of Westlake Diffusion LLM for enterprise developers.', sec: '0.47',
+        html: '<p data-dz="Built on parallel diffusion, Westlake delivers high-speed long-form generation and in-place cross-function code editing—combining low latency with global consistency for complex reasoning and structured workflows."></p>' },
+      { title: 'Inference Review', q: 'Review the key architectural trade-offs and bottlenecks in the dInfer parallel diffusion engine.', sec: '0.49',
+        html: '<p data-dz="1. Block-level parallel decoding commits high-confidence tokens across positions at once, lifting single-request throughput; 2. Prefix KV-cache reuse cuts redundant attention across denoising rounds; 3. The main trade-off is T2T in-place editing overhead on low-confidence tokens, which calls for task-adaptive refinement budgets."></p>' },
       { title: 'Half-Day Itinerary', q: 'Plan a half-day walk around West Lake from Broken Bridge to Leifeng Pagoda.', sec: '0.52',
-        html: '<p data-dz="Four stops scheduled clockwise along the lakeshore with zero backtracking:"></p><table class="ct-table"><thead><tr><th>Time</th><th>Stop</th><th>Highlight</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="Broken Bridge"></td><td data-dz="Clearing mist & Baochu Pagoda view"></td></tr><tr><td data-dz="10:00"></td><td data-dz="Solitary Hill"></td><td data-dz="Seal heritage & Autumn Moon pavilion"></td></tr><tr><td data-dz="11:30"></td><td data-dz="Su Causeway"></td><td data-dz="Six arched bridges & willow shore"></td></tr><tr><td data-dz="13:00"></td><td data-dz="Leifeng Pagoda"></td><td data-dz="Panoramic sunset view over the lake"></td></tr></tbody></table>' }
+        html: '<p data-dz="Four stops arranged counterclockwise along the lakeshore with zero backtracking:"></p><table class="ct-table"><thead><tr><th>Time</th><th>Stop</th><th>Highlight</th></tr></thead><tbody><tr><td data-dz="08:30"></td><td data-dz="Broken Bridge"></td><td data-dz="Clearing mist & Baochu Pagoda view"></td></tr><tr><td data-dz="10:00"></td><td data-dz="Solitary Hill"></td><td data-dz="Seal heritage & Autumn Moon pavilion"></td></tr><tr><td data-dz="11:30"></td><td data-dz="Su Causeway"></td><td data-dz="Six arched bridges & willow shore"></td></tr><tr><td data-dz="13:00"></td><td data-dz="Leifeng Pagoda"></td><td data-dz="Panoramic sunset view over the lake"></td></tr></tbody></table>' }
     ];
     const getConv = () => (isEn() ? CONV_EN : CONV_ZH);
     let activeIdx = 0, runTok = 0, visible = false, lastLang = window.xcLang;
@@ -1870,19 +1870,20 @@ html[lang^="zh"] .copy h1 {
   /* ---------- 5. 02 / 模型矩阵动态交互：Westlake 发光球进度扩散 + 双暗卡物理水波 ---------- */
   {
     const toksZH = [
-      { t: '雨后', r: 1 }, { t: '的', r: 4 }, { t: '西湖', r: 1 }, { t: '，', r: 2 },
-      { t: '水面', r: 3 }, { t: '倒映着', r: 4 }, { t: '远山', r: 2 }, { t: '。', r: 1 }
+      { t: '多路', r: 1 }, { t: '假设', r: 2 }, { t: '同时', r: 1 }, { t: '推演', r: 3 },
+      { t: '，', r: 2 }, { t: '边生成', r: 4 }, { t: '边校正', r: 3 }, { t: '。', r: 1 }
     ];
     const toksEN = [
-      { t: 'After', r: 1 }, { t: 'rain,', r: 2 }, { t: 'West Lake', r: 1 }, { t: 'mirrors', r: 3 },
-      { t: 'distant', r: 4 }, { t: 'hills', r: 2 }, { t: 'and', r: 4 }, { t: 'mist.', r: 1 }
+      { t: 'Multiple', r: 1 }, { t: 'hypotheses', r: 2 }, { t: 'unfold', r: 1 }, { t: 'together,', r: 3 },
+      { t: 'refining', r: 4 }, { t: 'as', r: 2 }, { t: 'they', r: 4 }, { t: 'form.', r: 1 }
     ];
     const host = $('#wlStageSent'), lbl = $('#wlStageRound'), fill = $('#wlScrubFill'), orb = $('#wlScrubOrb'), scrub = $('#wlScrub');
     if (host) {
       host.setAttribute('data-i18n-managed', '1');
+      lbl?.setAttribute('data-i18n-managed', '1');
       let toks = isEn() ? toksEN : toksZH;
       let els = [];
-      let round = 3; // 首帧定格在 Figma 视觉同款第 3 轮（雨后 西湖 水面[亮蓝] 远山，其余柔雾）
+      let round = 3; // 首帧定格在 Figma 视觉同款第 3 轮
       const pcts = [8, 28, 52, 76, 100];
       const buildToks = () => {
         toks = isEn() ? toksEN : toksZH;
@@ -1894,7 +1895,7 @@ html[lang^="zh"] .copy h1 {
         const p = pcts[r];
         fill.style.width = p + '%';
         orb.style.left = p + '%';
-        lbl.textContent = r === 0 ? t('MASK · 全遮蔽') : `Round ${r} / 4`;
+        lbl.textContent = r === 0 ? t('MASK · 全遮蔽') : (isEn() ? `Round ${r} / 4` : `第 ${r} / 4 轮`);
         els.forEach((el, i) => {
           const need = toks[i].r;
           el.className = 'wl-tok ' + (r < need ? 'blur' : r === need ? 'fresh' : 'done');
@@ -1969,13 +1970,13 @@ html[lang^="zh"] .copy h1 {
         ] }
     ];
     const TEST_LINES = [
-      ['from sort import sort_by_distance', ''],
-      ['def test_empty_list():', ''],
-      ['    assert sort_by_distance([]) == []', 'hi'],
-      ['def test_single_point():', ''],
-      ['    assert sort_by_distance([(3, 4)]) == [(3, 4)]', 'hi'],
+      ['from sort import sort_by_distance as f', ''],
+      ['def test_empty_list(): assert f([]) == []', 'hi'],
+      ['def test_single_point(): assert f([(3,4)]) == [(3,4)]', 'hi'],
+      ['def test_basic_order():', ''],
+      ['    assert f([(3,4), (1,0)]) == [(1,0), (3,4)]', 'hi'],
       ['def test_custom_origin():', ''],
-      ['    assert sort_by_distance([(5, 0), (2, 0)], (1, 0)) == [(2, 0), (5, 0)]', 'hi']
+      ['    assert f([(5,0), (2,0)], (1,0)) == [(2,0), (5,0)]', 'hi']
     ];
     const TESTS = ['test_empty_list', 'test_single_point', 'test_basic_order', 'test_custom_origin'];
     let si = 2, activeTab = 'sort', paused = false;
@@ -2680,7 +2681,7 @@ html[lang^="zh"] .copy h1 {
       const META = {
         A: { title: '动作 A · 状态演进推演', tagBg: '#e5f5ee', tagCol: '#0a9765', pIdx: 2 },
         B: { title: '动作 B · 桌面直推推演', tagBg: '#fef3dc', tagCol: '#c26b1f', pIdx: 1 },
-        C: { title: '动作 C · 抬高越缘推演', tagBg: '#fdeaea', tagCol: '#c0392b', pIdx: 3 }
+        C: { title: '动作 C · 低弧切入推演', tagBg: '#fdeaea', tagCol: '#c0392b', pIdx: 3 }
       };
 
       let curAct = 'A', userLock = 0; // 首帧 100% 定格为 Figma demo4_hi.png 动作 A
@@ -2799,16 +2800,23 @@ html[lang^="zh"] .copy h1 {
   {
     const papersHost = $('#homeFeaturedPapers');
     const newsHost = $('#homeFeaturedNews');
+    const HOME_PAPER_SNIPPETS = {
+      P002: 'We introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time.',
+      P022: 'LLaDA2.2 equips discrete diffusion language models with flexible Levenshtein editing—KEEP, SUBSTITUTE, DELETE, and INSERT—enabling long-context tool calling and multi-turn agentic interactions up to 128K tokens.',
+      P094: 'We present two parameter-reduction techniques to lower memory consumption and accelerate BERT training, establishing new state-of-the-art results on GLUE, RACE, and SQuAD with far fewer parameters than BERT-large.'
+    };
     const renderFeaturedPapers = () => {
       if (!papersHost || !Array.isArray(window.XC_PAPERS)) return;
       const featured = window.XC_PAPERS.filter(p => p.is_home_featured).slice(0, 3);
       if (!featured.length) return;
       const langSuffix = isEn() ? '&lang=en' : '';
       papersHost.innerHTML = featured.map(p => {
-        const snippet = (p.abstract || '').length > 142 ? p.abstract.slice(0, 140).replace(/\s+\S*$/, '') + '…' : (p.abstract || '');
+        const firstSent = (p.abstract || '').match(/^[^.!?]+[.!?]/)?.[0] || (p.abstract || '');
+        const snippet = HOME_PAPER_SNIPPETS[p.id] || firstSent;
+        const dateStr = String(p.publish_month || '').replace(/-/g, '.');
         return `
           <a class="paper-glass" href="research-detail.html?id=${encodeURIComponent(p.id)}${langSuffix}">
-            <div class="pg-meta"><span>${esc(p.publish_month)}</span><b>${esc(p.venue)}</b></div>
+            <div class="pg-meta"><span>${esc(dateStr)}</span></div>
             <h3>${esc(p.title)}</h3>
             <p>${esc(snippet)}</p>
             <span class="pg-go"><span>${esc(t('阅读详情'))}</span><span class="mx-circ-arr">→</span></span>

@@ -53,8 +53,8 @@
                     <div class="nv-drop-group">LLaDA 系列 · 与蚂蚁集团联合研发</div>
                     <a class="nv-drop-item" href="models-llada.html" role="menuitem">
                       <div>
-                        <div class="nv-drop-t">LLaDA 2.2 <span class="nv-drop-tag v">2026-07</span></div>
-                        <div class="nv-drop-d">大规模 Agentic 扩散语言模型（含 8B 至 2.2 演进与 dInfer 推理框架）</div>
+                        <div class="nv-drop-t">LLaDA 系列 <span class="nv-drop-tag v">2026.07</span></div>
+                        <div class="nv-drop-d">从 8B 到 100B 千亿规模与 Levenshtein 编辑的开源扩散模型家族（含 dInfer 推理框架）</div>
                       </div>
                     </a>
                   </div>
@@ -63,17 +63,17 @@
                       <div class="nv-drop-group">Westlake 系列 · 西湖心辰自研</div>
                       <a class="nv-drop-item" href="models-westlake.html" role="menuitem">
                         <div>
-                          <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2026-10</span></div>
+                          <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2024.09</span></div>
                           <div class="nv-drop-d">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</div>
                         </div>
                       </a>
                     </div>
                     <div class="nv-drop-block">
-                      <div class="nv-drop-group">世界模型 · 与蚂蚁技术研究院共同发布</div>
+                      <div class="nv-drop-group">世界模型 · 与蚂蚁技术研究院联合研发</div>
                       <a class="nv-drop-item" href="models-duo.html" role="menuitem">
                         <div>
-                          <div class="nv-drop-t">Duo 双向世界模型 <span class="nv-drop-tag j">2026-11</span></div>
-                          <div class="nv-drop-d">面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</div>
+                          <div class="nv-drop-t">Duo 双向世界模型 <span class="nv-drop-tag j">2026.11</span></div>
+                          <div class="nv-drop-d">将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</div>
                         </div>
                       </a>
                     </div>
@@ -113,9 +113,9 @@
             <svg class="nv-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
           </button>
           <div class="nv-mob-sub" id="nvMobModelsSub">
-            <a href="models-llada.html"><b>LLaDA 2.2</b><small>与蚂蚁集团联合研发 · 开源扩散模型</small></a>
+            <a href="models-llada.html"><b>LLaDA 系列</b><small>与蚂蚁集团联合研发 · 开源扩散模型家族</small></a>
             <a href="models-westlake.html"><b>Westlake 扩散语言模型</b><small>西湖心辰自研 · 并行思维链</small></a>
-            <a href="models-duo.html"><b>Duo 双向世界模型</b><small>与蚂蚁技术研究院共同发布 · 全双工视听</small></a>
+            <a href="models-duo.html"><b>Duo 双向世界模型</b><small>与蚂蚁技术研究院联合研发 · 全双工视听</small></a>
             <a href="index.html#models"><b>查看全部模型 →</b></a>
           </div>
         </div>
@@ -127,7 +127,7 @@
     `;
   }
 
-  /* ---------- 2. 注入全站统一页脚（PRD v3.4 §2.2） ---------- */
+  /* ---------- 2. 注入全站统一页脚（PRD v3.4 §2.2 + 商务合作与服务支持弹窗） ---------- */
   function mountFooter() {
     const mount = document.getElementById('xc-footer-mount');
     if (!mount) return;
@@ -138,8 +138,9 @@
           <div class="xc-ft-brand">
             <a href="index.html" aria-label="西湖心辰" data-xc-logo="1">${logo}</a>
             <div class="xc-ft-copy">
-              <span>版权所有 © 2021–2026 西湖心辰，保留所有权利</span>
-              <span class="xc-ft-icp-wrap"><br><a class="xc-ft-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-no-i18n="1">浙ICP备2021033514号</a></span>
+              <span>西湖心辰(杭州)科技有限公司</span><br>
+              <span data-no-i18n="1">Copyright © www.xinchenai.com, All Rights Reserved</span>
+              <span class="xc-ft-icp-wrap" data-no-i18n="1"><br><a class="xc-ft-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2021033514号</a><br><a class="xc-ft-icp" href="https://beian.cac.gov.cn/" target="_blank" rel="noopener noreferrer">网信算备330106313612201230011号</a> · 西湖大模型内容生成算法</span>
             </div>
           </div>
           <div class="xc-ft-cols">
@@ -159,8 +160,20 @@
             </div>
             <div class="xc-ft-col">
               <h4>联系与条款</h4>
-              <a href="mailto:bd@xinchenai.com">商务合作</a>
-              <a href="mailto:pr@xinchenai.com">媒体联系</a>
+              <div class="xc-ft-pop-wrap">
+                <a href="#contact" data-ft-pop-trigger aria-expanded="false">商务合作</a>
+                <div class="xc-ft-pop" role="dialog" aria-label="商务合作">
+                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">联系人</span><span class="xc-ft-pop-v">王宇</span></div>
+                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">商务邮箱</span><span class="xc-ft-pop-v"><a href="mailto:Seele@xinchenai.com" data-copy-email="Seele@xinchenai.com" data-no-i18n="1">Seele@xinchenai.com</a></span></div>
+                </div>
+              </div>
+              <div class="xc-ft-pop-wrap">
+                <a href="#support" data-ft-pop-trigger aria-expanded="false">服务与支持</a>
+                <div class="xc-ft-pop xc-ft-pop-wide" role="dialog" aria-label="服务与支持">
+                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">工作时间</span><span class="xc-ft-pop-v">9:00-18:00（工作日）</span></div>
+                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">公司地址</span><span class="xc-ft-pop-v">浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室</span></div>
+                </div>
+              </div>
               <a href="privacy.html">隐私政策</a>
             </div>
           </div>
@@ -301,14 +314,56 @@
     }
   };
 
-  /* ---------- 5. 全局点击代理（邮箱复制 / 真实分享） ---------- */
+  /* ---------- 5. 全局点击代理（页脚气泡卡片 / 文本与邮箱复制 / 真实分享） ---------- */
   function bindGlobalClicks() {
+    const popWraps = Array.from(document.querySelectorAll('.xc-ft-pop-wrap'));
+    const closeAllPops = (except) => {
+      popWraps.forEach(w => {
+        if (w === except) return;
+        w.classList.remove('open');
+        w.querySelector('[data-ft-pop-trigger]')?.setAttribute('aria-expanded', 'false');
+      });
+    };
+    popWraps.forEach(wrap => {
+      let leaveTimer = null;
+      const trig = wrap.querySelector('[data-ft-pop-trigger]');
+      trig?.addEventListener('click', (e) => {
+        e.preventDefault();
+        clearTimeout(leaveTimer);
+        const willOpen = !wrap.classList.contains('open');
+        closeAllPops(willOpen ? wrap : null);
+        wrap.classList.toggle('open', willOpen);
+        trig.setAttribute('aria-expanded', String(willOpen));
+      });
+      wrap.addEventListener('mouseenter', () => { clearTimeout(leaveTimer); });
+      wrap.addEventListener('mouseleave', () => {
+        if (!wrap.classList.contains('open')) return;
+        leaveTimer = setTimeout(() => {
+          wrap.classList.remove('open');
+          trig?.setAttribute('aria-expanded', 'false');
+        }, 160);
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPops(null);
+    });
+
     document.addEventListener('click', (e) => {
+      if (!e.target.closest('.xc-ft-pop-wrap')) closeAllPops(null);
+      const copyEl = e.target.closest('[data-copy-text]');
+      if (copyEl) {
+        e.preventDefault();
+        const txt = copyEl.dataset.copyText;
+        const msg = copyEl.dataset.copyMsg || '已复制到剪贴板';
+        window.xcCopy(txt, msg);
+        return;
+      }
       const emailEl = e.target.closest('[data-copy-email]');
       if (emailEl) {
         e.preventDefault();
         const em = emailEl.dataset.copyEmail;
-        window.xcCopy(em, '已复制联系邮箱：' + em);
+        const msg = window.xcLang === 'en' ? 'Email copied: ' + em : '已复制联系邮箱：' + em;
+        window.xcCopy(em, msg);
         return;
       }
       const toastTrigger = e.target.closest('[data-toast]');
@@ -621,6 +676,40 @@
     }, { passive: true });
     document.addEventListener('pointerleave', () => { lx = null; isDown = false; });
   }
+
+  /* ---------- 动态更新详情页 SEO / Open Graph / Twitter 元信息 ---------- */
+  window.xcSetSeo = function ({ title, description, url, image } = {}) {
+    const setMeta = (attr, key, val) => {
+      if (!val) return;
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', val);
+    };
+    if (title) {
+      document.title = title;
+      setMeta('property', 'og:title', title);
+      setMeta('name', 'twitter:title', title);
+    }
+    if (description) {
+      setMeta('name', 'description', description);
+      setMeta('property', 'og:description', description);
+      setMeta('name', 'twitter:description', description);
+    }
+    if (url) {
+      setMeta('property', 'og:url', url);
+      const canon = document.head.querySelector('link[rel="canonical"]');
+      if (canon) canon.setAttribute('href', url);
+    }
+    if (image) {
+      const absImg = /^https?:\/\//i.test(image) ? image : `https://xinchenai.com/${String(image).replace(/^\.?\//, '')}`;
+      setMeta('property', 'og:image', absImg);
+      setMeta('name', 'twitter:image', absImg);
+    }
+  };
 
   document.addEventListener('DOMContentLoaded', () => {
     mountHeader();

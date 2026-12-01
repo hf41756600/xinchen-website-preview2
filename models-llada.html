@@ -3,56 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LLaDA 2.2 · 西湖心辰开源扩散语言模型</title>
-<meta name="description" content="LLaDA 2.2 是西湖心辰与蚂蚁集团联合研发的大规模 Agentic 扩散语言模型，融合 M2T 并行解码、T2T 原地修正与开源推理引擎 dInfer。">
+<title>LLaDA 系列 · 西湖心辰开源扩散语言模型</title>
+<meta name="description" content="LLaDA 系列是西湖心辰与蚂蚁集团联合研发的开源扩散语言模型家族，涵盖 8B 从零预训练、LLaDA-MoE、100B 千亿扩展、Token Editing、LLaDA 2.2 Levenshtein 编辑与 dInfer 推理引擎。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
-<meta property="og:title" content="LLaDA 2.2 · 西湖心辰开源扩散语言模型">
-<meta property="og:description" content="首个大规模 Agentic 扩散语言模型，实现并行生成与复杂代码编辑能力跃升。">
+<meta property="og:title" content="LLaDA 系列 · 西湖心辰开源扩散语言模型">
+<meta property="og:description" content="从 8B 掩码扩散基座、稀疏 MoE 与 100B 千亿规模转换，到 Token Editing、Levenshtein 编辑与 dInfer 推理引擎，完整呈现 LLaDA 全系技术演进路径。">
+<meta property="og:url" content="https://xinchenai.com/models-llada.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLaDA 系列 · 西湖心辰开源扩散语言模型">
+<meta name="twitter:description" content="从 8B 掩码扩散基座、稀疏 MoE 与 100B 千亿规模转换，到 Token Editing、Levenshtein 编辑与 dInfer 推理引擎，完整呈现 LLaDA 全系技术演进路径。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/models-llada.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-llada.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/models.css">
 <style>
-.tl-strip {
+/* 全系演进交互式 5 代切换条 + 单页技术详情面板 */
+.ll-strip {
   margin-top: 32px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.ll-tab {
+  position: relative;
+  text-align: left;
+  padding: 16px 16px 18px;
   border-radius: 14px;
-  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.ll-tab:hover {
+  border-color: rgba(89, 0, 255, .32);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -18px rgba(89, 0, 255, .24);
+}
+.ll-tab.on {
+  background: #f5f0ff;
+  border-color: #5900ff;
+  box-shadow: 0 14px 32px -18px rgba(89, 0, 255, .30);
+}
+.ll-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ll-tab .dt {
+  font: 600 var(--fs-xs)/1 var(--f-mono);
+  color: var(--ash);
+}
+.ll-tab.on .dt { color: #5900ff; }
+.ll-tab .latest {
+  font: 600 10px/1 var(--f-mono);
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #5900ff;
+  color: #fff;
+}
+.ll-tab b {
+  margin-top: 4px;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.ll-tab span.sub {
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.ll-tab.on span.sub { color: #3c3657; }
+
+.ll-detail {
+  margin-top: 18px;
+  padding: 30px 32px;
+  border-radius: 20px;
   background: #fff;
   border: 1px solid var(--card-border);
+  box-shadow: 0 20px 48px -26px rgba(15, 23, 42, .14);
 }
-.tl-card {
-  padding: 20px 18px 22px;
+.ll-det-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ll-det-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ll-det-title {
+  margin: 12px 0 0;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.02em;
+}
+.ll-det-lead {
+  margin: 10px 0 0;
+  max-width: 780px;
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+  color: var(--graphite);
+}
+.ll-det-delta {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #f8f5ff;
+  border: 1px solid rgba(89, 0, 255, .14);
+  font-size: var(--fs-sm);
+  line-height: 1.68;
+  color: #2e2452;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ll-det-delta b {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ede6ff;
+  color: #5900ff;
+}
+.ll-det-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ll-det-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fafbfd;
+  border: 1px solid #edf0f6;
+}
+.ll-det-card h4 {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.ll-det-card p {
+  margin: 7px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ll-det-foot {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ll-det-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ll-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border: 1px solid #dbe2ec;
   background: #fff;
-  border-left: 1px solid #eef1f6;
-  display: flex; flex-direction: column;
-  transition: background-color .22s var(--ease);
-  color: inherit;
+  color: var(--ink);
+  transition: border-color .2s, color .2s, background-color .2s;
 }
-.tl-card:first-child { border-left: 0; }
-.tl-card:hover { background: #fafbff; }
-.tl-card.cur {
-  background: #f5f0ff;
-  border-left: 2px solid #5900ff;
+.ll-chip-link:hover {
+  border-color: #5900ff;
+  color: #5900ff;
+  background: #faf7ff;
 }
-.tl-card .dt { font: 500 var(--fs-xs)/1 var(--f-mono); color: var(--ash); }
-.tl-card.cur .dt { color: #5900ff; font-weight: 600; }
-.tl-card h4 { margin: 10px 0 0; font-size: var(--fs-base); font-weight: 700; color: var(--ink); }
-.tl-card p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--muted); flex: 1; }
-.tl-card.cur p { color: #3c3657; }
-.tl-card .tl-go { margin-top: 12px; font: 600 var(--fs-xs)/1 var(--f-mono); color: #5900ff; }
+.ll-chip-link.pri {
+  background: #5900ff;
+  border-color: #5900ff;
+  color: #fff;
+}
+.ll-chip-link.pri:hover {
+  background: #4900d4;
+  border-color: #4900d4;
+  color: #fff;
+}
+.ll-det-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ll-nav-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #dbe2ec;
+  background: #fff;
+  color: var(--graphite);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.ll-nav-btn:hover:not(:disabled) { border-color: #5900ff; color: #5900ff; }
+.ll-nav-btn:disabled { opacity: .4; cursor: default; }
+
 @media (max-width: 1024px) {
-  .tl-strip { grid-template-columns: 1fr; }
-  .tl-card { border-left: 0; border-top: 1px solid #eef1f6; }
-  .tl-card:first-child { border-top: 0; }
-  .tl-card.cur { border-left: 3px solid #5900ff; }
+  .ll-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ll-det-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ll-strip { grid-template-columns: 1fr; }
+  .ll-detail { padding: 22px 18px; }
 }
 
 /* 交互式 M2T + T2T 解码演示（规范多行缩进 Python LRU 实现，WCAG AA 高对比度） */
@@ -81,65 +276,60 @@
   <section class="md-hero v">
     <div class="xc-wrap">
       <div class="md-badges rv in">
-        <span class="md-pill">LLaDA 系列 · 与蚂蚁集团联合研发</span>
-        <span class="md-date">2026-07</span>
+        <span class="md-pill">与蚂蚁集团联合研发</span>
+        <span class="md-pill">开源</span>
+        <span class="md-date">2025.02 – 2026.07</span>
       </div>
-      <h1 class="md-h1 rv in">LLaDA 2.2</h1>
-      <p class="md-lead rv in">首个大规模 Agentic 扩散语言模型，实现并行生成与复杂代码编辑能力跃升</p>
+      <h1 class="md-h1 rv in">LLaDA 系列</h1>
+      <p class="md-lead rv in">从 8B 从零预训练掩码扩散基座、稀疏 MoE 与 100B 千亿转换，到词元原地编辑（Token Editing）与 Levenshtein 编辑，系统探索开源扩散语言模型的完整演进路径</p>
       <div class="md-actions rv in">
-        <a class="xc-btn xc-btn-violet" href="research-detail.html?id=P022"><span>Technical Report</span><span class="xc-arr-inline">↗</span></a>
-        <a class="xc-btn xc-btn-outline" href="https://github.com/inclusionAI/LLaDA2.X" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="xc-arr-inline">↗</span></a>
-        <a class="xc-btn xc-btn-outline" href="https://huggingface.co/inclusionAI" target="_blank" rel="noopener noreferrer"><span>HuggingFace</span><span class="xc-arr-inline">↗</span></a>
+        <a class="xc-btn xc-btn-violet xc-arr-link on-dark" href="#evolution"><span>查看全系演进</span><span class="xc-circ-arr"></span></a>
+        <a class="xc-btn xc-btn-outline xc-arr-link" href="research.html"><span>探索相关研究</span><span class="xc-circ-arr"></span></a>
       </div>
 
       <div class="md-metrics rv in">
         <div class="md-metric">
-          <b>M2T + T2T</b>
-          <strong>代码与代理编辑跃升</strong>
-          <span>多轮并行生成与原地修正</span>
+          <b>8B → 100B</b>
+          <strong>五代规模化演进</strong>
+          <span>稠密从零训练 → 稀疏 MoE → 千亿级扩散基座</span>
         </div>
         <div class="md-metric">
-          <b>100B MoE</b>
-          <strong>稀疏扩散架构</strong>
-          <span>MoE 稀疏专家扩散语言模型</span>
+          <b>M2T → Levenshtein</b>
+          <strong>解码与编辑范式升级</strong>
+          <span>并行填充 → 原地替换 → 增删改全自由编辑与 128K 上下文</span>
         </div>
         <div class="md-metric">
-          <b>Open Source</b>
-          <strong>开放开源权重</strong>
-          <span>社区生态持续演进</span>
+          <b>1,100+ tok/s</b>
+          <strong>dInfer 开源推理加速</strong>
+          <span>LLaDA-MoE HumanEval 单请求实测吞吐（8×H800）</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 核心突破 -->
-  <section class="md-sec">
+  <!-- 01 全系演进路径（单页完整展开 5 代技术细节，无需跳转论文页兜底） -->
+  <section class="md-sec soft" id="evolution">
+    <div class="xc-wrap" id="timeline">
+      <div class="md-sec-hd rv">
+        <div class="md-sec-l"><span class="md-num">01</span><h2>LLaDA 全系发展路径</h2></div>
+        <span class="md-mat-tag">点击切换各代详情</span>
+      </div>
+      <p class="md-sec-desc rv">完整覆盖从初代 LLaDA (8B) 到最新 LLaDA 2.2 的五代模型：每代攻克一个扩散语言模型的核心瓶颈，在本页即可完整查看技术细节与原始论文</p>
+
+      <div class="ll-strip rv" id="lladaGenStrip" role="tablist" aria-label="LLaDA 版本切换" data-i18n-managed="1"></div>
+      <article class="ll-detail rv" id="lladaGenDetail" role="tabpanel" data-i18n-managed="1"></article>
+    </div>
+  </section>
+
+  <!-- 02 核心机制交互演示 -->
+  <section class="md-sec" id="mechanism">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">01</span><h2>LLaDA 2.2 核心突破</h2></div>
-        <span class="md-mat-tag">架构交互示意</span>
+        <div class="md-sec-l"><span class="md-num">02</span><h2>核心机制：并行解码与原地编辑</h2></div>
+        <span class="md-mat-tag">交互示意</span>
       </div>
-      <p class="md-sec-desc rv">在掩码扩散并行生成（Mask-to-Token）与词元原地编辑（Token-to-Token）之上，进一步强化多步骤 Agentic 任务规划与复杂代码库编辑能力，实现更快收敛与更高修复通过率</p>
+      <p class="md-sec-desc rv">从 LLaDA 2.1 引入的 Mask-to-Token (M2T) 并行填充与 Token-to-Token (T2T) 原地修正，到 LLaDA 2.2 的 Levenshtein 四原语编辑，模型可在速度优先与质量优先模式间灵活切换</p>
 
-      <div class="md-grid-3 rv">
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M6.5 6 2.5 10l4 4M13.5 6l4 4-4 4M11.5 4.5l-3 11"/></svg></div>
-          <h3>Agentic 并行代码编辑</h3>
-          <p>面对跨函数代码需求，同时预测多处修改并逐轮自纠错，无需从头逐词重吐</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3.5 13.5a6.5 6.5 0 1 1 13 0"/><path d="M10 13.5 13.6 8.5"/><circle cx="10" cy="13.5" r="1.3"/></svg></div>
-          <h3>速度 / 质量双模式解码</h3>
-          <p>支持按任务复杂度调节去噪轮次，兼顾高吞吐草拟与精细化代码修复</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/><path d="m7.2 10 2 2 3.8-4"/></svg></div>
-          <h3>强化学习后训练对齐</h3>
-          <p>针对扩散解码轨迹配套强化学习训练方法，提升复杂指令与工具调用稳定性</p>
-        </article>
-      </div>
-
-      <!-- 交互式 M2T + T2T 原地修正演示台 -->
       <div class="md-stage rv">
         <div class="md-stage-bar">
           <div style="font-size:var(--fs-sm);font-weight:600;color:var(--ink)">交互演示：M2T 并行填充 &amp; T2T 原地词元修正</div>
@@ -151,81 +341,43 @@
         </div>
         <div class="te-body">
           <div style="display:flex;justify-content:space-between;color:#c7d2fe;font-size:var(--fs-xs);flex-wrap:wrap;gap:8px">
-            <span>TASK: OrderedDict LRU put(self, key, val)</span>
-            <span id="teStatus">Round 1 / 4 · M2T 并行去噪</span>
+            <span data-no-i18n="1">TASK: OrderedDict LRU put(self, key, val)</span>
+            <span id="teStatus" data-i18n-managed="1">第 1 / 4 轮 · M2T 并行去噪</span>
           </div>
           <div class="te-lines" id="teToks" data-no-i18n="1"></div>
           <div class="te-foot">
             <span><b style="color:#c4b5fd">■</b> M2T 并行生成 &nbsp;&nbsp; <b style="color:#6ee7b7">■</b> T2T 原地修正</span>
-            <span id="teMetric">架构交互示意 · 仅展示并行去噪与原地编辑机制</span>
+            <span id="teMetric" data-i18n-managed="1">交互示意 · 仅展示并行去噪与原地编辑机制</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 演进脉络 -->
-  <section class="md-sec soft" id="timeline">
-    <div class="xc-wrap">
-      <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">02</span><h2>LLaDA 系列演进脉络</h2></div>
-      </div>
-      <p class="md-sec-desc rv">从 8B 掩码扩散基座到稀疏混合专家、千亿参数扩展与 Token Editing 原地修正，完整研究论文均已收录于研究页。</p>
-
-      <div class="tl-strip rv">
-        <a class="tl-card" href="research.html">
-          <span class="dt">2025-02</span>
-          <h4>LLaDA (8B)</h4>
-          <p>从零训练大规模遮蔽扩散语言模型（arXiv 2502.09992）</p>
-          <span class="tl-go">Paper ↗</span>
-        </a>
-        <a class="tl-card" href="research-detail.html?id=P030">
-          <span class="dt">2025-09</span>
-          <h4>LLaDA-MoE</h4>
-          <p>7B 总参 / 1.4B 激活，引入稀疏混合专家架构（arXiv 2509.24389）</p>
-          <span class="tl-go">Paper ↗</span>
-        </a>
-        <a class="tl-card" href="research-detail.html?id=P025">
-          <span class="dt">2025-12</span>
-          <h4>LLaDA 2.0</h4>
-          <p>将扩散语言模型扩展至 100B 千亿参数规模（arXiv 2512.15745）</p>
-          <span class="tl-go">Paper ↗</span>
-        </a>
-        <a class="tl-card" href="research-detail.html?id=P011">
-          <span class="dt">2026-02</span>
-          <h4>LLaDA 2.1</h4>
-          <p>引入 Token Editing（M2T + T2T）原地修正机制（arXiv 2602.08676）</p>
-          <span class="tl-go">Paper ↗</span>
-        </a>
-        <a class="tl-card cur" href="research-detail.html?id=P022">
-          <span class="dt">2026-07</span>
-          <h4>LLaDA 2.2</h4>
-          <p>首个大规模 Agentic 扩散语言模型，编辑能力显著增强</p>
-          <span class="tl-go">Report ↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- 03 开源推理引擎 dInfer -->
-  <section class="md-sec">
+  <section class="md-sec soft" id="dinfer">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
         <div class="md-sec-l"><span class="md-num">03</span><h2>开源推理引擎 dInfer</h2></div>
-        <a class="md-mat-tag" href="research-detail.html?id=P029" style="text-decoration:none">dInfer Paper ↗</a>
+        <span class="md-mat-tag" data-no-i18n="1">arXiv 2510.08666</span>
       </div>
-      <p class="md-sec-desc rv">面向扩散语言模型（dLLM）的专用开源推理引擎，提供并行解码调度、KV 缓存复用与高性能算子优化，与 LLaDA 开源权重协同加速扩散模型部署。</p>
+      <p class="md-sec-desc rv">面向扩散语言模型（dLLM）的专用开源推理框架，将模型执行、迭代管理、解码策略与 KV 缓存解耦优化，充分释放扩散并行解码的真实吞吐潜力</p>
 
-      <div class="md-grid-2 rv">
+      <div class="md-grid-3 rv">
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="3.2" rx="1"/><rect x="3" y="8.8" width="10" height="3.2" rx="1"/><rect x="3" y="13.6" width="14" height="3.2" rx="1"/></svg></div>
-          <h3>专用并行解码调度</h3>
-          <p>针对扩散模型多位置同步去噪特点优化批处理与调度策略，最大化显卡并行吞吐</p>
+          <h3>四模块解耦架构</h3>
+          <p>拆分模型、扩散迭代管理器、解码策略与 KV 缓存管理器四大组件，便于算法与系统层协同迭代</p>
+        </article>
+        <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3.5 13.5a6.5 6.5 0 1 1 13 0"/><path d="M10 13.5 13.6 8.5"/><circle cx="10" cy="13.5" r="1.3"/></svg></div>
+          <h3>千级吞吐实测加速</h3>
+          <p>在 8×H800 上运行 LLaDA-MoE（batch=1），HumanEval 突破 1,100 tok/s、6 项基准均超 800 tok/s，较同级 vLLM 自回归提速 2–3×</p>
         </article>
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="6" cy="6" r="2.2"/><circle cx="14" cy="6" r="2.2"/><circle cx="10" cy="14.5" r="2.2"/><path d="M7.8 7.4 9.2 12.5M12.2 7.4 10.8 12.5M8.2 6h3.6"/></svg></div>
-          <h3>开源生态协同</h3>
-          <p>与 LLaDA 开源权重配套提供，降低研究与工程团队部署扩散语言模型的推理门槛</p>
+          <h3>全系开源生态协同</h3>
+          <p>与 LLaDA 全系开源权重原生配套，结合块级并行调度与前缀 KV 复用，显著降低生产部署门槛</p>
         </article>
       </div>
     </div>
@@ -240,15 +392,15 @@
           <div class="md-sw-body">
             <span class="sw-ey" style="color:var(--cobalt)">Westlake 系列 · 西湖心辰自研</span>
             <h3>Westlake 扩散语言模型</h3>
-            <p>西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
+            <p>并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
         <a class="md-sw-card" href="models-duo.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院共同发布</span>
+            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院联合研发</span>
             <h3>Duo 双向世界模型</h3>
-            <p>面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</p>
+            <p>将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
@@ -263,9 +415,306 @@
 <script src="assets/js/shared.js"></script>
 <script>
 (() => {
-  const t = s => (window.xcT ? window.xcT(s) : s);
+  const isEn = () => window.xcLang === 'en';
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  /* ---------- 1. LLaDA 全系 5 代单页交互演进面板（从新到旧，支持 #v22/#v21/#v20/#moe/#v1 深链） ---------- */
+  const GENERATIONS = [
+    {
+      id: 'v22',
+      latest: true,
+      date: '2026.07',
+      name: 'LLaDA 2.2',
+      subZh: 'Levenshtein 编辑 · 128K Agentic',
+      subEn: 'Levenshtein Editing · 128K Agentic',
+      specZh: '128K 上下文 · Levenshtein 四原语编辑',
+      specEn: '128K Context · Levenshtein 4-Op Editing',
+      leadZh: '在离散扩散语言模型中引入完整的 Levenshtein 编辑能力，让模型在并行解码中不仅能填词与替换，还能动态增删词元、自主控制序列长度，全面解锁长上下文工具调用与多轮 Agentic 代码编辑。',
+      leadEn: 'Equips discrete diffusion language models with full Levenshtein editing—going beyond unmasking and substitution to dynamically insert, delete, and restructure tokens for 128K tool calling and multi-turn agentic coding.',
+      deltaLabelZh: '突破瓶颈',
+      deltaLabelEn: 'Key Leap',
+      deltaZh: '打破传统扩散模型固定序列长度与难以删除冗余词元的限制，实现真正可伸缩的 Agentic 并行生成控制。',
+      deltaEn: 'Overcomes the fixed-length and redundancy constraints of prior dLLMs, unlocking flexible sequence-length control for complex agentic workflows.',
+      cards: [
+        {
+          tZh: '四类词元编辑原语',
+          dZh: '原生支持 KEEP、SUBSTITUTE、DELETE、INSERT 四种编辑操作，在每轮迭代中自由增删改。',
+          tEn: 'Four Primitive Edit Operations',
+          dEn: 'Natively supports KEEP, SUBSTITUTE, DELETE, and INSERT operations to refine drafts flexibly each step.'
+        },
+        {
+          tZh: 'LCS 最长公共子序列对齐训练',
+          dZh: '通过中间草稿与目标真值的最长公共子序列（LCS）对齐自动构建编辑监督信号，稳定收敛。',
+          tEn: 'LCS-Aligned Supervision',
+          dEn: 'Derives clean edit training labels via longest common subsequence (LCS) alignment between intermediate drafts and ground truth.'
+        },
+        {
+          tZh: '128K 长上下文与 Agentic 交互',
+          dZh: '将上下文窗口扩展至 128K，胜任多轮工具调用、跨文件代码库修改与长程任务执行。',
+          tEn: '128K Context & Agentic Workflows',
+          dEn: 'Extends context length to 128K tokens for long-context tool use, multi-file code editing, and multi-turn agentic loops.'
+        }
+      ],
+      paperLabelZh: 'Technical Report ↗',
+      paperLabelEn: 'Technical Report ↗',
+      paperUrl: 'https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf',
+      codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
+      detailId: 'P022'
+    },
+    {
+      id: 'v21',
+      date: '2026.02',
+      name: 'LLaDA 2.1',
+      subZh: 'Token Editing · 词元原地修正',
+      subEn: 'Token Editing · In-Place Refinement',
+      specZh: '100B MoE · M2T + T2T 双模式 + RL',
+      specEn: '100B MoE · M2T + T2T Dual Modes + RL',
+      leadZh: '首次将词元到词元（T2T）原地编辑无缝融入传统掩码到词元（M2T）解码流程，通过可配置阈值解码在速度与质量之间突破权衡，并构建首个面向扩散语言模型的大规模强化学习框架。',
+      leadEn: 'Weaves Token-to-Token (T2T) in-place editing directly into Mask-to-Token (M2T) decoding via configurable thresholds—transcending the speed–quality trade-off alongside the first large-scale RL framework for dLLMs.',
+      deltaLabelZh: '突破瓶颈',
+      deltaLabelEn: 'Key Leap',
+      deltaZh: '解决 LLaDA 2.0 加速并行解码时容易锁定错误词元且无法回改的问题，让快与准不再二选一。',
+      deltaEn: 'Solves irreversible early-token errors during aggressive parallel decoding in LLaDA 2.0, breaking the speed–quality trade-off.',
+      cards: [
+        {
+          tZh: 'M2T + T2T 联合阈值解码',
+          dZh: '在并行填充空位的同时，对已生成的低置信度词元执行原地替换修正，错误不再一路累积。',
+          tEn: 'Joint M2T + T2T Threshold Decoding',
+          dEn: 'Unmasks open slots in parallel while refining low-confidence committed tokens in place so mistakes do not compound.'
+        },
+        {
+          tZh: '速度（S）与质量（Q）双模式',
+          dZh: 'S 模式降低阈值冲刺吞吐并靠 T2T 兜底纠错；Q 模式保守收敛，兼顾顶尖榜单精度与高效率。',
+          tEn: 'Speedy (S) & Quality (Q) Modes',
+          dEn: 'S Mode maximizes decoding speed with T2T self-repair; Q Mode uses tighter thresholds for peak benchmark accuracy.'
+        },
+        {
+          tZh: '首个大规模 dLLM 强化学习框架',
+          dZh: '引入稳定梯度估计的大规模 RL 后训练管线，显著增强扩散模型的复杂推理与指令遵循能力。',
+          tEn: 'First Large-Scale dLLM RL Framework',
+          dEn: 'Implements stable gradient estimation for large-scale diffusion RL post-training, sharpening reasoning and instruction fidelity.'
+        }
+      ],
+      paperLabelZh: 'arXiv 2602.08676 ↗',
+      paperLabelEn: 'arXiv 2602.08676 ↗',
+      paperUrl: 'https://arxiv.org/abs/2602.08676',
+      codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
+      detailId: 'P011'
+    },
+    {
+      id: 'v20',
+      date: '2025.12',
+      name: 'LLaDA 2.0',
+      subZh: '100B 稀疏 MoE · 扩展至千亿规模',
+      subEn: '100B Sparse MoE · 100B-Scale Diffusion',
+      specZh: '16B Mini / 100B Flash · AR → dLLM 转换',
+      specEn: '16B Mini / 100B Flash · AR-to-dLLM Conversion',
+      leadZh: '提出从预训练自回归模型系统转换为千亿级离散扩散语言模型的新范式，无需高昂的从零重训成本即可将扩散模型推进至 100B 规模，并开源 16B Mini 与 100B Flash 两档模型。',
+      leadEn: 'Establishes a systematic autoregressive-to-diffusion conversion paradigm that scales discrete diffusion LLMs up to 100B parameters without training from scratch, releasing open-source 16B Mini and 100B Flash MoE models.',
+      deltaLabelZh: '突破瓶颈',
+      deltaLabelEn: 'Key Leap',
+      deltaZh: '突破从零训练千亿级扩散模型的算力门槛，通过知识继承与渐进转换实现前沿规模化落地。',
+      deltaEn: 'Overcomes the prohibitive compute barrier of training 100B-scale diffusion models from scratch via knowledge inheritance and progressive adaptation.',
+      cards: [
+        {
+          tZh: '三阶段块级 WSD 转换训练',
+          dZh: 'Warm-up 渐增块扩散尺寸 → Stable 全序列扩散训练 → Decay 回归紧凑块扩散，平滑继承 AR 知识。',
+          tEn: '3-Phase Block-Level WSD Conversion',
+          dEn: 'Progressively expands block size (Warm-up), trains full-sequence diffusion (Stable), then decays to compact block diffusion.'
+        },
+        {
+          tZh: '16B Mini 与 100B Flash 双档开源',
+          dZh: '配套 SFT 与 DPO 后训练对齐，开源面向实际部署优化的 16B 与 100B 稀疏 MoE 指令版本。',
+          tEn: 'Open 16B Mini & 100B Flash Variants',
+          dEn: 'Aligned with SFT and DPO post-training, offering practical 16B and 100B MoE instruction-tuned open weights.'
+        },
+        {
+          tZh: '千亿级块扩散并行推理验证',
+          dZh: '在千亿参数量级上证明块级扩散模型兼具前沿模型能力与原生并行解码优势。',
+          tEn: 'Frontier-Scale Parallel Verification',
+          dEn: 'Demonstrates that 100B-class block-diffusion models deliver frontier quality alongside native parallel decoding.'
+        }
+      ],
+      paperLabelZh: 'arXiv 2512.15745 ↗',
+      paperLabelEn: 'arXiv 2512.15745 ↗',
+      paperUrl: 'https://arxiv.org/abs/2512.15745',
+      codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
+      detailId: 'P025'
+    },
+    {
+      id: 'moe',
+      date: '2025.09',
+      name: 'LLaDA-MoE',
+      subZh: '7B / 1.4B MoE · 稀疏专家架构',
+      subEn: '7B / 1.4B MoE · Sparse Expert Architecture',
+      specZh: '7B 总参 / 1.4B 激活 · 20T Token 从零训练',
+      specEn: '7B Total / 1.4B Active · 20T Tokens from Scratch',
+      leadZh: '首次将稀疏混合专家（MoE）架构引入从零预训练的掩码扩散语言模型，在约 20T token 上训练，仅激活 1.4B 参数即在多项基准上超越更大稠密扩散模型。',
+      leadEn: 'Brings sparse Mixture-of-Experts to masked diffusion language models trained from scratch on ~20T tokens—activating only 1.4B of 7B parameters while outperforming larger dense diffusion models.',
+      deltaLabelZh: '突破瓶颈',
+      deltaLabelEn: 'Key Leap',
+      deltaZh: '验证 MoE 稀疏路由与掩码扩散训练目标完全兼容，为迈向百亿/千亿级高性价比扩散模型奠定架构基础。',
+      deltaEn: 'Proves sparse MoE routing pairs effectively with masked diffusion objectives, laying the architectural foundation for 100B-scale efficiency.',
+      cards: [
+        {
+          tZh: '7B 总参 · 1.4B 极低推理激活',
+          dZh: '每次推理仅激活 1.4B 参数，以大幅降低的计算开销保留 7B 级模型容量与知识覆盖。',
+          tEn: '7B Capacity, 1.4B Active Compute',
+          dEn: 'Maintains 7B-parameter capacity while activating only 1.4B parameters per step for sharply lower inference cost.'
+        },
+        {
+          tZh: '约 20T Token 从零预训练',
+          dZh: '在大规模语料上原生验证稀疏专家路由在双向掩码去噪目标下的稳定性与扩展规律。',
+          tEn: 'Trained from Scratch on ~20T Tokens',
+          dEn: 'Validates sparse expert routing stability and scaling behavior natively under masked diffusion training.'
+        },
+        {
+          tZh: '以更少激活参数越级对标',
+          dZh: '超越 LLaDA 8B、LLaDA 1.5 与 Dream 等更大稠密扩散模型，并在多项任务上对标 Qwen2.5-3B-Instruct。',
+          tEn: 'Punches Above Its Active Size',
+          dEn: 'Surpasses larger dense diffusion models (LLaDA, LLaDA 1.5, Dream) and matches Qwen2.5-3B-Instruct with fewer active parameters.'
+        }
+      ],
+      paperLabelZh: 'arXiv 2509.24389 ↗',
+      paperLabelEn: 'arXiv 2509.24389 ↗',
+      paperUrl: 'https://arxiv.org/abs/2509.24389',
+      codeUrl: 'https://github.com/inclusionAI/LLaDA-MoE',
+      detailId: 'P030'
+    },
+    {
+      id: 'v1',
+      date: '2025.02',
+      name: 'LLaDA',
+      subZh: '8B 稠密架构 · 从零预训练验证',
+      subEn: '8B Dense · Pretrained from Scratch',
+      specZh: '8B 稠密掩码扩散 · 从零预训练与 SFT',
+      specEn: '8B Dense Masked Diffusion · Pretrained from Scratch',
+      leadZh: '系列起点：从零预训练的 8B 大规模掩码扩散语言模型，以正向随机掩码与反向双向预测取代自回归逐词建模，首次在 8B 规模上系统证明扩散范式可与主流自回归 LLM 正面竞争。',
+      leadEn: 'Where the series began: an 8B dense masked diffusion LLM trained from scratch, replacing left-to-right autoregressive modeling with bidirectional mask prediction and proving diffusion LLMs can rival strong 8B AR baselines.',
+      deltaLabelZh: '范式起点',
+      deltaLabelEn: 'Origin',
+      deltaZh: '首次在大规模语言模型上跑通「预训练 + 有监督微调」完整扩散范式，打破自回归对大语言模型的唯一垄断。',
+      deltaEn: 'First end-to-end pretraining + SFT validation of masked diffusion at 8B scale, challenging the autoregressive monopoly on LLMs.',
+      cards: [
+        {
+          tZh: '双向 Transformer 掩码去噪',
+          dZh: '舍弃因果注意力掩码，用完整双向注意力同步预测所有被遮蔽词元，天然具备全局上下文视野。',
+          tEn: 'Bidirectional Mask Denoising',
+          dEn: 'Drops the causal mask so a bidirectional Transformer predicts all masked tokens jointly with full context visibility.'
+        },
+        {
+          tZh: '克服自回归「逆转诅咒」',
+          dZh: '凭借双向建模特性，在双向推理与反向知识检索等任务上展现出超越同规模自回归模型的结构优势。',
+          tEn: 'Overcomes the Reversal Curse',
+          dEn: 'Bidirectional conditioning gives natural structural advantages on reverse reasoning and bidirectional recall tasks.'
+        },
+        {
+          tZh: '8B 规模竞争力与全链路开源',
+          dZh: '在知识、数学与代码基准上展现出与同量级主流自回归模型相当的综合能力，开启社区扩散 LLM 生态。',
+          tEn: '8B-Scale Competitiveness',
+          dEn: 'Matches strong 8B-class autoregressive baselines across knowledge, math, and code, catalyzing the open dLLM ecosystem.'
+        }
+      ],
+      paperLabelZh: 'arXiv 2502.09992 ↗',
+      paperLabelEn: 'arXiv 2502.09992 ↗',
+      paperUrl: 'https://arxiv.org/abs/2502.09992',
+      codeUrl: 'https://github.com/ML-GSAI/LLaDA',
+      detailId: ''
+    }
+  ];
+
+  const stripHost = document.getElementById('lladaGenStrip');
+  const detHost = document.getElementById('lladaGenDetail');
+  const validIds = new Set(GENERATIONS.map(g => g.id));
+  const hashInit = (window.location.hash || '').replace(/^#/, '');
+  let curIdx = validIds.has(hashInit) ? GENERATIONS.findIndex(g => g.id === hashInit) : 0;
+
+  function renderEvolution() {
+    if (!stripHost || !detHost) return;
+    const en = isEn();
+    stripHost.innerHTML = GENERATIONS.map((g, i) => `
+      <button type="button" class="ll-tab ${i === curIdx ? 'on' : ''}" data-gi="${i}" role="tab" aria-selected="${i === curIdx}">
+        <div class="ll-tab-top">
+          <span class="dt">${esc(g.date)}</span>
+          ${g.latest ? `<span class="latest">${en ? 'LATEST' : '最新'}</span>` : ''}
+        </div>
+        <b>${esc(g.name)}</b>
+        <span class="sub">${esc(en ? g.subEn : g.subZh)}</span>
+      </button>`).join('');
+
+    const g = GENERATIONS[curIdx];
+    const langSuffix = en ? '&lang=en' : '';
+    const refLabel = (en ? g.paperLabelEn : g.paperLabelZh).replace(/\s*↗$/, '');
+    const detailBtn = g.detailId
+      ? `<a class="ll-chip-link" href="research-detail.html?id=${encodeURIComponent(g.detailId)}${langSuffix}">${en ? 'Read Paper Notes →' : '查看站内论文解读 →'}</a>`
+      : '';
+
+    detHost.innerHTML = `
+      <div class="ll-det-hd">
+        <div>
+          <div class="ll-det-badges">
+            <span class="md-pill">${esc(en ? g.specEn : g.specZh)}</span>
+            <span class="md-date">${esc(g.date)}</span>
+            <span class="md-date">${esc(refLabel)}</span>
+          </div>
+          <h3 class="ll-det-title">${esc(g.name)}</h3>
+          <p class="ll-det-lead">${esc(en ? g.leadEn : g.leadZh)}</p>
+        </div>
+      </div>
+      <div class="ll-det-delta">
+        <b>${esc(en ? g.deltaLabelEn : g.deltaLabelZh)}</b>
+        <span>${esc(en ? g.deltaEn : g.deltaZh)}</span>
+      </div>
+      <div class="ll-det-grid">
+        ${g.cards.map(c => `
+          <div class="ll-det-card">
+            <h4>${esc(en ? c.tEn : c.tZh)}</h4>
+            <p>${esc(en ? c.dEn : c.dZh)}</p>
+          </div>`).join('')}
+      </div>
+      <div class="ll-det-foot">
+        <div class="ll-det-links">${detailBtn}</div>
+        <div class="ll-det-nav">
+          <button type="button" class="ll-nav-btn" data-step="-1" ${curIdx === 0 ? 'disabled' : ''}>${en ? '← Newer' : '← 更新一代'}</button>
+          <button type="button" class="ll-nav-btn" data-step="1" ${curIdx === GENERATIONS.length - 1 ? 'disabled' : ''}>${en ? 'Earlier →' : '更早一代 →'}</button>
+        </div>
+      </div>`;
+
+    stripHost.querySelectorAll('[data-gi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curIdx = +btn.dataset.gi;
+        history.replaceState(null, '', '#' + GENERATIONS[curIdx].id);
+        renderEvolution();
+      });
+    });
+    detHost.querySelectorAll('[data-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = curIdx + (+btn.dataset.step);
+        if (next >= 0 && next < GENERATIONS.length) {
+          curIdx = next;
+          history.replaceState(null, '', '#' + GENERATIONS[curIdx].id);
+          renderEvolution();
+        }
+      });
+    });
+  }
+
+  window.addEventListener('hashchange', () => {
+    const h = (window.location.hash || '').replace(/^#/, '');
+    if (validIds.has(h)) {
+      curIdx = GENERATIONS.findIndex(g => g.id === h);
+      renderEvolution();
+      document.getElementById('evolution')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  window.addEventListener('xc:langchange', renderEvolution);
+  renderEvolution();
+  if (validIds.has(hashInit)) {
+    setTimeout(() => document.getElementById('evolution')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+
+  /* ---------- 2. 交互式 M2T + T2T 原地修正演示台 ---------- */
   const REDUCED = false;
-  // 合法、可运行的 Python OrderedDict LRU 淘汰逻辑，展示 M2T 并行填充与 T2T 原地修正边界条件
   const CODE_LINES = [
     { ind: 0, toks: [{ s: 'def put(self, key, val):', r: 1 }] },
     { ind: 1, toks: [{ s: 'if key in self.cache:', r: 1 }, { s: 'self.cache.move_to_end(key)', r: 2 }] },
@@ -278,11 +727,20 @@
   const metEl = document.getElementById('teMetric');
   let mode = 'speed', timer = null, step = REDUCED ? 4 : 0;
 
-  function render() {
+  function renderDemo() {
+    const en = isEn();
     const total = mode === 'speed' ? 4 : 6;
     const isFix = mode === 'quality' && step >= 5;
-    stEl.textContent = step === 0 ? 'Initial [MASK] Sequence' : isFix ? t(`Round ${step} / ${total} · T2T 原地修正边界条件`) : t(`Round ${step} / ${total} · M2T 并行去噪`);
-    metEl.textContent = t(mode === 'speed' ? '架构交互示意 · 速度优先模式（4 轮并行去噪）' : '架构交互示意 · 质量优先模式（含 T2T 边界条件原地自纠错）');
+    if (step === 0) {
+      stEl.textContent = en ? 'Initial [MASK] Sequence' : '初始 [MASK] 全遮蔽序列';
+    } else if (isFix) {
+      stEl.textContent = en ? `Round ${step} / ${total} · T2T In-Place Boundary Fix` : `第 ${step} / ${total} 轮 · T2T 原地修正边界条件`;
+    } else {
+      stEl.textContent = en ? `Round ${step} / ${total} · M2T Parallel Denoising` : `第 ${step} / ${total} 轮 · M2T 并行去噪`;
+    }
+    metEl.textContent = mode === 'speed'
+      ? (en ? 'Interactive Demo · Speed Mode (4-step parallel denoising)' : '交互示意 · 速度优先模式（4 轮并行去噪）')
+      : (en ? 'Interactive Demo · Quality Mode (includes T2T in-place boundary repair)' : '交互示意 · 质量优先模式（含 T2T 边界条件原地自纠错）');
     host.innerHTML = CODE_LINES.map((line, li) => {
       const indCls = line.ind === 2 ? ' te-ind-2' : line.ind === 1 ? ' te-ind-1' : '';
       const toksHtml = line.toks.map((tk, ti) => {
@@ -298,16 +756,16 @@
       return `<div class="te-line"><span class="te-ln">${li + 1}</span>${toksHtml}</div>`;
     }).join('');
   }
-  function start() {
+  function startDemo() {
     clearInterval(timer);
     step = REDUCED ? (mode === 'speed' ? 4 : 6) : 0;
-    render();
+    renderDemo();
     if (!REDUCED) {
       timer = setInterval(() => {
         if (document.hidden) return;
         const maxS = mode === 'speed' ? 4 : 6;
         step = step >= maxS ? 0 : step + 1;
-        render();
+        renderDemo();
       }, 1050);
     }
   }
@@ -316,24 +774,24 @@
       document.querySelectorAll('#lladaModeTabs [data-mode]').forEach(b => b.classList.remove('on'));
       btn.classList.add('on');
       mode = btn.dataset.mode;
-      start();
+      startDemo();
     });
   });
   document.getElementById('lladaReplay')?.addEventListener('click', () => {
     clearInterval(timer);
     step = 0;
-    render();
+    renderDemo();
     timer = setInterval(() => {
       if (document.hidden) return;
       const maxS = mode === 'speed' ? 4 : 6;
       step++;
-      render();
+      renderDemo();
       if (step >= maxS && REDUCED) clearInterval(timer);
       else if (step >= maxS) step = -1;
     }, 1050);
   });
-  window.addEventListener('xc:langchange', render);
-  start();
+  window.addEventListener('xc:langchange', renderDemo);
+  startDemo();
 })();
 </script>
 </body>

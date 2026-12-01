@@ -9,10 +9,20 @@
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="Westlake 扩散语言模型 · 西湖心辰自研">
 <meta property="og:description" content="西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成。">
+<meta property="og:url" content="https://xinchenai.com/models-westlake.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Westlake 扩散语言模型 · 西湖心辰自研">
+<meta name="twitter:description" content="西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/models-westlake.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-westlake.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/models-westlake.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-westlake.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
@@ -49,13 +59,13 @@
     <div class="xc-wrap">
       <div class="md-badges rv in">
         <span class="md-pill">Westlake 系列 · 西湖心辰自研</span>
-        <span class="md-date">2026-10</span>
+        <span class="md-date">2024.09</span>
       </div>
       <h1 class="md-h1 rv in">Westlake 扩散语言模型</h1>
-      <p class="md-lead rv in">西湖心辰自研并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
+      <p class="md-lead rv in">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</p>
       <div class="md-actions rv in">
-        <a class="xc-btn xc-btn-primary xc-arr-link on-dark" href="research.html"><span>阅读相关研究</span><span class="xc-circ-arr"></span></a>
-        <a class="xc-btn xc-btn-outline xc-arr-link" href="index.html#demo"><span>查看首页能力演示</span><span class="xc-circ-arr"></span></a>
+        <a class="xc-btn xc-btn-primary xc-arr-link on-dark" href="#wl-playground"><span>体验并行推理演示</span><span class="xc-circ-arr"></span></a>
+        <a class="xc-btn xc-btn-outline xc-arr-link" href="research.html"><span>探索相关研究</span><span class="xc-circ-arr"></span></a>
       </div>
 
       <div class="md-metrics rv in">
@@ -78,29 +88,29 @@
     </div>
   </section>
 
-  <!-- 01 Parallel CoT 核心理念 -->
+  <!-- 01 Parallel CoT 核心机制 -->
   <section class="md-sec">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">01</span><h2>并行思维链（Parallel CoT）核心理念</h2></div>
+        <div class="md-sec-l"><span class="md-num">01</span><h2>并行思维链（Parallel CoT）核心机制</h2></div>
       </div>
       <p class="md-sec-desc rv">打破自回归模型从左到右逐字推理的串行瓶颈，在同一生成轮次中并行展开多条推理路径并结合双向全局上下文实时校准，在长程推理与结构化输出中保持清晰逻辑</p>
 
       <div class="md-grid-3 rv">
         <article class="md-card">
+          <div class="md-ico"><svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="6" height="5" rx="1.2"/><rect x="11" y="3.5" width="6" height="5" rx="1.2"/><rect x="3" y="11.5" width="14" height="5" rx="1.2"/></svg></div>
+          <h3>多路径同步展开</h3>
+          <p>在同一去噪轮次内并行推演多条候选思路，不再受限于单链串行赌注，结构化输出一步成型</p>
+        </article>
+        <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3 10h14M7 6 3 10l4 4M13 6l4 4-4 4"/></svg></div>
-          <h3>双向全局建模</h3>
-          <p>生成每个词元时同时参考完整前文与后文，全局一致性显著优于单向预测</p>
+          <h3>跨链双向注意力校准</h3>
+          <p>各推理路径共享完整前文与后文视野，实时对照前提与结论，在生成过程中提前消除逻辑冲突</p>
         </article>
         <article class="md-card">
           <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.7-4.2"/><path d="M16 3.5v3.2h-3.2"/></svg></div>
-          <h3>多轮迭代修正</h3>
-          <p>把握不足的推理步骤留待后续轮次原地重写，逐步收敛至更稳健的答案</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="6" height="5" rx="1.2"/><rect x="11" y="3.5" width="6" height="5" rx="1.2"/><rect x="3" y="11.5" width="14" height="5" rx="1.2"/></svg></div>
-          <h3>高并发结构化生成</h3>
-          <p>适合代码、JSON、表格与约束求解等结构明确的任务形态</p>
+          <h3>低置信度原地收敛</h3>
+          <p>仅对存疑推理步骤进行多轮重采样与原地重写，在代码、JSON 与多约束求解中兼顾深度与效率</p>
         </article>
       </div>
     </div>
@@ -140,11 +150,11 @@
   </section>
 
   <!-- 03 交互演示台 -->
-  <section class="md-sec">
+  <section class="md-sec" id="wl-playground">
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
         <div class="md-sec-l"><span class="md-num">03</span><h2>能力演示与并行思维链交互台</h2></div>
-        <span class="md-mat-tag">架构交互示意</span>
+        <span class="md-mat-tag">交互示意</span>
       </div>
       <p class="md-sec-desc rv">展示 Westlake 扩散语言模型在典型任务中的多轮并行生成过程，点击不同场景可即时触发 3 路 Parallel CoT 全句同步去噪推演</p>
 
@@ -155,7 +165,7 @@
             <button type="button" class="md-tab" data-sc="1">多约束行程规划</button>
             <button type="button" class="md-tab" data-sc="2">JSON 结构化抽取</button>
           </div>
-          <span id="wlRoundBadge" style="font:600 var(--fs-xs)/1 var(--f-mono);color:var(--cobalt)">Round 4 / 4 · 全局双向校准完成</span>
+          <span id="wlRoundBadge" data-i18n-managed="1" style="font:600 var(--fs-xs)/1 var(--f-mono);color:var(--cobalt)">第 4 / 4 轮 · 全局双向校准完成</span>
         </div>
         <div class="pcot-stage">
           <div class="pcot-branches" id="pcotBranches" data-i18n-managed="1"></div>
@@ -178,16 +188,16 @@
         <a class="md-sw-card" href="models-llada.html">
           <div class="md-sw-body">
             <span class="sw-ey" style="color:var(--violet)">LLaDA 系列 · 与蚂蚁集团联合研发</span>
-            <h3>LLaDA 2.2</h3>
-            <p>首个大规模 Agentic 扩散语言模型，实现并行生成与复杂代码编辑能力跃升</p>
+            <h3>LLaDA 系列</h3>
+            <p>从 8B 稠密基座与稀疏 MoE 到 100B 千亿扩展、Token Editing 与 128K Agentic 的开源扩散模型家族</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
         <a class="md-sw-card" href="models-duo.html">
           <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院共同发布</span>
+            <span class="sw-ey" style="color:var(--jade)">世界模型 · 与蚂蚁技术研究院联合研发</span>
             <h3>Duo 双向世界模型</h3>
-            <p>面向全双工实时交互的双向世界模型，实现意图理解与视听生成的深度协同</p>
+            <p>将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
           </div>
           <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
         </a>
@@ -219,7 +229,7 @@
         { k: 'PATH B · 交通耗时约束', txt: '按步行 4.5 km/h 与苏堤遮荫时段校准中段孤山—苏堤衔接窗口。' },
         { k: 'PATH C · 体验密度均衡', txt: '自动分配观景、茶歇与拍照停留时长，确保整体节奏松弛有序。' }
       ],
-      final: '已同步收敛 4 站顺时针无折返路线（总步程 6.2 km），所有时间窗零冲突。'
+      final: '已同步收敛 4 站逆时针无折返路线（总步程 6.2 km），所有时间窗零冲突。'
     },
     {
       branches: [
@@ -250,7 +260,12 @@
 
   function render() {
     const sc = SCENES[curSc];
-    badge.textContent = round === 0 ? t('Initial · 3 路并行 Mask') : round < 4 ? t(`Round ${round} / 4 · Parallel CoT 同步去噪`) : t('Round 4 / 4 · 全局双向校准完成');
+    const en = window.xcLang === 'en';
+    badge.textContent = round === 0
+      ? (en ? 'Initial · 3-Path Parallel Mask' : '初始 · 3 路并行遮蔽')
+      : round < 4
+        ? (en ? `Round ${round} / 4 · Parallel CoT Denoising` : `第 ${round} / 4 轮 · Parallel CoT 同步去噪`)
+        : (en ? 'Round 4 / 4 · Global Calibration Complete' : '第 4 / 4 轮 · 全局双向校准完成');
     brHost.innerHTML = sc.branches.map((b, bi) => {
       const done = round >= 3;
       const txt = t(b.txt);

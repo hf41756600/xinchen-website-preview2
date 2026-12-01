@@ -8,37 +8,50 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="新闻详情 · 西湖心辰">
+<meta property="og:description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
+<meta property="og:url" content="https://xinchenai.com/news-detail.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="新闻详情 · 西湖心辰">
+<meta name="twitter:description" content="西湖心辰官方新闻详情页：完整报道、官方配图与相关动态推荐。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/news-detail.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
-.nd-hd { padding: 118px 0 34px; text-align: center; }
+.nd-hd { padding: 100px 0 26px; text-align: center; }
 .nd-back-wrap { margin: 0 0 20px; text-align: left; }
-.nd-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; color: var(--muted); transition: color .2s; }
+.nd-back { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 500; line-height: 1; color: var(--muted); transition: color .2s; }
+.nd-back svg { flex: none; display: block; }
 .nd-back:hover { color: var(--cobalt); }
 .nd-meta { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-xs); color: var(--ash); flex-wrap: wrap; justify-content: center; }
 .nd-meta b { padding: 3px 11px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); font-weight: 600; }
+html:not([lang="en"]) .nd-hd h1,
 .nd-hd h1 {
   margin: 16px auto 0; max-width: 920px;
-  font-size: var(--fs-2xl); font-weight: 700;
+  font-family: var(--f-body); font-size: var(--fs-2xl); font-weight: 700;
   line-height: 1.32; letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
 }
 .nd-hd .nd-sub { margin: 14px auto 0; max-width: 740px; font-size: var(--fs-base); line-height: 1.74; color: var(--graphite); }
 .nd-byline { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--graphite); font-weight: 500; }
 .nd-byline i { width: 20px; height: 20px; border-radius: 999px; background: conic-gradient(from 140deg, #1fd5cb, #0048ff, #6b38fb, #ff8a3d, #ffd147, #1fd5cb); display: inline-block; }
 
-.nd-cover-fig { margin: 0; text-align: center; }
+.nd-cover-fig { max-width: 920px; margin: 0 auto; text-align: center; }
 .nd-cover {
-  position: relative; border-radius: 20px; overflow: hidden;
-  max-height: 480px; background: #f1f5f9;
-  border: 1px solid var(--card-border); box-shadow: 0 24px 60px -28px rgba(15, 23, 42, .18);
+  position: relative; border-radius: 18px; overflow: hidden;
+  background: #fafbfd;
+  border: 1px solid var(--card-border); box-shadow: 0 22px 54px -30px rgba(15, 23, 42, .14);
 }
-.nd-cover img { width: 100%; height: 100%; max-height: 480px; object-fit: cover; display: block; }
+.nd-cover img { width: 100%; height: auto; max-height: 560px; object-fit: contain; display: block; margin: 0 auto; }
 .nd-cover-cap {
   margin: 12px auto 0; max-width: 92%;
   font-size: var(--fs-xs); line-height: 1.55;
@@ -46,9 +59,10 @@
 }
 
 .nd-layout {
-  margin-top: 52px;
+  margin-top: 34px;
   display: grid;
   grid-template-columns: 184px minmax(0, 740px);
+  justify-content: center;
   gap: 52px;
   align-items: start;
 }
@@ -140,9 +154,16 @@
   transition: transform .24s var(--ease), box-shadow .24s, border-color .24s;
 }
 .rel-card:hover { transform: translateY(-3px); border-color: #cbd5e1; box-shadow: 0 18px 36px -20px rgba(15, 23, 42, .14); }
-.rel-cov { aspect-ratio: 16 / 10; overflow: hidden; background: #f1f5f9; }
-.rel-cov img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
-.rel-card:hover .rel-cov img { transform: scale(1.03); }
+.rel-cov { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f5f7fb; }
+.rel-cov .cov-bg {
+  position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
+  object-fit: cover; filter: blur(22px) saturate(1.12); opacity: .34; transform: scale(1.06); pointer-events: none;
+}
+.rel-cov .cov-fg {
+  position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%;
+  object-fit: contain; display: block; transition: transform .48s var(--ease);
+}
+.rel-card:hover .rel-cov .cov-fg { transform: scale(1.028); }
 .rel-body { padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1; }
 .rel-body .rm { font-size: var(--fs-xs); color: var(--ash); display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 .rel-body .rm b { padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: var(--ink-2); font-size: var(--fs-xs); }
@@ -168,12 +189,11 @@
     <header class="nd-hd">
       <div class="xc-wrap">
         <div class="nd-back-wrap">
-          <a class="nd-back" href="news.html">← 返回新闻列表</a>
+          <a class="nd-back" href="news.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8H3.5M7.5 4 3.5 8l4 4"/></svg><span>返回新闻列表</span></a>
         </div>
         <div class="nd-meta" id="ndMeta" data-i18n-managed="1"></div>
         <h1 id="ndTitle" data-i18n-managed="1"></h1>
         <p class="nd-sub" id="ndSub" data-i18n-managed="1"></p>
-        <div class="nd-byline" id="ndByline" data-i18n-managed="1"></div>
       </div>
     </header>
 
@@ -234,6 +254,8 @@
 (() => {
   'use strict';
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const fmtDate = s => String(s || '').replace(/-/g, '.');
+  const normPlain = s => String(s || '').replace(/<[^>]+>/g, '').replace(/[\s\u3000，。、“”‘’：；！？,.;:!?()（）\-—·]/g, '').toLowerCase();
   const isEn = () => window.xcLang === 'en';
   const CAT_EN = { model_product: 'Models & Products', company: 'Company', tech: 'Engineering' };
 
@@ -266,14 +288,21 @@
     const summary = useEnContent ? item.summary_en : item.summary_zh;
     const htmlBody = useEnContent ? item.content_html_en : item.content_html_zh;
     const catText = en ? (CAT_EN[item.category] || item.category_label) : item.category_label;
-    const authorText = en ? 'Westlake Xinchen Team' : (item.author || '西湖心辰团队');
 
-    document.title = `${title} · ${en ? 'News · Westlake Xinchen' : '新闻详情 · 西湖心辰'}`;
-    document.getElementById('ndMeta').innerHTML = `<b>${esc(catText)}</b><span>${esc(item.publish_date)}</span>`;
+    const pageTitle = `${title} · ${en ? 'News · Westlake Xinchen' : '新闻详情 · 西湖心辰'}`;
+    if (window.xcSetSeo) {
+      window.xcSetSeo({
+        title: pageTitle,
+        description: summary || title,
+        url: `https://xinchenai.com/news-detail.html?id=${encodeURIComponent(item.id)}${langQ}`,
+        image: item.cover_url
+      });
+    } else {
+      document.title = pageTitle;
+    }
+    document.getElementById('ndMeta').innerHTML = `<b>${esc(catText)}</b><span>${esc(fmtDate(item.publish_date))}</span>`;
     document.getElementById('ndTitle').textContent = title;
-    document.getElementById('ndSub').textContent = summary;
-    document.getElementById('ndByline').innerHTML = `<i></i><span>${esc(authorText)}</span>`;
-    document.getElementById('ndCover').innerHTML = `<img src="${esc(item.cover_url)}" alt="${esc(title)}" loading="eager" decoding="async">`;
+    document.getElementById('ndCover').innerHTML = `<img src="${esc(item.cover_url)}" alt="${esc(title)}" loading="eager">`;
 
     const noteEl = document.getElementById('ndLangNote');
     if (en && !item.has_en) {
@@ -285,6 +314,26 @@
 
     const contentEl = document.getElementById('ndContent');
     contentEl.innerHTML = htmlBody || `<p>${esc(summary)}</p>`;
+
+    // 若导语与正文首段高度重复，详情页头部省略导语，避免头图上下读两遍同一句话
+    const subEl = document.getElementById('ndSub');
+    if (subEl) {
+      const firstP = contentEl.querySelector('p');
+      const sNorm = normPlain(summary);
+      const pNorm = normPlain(firstP ? firstP.textContent : '');
+      const isDup = !sNorm || (pNorm && (
+        pNorm === sNorm ||
+        pNorm.startsWith(sNorm.slice(0, Math.min(26, sNorm.length))) ||
+        sNorm.startsWith(pNorm.slice(0, Math.min(26, pNorm.length)))
+      ));
+      if (isDup) {
+        subEl.style.display = 'none';
+        subEl.textContent = '';
+      } else {
+        subEl.style.display = '';
+        subEl.textContent = summary;
+      }
+    }
 
     // 头图 / 封面不重复展示在正文部分（若正文中包含与封面相同的图片则移除，并复用其图配文展示于头图下方）
     let coverCaption = '';
@@ -374,9 +423,12 @@
       const rCat = en ? (CAT_EN[n.category] || n.category_label) : n.category_label;
       return `
         <a class="rel-card" href="news-detail.html?id=${encodeURIComponent(n.id)}${langQ}">
-          <div class="rel-cov"><img src="${esc(n.cover_url)}" alt="${esc(rTitle)}" loading="lazy" decoding="async"></div>
+          <div class="rel-cov">
+            <img class="cov-bg" src="${esc(n.cover_url)}" alt="" aria-hidden="true" loading="lazy">
+            <img class="cov-fg" src="${esc(n.cover_url)}" alt="${esc(rTitle)}" loading="lazy" decoding="async">
+          </div>
           <div class="rel-body">
-            <div class="rm"><b>${esc(rCat)}</b><span>${esc(n.publish_date)}</span></div>
+            <div class="rm"><b>${esc(rCat)}</b><span>${esc(fmtDate(n.publish_date))}</span></div>
             <h3>${esc(rTitle)}</h3>
             <p>${esc(rSum)}</p>
           </div>
@@ -384,8 +436,13 @@
     }).join('');
   }
 
+  let lastLang = window.xcLang;
   render();
-  window.addEventListener('xc:langchange', render);
+  window.addEventListener('xc:langchange', () => {
+    if (window.xcLang === lastLang) return;
+    lastLang = window.xcLang;
+    render();
+  });
 })();
 </script>
 </body>

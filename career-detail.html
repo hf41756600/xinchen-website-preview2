@@ -8,27 +8,34 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="职位详情 · 加入西湖心辰">
+<meta property="og:description" content="查看西湖心辰开放职位详情、岗位职责与任职要求，支持在线简历投递。">
+<meta property="og:url" content="https://xinchenai.com/career-detail.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="职位详情 · 加入西湖心辰">
+<meta name="twitter:description" content="查看西湖心辰开放职位详情、岗位职责与任职要求，支持在线简历投递。">
+<meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/career-detail.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
-.cd-page { padding: 122px 0 96px; }
+.cd-page { padding: 100px 0 88px; }
 .cd-back {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: var(--fs-sm); font-weight: 500; color: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-sm); font-weight: 500; line-height: 1; color: var(--muted);
   transition: color .2s;
 }
+.cd-back svg { flex: none; display: block; }
 .cd-back:hover { color: var(--cobalt); }
-.cd-back-circ {
-  width: 20px; height: 20px; border-radius: 999px;
-  border: 1.25px solid currentColor; display: inline-grid; place-items: center;
-  font-size: var(--fs-xs); line-height: 1;
-}
 
 .cd-card { margin-top: 22px; background: transparent; }
 .cd-hd {
@@ -36,7 +43,8 @@
   padding-bottom: 26px; border-bottom: 1px solid var(--line);
 }
 .cd-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.cd-title-row h1 { margin: 0; font-size: var(--fs-2xl); font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
+html:not([lang="en"]) .cd-title-row h1,
+.cd-title-row h1 { margin: 0; font-family: var(--f-body); font-size: var(--fs-2xl); font-weight: 700; color: var(--ink); letter-spacing: -.02em; line-height: 1.3; }
 .cd-id { font: 500 var(--fs-xs)/1 var(--f-mono); color: #525f72; }
 .cd-badge { font-size: var(--fs-xs); font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #eaf0ff; color: var(--cobalt); }
 .cd-badge.urgent { background: #fff1f2; color: #be123c; }
@@ -131,13 +139,13 @@
 
 <main class="cd-page">
   <div class="xc-wrap">
-    <a class="cd-back rv in" href="career.html"><span class="cd-back-circ">←</span><span>返回加入我们</span></a>
+    <a class="cd-back" href="career.html"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8H3.5M7.5 4 3.5 8l4 4"/></svg><span>返回职位列表</span></a>
 
-    <article class="cd-card rv in" id="jdRoot"></article>
+    <article class="cd-card rv in" id="jdRoot" data-i18n-managed="1"></article>
 
     <section class="cd-others rv" id="otherJobsSec">
       <h2>浏览其他开放岗位</h2>
-      <div class="cd-other-row" id="otherJobsRow"></div>
+      <div class="cd-other-row" id="otherJobsRow" data-i18n-managed="1"></div>
     </section>
   </div>
 </main>
@@ -146,7 +154,7 @@
 <div class="xc-modal-backdrop" id="applyModal">
   <div class="xc-modal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
     <div class="xc-modal-hd">
-      <h3 id="applyModalTitle">申请职位</h3>
+      <h3 id="applyModalTitle" data-i18n-managed="1">申请职位</h3>
       <button type="button" class="xc-modal-close" id="applyClose" aria-label="关闭">×</button>
     </div>
 
@@ -221,7 +229,7 @@
       <div class="ok-ring">✓</div>
       <h3 style="margin:0;font-size:var(--fs-lg)">简历投递成功</h3>
       <p style="margin:10px auto 24px;max-width:420px;font-size:var(--fs-sm);line-height:1.7;color:var(--muted)">
-        我们已收到您对 <strong id="doneRoleName"></strong> 的申请，招聘团队将在 3 个工作日内通过邮件或电话与您联系。
+        我们已收到您对 <strong id="doneRoleName" data-no-i18n="1"></strong> 的申请，招聘团队将在 3 个工作日内通过邮件或电话与您联系。
       </p>
       <button type="button" class="xc-btn xc-btn-dark" id="applyDoneBtn">返回职位详情</button>
     </div>
@@ -232,83 +240,26 @@
 <script src="assets/js/brand-svg.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
+<script src="assets/js/career-data.js"></script>
 <script>
 (() => {
   'use strict';
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const isEn = () => window.xcLang === 'en';
   const t = s => (window.xcT ? window.xcT(s) : s);
-  const JOBS = {
-    J10033: {
-      id: 'J10033', title: '扩散语言模型算法研究员', badge: '热招', salary: '¥ 40-70K',
-      meta: '杭州市  |  算法研发  |  研发部',
-      duties: [
-        '1. 负责大规模扩散语言模型（LLaDA / Westlake 系列）的预训练、架构演进与扩展规律研究',
-        '2. 探索并行思维链（Parallel CoT）、词元原地编辑（Token Editing）与强化学习后训练对齐方法',
-        '3. 与推理引擎团队协同优化扩散解码速度与长上下文生成质量，并在核心评测基准上持续验证',
-        '4. 跟踪前沿非自回归语言建模与世界模型进展，产出高质量学术论文或开源技术成果'
-      ],
-      reqs: [
-        '1. 计算机科学、人工智能、数学等相关专业硕士及以上学历，有大模型预训练或后训练研究经验',
-        '2. 扎实掌握深度学习与 Transformer / 扩散生成模型原理，熟练使用 PyTorch 进行大规模分布式训练',
-        '3. 在 ACL、NeurIPS、ICLR、ICML 等顶会发表过论文，或有核心开源大模型项目贡献者优先',
-        '4. 具备独立发现并解决前沿技术难题的自驱力与良好团队协作能力'
-      ]
-    },
-    J10038: {
-      id: 'J10038', title: '双向世界模型研究员（多模态视听）', badge: '急招', salary: '¥ 45-80K',
-      meta: '杭州市  |  算法研发  |  研发部',
-      duties: [
-        '1. 负责全双工实时视听交互世界模型（Duo 系列）的底层架构设计与大规模多模态联合训练',
-        '2. 研发低延迟交互意图决策模块（Intent Module），实现毫秒级自然打断与情绪感知响应',
-        '3. 攻关视频生成、声音韵律、口型与微表情同步一致生成算法，持续优化在场感与真实度',
-        '4. 推进学术论文发表与实时交互系统原型落地'
-      ],
-      reqs: [
-        '1. 人工智能、计算机视觉、语音或多模态方向硕士及以上学历，具备视频/音频生成模型研发经验',
-        '2. 熟悉 Diffusion / Flow Matching、实时语音建模或世界模型相关前沿方法',
-        '3. 在 CVPR、ICCV、ECCV、NeurIPS、ICASSP 等顶会发表高水平论文者优先',
-        '4. 对打造下一代自然人机交互范式抱有强烈热情与工程落地意识'
-      ]
-    },
-    J10041: {
-      id: 'J10041', title: '大模型推理引擎工程师（dInfer / CUDA）', badge: '热招', salary: '¥ 35-65K',
-      meta: '杭州市  |  工程研发  |  研发部',
-      duties: [
-        '1. 负责扩散语言模型专用推理引擎 dInfer 的并行解码调度器与高并发服务架构设计',
-        '2. 编写与优化高性能 CUDA / Triton 算子、KV Cache 复用机制与多卡张量并行通信',
-        '3. 协同算法团队探索低比特量化、投机/块级扩散解码等极限推理加速技术',
-        '4. 持续完善开源推理生态、基准压测体系与开发者部署文档'
-      ],
-      reqs: [
-        '1. 精通 C++ / Python 及 CUDA / Triton 编程，熟悉现代 GPU 体系结构与性能调优',
-        '2. 有 vLLM、SGLang、TensorRT-LLM 等主流推理框架源码级开发或优化经验者优先',
-        '3. 熟悉分布式推理通信（NCCL）与高吞吐在线服务稳定性建设',
-        '4. 热爱系统底层性能优化，有良好开源社区协作习惯'
-      ]
-    },
-    J10045: {
-      id: 'J10045', title: 'AI 产品设计师（Web 与交互体验）', badge: '', salary: '¥ 25-45K',
-      meta: '杭州市  |  产品设计  |  产品部',
-      duties: [
-        '1. 负责西湖心辰官网、扩散模型交互演示台及多模态核心产品的视觉与交互设计',
-        '2. 与算法及前端工程师紧密协作，将并行生成、实时全双工交互等前沿能力转化为克制直观的体验语言',
-        '3. 维护并持续演进品牌设计系统、组件规范与动效语言，确保跨端一致的高品质交付',
-        '4. 深入一线用户与开发者场景，通过原型验证持续迭代产品体验'
-      ],
-      reqs: [
-        '1. 3 年以上复杂 Web 产品、开发者工具或 AI 交互产品设计经验，作品集审美出众',
-        '2. 精通 Figma 设计系统搭建，对排印美学、信息架构与微交互动效具备极高敏锐度',
-        '3. 了解 HTML / CSS / WebGL / Canvas 实现原理，能够高效与前端工程团队共创高保真体验',
-        '4. 对前沿人工智能产品充满好奇，具备出色的问题拆解与跨团队沟通能力'
-      ]
-    }
+
+  const JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
+  const CATS = Array.isArray(window.XC_JOB_CATS) ? window.XC_JOB_CATS : [];
+  const catLabel = (key, en) => {
+    const f = CATS.find(c => c.key === key);
+    return f ? (en ? f.en : f.zh) : key;
   };
 
-  // 原型安全查询（拦截 ?id=toString / constructor / __proto__）
+  // 原型安全查询（严格 Array.prototype.find，防 toString / constructor 污染）
   const params = new URLSearchParams(location.search);
   const rawId = params.get('id') || '';
-  const curId = Object.prototype.hasOwnProperty.call(JOBS, rawId) ? rawId : 'J10033';
-  const job = JOBS[curId];
-  document.title = `${job.title} (${job.id}) · 加入西湖心辰`;
+  const job = JOBS.find(j => j.id === rawId) || JOBS[0];
+  if (!job) return;
 
   // 注入 JobPosting JSON-LD
   const ld = document.createElement('script');
@@ -319,48 +270,14 @@
     title: job.title,
     hiringOrganization: { '@type': 'Organization', name: '西湖心辰 Westlake Xinchen' },
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: '杭州', addressCountry: 'CN' } },
-    description: job.duties.concat(job.reqs).join(' ')
+    description: (job.duties || []).concat(job.reqs || []).join(' ')
   });
   document.head.appendChild(ld);
 
-  document.getElementById('jdRoot').innerHTML = `
-    <div class="cd-hd">
-      <div>
-        <div class="cd-title-row">
-          <h1>${job.title}</h1>
-          <span class="cd-id">${job.id}</span>
-          ${job.badge ? `<span class="cd-badge ${job.badge === '急招' ? 'urgent' : ''}">${job.badge}</span>` : ''}
-        </div>
-        <div class="cd-meta">${job.meta}</div>
-      </div>
-      <div class="cd-salary">${job.salary}</div>
-    </div>
-
-    <section class="cd-sec">
-      <h2>岗位职责</h2>
-      <ul class="cd-list">${job.duties.map(d => `<li>${d}</li>`).join('')}</ul>
-    </section>
-
-    <section class="cd-sec">
-      <h2>任职要求</h2>
-      <ul class="cd-list">${job.reqs.map(r => `<li>${r}</li>`).join('')}</ul>
-    </section>
-
-    <div class="cd-actions">
-      <button type="button" class="xc-btn xc-btn-primary" id="openApplyBtn">立即申请</button>
-      <button type="button" class="cd-share-btn" data-share="copy">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M7 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9"/></svg>
-        <span>分享</span>
-      </button>
-    </div>
-  `;
-
-  document.getElementById('otherJobsRow').innerHTML = Object.values(JOBS)
-    .filter(j => j.id !== curId)
-    .map(j => `<a class="cd-other-chip" href="career-detail.html?id=${j.id}"><b>${j.title}</b><span>${j.id} · ${j.salary}</span></a>`)
-    .join('');
-
-  // Canvas 图形验证码引擎（零外部依赖，file:// 完美可用）
+  // 弹窗开关与表单引用（先声明供 render 绑定按钮）
+  const modal = document.getElementById('applyModal');
+  const form = document.getElementById('applyForm');
+  const doneBox = document.getElementById('applyDone');
   const capCanvas = document.getElementById('captchaCanvas');
   const capCtx = capCanvas.getContext('2d');
   const CAP_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -374,7 +291,6 @@
     const w = capCanvas.width, h = capCanvas.height;
     capCtx.fillStyle = '#f4f7fb';
     capCtx.fillRect(0, 0, w, h);
-    // 干扰线
     for (let i = 0; i < 4; i++) {
       capCtx.strokeStyle = `rgba(${80 + Math.random() * 100 | 0}, ${95 + Math.random() * 90 | 0}, ${140 + Math.random() * 80 | 0}, 0.45)`;
       capCtx.lineWidth = 1.1;
@@ -383,12 +299,10 @@
       capCtx.lineTo(Math.random() * w, Math.random() * h);
       capCtx.stroke();
     }
-    // 干扰点
     for (let i = 0; i < 24; i++) {
       capCtx.fillStyle = 'rgba(100,116,139,0.35)';
       capCtx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
     }
-    // 字符绘制
     const palette = ['#0f172a', '#0048ff', '#4338ca', '#046c4e'];
     for (let i = 0; i < 4; i++) {
       capCtx.save();
@@ -406,13 +320,6 @@
   capCanvas.addEventListener('click', drawCaptcha);
   document.getElementById('captchaRefresh').addEventListener('click', drawCaptcha);
 
-  // 弹窗开关
-  const modal = document.getElementById('applyModal');
-  const form = document.getElementById('applyForm');
-  const doneBox = document.getElementById('applyDone');
-  document.getElementById('applyModalTitle').textContent = `申请职位【${job.title}】`;
-  document.getElementById('doneRoleName').textContent = job.title;
-
   const openModal = () => {
     form.style.display = '';
     doneBox.style.display = 'none';
@@ -421,11 +328,96 @@
   };
   const closeModal = () => modal.classList.remove('open');
 
-  document.getElementById('openApplyBtn').addEventListener('click', openModal);
   document.getElementById('applyClose').addEventListener('click', closeModal);
   document.getElementById('applyCancel').addEventListener('click', closeModal);
   document.getElementById('applyDoneBtn').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  function renderJob() {
+    const en = isEn();
+    const langQ = en ? '&lang=en' : '';
+    const locLabel = en ? 'Hangzhou' : '杭州市';
+    const catText = catLabel(job.category, en);
+    const pageTitle = `${job.title} · ${en ? 'Careers · Westlake Xinchen' : '加入西湖心辰'}`;
+    if (window.xcSetSeo) {
+      window.xcSetSeo({
+        title: pageTitle,
+        description: job.summary || job.title,
+        url: `https://xinchenai.com/career-detail.html?id=${encodeURIComponent(job.id)}${langQ}`
+      });
+    } else {
+      document.title = pageTitle;
+    }
+
+    const modalTitle = document.getElementById('applyModalTitle');
+    if (modalTitle) modalTitle.textContent = en ? `Apply · ${job.title}` : `申请职位【${job.title}】`;
+    const doneRole = document.getElementById('doneRoleName');
+    if (doneRole) doneRole.textContent = job.title;
+
+    const bonusHtml = Array.isArray(job.bonus) && job.bonus.length
+      ? `<section class="cd-sec">
+          <h2>${en ? 'Preferred Qualifications' : '加分项'}</h2>
+          <ul class="cd-list" data-no-i18n="1">${job.bonus.map((b, i) => `<li>${i + 1}. ${esc(b)}</li>`).join('')}</ul>
+        </section>`
+      : '';
+    const noteHtml = job.note
+      ? `<section class="cd-sec">
+          <h2>${en ? 'Application Note' : '投递须知'}</h2>
+          <p style="margin:0;font-size:var(--fs-base);line-height:1.82;color:var(--ink-2)" data-no-i18n="1">${esc(job.note)}</p>
+        </section>`
+      : '';
+
+    document.getElementById('jdRoot').innerHTML = `
+      <div class="cd-hd">
+        <div>
+          <div class="cd-title-row">
+            <h1 data-no-i18n="1">${esc(job.title)}</h1>
+          </div>
+          <div class="cd-meta">${esc(locLabel)} &nbsp;|&nbsp; ${esc(catText)}</div>
+        </div>
+      </div>
+
+      <section class="cd-sec">
+        <h2>${en ? 'Responsibilities' : '岗位职责'}</h2>
+        <ul class="cd-list" data-no-i18n="1">${(job.duties || []).map((d, i) => `<li>${i + 1}. ${esc(d)}</li>`).join('')}</ul>
+      </section>
+
+      <section class="cd-sec">
+        <h2>${en ? 'Qualifications' : '任职要求'}</h2>
+        <ul class="cd-list" data-no-i18n="1">${(job.reqs || []).map((r, i) => `<li>${i + 1}. ${esc(r)}</li>`).join('')}</ul>
+      </section>
+
+      ${bonusHtml}
+      ${noteHtml}
+
+      <div class="cd-actions">
+        <button type="button" class="xc-btn xc-btn-primary" id="openApplyBtn">${en ? 'Apply Now' : '立即投递'}</button>
+        <button type="button" class="cd-share-btn" data-share="copy">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M7 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9"/></svg>
+          <span>${en ? 'Share' : '分享'}</span>
+        </button>
+      </div>
+    `;
+    document.getElementById('openApplyBtn')?.addEventListener('click', openModal);
+
+    const sameCat = JOBS.filter(j => j.id !== job.id && j.category === job.category);
+    const others = JOBS.filter(j => j.id !== job.id && j.category !== job.category);
+    const picks = sameCat.concat(others).slice(0, 3);
+    document.getElementById('otherJobsRow').innerHTML = picks.map(j => `
+      <a class="cd-other-chip" href="career-detail.html?id=${encodeURIComponent(j.id)}${langQ}">
+        <b data-no-i18n="1">${esc(j.title)}</b>
+        <span>${esc(locLabel)} · ${esc(catLabel(j.category, en))}</span>
+      </a>`).join('');
+  }
+
+  let lastLang = window.xcLang;
+  renderJob();
+  window.addEventListener('xc:langchange', () => {
+    if (window.xcLang === lastLang) return;
+    lastLang = window.xcLang;
+    renderJob();
+  });
 
   // 严格白名单与合并 ≤ 20MB 校验
   const MAX_TOTAL_BYTES = 20 * 1024 * 1024;
