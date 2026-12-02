@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
 <meta property="og:title" content="关于我们 - 西湖心辰">
-<meta property="og:description" content="了解西湖心辰的科研使命、创始人蓝振忠、核心团队与生态合作伙伴。">
+<meta property="og:description" content="了解西湖心辰的科研使命、创始人蓝振忠与长期愿景。">
 <meta property="og:url" content="https://xinchenai.com/about.html">
 <meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="关于我们 - 西湖心辰">
-<meta name="twitter:description" content="了解西湖心辰的科研使命、创始人蓝振忠、核心团队与生态合作伙伴。">
+<meta name="twitter:description" content="了解西湖心辰的科研使命、创始人蓝振忠与长期愿景。">
 <meta name="twitter:image" content="https://xinchenai.com/assets/og-cover.png">
 <link rel="canonical" href="https://xinchenai.com/about.html">
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/about.html">
@@ -49,7 +49,7 @@
   line-height: 1.88;
   color: var(--ink-2);
 }
-.ab-intro p:last-child { margin-bottom: 0; color: var(--ink); font-weight: 600; }
+.ab-intro p:last-child { margin-bottom: 0; }
 
 .founder-box {
   margin-top: 26px;
@@ -73,46 +73,59 @@
 .fnd-bio h3 { margin: 0; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); letter-spacing: -.015em; }
 .fnd-bio p { margin: 14px 0 0; font-size: var(--fs-base); line-height: 1.85; color: var(--graphite); }
 
-.co-grid {
-  margin-top: 26px;
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px;
+/* 我们的愿景（MiniMax / Kimi 极简宣言式双栏排版） */
+.ab-vision { padding: 36px 0 68px; position: relative; z-index: 2; }
+.vision-frame {
+  border-top: 1px solid #e6ebf2;
+  padding-top: 56px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
 }
-.logo-tile {
-  height: 64px; padding: 12px 14px; border-radius: 12px;
-  background: #fff; border: 1px solid #ebeff5;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+.vision-lead {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
 }
-.logo-tile:hover { transform: translateY(-2px); border-color: #cbd5e1; box-shadow: 0 10px 24px -14px rgba(15, 23, 42, .12); }
-.logo-tile img { max-height: 28px; max-width: 100%; width: auto; object-fit: contain; }
-
-.uni-grid {
-  margin-top: 14px;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+.vision-note {
+  margin: 20px 0 0;
+  max-width: 640px;
+  font-size: var(--fs-base);
+  line-height: 1.85;
+  color: var(--muted);
 }
-.uni-tile {
-  height: 58px; padding: 10px 18px; border-radius: 12px;
-  background: #fff; border: 1px solid #ebeff5;
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+.vision-list {
+  margin-top: 48px;
+  border-top: 1px solid #e6ebf2;
 }
-.uni-tile:hover { transform: translateY(-2px); border-color: #cbd5e1; box-shadow: 0 10px 24px -14px rgba(15, 23, 42, .12); }
-.uni-tile img { width: 26px; height: 26px; object-fit: contain; flex: none; }
-.uni-tile span { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-
-.partner-grid {
-  margin-top: 26px;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;
+.vision-item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid #e6ebf2;
+  align-items: baseline;
 }
-.pt-tile {
-  height: 72px; padding: 12px 16px; border-radius: 14px;
-  background: #fff; border: 1px solid #ebeff5;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
+.vision-item h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.45;
 }
-.pt-tile:hover { transform: translateY(-2px); border-color: #cbd5e1; box-shadow: 0 12px 26px -14px rgba(15, 23, 42, .12); }
-.pt-tile img { max-height: 36px; max-width: 100%; width: auto; object-fit: contain; }
-.pt-tile.wide img { max-height: 40px; }
+.vision-item p {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.82;
+  color: var(--graphite);
+}
 
 /* 独立加入我们入口条 */
 .ab-join-banner {
@@ -134,12 +147,15 @@
 @media (max-width: 1024px) {
   .ab-intro { margin-top: -48px; }
   .founder-box { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; }
-  .co-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .uni-grid, .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vision-frame { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; }
   .ab-join-banner { padding: 28px 24px; }
 }
-@media (max-width: 600px) {
-  .uni-tile span { font-size: var(--fs-xs); }
+@media (max-width: 640px) {
+  .ab-vision { padding: 24px 0 52px; }
+  .vision-lead { font-size: 24px; line-height: 1.45; }
+  .v-br { display: none; }
+  .vision-list { margin-top: 34px; }
+  .vision-item { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
 }
 </style>
 </head>
@@ -168,17 +184,16 @@
     </div>
   </section>
 
-  <!-- 模块 1B · 公司简介（消除首屏副标题与首段逐字倒装重复） -->
+  <!-- 模块 1B · 公司简介 -->
   <section class="ab-intro">
     <div class="xc-wrap rv">
       <p>西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，脱胎于西湖大学深度学习实验室。</p>
       <p>从预训练理解范式的 ALBERT，到大规模扩散语言模型 LLaDA 与 Westlake，再到全双工双向世界模型 Duo，我们持续突破自回归模型的既有边界，推动新一代基础架构从理论走向真实交互。</p>
-      <p>我们的愿景是：开创能让每个人受益的 AGI 智能时代，打造陪伴十亿人的 AI 智能伴侣。</p>
     </div>
   </section>
 
-  <!-- 模块 2 · 创始人 #founder（修正卡内基梅隆大学与《麻省理工科技评论》两处笔误） -->
-  <section class="ab-sec" id="founder" style="padding-top:28px">
+  <!-- 模块 2 · 创始人 #founder -->
+  <section class="ab-sec" id="founder" style="padding-top:28px;padding-bottom:44px">
     <div class="xc-wrap">
       <h2 class="ab-h2 rv">创始人</h2>
       <div class="founder-box rv">
@@ -192,60 +207,30 @@
     </div>
   </section>
 
-  <!-- 模块 3 · 核心团队（7 家科技公司 + 8 所顶尖高校） -->
-  <section class="ab-sec" id="team" style="padding-top:20px">
+  <!-- 模块 3 · 我们的愿景（参考 MiniMax / Kimi 极简宣言式双栏排版） -->
+  <section class="ab-vision" id="vision">
     <div class="xc-wrap">
-      <h2 class="ab-h2 rv">核心团队</h2>
-      <p class="ab-sub rv">汇聚全球顶尖高校与科技实验室的研究者与工程师</p>
+      <div class="vision-frame">
+        <h2 class="ab-h2 rv">我们的愿景</h2>
+        <div class="vision-content">
+          <p class="vision-lead rv">开创能让每个人受益的 AGI 智能时代，<br class="v-br">打造陪伴十亿人的 AI 智能伴侣。</p>
+          <p class="vision-note rv">我们相信，通用智能不只用来回答问题，更应该理解人、陪伴人，成为日常生活的一部分。</p>
 
-      <div class="co-grid rv">
-        <div class="logo-tile" title="阿里巴巴"><img src="assets/logos/alibaba.png" alt="阿里巴巴" loading="lazy"></div>
-        <div class="logo-tile" title="Microsoft"><img src="assets/logos/microsoft.png" alt="Microsoft" loading="lazy"></div>
-        <div class="logo-tile" title="Google"><img src="assets/logos/google.png" alt="Google" loading="lazy"></div>
-        <div class="logo-tile" title="百度"><img src="assets/logos/baidu.png" alt="百度" loading="lazy"></div>
-        <div class="logo-tile" title="钉钉"><img src="assets/logos/dingtalk.png" alt="钉钉" loading="lazy"></div>
-        <div class="logo-tile" title="华为"><img src="assets/logos/huawei.png" alt="华为" loading="lazy"></div>
-        <div class="logo-tile" title="IBM"><img src="assets/logos/ibm.png" alt="IBM" loading="lazy"></div>
-      </div>
-
-      <div class="uni-grid rv">
-        <div class="uni-tile"><img src="assets/logos/cmu.png" alt="卡内基梅隆大学" loading="lazy"><span>卡内基梅隆大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/cornell.png" alt="康奈尔大学" loading="lazy"><span>康奈尔大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/usc.png" alt="南加州大学" loading="lazy"><span>南加州大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/edinburgh.png" alt="英国爱丁堡大学" loading="lazy"><span>英国爱丁堡大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/tsinghua.png" alt="清华大学" loading="lazy"><span>清华大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/pku.png" alt="北京大学" loading="lazy"><span>北京大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/zju.png" alt="浙江大学" loading="lazy"><span>浙江大学</span></div>
-        <div class="uni-tile"><img src="assets/logos/ucas.png" alt="中国科学院大学" loading="lazy"><span>中国科学院大学</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 4 · 合作伙伴（严格按 PRD §3.6 修正广发信德、容亿投资、西湖科创投、知衣 4 处正式名称） -->
-  <section class="ab-sec" id="partners" style="padding-top:20px;padding-bottom:64px">
-    <div class="xc-wrap">
-      <h2 class="ab-h2 rv">合作伙伴</h2>
-
-      <div class="partner-grid rv">
-        <div class="pt-tile" title="蚂蚁集团"><img src="assets/logos/antgroup.png" alt="蚂蚁集团" loading="lazy"></div>
-        <div class="pt-tile" title="汤姆猫"><img src="assets/logos/tom.png" alt="汤姆猫" loading="lazy"></div>
-        <div class="pt-tile" title="58同城"><img src="assets/logos/58com.png" alt="58同城" loading="lazy"></div>
-        <div class="pt-tile" title="猎聘"><img src="assets/logos/liepin.png" alt="猎聘" loading="lazy"></div>
-        <div class="pt-tile wide" title="广发信德"><img src="assets/logos/gf.png" alt="广发信德" loading="lazy"></div>
-        <div class="pt-tile wide" title="容亿投资"><img src="assets/logos/winreal.png" alt="容亿投资" loading="lazy"></div>
-        <div class="pt-tile wide" title="南通投管"><img src="assets/logos/nantong.png" alt="南通投管" loading="lazy"></div>
-        <div class="pt-tile" title="武商集团"><img src="assets/logos/wushang.png" alt="武商集团" loading="lazy"></div>
-        <div class="pt-tile" title="蓝驰创投"><img src="assets/logos/bluerun.png" alt="蓝驰创投" loading="lazy"></div>
-        <div class="pt-tile" title="百度风投"><img src="assets/logos/baiduvc.png" alt="百度风投" loading="lazy"></div>
-        <div class="pt-tile" title="凯泰资本"><img src="assets/logos/kaitai.png" alt="凯泰资本" loading="lazy"></div>
-        <div class="pt-tile" title="西湖科创投"><img src="assets/logos/xihu.png" alt="西湖科创投" loading="lazy"></div>
-        <div class="pt-tile wide" title="西湖教育基金可持续发展平台"><img src="assets/logos/xihuda_lockup.png" alt="西湖教育基金可持续发展平台" loading="lazy"></div>
-        <div class="pt-tile" title="知衣"><img src="assets/logos/zhiyi.png" alt="知衣" loading="lazy"></div>
-        <div class="pt-tile" title="支付宝"><img src="assets/logos/alipay.png" alt="支付宝" loading="lazy"></div>
-        <div class="pt-tile" title="星巴克"><img src="assets/logos/starbucks.png" alt="星巴克" loading="lazy"></div>
-        <div class="pt-tile" title="知乎"><img src="assets/logos/zhihu.png" alt="知乎" loading="lazy"></div>
-        <div class="pt-tile" title="酷家乐"><img src="assets/logos/kujiale.png" alt="酷家乐" loading="lazy"></div>
-        <div class="pt-tile" title="iBox"><img src="assets/logos/ibox.png" alt="iBox" loading="lazy"></div>
+          <div class="vision-list">
+            <div class="vision-item rv">
+              <h3>重构底层范式</h3>
+              <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
+            </div>
+            <div class="vision-item rv">
+              <h3>迈向实时交互</h3>
+              <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
+            </div>
+            <div class="vision-item rv">
+              <h3>与每个人同行</h3>
+              <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -266,7 +251,7 @@
 
 <div id="xc-footer-mount"></div>
 <script src="assets/js/brand-svg.js"></script>
-<script src="assets/js/i18n.js"></script>
+<script src="assets/js/i18n.js?v=20261202"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/scene-duanqiao-assets.js"></script>
 <script src="assets/js/westlake-webgl-hero.js"></script>
