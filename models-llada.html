@@ -23,8 +23,14 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-llada.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"LLaDA Series (Large Language Diffusion Models)","alternateName":["LLaDA","LLaDA-MoE","LLaDA 2.0","LLaDA 2.1","LLaDA 2.2"],"applicationCategory":"AI Foundation Model","operatingSystem":"Linux / GPU","url":"https://xinchenai.com/models-llada.html","description":"西湖心辰与蚂蚁集团联合研发的开源扩散语言模型家族，涵盖 8B 从零预训练掩码扩散基座、7B/1.4B 激活稀疏 MoE、100B 千亿规模转换、词元原地编辑、128K 上下文 Levenshtein 四原语编辑与 dInfer 推理引擎。","creator":[{"@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com"},{"@type":"Organization","name":"Ant Group 蚂蚁集团"}],"sameAs":["https://github.com/inclusionAI/LLaDA2.X","https://github.com/inclusionAI/LLaDA-MoE","https://github.com/ML-GSAI/LLaDA","https://github.com/inclusionAI/dInfer"]},{"@type":"SoftwareApplication","name":"dInfer","applicationCategory":"AI Inference Engine","operatingSystem":"Linux / GPU","url":"https://xinchenai.com/models-llada.html#dinfer","description":"面向扩散语言模型的开源推理引擎，四模块解耦架构，在 8×H800 上运行 LLaDA-MoE（batch=1）HumanEval 突破 1,100 tok/s，较同级 vLLM 提速 2–3×。","sameAs":["https://github.com/inclusionAI/dInfer","https://arxiv.org/abs/2510.08666"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LLaDA 2.2 在开源评测中的核心成绩和吞吐是多少？","acceptedAnswer":{"@type":"Answer","text":"在 128K 上下文与智能体评测中，LLaDA2.2-flash 取得 SWE-bench Verified 49.28、τ²-Bench 80.33、PinchBench 81.66、Claw-Eval 64.22 与 BFCL-V4 60.78，并在 SWE-bench/BFCL 负载下保持 450–700+ TPS 的并行吞吐。"}},{"@type":"Question","name":"dInfer 推理引擎对扩散语言模型的实测加速效果如何？","acceptedAnswer":{"@type":"Answer","text":"在 8×H800 GPU 上运行 LLaDA-MoE（batch=1），dInfer 在 HumanEval 上突破 1,100 tokens/s，六项基准平均超过 800 tokens/s，较 Fast-dLLM 提速约 10×，较同量级 vLLM 自回归模型提速 2–3×。"}},{"@type":"Question","name":"LLaDA 2.1 与 LLaDA 2.2 在解码机制上有何演进？","acceptedAnswer":{"@type":"Answer","text":"LLaDA 2.1 在掩码并行填充（M2T）中融入词元原地替换（T2T）与首个大规模扩散强化学习框架 EBPO（100B Flash 在 HumanEval+ 速度模式达 ~892 TPS）；LLaDA 2.2 进一步引入保留、替换、删除、插入四类 Levenshtein 词元编辑原语与 128K 长上下文，实现可变长度并行生成。"}}]}]}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/models.css">
@@ -318,6 +324,18 @@
 
       <div class="ll-strip rv" id="lladaGenStrip" role="tablist" aria-label="LLaDA 版本切换" data-i18n-managed="1"></div>
       <article class="ll-detail rv" id="lladaGenDetail" role="tabpanel" data-i18n-managed="1"></article>
+      <noscript>
+        <section>
+          <h3>LLaDA 五代开源扩散语言模型演进（2025.02 – 2026.07）</h3>
+          <ul>
+            <li><strong>LLaDA 2.2 (2026.07 · 128K 上下文，四原语自由编辑)</strong>：引入保留、替换、删除、插入四类 Levenshtein 词元编辑原语与最长公共子序列对齐训练，支持 128K 长上下文工具调用与多轮智能体代码编辑。<a href="https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf">技术报告</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P022">论文解读</a></li>
+            <li><strong>LLaDA 2.1 (2026.02 · 100B MoE，词元原地修正与强化学习)</strong>：融合掩码并行填充（M2T）与词元原地替换（T2T），支持速度优先与质量优先双模式，并构建首个大规模扩散语言模型强化学习框架。<a href="https://arxiv.org/abs/2602.08676">arXiv 2602.08676</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P011">论文解读</a></li>
+            <li><strong>LLaDA 2.0 (2025.12 · 16B Mini / 100B Flash 稀疏 MoE)</strong>：提出三阶段块级自回归到扩散转换范式（Warm-up → Stable → Decay）并结合 SFT/DPO，开源 16B 与 100B 稀疏 MoE 扩散基座。<a href="https://arxiv.org/abs/2512.15745">arXiv 2512.15745</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P025">论文解读</a></li>
+            <li><strong>LLaDA-MoE (2025.09 · 7B 总参，1.4B 激活)</strong>：首个在约 20T token 上从零预训练的稀疏混合专家掩码扩散语言模型，以 1.4B 激活参数超越更大稠密扩散模型。<a href="https://arxiv.org/abs/2509.24389">arXiv 2509.24389</a> | <a href="https://github.com/inclusionAI/LLaDA-MoE">GitHub</a> | <a href="research-detail.html?id=P030">论文解读</a></li>
+            <li><strong>LLaDA (2025.02 · 8B 从零预训练掩码扩散)</strong>：首个 8B 规模从零预训练的稠密掩码扩散语言模型，双向注意力天然克服自回归逆转诅咒，性能对标主流 8B 自回归模型。<a href="https://arxiv.org/abs/2502.09992">arXiv 2502.09992</a> | <a href="https://github.com/ML-GSAI/LLaDA">GitHub</a></li>
+          </ul>
+        </section>
+      </noscript>
     </div>
   </section>
 

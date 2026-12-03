@@ -23,8 +23,14 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"加入我们 - 西湖心辰 Careers","url":"https://xinchenai.com/career.html","description":"加入西湖心辰（杭州），与顶尖研究者和工程师共同研发扩散语言模型 LLaDA、Westlake、AI 基础设施与全双工双向世界模型 Duo。","publisher":{"@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com"}}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -212,12 +218,13 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/career-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script>
 (() => {
   'use strict';
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   const isEn = () => window.xcLang === 'en';
-  const JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
+  let JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
   const CATS = Array.isArray(window.XC_JOB_CATS) ? window.XC_JOB_CATS : [];
 
   const catLabel = (key, en) => {
@@ -353,6 +360,12 @@
     renderCats();
     renderList();
   });
+  window.addEventListener('xc:dataupdated', () => {
+    JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : JOBS;
+    renderCats();
+    renderList();
+  });
+  if (window.xcApi) window.xcApi.sync({ careers: true });
 })();
 </script>
 </body>

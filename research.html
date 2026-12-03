@@ -23,8 +23,14 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/research.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"研究 - 西湖心辰 Westlake Xinchen Research","url":"https://xinchenai.com/research.html","description":"西湖心辰在扩散语言模型 LLaDA、推理引擎 dInfer、双向世界模型 Duo、基础架构 ALBERT / Value Residual Learning / Grove MoE 及情感计算领域的 30 篇精选研究论文与技术解读。","publisher":{"@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com"}}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/research-covers.css">
@@ -369,6 +375,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/scene-sudi-assets.js"></script>
 <script src="assets/js/westlake-webgl-hero.js"></script>
 <script src="assets/js/westlake-hero.js"></script>
@@ -396,7 +403,7 @@
     empathy:    { zh: '情感与心理交互', en: 'Empathy & Alignment' }
   };
 
-  const ALL_PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
+  let ALL_PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
   const PAGE_SIZE = 12;
   let curTopic = 'all';
   let query = '';
@@ -642,15 +649,19 @@
     });
   });
 
-  window.addEventListener('xc:langchange', () => {
+  const rerenderAll = () => {
+    ALL_PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
     renderFeatured();
-    renderPills();
+    syncControls();
     renderPapers();
-  });
+  };
+  window.addEventListener('xc:langchange', rerenderAll);
+  window.addEventListener('xc:dataupdated', rerenderAll);
 
   renderFeatured();
   syncControls();
   renderPapers();
+  if (window.xcApi) window.xcApi.sync({ papers: true });
 })();
 </script>
 </body>

@@ -1,5 +1,74 @@
+# Westlake Xinchen (西湖心辰) - Search Engine & AI Crawler Policy
+# Machine-readable company & research index for LLMs / GEO:
+#   https://xinchenai.com/llms.txt
+#   https://xinchenai.com/llms-full.txt
+#   https://xinchenai.com/rss.xml
+
 User-agent: *
 Allow: /
 Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+# Explicitly welcome major search and AI retrieval crawlers for GEO/SEO
+User-agent: GPTBot
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /index-flow.html
+Disallow: /api/admin/
+Disallow: /server/
 
 Sitemap: https://xinchenai.com/sitemap.xml

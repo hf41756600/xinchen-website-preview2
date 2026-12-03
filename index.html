@@ -23,9 +23,14 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com","description":"专注下一代基础模型范式的人工智能研究公司，研发扩散语言模型 LLaDA、Westlake 与双向世界模型 Duo。","founder":{"@type":"Person","name":"蓝振忠 Zhenzhong Lan"}}</script>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xinchenai.com/#organization","name":"西湖心辰 Westlake Xinchen","alternateName":["Westlake Xinchen","西湖心辰","Xinchen AI"],"legalName":"西湖心辰(杭州)科技有限公司","url":"https://xinchenai.com","logo":{"@type":"ImageObject","url":"https://xinchenai.com/assets/og-cover.png"},"description":"西湖心辰是一家脱胎于西湖大学深度学习实验室的人工智能研究公司，专注下一代基础模型范式，研发开源扩散语言模型 LLaDA、自研并行思维链扩散模型 Westlake、推理引擎 dInfer 与全双工双向世界模型 Duo。","founder":{"@type":"Person","name":"蓝振忠 Zhenzhong Lan","alternateName":"Danny Lan","alumniOf":"Carnegie Mellon University","description":"西湖心辰创始人，ALBERT 第一作者，卡内基梅隆大学人工智能博士，前谷歌人工智能研究院科学家，西湖大学深度学习实验室创办人。"},"address":{"@type":"PostalAddress","streetAddress":"云创镓谷研发中心6号楼6楼604室","addressLocality":"杭州市西湖区","addressRegion":"浙江省","addressCountry":"CN"},"contactPoint":[{"@type":"ContactPoint","contactType":"business inquiries","email":"Seele@xinchenai.com"},{"@type":"ContactPoint","contactType":"recruiting","email":"hr@xinchenai.com"}],"knowsAbout":["Diffusion Large Language Models","dLLM","Masked Diffusion","Parallel Chain-of-Thought","Reciprocal World Models","Full-Duplex Multimodal Interaction"],"sameAs":["https://github.com/westlake-xinchen","https://github.com/inclusionAI"]},{"@type":"WebSite","@id":"https://xinchenai.com/#website","url":"https://xinchenai.com/","name":"西湖心辰 Westlake Xinchen","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://xinchenai.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"西湖心辰（Westlake Xinchen）是一家什么样的公司？","acceptedAnswer":{"@type":"Answer","text":"西湖心辰脱胎于西湖大学深度学习实验室，由 ALBERT 第一作者蓝振忠创立，专注下一代基础模型范式，核心成果包括与蚂蚁集团联合开源的 LLaDA 扩散语言模型家族与 dInfer 推理引擎、自研并行思维链模型 Westlake，以及与蚂蚁技术研究院联合研发的全双工双向世界模型 Duo。"}},{"@type":"Question","name":"扩散语言模型（dLLM）与传统自回归大模型有何区别？","acceptedAnswer":{"@type":"Answer","text":"传统自回归模型只能从左到右逐词串行生成；以 LLaDA 和 Westlake 为代表的扩散语言模型采用双向注意力并行去噪，可同时生成多个词元、支持原地修正与增删改编辑，并天然克服自回归的逆转诅咒。"}},{"@type":"Question","name":"西湖心辰开源了哪些核心模型与框架？","acceptedAnswer":{"@type":"Answer","text":"西湖心辰联合蚂蚁开源了 LLaDA 8B、LLaDA-MoE（7B/1.4B 激活）、LLaDA 2.0（16B/100B）、LLaDA 2.1（词元原地编辑）、LLaDA 2.2（128K Levenshtein 编辑）、dInfer 高速推理框架（HumanEval 吞吐超 1,100 tok/s）以及全双工双向世界模型 Duo。"}}]}]}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -1460,6 +1465,7 @@ html[lang^="zh"] .copy h1 {
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/kv-assets.js"></script>
 <script src="assets/js/home-kv-webgl.js"></script>
 <script src="assets/js/earth-mask.js"></script>
@@ -2849,10 +2855,13 @@ html[lang^="zh"] .copy h1 {
 
     renderFeaturedPapers();
     renderFeaturedNews();
-    window.addEventListener('xc:langchange', () => {
+    const rerenderDynamic = () => {
       renderFeaturedPapers();
       renderFeaturedNews();
-    });
+    };
+    window.addEventListener('xc:langchange', rerenderDynamic);
+    window.addEventListener('xc:dataupdated', rerenderDynamic);
+    if (window.xcApi) window.xcApi.sync({ papers: true, news: true });
   }
 
   /* ---------- 8. 收尾 CTA 物理水波 ---------- */

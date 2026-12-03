@@ -6,7 +6,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,7 +24,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-llada.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-llada.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-llada.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-llada.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-llada.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -24,7 +42,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-westlake.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-westlake.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-westlake.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-westlake.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-westlake.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-westlake.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-westlake.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -33,7 +60,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-duo.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-duo.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-duo.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/models-duo.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/models-duo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/models-duo.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/models-duo.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -42,7 +78,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,7 +96,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -60,7 +114,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/about.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/about.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/about.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/about.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/about.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/about.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -69,7 +132,16 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career.html"/>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -78,8 +150,1069 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/privacy.html?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/privacy.html"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/privacy.html?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/privacy.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/privacy.html"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P002</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P002"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P002&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P002"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P002&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P002"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P002&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P002"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P018</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P018"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P018&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P018"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P018&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P018"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P018&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P018"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P016</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P016"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P016&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P016"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P016&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P016"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P016&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P016"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P022</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P022"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P022&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P022"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P022&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P022"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P022&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P022"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P019</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P019"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P019&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P019"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P019&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P019"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P019&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P019"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P017</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P017"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P017&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P017"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P017&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P017"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P017&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P017"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P015</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P015"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P015&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P015"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P015&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P015"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P015&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P015"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P014</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P014"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P014&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P014"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P014&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P014"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P014&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P014"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P011</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P011"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P011&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P011"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P011&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P011"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P011&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P011"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P025</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P025"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P025&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P025"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P025&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P025"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P025&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P025"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P037</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P037"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P037&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P037"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P037&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P037"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P037&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P037"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P029</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P029"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P029&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P029"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P029&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P029"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P029&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P029"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P030</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P030"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P030&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P030"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P030&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P030"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P030&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P030"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P043</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P043"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P043&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P043"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P043&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P043"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P043&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P043"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P042</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P042"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P042&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P042"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P042&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P042"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P042&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P042"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P040</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P040"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P040&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P040"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P040&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P040"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P040&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P040"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P039</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P039"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P039&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P039"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P039&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P039"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P039&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P039"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P041</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P041"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P041&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P041"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P041&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P041"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P041&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P041"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P060</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P060"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P060&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P060"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P060&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P060"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P060&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P060"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P056</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P056"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P056&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P056"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P056&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P056"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P056&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P056"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P051</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P051"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P051&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P051"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P051&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P051"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P051&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P051"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P058</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P058"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P058&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P058"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P058&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P058"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P058&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P058"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P075</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P075"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P075&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P075"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P075&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P075"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P075&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P075"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P077</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P077"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P077&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P077"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P077&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P077"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P077&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P077"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P074</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P074"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P074&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P074"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P074&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P074"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P074&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P074"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P073</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P073"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P073&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P073"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P073&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P073"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P073&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P073"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P084</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P084"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P084&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P084"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P084&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P084"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P084&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P084"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P089</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P089"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P089&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P089"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P089&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P089"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P089&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P089"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P092</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P092"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P092&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P092"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P092&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P092"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P092&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P092"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P094</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P094"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P094&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P094"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/research-detail.html?id=P094&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html?id=P094"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?id=P094&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html?id=P094"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A005</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A005"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=A005&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A005"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A005&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A005"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=A005&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A005"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W001</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W001"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W001&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W001"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W001&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W001"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W001&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W001"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W002</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W002"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W002&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W002"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W002&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W002"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W002&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W002"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W003</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W003"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W003&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W003"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W003&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W003"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W003&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W003"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W005</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W005"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W005&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W005"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W005&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W005"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W005&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W005"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A018</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A018"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=A018&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A018"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A018&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A018"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=A018&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A018"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W009</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W009"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W009&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W009"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W009&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W009"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W009&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W009"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W010</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W010"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W010&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W010"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W010&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W010"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?id=W010&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W010"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A040</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A040"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A040"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W018</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W018"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W018"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W017</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W017"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W017"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A142</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A142"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A142"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A144</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A144"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A144"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A143</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A143"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A143"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A042</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A042"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A042"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W021</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W021"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W021"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W022</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W022"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W022"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W023</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W023"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W023"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A138</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A138"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A138"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W028</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W028"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W028"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A055</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A055"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A055"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W031</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W031"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W031"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W032</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W032"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W032"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A056</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A056"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A056"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W035</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W035"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W035"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W037</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W037"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W037"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A060</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A060"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A060"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A075</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A075"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A075"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A083</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A083"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A083"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A081</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A081"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A081"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A087</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A087"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A087"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A093</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A093"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A093"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=W047</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=W047"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=W047"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A110</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A110"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A110"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A111</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A111"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A111"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/news-detail.html?id=A114</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html?id=A114"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html?id=A114"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=ai-director</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=ai-director"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=ai-director&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=ai-director"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=senior-pm-interactive-narrative</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=senior-pm-interactive-narrative"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=senior-pm-interactive-narrative&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=senior-pm-interactive-narrative"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=pm-ai-interactive-video-game</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=pm-ai-interactive-video-game"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=pm-ai-interactive-video-game&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=pm-ai-interactive-video-game"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=algo-engineering-rd</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=algo-engineering-rd-senior</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd-senior"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd-senior&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=algo-engineering-rd-senior"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=multimodal-algo-engineer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=multimodal-algo-engineer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=multimodal-algo-engineer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=multimodal-algo-engineer"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=pm-realtime-video-gen</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=pm-realtime-video-gen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=pm-realtime-video-gen&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=pm-realtime-video-gen"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=quant-researcher</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=quant-researcher"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=quant-researcher&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=quant-researcher"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=client-engineer-mobile</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=client-engineer-mobile"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=client-engineer-mobile&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=client-engineer-mobile"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=java-backend-ai</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=java-backend-ai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=java-backend-ai&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=java-backend-ai"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=ai-content-ops-director</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=ai-content-ops-director"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=ai-content-ops-director&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=ai-content-ops-director"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=ai-product-director</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=ai-product-director"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=ai-product-director&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=ai-product-director"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=ai-infra-engineer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=ai-infra-engineer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=ai-infra-engineer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=ai-infra-engineer"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=foundation-model-engineer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=foundation-model-engineer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=foundation-model-engineer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=foundation-model-engineer"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=overseas-ad-designer</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=overseas-ad-designer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=overseas-ad-designer&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=overseas-ad-designer"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://xinchenai.com/career-detail.html?id=gamification-pm</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html?id=gamification-pm"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?id=gamification-pm&amp;lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html?id=gamification-pm"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
   </url>
 </urlset>

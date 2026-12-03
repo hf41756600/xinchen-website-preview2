@@ -23,8 +23,13 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/research-detail.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/research-detail.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/research-detail.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -308,6 +313,7 @@ html:not([lang="en"]) .art-hd h1,
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
 <script src="assets/js/research-blogs.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script>
 (() => {
   'use strict';
@@ -321,27 +327,29 @@ html:not([lang="en"]) .art-hd h1,
     empathy:    { zh: '情感与心理交互', en: 'Empathy & Alignment' }
   };
 
-  const PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
-  const BLOGS = (window.XC_RESEARCH_BLOGS && typeof window.XC_RESEARCH_BLOGS === 'object') ? window.XC_RESEARCH_BLOGS : {};
+  let PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : [];
+  let BLOGS = (window.XC_RESEARCH_BLOGS && typeof window.XC_RESEARCH_BLOGS === 'object') ? window.XC_RESEARCH_BLOGS : {};
   const params = new URLSearchParams(window.location.search);
   const reqId = params.get('id') || 'P002';
   let idx = PAPERS.findIndex(p => p.id === reqId);
   if (idx < 0) idx = 0;
-  const paper = PAPERS[idx];
+  let paper = PAPERS[idx];
   if (!paper) return;
 
-  // 注入 ScholarlyArticle JSON-LD
-  const ld = document.createElement('script');
-  ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'ScholarlyArticle',
-    headline: paper.title,
-    datePublished: paper.publish_month,
-    author: (paper.authors || '').split(',').map(a => ({ '@type': 'Person', name: a.trim() })).filter(x => x.name),
-    description: paper.abstract
-  });
-  document.head.appendChild(ld);
+  // 注入 ScholarlyArticle JSON-LD（若服务端尚未注入）
+  if (!document.head.querySelector('script[type="application/ld+json"][data-ssr-ld]')) {
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ScholarlyArticle',
+      headline: paper.title,
+      datePublished: paper.publish_month,
+      author: (paper.authors || '').split(',').map(a => ({ '@type': 'Person', name: a.trim() })).filter(x => x.name),
+      description: paper.abstract
+    });
+    document.head.appendChild(ld);
+  }
 
   const fmtDate = s => String(s || '').replace(/-/g, '.');
   const cleanVenue = v => String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
@@ -527,6 +535,17 @@ html:not([lang="en"]) .art-hd h1,
 
   renderPage();
   window.addEventListener('xc:langchange', renderPage);
+  window.addEventListener('xc:dataupdated', () => {
+    PAPERS = Array.isArray(window.XC_PAPERS) ? window.XC_PAPERS : PAPERS;
+    BLOGS = (window.XC_RESEARCH_BLOGS && typeof window.XC_RESEARCH_BLOGS === 'object') ? window.XC_RESEARCH_BLOGS : BLOGS;
+    idx = PAPERS.findIndex(p => p.id === reqId);
+    if (idx < 0) idx = 0;
+    if (PAPERS[idx]) {
+      paper = PAPERS[idx];
+      renderPage();
+    }
+  });
+  if (window.xcApi) window.xcApi.sync({ papers: true });
 })();
 </script>
 </body>

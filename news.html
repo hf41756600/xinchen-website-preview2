@@ -23,8 +23,14 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/news.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"新闻 - 西湖心辰 Westlake Xinchen Newsroom","url":"https://xinchenai.com/news.html","description":"西湖心辰官方新闻中心：Duo 双向世界模型与 LLaDA 扩散模型发布、科研进展、B+ 轮融资动态与国际峰会报道。","publisher":{"@type":"Organization","name":"西湖心辰 Westlake Xinchen","url":"https://xinchenai.com"}}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -231,6 +237,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/scene-quyuan-assets.js"></script>
 <script src="assets/js/westlake-webgl-hero.js"></script>
 <script src="assets/js/westlake-hero.js"></script>
@@ -240,7 +247,7 @@
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   const fmtDate = s => String(s || '').replace(/-/g, '.');
   const isEn = () => window.xcLang === 'en';
-  const ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
+  let ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
 
   const CATS = [
     { key: 'all',           zh: '全部',       en: 'All' },
@@ -364,7 +371,12 @@
     render();
   });
 
+  window.addEventListener('xc:dataupdated', () => {
+    ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : ALL_NEWS;
+    render();
+  });
   render();
+  if (window.xcApi) window.xcApi.sync({ news: true });
 })();
 </script>
 </body>

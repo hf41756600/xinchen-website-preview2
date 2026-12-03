@@ -1,0 +1,542 @@
+# Westlake Xinchen (西湖心辰) — Full Knowledge Corpus
+
+Canonical URL: https://xinchenai.com/
+Concise Index: https://xinchenai.com/llms.txt
+XML Sitemap: https://xinchenai.com/sitemap.xml
+
+## 1. Company Overview / 公司简介
+
+Westlake Xinchen (西湖心辰, legal entity: 西湖心辰(杭州)科技有限公司 / Westlake Xinchen (Hangzhou) Technology Co., Ltd.) is an artificial intelligence research company spun out of the Deep Learning Lab at Westlake University in Hangzhou, China.
+
+Mission & Vision: Pioneering an AGI era that benefits everyone and building AI companions for one billion people (开创能让每个人受益的 AGI 智能时代，打造陪伴十亿人的 AI 智能伴侣).
+
+### Founder: Zhenzhong Lan (蓝振忠 / Danny)
+- PhD in Artificial Intelligence, Carnegie Mellon University (CMU)
+- First author of ALBERT: A Lite BERT for Self-supervised Learning of Language Representations (ICLR 2020; 10,000+ Google Scholar citations as of Nov 2026)
+- Former Research Scientist at Google AI Research (research deployed in Google News and Google Assistant serving hundreds of millions of users)
+- 2021 MIT Technology Review Innovators Under 35 Asia Pacific
+- Joined Westlake University in June 2020, founding the Deep Learning Lab and serving as PhD advisor; 30+ publications at top venues; reviewer/PC member for TPAMI, TIP, TMM, CVPR, ECCV, ACM Multimedia
+
+## 2. Core Model Architecture & Specifications / 核心模型矩阵
+
+### 2.1 LLaDA Series (Co-developed with Ant Group · Open-Source Diffusion LLMs)
+Page: https://xinchenai.com/models-llada.html?lang=en
+
+#### LLaDA 2.2 (2026-07) — 128K Context, 4-Op Levenshtein Editing
+- EN: Equips discrete diffusion language models with full Levenshtein editing (KEEP, SUBSTITUTE, DELETE, INSERT) via LCS-aligned supervision and extends context to 128K tokens for long-context tool calling and multi-file agentic coding.
+- ZH: 引入完整 Levenshtein 四原语编辑（保留、替换、删除、插入）与最长公共子序列对齐训练，并将上下文扩展至 128K，面向长上下文工具调用与多轮智能体代码编辑。
+- Paper: https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf
+- Code: https://github.com/inclusionAI/LLaDA2.X
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P022&lang=en
+
+#### LLaDA 2.1 (2026-02) — 100B MoE, In-Place Token Editing & First Large-Scale dLLM RL
+- EN: Unifies Mask-to-Token (M2T) parallel unmasking with Token-to-Token (T2T) in-place editing, introducing Speedy (S) and Quality (Q) decoding modes alongside the first large-scale reinforcement learning framework for dLLMs.
+- ZH: 将掩码并行填充（M2T）与词元原地修正（T2T）深度融合，提供速度优先与质量优先双模式，并构建首个面向扩散语言模型的大规模强化学习框架。
+- Paper: https://arxiv.org/abs/2602.08676
+- Code: https://github.com/inclusionAI/LLaDA2.X
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P011&lang=en
+
+#### LLaDA 2.0 (2025-12) — 16B Mini & 100B Flash Sparse MoE
+- EN: Establishes a systematic 3-phase block-level autoregressive-to-diffusion conversion paradigm (Warm-up, Stable, Decay) plus SFT/DPO, scaling discrete diffusion LLMs to 100B parameters without training from scratch.
+- ZH: 提出三阶段块级自回归到扩散转换范式，无需高昂从零重训即可将离散扩散语言模型扩展至千亿参数量级，开源 16B Mini 与 100B Flash 两档指令模型。
+- Paper: https://arxiv.org/abs/2512.15745
+- Code: https://github.com/inclusionAI/LLaDA2.X
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P025&lang=en
+
+#### LLaDA-MoE (2025-09) — 7B Total, 1.4B Active Sparse MoE
+- EN: First sparse Mixture-of-Experts masked diffusion LLM trained from scratch on ~20T tokens, activating only 1.4B parameters per step while surpassing larger dense diffusion models and matching Qwen2.5-3B-Instruct.
+- ZH: 首次将稀疏混合专家架构引入从零预训练（约 20T token）的掩码扩散语言模型，仅激活 1.4B 参数即可超越更大稠密扩散模型。
+- Paper: https://arxiv.org/abs/2509.24389
+- Code: https://github.com/inclusionAI/LLaDA-MoE
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P030&lang=en
+
+#### LLaDA (8B) (2025-02) — 8B Dense Masked Diffusion Pretrained from Scratch
+- EN: An 8B dense masked diffusion LLM trained from scratch with bidirectional attention, proving end-to-end pretraining + SFT under the diffusion paradigm rivals strong 8B autoregressive LLMs and naturally overcomes the reversal curse.
+- ZH: 从零预训练的 8B 稠密掩码扩散语言模型，首次在 8B 规模验证扩散范式可与主流自回归 LLM 正面竞争，并天然克服逆转诅咒。
+- Paper: https://arxiv.org/abs/2502.09992
+- Code: https://github.com/ML-GSAI/LLaDA
+
+#### dInfer: Open-Source Inference Framework for Diffusion Language Models (2025-10)
+- Architecture: Decouples model execution, diffusion iteration management, decoding strategies, and KV cache management for discrete diffusion LLMs.
+- Measured Throughput: Exceeds 1,100 tokens/s on HumanEval and 800+ tokens/s across 6 benchmarks running LLaDA-MoE (batch=1 on 8×H800), delivering 2–3× speedup over comparable autoregressive vLLM.
+- Paper: https://arxiv.org/abs/2510.08666
+- Code: https://github.com/inclusionAI/dInfer
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P029&lang=en
+
+### 2.2 Westlake Diffusion LLM (Proprietary / 西湖心辰自研, 2024-09)
+Page: https://xinchenai.com/models-westlake.html?lang=en
+- Architecture: Parallel Chain-of-Thought (Parallel CoT) diffusion language model.
+- Capabilities: Explores multiple reasoning branches in parallel within a single denoising pass, applies cross-branch bidirectional attention to eliminate premise-conclusion conflicts early, and iteratively rewrites low-confidence reasoning steps in place.
+- Key Workloads: Code generation with iterative repair, multi-constraint logical solving (e.g., Sudoku / CSP), structured long-form writing, and holistic multi-step task planning.
+
+### 2.3 Duo Reciprocal World Model (Co-developed with Ant Research / 与蚂蚁技术研究院联合研发, 2026-11)
+Page: https://xinchenai.com/models-duo.html?lang=en
+- Architecture: Reciprocal World Model (RWM) integrating continuous autoregressive intent decision-making, fine-grained affective perception, and joint audiovisual generation on one unified timeline via synchronized 17-frame chunks at 24 fps (~0.71 s), module-specific causal attention masks, and dual-path rollout distillation.
+- Interactive Experience: Full-duplex listen-see-respond loop with natural user barge-in, continuous emotion perception, and synchronized vocal prosody, lip motion, and micro-expressions (evaluated across 30 live human full-duplex sessions).
+- Paper: https://arxiv.org/abs/2611.15131
+- Code: https://github.com/westlake-xinchen/duo
+- On-site Detail: https://xinchenai.com/research-detail.html?id=P002&lang=en
+
+### 2.4 Published Benchmarks & Inference Throughput Tables
+
+#### LLaDA 2.2-flash (128K Context, Levenshtein Editing + L-EBPO)
+| Category | Benchmark | Reported Score |
+|---|---|---|
+| Software Engineering | SWE-bench Verified | 49.28 (LLaDA2.2-flash) |
+| Hard / Multilingual SWE | SWE-bench Pro / Multilingual | 30.10 / 25.00 (LLaDA2.2-flash) |
+| Multi-Turn Agentic | τ²-Bench / PinchBench | 80.33 / 81.66 (LLaDA2.2-flash) |
+| Tool & Agent Execution | Claw-Eval / MCP-Atlas | 64.22 / 46.21 (LLaDA2.2-flash) |
+| Function Calling | BFCL-V4 | 60.78 (flash) / 47.68 (mini) |
+| Parallel Throughput | SWE-bench / BFCL workloads | 450–700+ tokens/s |
+
+#### LLaDA 2.1-Flash (100B MoE, Speedy Mode Coding Throughput)
+| Benchmark | Reported Throughput |
+|---|---|
+| HumanEval+ (Speedy Mode) | ~892 tokens/s (LLaDA2.1-Flash 100B) |
+| BigCodeBench (Speedy Mode) | ~801 tokens/s (LLaDA2.1-Flash 100B) |
+| LiveCodeBench (Speedy Mode) | ~663 tokens/s (LLaDA2.1-Flash 100B) |
+
+#### dInfer Inference Engine (LLaDA-MoE, batch=1, 8×H800)
+| Benchmark / Baseline | Reported Performance |
+|---|---|
+| HumanEval Single-Request (LLaDA-MoE, batch=1, 8×H800) | >1,100 tokens/s |
+| Average Across 6 Benchmarks (LLaDA-MoE, batch=1, 8×H800) | >800 tokens/s |
+| Speedup vs. Fast-dLLM | ~10× without quality degradation |
+| Speedup vs. Comparable vLLM-Optimized AR Models (Qwen2.5-3B tier) | 2–3× |
+
+### 2.5 Frequently Asked Questions (FAQ)
+
+**Q: What is Westlake Xinchen (西湖心辰)?**
+A: Westlake Xinchen is an AI research company spun out of the Deep Learning Lab at Westlake University in Hangzhou, China, founded by Zhenzhong Lan (first author of ALBERT, CMU PhD, former Google AI Research Scientist). It builds next-generation diffusion large language models (LLaDA, Westlake), the dInfer inference engine, and the full-duplex reciprocal world model Duo.
+
+**Q: How do diffusion large language models (LLaDA and Westlake) differ from autoregressive LLMs?**
+A: Traditional autoregressive LLMs generate text strictly left-to-right one token at a time. Diffusion LLMs (dLLMs) like LLaDA and Westlake use bidirectional attention to denoise multiple tokens in parallel, support in-place token revision (LLaDA 2.1) and variable-length Levenshtein editing with KEEP/SUBSTITUTE/DELETE/INSERT operations (LLaDA 2.2), and naturally overcome the reversal curse.
+
+**Q: How fast are LLaDA diffusion language models in production inference?**
+A: With the open-source dInfer engine on 8×H800 GPUs (batch=1), LLaDA-MoE exceeds 1,100 tokens/s on HumanEval and 800+ tokens/s across six benchmarks—delivering a 2–3× speedup over comparable autoregressive vLLM models and ~10× over Fast-dLLM. At 100B scale, LLaDA 2.1-Flash reaches ~892 TPS on HumanEval+ and LLaDA 2.2-flash sustains 450–700+ TPS on 128K agentic workloads.
+
+**Q: What are LLaDA 2.2’s published agentic and coding benchmark scores?**
+A: At 128K context with Levenshtein editing and L-EBPO reinforcement learning, LLaDA2.2-flash reports 49.28 on SWE-bench Verified, 80.33 on τ²-Bench, 81.66 on PinchBench, 64.22 on Claw-Eval, and 60.78 on BFCL-V4 while maintaining 450–700+ TPS parallel throughput.
+
+**Q: What is the Duo Reciprocal World Model?**
+A: Co-developed by Westlake Xinchen and Ant Research (Nov 2026, arXiv:2611.15131), Duo v1 is an open-source full-duplex bidirectional world model pairing a continuous autoregressive multimodal Intent Module with a causal audiovisual Flow Matching Realization Module synchronized in 17-frame chunks at 24 fps (~0.71 s) via Dual Rollout Distillation, supporting natural barge-in and synchronized speech, lip motion, and facial expressions.
+
+## 3. Complete Research Catalog (30 Published Papers)
+
+### [P002] Duo: A Reciprocal World Model for Full-Duplex Interaction
+- Published: 2026-11 | Venue: arXiv 2026 | Topic: world
+- Authors: Hengyuan Cao, Biao Gong, Guoshan Lu, Qiyuan Zhang, Lin Liu, Yiding Tian, Yilei Jiang, Yuxin Ma, Chengzhang Wu, Kun Chen, Yiqian Xie, Ting Liu, Xin Zheng, Xijun Gu, Tianren Ma, Jiancheng Pan, Chi Zhang, Xuzhe Zheng, Siyi Li, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P002&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P002
+- Original Paper: https://arxiv.org/abs/2611.15131
+- Open-Source Code: https://github.com/westlake-xinchen/duo
+- Abstract: In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time. The RWM treats intelligence and physical reality as equally fundamental to what constitutes a world. Existing world models largely focus on simulating the latter, leaving reasoning and decision-making as external controls rather than intrinsic parts of the world itself. In RWM, we identify two equally fundamental capabilities: Intent, which provides the cognition underlying world interactions, and Realization, which generates coherent audiovisual behavior. To realize this formulation, Duo v1 introduces three key technical designs: (1) Leveraging autoregressive modeling for continuous interaction reasoning and participation decisions, rather than restricting it to instruction understanding for diffusion models. (2) Constructing chunk-specific conditions and synchronizing tokens across Intent and Realization on a unified timeline, with module-specific attention masks enforcing causal dependencies both within and across chunks. (3) Mitigating distribution shift in both modules through dual rollout distillation, training on autoregressively generated Intent tokens and synthesized audiovisual histories from Realization.
+
+### [P018] Grove MoE: Towards Efficient and Superior MoE LLMs with Adjugate Experts
+- Published: 2026-10 | Venue: EMNLP 2026 Findings | Topic: foundation
+- Authors: Haoyuan Wu, Haoxing Chen, Xiaodong Chen, Zhanchao Zhou, Tieyuan Chen, Yihong Zhuang, Guoshan Lu, Zenan Huang, Junbo Zhao, Lin Liu, Zhenzhong Lan, Bei Yu, Jianguo Li
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P018&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P018
+- Original Paper: https://aclanthology.org/2026.findings-emnlp.1668/
+- Abstract: The Mixture of Experts (MoE) architecture is a cornerstone of modern state-of-the-art (SOTA) large language models (LLMs). MoE models facilitate scalability by enabling sparse parameter activation. However, traditional MoE architecture uses homogeneous experts of a uniform size, activating a fixed number of parameters irrespective of input complexity and thus limiting computational efficiency. To overcome this limitation, we introduce Grove MoE, a novel architecture incorporating experts of varying sizes, inspired by the heterogeneous big.LITTLE CPU architecture. This architecture features novel adjugate experts with a dynamic activation mechanism, enabling model capacity expansion while maintaining manageable computational overhead. Building on this architecture, we present GroveMoE-Base and GroveMoE-Inst, 33B-parameter LLMs developed by applying an upcycling strategy to the Qwen3-30B-A3B-Base model during mid-training and post-training. GroveMoE models dynamically activate 3.14 - 3.28 B parameters based on token complexity and achieve performance comparable to SOTA open-source models of similar or even larger size.
+
+### [P016] PsyCLIENT: Client Simulation via Conversational Trajectory Modeling for Trainee Practice and Model Evaluation in Mental Health Counseling
+- Published: 2026-10 | Venue: EMNLP 2026 | Topic: empathy
+- Authors: Huachuan Qiu, Zhaoming Chen, Yuqian Chen, Yuan Xie, Yu Lu, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P016&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P016
+- Original Paper: https://aclanthology.org/2026.emnlp-main.45/
+- Abstract: LLM-based client simulation provides a scalable approach to novice counselor training, counseling-dialogue synthesis, and interactive evaluation of automated counseling systems. However, existing approaches are limited by insufficient profile diversity, weak behavioral grounding, and the lack of open Chinese-language resources for simulated counseling clients. We propose PsyCLIENT, a framework that conditions simulated-client responses on client profiles, dialogue histories, and conversational trajectories specifying target behaviors and content constraints at each client turn. We also construct PsyCLIENT-CP, a dataset of 120 Chinese client profiles spanning 60 counseling topics. Evaluations involving 24 professional counselors show that PsyCLIENT receives higher ratings of perceived authenticity and training utility than the comparison methods. In a separate source-identification study, PsyCLIENT dialogues were more frequently misclassified as human-client interactions than those generated by the baselines. These results suggest that conversational trajectory modeling can transform static client profiles into behavior-guided, dynamically unfolding counseling interactions.
+
+### [P022] LLaDA2.2: Enabling Agentic Diffusion Language Models via Levenshtein Editing
+- Published: 2026-07 | Venue: Technical Report 2026 | Topic: diffusion
+- Authors: Tiwei Bie, Jiansheng Cai, Maosong Cao, Xiang Cao, Binbin Chen, Fuyuan Chen, Kun Chen, Yuqi Ding, Lun Du, Zhuocheng Gong, Yanmei Gu, Kaiyuan Guan, Xiaoxu Guo, Kairong Han, Zenan Huang, Zijin Huang, Zhenzhong Lan, Chengxi Li, Jianguo Li, Zhe Li, Ruiqi Liang, Xinyao Lin, Huabin Liu, Lin Liu, Xinyi Liu, Xuejie Liu, Guoshan Lu, Yuan Lu, Yuxin Ma, Chenhui Mao, Xiaojing Qi, Kaida Qiu, Xiaoyu Shi, Yiding Tian, Huanyu Wang, Qi Wang, Rui Wang, Shuaidi Wang, Lanning Wei, Tao Wu, Siyang Xiao, Yipeng Xing, Chenkai Xu, Song Yan, Ying Yan, Jingyi Yang, Yichun Yang, Liangyu Zha, Tianze Zhang, Yifan Zhang, Junbo Zhao, Wenqian Zhao, Da Zheng, Jianyuan Zhong, Jiahao Zhou, Junlin Zhou, Tianyu Zhou, Liwang Zhu, Yihong Zhuang
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P022&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P022
+- Original Paper: https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf
+- Open-Source Code: https://github.com/inclusionAI/LLaDA2.X
+- Abstract: To address limitations in parallel generation control, LLaDA2.2 equips discrete diffusion language models (dLLMs) with flexible Levenshtein editing through four primitive edit operations—KEEP, SUBSTITUTE, DELETE, and INSERT—with training labels derived via longest common subsequence (LCS) alignment between intermediate drafts and ground-truth sequences. This enables the diffusion decoder to dynamically alter sequence length and structure, remove redundant content, perform long-context tool calling, and handle multi-turn agentic interactions while extending context length to 128K tokens.
+
+### [P019] Interactive Agents: Simulating Counselor-Client Psychological Counseling via Role-Playing LLM-to-LLM Interactions
+- Published: 2026-07 | Venue: *SEM 2026 | Topic: empathy
+- Authors: Huachuan Qiu, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P019&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P019
+- Original Paper: https://aclanthology.org/2026.starsem-conference.29/
+- Abstract: Creating effective dialogue systems for mental health support requires high-quality multi-turn counseling dialogue data, yet collecting real counselor-client conversations presents significant challenges, including privacy concerns, high costs, and limited scalability. We present Interactive Agents , a novel framework that simulates naturalistic counseling dialogues through controlled LLM-to-LLM interactions. The framework introduces two key innovations: (1) a personalized client agent that maintains consistent psychological characteristics throughout a session, and (2) a counselor agent that implements a theoretically grounded three-stage therapeutic model comprising the exploration, insight, and action phases. Through rigorous evaluation using both automatic metrics and professional-counselor assessments based on the Working Alliance Inventory, we demonstrate that our framework generates therapeutically valid dialogues that are comparable in quality to human-generated sessions. Models fine-tuned on our proposed synthetic dataset (SimPsyDial) achieve state-of-the-art performance in a standard pairwise chatbot-arena evaluation of LLM-based counselors. Our framework provides a scalable, privacy-preserving method for generating high-quality counseling dialogue data while maintaining professional therapeutic standards.
+
+### [P017] CreditDecoding: Accelerating Parallel Decoding in Diffusion Large Language Models with Trace Credit
+- Published: 2026-07 | Venue: ACL 2026 | Topic: diffusion
+- Authors: Kangyu Wang, Zhiyun Jiang, Haibo Feng, Weijia Zhao, Lin Liu, Jianguo Li, Zhenzhong Lan, Weiyao Lin
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P017&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P017
+- Original Paper: https://aclanthology.org/2026.acl-long.509/
+- Abstract: Diffusion large language models (dLLMs) generate text through iterative denoising. In commonly adopted parallel decoding schemes, each step confirms only high-confidence positions while remasking the others. By analyzing dLLM denoising traces, we uncover a key inefficiency: models often predict the correct target token several steps before its confidence becomes high enough to be decoded. This gap between early prediction and late decoding forces repeated remasking of already-correct tokens, causing redundant iterations and limiting acceleration. To exploit this temporal redundancy, we introduce Trace Credit to quantify a token’s decoding potential by accumulating historical evidence. Building on this, we propose CreditDecoding, a training-free parallel decoding method that fuses Trace Credit with current logits to boost the confidence of correct but underconfident tokens, thereby accelerating denoising and improving robustness. On eight benchmarks, CreditDecoding achieves up to 5.48 times speedup with +0.48 accuracy on LLaDA-8B and consistently improves performance across diverse dLLM architectures and parameter scales. It further scales to long contexts and remains orthogonal to mainstream inference optimizations, making it a practical and widely applicable solution.
+
+### [P015] RECAP: Resistance Capture in Text-based Mental Health Counseling with Large Language Models
+- Published: 2026-07 | Venue: CoNLL 2026 | Topic: empathy
+- Authors: Anqi Li, Yuqian Chen, Yu Lu, Zhaoming Chen, Yuan Xie, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P015&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P015
+- Original Paper: https://aclanthology.org/2026.conll-main.33/
+- Abstract: Recognizing and navigating client resistance is critical for effective mental health counseling, yet its detection remains particularly challenging in text-based interactions. Existing NLP approaches oversimplify resistance categories, ignore the sequential dynamics of therapeutic interventions, and offer limited interpretability. To address these limitations, we propose PsyFIRE, a theoretically grounded framework capturing 13 fine-grained resistance behaviors alongside collaborative interactions. Based on PsyFIRE, we construct the ClientResistance corpus with 23,930 annotated utterances from real-world Chinese text-based counseling, each supported by context-specific rationales. Leveraging this dataset, we develop RECAP, a two-stage framework that detects resistance and fine-grained resistance types with explanations. RECAP achieves 91.25% F1 for distinguishing collaboration and resistance and 66.58% macro-F1 for fine-grained resistance categories classification, outperforming leading prompt-based LLM baselines by over 20 points. Expert evaluations confirm that the generated explanations are highly faithful and reliable. Applied to a separate counseling dataset and a pilot study with 62 counselors, RECAP reveals the prevalence of resistance, its negative impact on therapeutic relationships, and its potential to improve counselors’ understanding and intervention strategies.
+
+### [P014] Parallelism and Generation Order in Masked Diffusion Language Models: Limits Today, Potential Tomorrow
+- Published: 2026-07 | Venue: ACL 2026 Findings | Topic: diffusion
+- Authors: Yangyang Zhong, Yanmei Gu, Zhengqing Zang, Xiaomeng Li, Yuqi Ding, Xibei Jia, Yuting Shen, Zhenzhong Lan, Liwang Zhu, Weiping Liu, Junlin Zhou, Haisheng Liu, Zhong Xin Yu, Pengxin Luo, Donglian Qi, Yunfeng Yan, Junbo Zhao
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P014&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P014
+- Original Paper: https://aclanthology.org/2026.findings-acl.357/
+- Abstract: Masked Diffusion Language Models (MDLMs) promise parallel token generation and arbitrary-order decoding, yet it remains unclear to what extent current models truly realize these capabilities. We characterize MDLM behavior along two dimensions—parallelism strength and generation order—using Average Finalization Parallelism (AFP) and Kendall’s τ. We evaluate eight mainstream MDLMs (up to 100B parameters) on 58 benchmarks spanning knowledge, reasoning, and programming. The results show that MDLMs still lag behind comparably sized autoregressive models, mainly because parallel probabilistic modeling weakens inter-token dependencies. Meanwhile, MDLMs exhibit adaptive decoding behavior: their parallelism and generation order vary significantly with the task domain, the stage of reasoning, and whether the output is correct. On tasks that require “backward information” (e.g., Sudoku), MDLMs adopt a solution order that tends to fill easier Sudoku blanks first, highlighting their advantages. Finally, we provide theoretical motivation and design insights supporting a Generate-then-Edit paradigm, which mitigates dependency loss while retaining the efficiency of parallel decoding.
+
+### [P011] LLaDA2.1: Speeding Up Text Diffusion via Token Editing
+- Published: 2026-02 | Venue: arXiv 2026 | Topic: diffusion
+- Authors: Tiwei Bie, Maosong Cao, Xiang Cao, Bingsen Chen, Fuyuan Chen, Kun Chen, Lun Du, Daozhuo Feng, Haibo Feng, Mingliang Gong, Zhuocheng Gong, Yanmei Gu, Jian Guan, Kaiyuan Guan, Hongliang He, Zenan Huang, Juyong Jiang, Zhonghui Jiang, Zhenzhong Lan, Chengxi Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Yuan Lu, Yuxin Ma, Xingyu Mou, Zhenxuan Pan, Kaida Qiu, Yuji Ren, Jianfeng Tan, Yiding Tian, Zian Wang, Lanning Wei, Tao Wu, Yipeng Xing, Wentao Ye, Liangyu Zha, Tianze Zhang, Xiaolu Zhang, Junbo Zhao, Da Zheng, Hao Zhong, Wanli Zhong, Jun Zhou, Junlin Zhou, Liwang Zhu, Muzhi Zhu, Yihong Zhuang
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P011&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P011
+- Original Paper: https://arxiv.org/abs/2602.08676
+- Open-Source Code: https://github.com/inclusionAI/LLaDA2.X
+- Abstract: While LLaDA2.0 showcased the scaling potential of 100B-level block-diffusion models and their inherent parallelization, the delicate equilibrium between decoding speed and generation quality has remained an elusive frontier. We unveil LLaDA2.1, a paradigm shift designed to transcend this trade-off. By seamlessly weaving Token-to-Token (T2T) editing into the conventional Mask-to-Token (M2T) scheme, we introduce a joint, configurable threshold-decoding scheme. This structural innovation gives rise to two distinct personas: the Speedy Mode (S Mode), which lowers the M2T threshold to maximize speed while relying on T2T to refine the output; and the Quality Mode (Q Mode), which uses conservative thresholds to secure superior benchmark performance with strong efficiency. Underpinned by an expansive context window, we further implement the first large-scale Reinforcement Learning (RL) framework tailored for dLLMs with stable gradient estimation, sharpening reasoning precision and instruction-following fidelity.
+
+### [P025] LLaDA2.0: Scaling Up Diffusion Language Models to 100B
+- Published: 2025-12 | Venue: arXiv 2025 | Topic: diffusion
+- Authors: Tiwei Bie, Maosong Cao, Kun Chen, Lun Du, Mingliang Gong, Zhuochen Gong, Yanmei Gu, Jiaqi Hu, Zenan Huang, Zhenzhong Lan, Chengxi Li, Chongxuan Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Xiaocheng Lu, Yuxin Ma, Jianfeng Tan, Lanning Wei, Ji-Rong Wen, Yipeng Xing, Xiaolu Zhang, Junbo Zhao, Da Zheng, Jun Zhou, Junlin Zhou, Zhanchao Zhou, Liwang Zhu, Yihong Zhuang
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P025&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P025
+- Original Paper: https://arxiv.org/abs/2512.15745
+- Open-Source Code: https://github.com/inclusionAI/LLaDA2.X
+- Abstract: This paper presents LLaDA2.0—a family of discrete diffusion large language models (dLLM) scaling up to 100B total parameters through systematic conversion from autoregressive (AR) models—establishing a new paradigm for frontier-scale deployment. Instead of costly training from scratch, LLaDA2.0 upholds knowledge inheritance, progressive adaptation, and efficiency-aware design, converting a pre-trained AR model into a dLLM with a novel 3-phase block-level WSD training scheme: progressively increasing block size in block diffusion (warm-up), large-scale full-sequence diffusion (stable), and reverting to compact block diffusion (decay). With SFT and DPO post-training alignment, we obtain LLaDA2.0-mini (16B) and LLaDA2.0-flash (100B), two instruction-tuned MoE variants optimized for practical deployment and open-sourced for the community.
+
+### [P037] Do Large Language Models Truly Grasp Addition? A Rule-Focused Diagnostic Using Two-Integer Arithmetic
+- Published: 2025-11 | Venue: EMNLP 2025 | Topic: foundation
+- Authors: Yang Yan, Yu Lu, Renjun Xu, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P037&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P037
+- Original Paper: https://aclanthology.org/2025.emnlp-main.681/
+- Abstract: Large language models (LLMs) achieve impressive results on advanced mathematics benchmarks but sometimes fail on basic arithmetic tasks, raising the question of whether they have truly grasped fundamental arithmetic rules or are merely relying on pattern matching. To unravel this issue, we systematically probe LLMs’ understanding of two-integer addition (0 to 2 64 ) by testing three crucial properties: commutativity ( A+B=B+A ), representation invariance via symbolic remapping (e.g., 7 ↦ Y ), and consistent accuracy scaling with operand length. Our evaluation of 12 leading LLMs reveals a stark disconnect: while models achieve high numeric accuracy (73.8–99.8%), they systematically fail these diagnostics. Specifically, accuracy plummets to ≤ 7.5 % with symbolic inputs, commutativity is violated in up to 20% of cases, and accuracy scaling is non-monotonic. Interventions further expose this pattern-matching reliance: explicitly providing rules degrades performance by 29.49%, while prompting for explanations before answering merely maintains baseline accuracy. These findings demonstrate that current LLMs address elementary addition via pattern matching, not robust rule induction, motivating new diagnostic benchmarks and innovations in model architecture and training to cultivate genuine mathematical reasoning. Our dataset and generating code are available at https://github.com/kuri-leo/llm-arithmetic-diagnostic .
+
+### [P029] dInfer: An Efficient Inference Framework for Diffusion Language Models
+- Published: 2025-10 | Venue: arXiv 2025 | Topic: diffusion
+- Authors: Yuxin Ma, Lun Du, Lanning Wei, Kun Chen, Qian Xu, Kangyu Wang, Guofeng Feng, Guoshan Lu, Lin Liu, Xiaojing Qi, Xinyuan Zhang, Zhen Tao, Haibo Feng, Ziyun Jiang, Ying Xu, Zenan Huang, Yihong Zhuang, Haokai Xu, Jiaqi Hu, Zhenzhong Lan, Junbo Zhao, Jianguo Li, Da Zheng
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P029&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P029
+- Original Paper: https://arxiv.org/abs/2510.08666
+- Open-Source Code: https://github.com/inclusionAI/dInfer
+- Abstract: Diffusion-based large language models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs, leveraging denoising-based generation to enable inherent parallelism, yet widespread adoption remains constrained by the lack of a standardized and efficient inference framework. We present dInfer, an efficient and extensible framework for dLLM inference that decomposes the pipeline into four modular components—model, diffusion iteration manager, decoding strategy, and KV-cache manager—combining algorithmic innovations with system-level optimizations. On LLaDA-MoE at batch size 1, dInfer surpasses 1,100 tokens per second on HumanEval and averages over 800 tokens per second across six benchmarks on 8x H800 GPUs, delivering a 10x speedup over Fast-dLLM and a 2-3x speedup over comparable vLLM-optimized AR models.
+
+### [P030] LLaDA-MoE: A Sparse MoE Diffusion Language Model
+- Published: 2025-09 | Venue: arXiv 2025 | Topic: diffusion
+- Authors: Fengqi Zhu, Zebin You, Yipeng Xing, Zenan Huang, Lin Liu, Yihong Zhuang, Guoshan Lu, Kangyu Wang, Xudong Wang, Lanning Wei, Hongrui Guo, Jiaqi Hu, Wentao Ye, Tieyuan Chen, Chenchen Li, Chengfu Tang, Haibo Feng, Jun Hu, Jun Zhou, Xiaolu Zhang, Zhenzhong Lan, Junbo Zhao, Da Zheng, Chongxuan Li, Jianguo Li, Ji-Rong Wen
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P030&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P030
+- Original Paper: https://arxiv.org/abs/2509.24389
+- Open-Source Code: https://github.com/inclusionAI/LLaDA-MoE
+- Abstract: We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive performance with significantly reduced computational overhead by maintaining a 7B-parameter capacity while activating only 1.4B parameters during inference. Our empirical evaluation reveals that LLaDA-MoE achieves state-of-the-art performance among diffusion language models with larger parameters, surpassing previous diffusion language models LLaDA, LLaDA 1.5, and Dream across multiple benchmarks. The instruct-tuned model LLaDA-MoE-7B-A1B-Instruct demonstrates capabilities comparable to Qwen2.5-3B-Instruct in knowledge understanding, code generation, mathematical reasoning, agent and alignment tasks, despite using fewer active parameters. Our results show that integrating a sparse MoE architecture into the training objective of masked diffusion language models still brings out MoE's strengths under efficient inference with few active parameters, and opens ample room for further exploration of diffusion language models.
+
+### [P043] NOVA: An Iterative Planning Framework for Enhancing Scientific Innovation with Large Language Models
+- Published: 2025-07 | Venue: ACL 2025 Findings | Topic: foundation
+- Authors: Xiang Hu, Hongyu Fu, Jinge Wang, Yifeng Wang, Zhikun Li, Renjun Xu, Yu Lu, Yaochu Jin, Lili Pan, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P043&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P043
+- Original Paper: https://aclanthology.org/2025.findings-acl.1099/
+- Abstract: Scientific innovation is pivotal for humanity, and harnessing large language models (LLMs) to generate research ideas could transform discovery. However, existing LLMs often produce simplistic and repetitive suggestions due to their limited ability in acquiring external knowledge for innovation. To address this problem, we introduce an enhanced planning and search methodology designed to boost the creative potential of LLM-based systems. Our approach involves an iterative process to purposely plan the retrieval of external knowledge, progressively enriching the idea generation with broader and deeper insights. Validation through automated and human assessments demonstrates that our framework substantially elevates the quality of generated ideas, particularly in novelty and diversity. The number of unique novel ideas produced by our framework is 3.4 times higher than without it. Moreover, our method outperforms the current state-of-the-art, generating at least 2.5 times more top-rated ideas based on 170 seed papers in a Swiss Tournament evaluation. Our code is available at https://github.com/hflyzju/Nova
+
+### [P042] PsyDial: A Large-scale Long-term Conversational Dataset for Mental Health Support
+- Published: 2025-07 | Venue: ACL 2025 | Topic: empathy
+- Authors: Huachuan Qiu, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P042&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P042
+- Original Paper: https://aclanthology.org/2025.acl-long.1049/
+- Abstract: Dialogue systems for mental health counseling aim to alleviate client distress and assist individuals in navigating personal challenges. Developing effective conversational agents for psychotherapy requires access to high-quality, real-world, long-term client-counselor interaction data, which is difficult to obtain due to privacy concerns. Although removing personally identifiable information is feasible, this process is labor-intensive. To address these challenges, we propose a novel privacy-preserving data reconstruction method that reconstructs real-world client-counselor dialogues while mitigating privacy concerns. We apply the RMRR (Retrieve, Mask, Reconstruct, Refine) method, which facilitates the creation of the privacy-preserving PsyDial dataset, with an average of 37.8 turns per dialogue. Extensive analysis demonstrates that PsyDial effectively reduces privacy risks while maintaining dialogue diversity and conversational exchange. To fairly and reliably evaluate the performance of models fine-tuned on our dataset, we manually collect 101 dialogues from professional counseling books. Experimental results show that models fine-tuned on PsyDial achieve improved psychological counseling performance, outperforming various baseline models. A user study involving counseling experts further reveals that our LLM-based counselor provides higher-quality responses. Code, data, and models are available at https://github.com/qiuhuachuan/PsyDial , serving as valuable resources for future advancements in AI psychotherapy.
+
+### [P040] Value Residual Learning
+- Published: 2025-07 | Venue: ACL 2025 | Topic: foundation
+- Authors: Zhanchao Zhou, Tianyi Wu, Zhiyun Jiang, Fares Obeid, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P040&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P040
+- Original Paper: https://aclanthology.org/2025.acl-long.1375/
+- Abstract: While Transformer models have achieved remarkable success in various domains, the effectiveness of information propagation through deep networks remains a critical challenge. Standard hidden state residuals often fail to adequately preserve initial token-level information in deeper layers. This paper introduces ResFormer, a novel architecture that enhances information flow by incorporating value residual connections in addition to hidden state residuals. And a variant is SVFormer, where all layers share the first layer’s value embedding. Comprehensive empirical evidence demonstrates ResFormer achieves equivalent validation loss with 16.11% fewer model parameters and 20.3% less training data compared to Transformer, while maintaining similar memory usage and computational cost. Besides, SVFormer reduces KV cache size by nearly half with only a small performance penalty and can be integrated with other KV-efficient methods, yielding further reductions in KV cache, with performance influenced by sequence length and cumulative learning rate.
+
+### [P039] OpenWebVoyager: Building Multimodal Web Agents via Iterative Real-World Exploration, Feedback and Optimization
+- Published: 2025-07 | Venue: ACL 2025 | Topic: world
+- Authors: Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Hongming Zhang, Tianqing Fang, Zhenzhong Lan, Dong Yu
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P039&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P039
+- Original Paper: https://aclanthology.org/2025.acl-long.1336/
+- Abstract: The advancement of foundation models has laid the groundwork for building autonomous agents for complex tasks such as web navigation. Recent efforts have also tried to equip the agent with the ability to explore environments and continuously improve over time. However, existing works only focused on building text-only agents in synthetic environments where the reward signals are clearly defined. Such agents can hardly generalize to realistic settings that require multimodal perception ability and provide no ground-truth signal. In this paper, we introduce an innovative multimodal web agent that can autonomously conduct real-world exploration and improve itself. We first train the base model with imitation learning to gain the basic abilities. We then let the agent explore the open web and collect feedback on its trajectories. After that, it further improves its policy by learning from well-performing trajectories judged by another general-purpose model. This exploration-feedback-optimization cycle can continue for several iterations. Experimental results show that our web agent successfully improves itself after each iteration, demonstrating strong performance across multiple test sets. We will release our code and model to encourage future research in this field.
+
+### [P041] Dynamics of Instruction Fine-Tuning for Chinese Large Language Models
+- Published: 2025-01 | Venue: COLING-MAIN 2025 | Topic: foundation
+- Authors: Chiyu Song, Zhanchao Zhou, Jianhao Yan, Yuejiao Fei, Zhenzhong Lan, Yue Zhang
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P041&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P041
+- Original Paper: https://aclanthology.org/2025.coling-main.689/
+- Abstract: Instruction tuning is a burgeoning method to elicit the general intelligence of Large Language Models (LLMs). While numerous studies have examined the impact of factors such as data volume and model size on English models, the scaling properties of instruction tuning in other languages remain largely unexplored. In this work, we systematically investigate the effects of data quantity, model size, and data construction methods on instruction tuning for Chinese LLMs. We utilize a newly curated dataset, DoIT , which includes over 40,000 high-quality instruction instances covering ten underlying abilities, such as creative writing, code generation, and logical reasoning. Our experiments, conducted on models ranging from 7b to 33b parameters, yield three key findings: (i) While these factors directly affect overall model performance, some abilities are more responsive to scaling, whereas others demonstrate significant resistance. (ii) The scaling sensitivity of different abilities to these factors can be explained by two features: Complexity and Transference. (iii) By tailoring training strategies to their varying sensitivities, specific abilities can be efficiently learned, enhancing performance on two public benchmarks.
+
+### [P060] SMILE: Single-turn to Multi-turn Inclusive Language Expansion via ChatGPT for Mental Health Support
+- Published: 2024-11 | Venue: EMNLP 2024 Findings | Topic: empathy
+- Authors: Huachuan Qiu, Hongliang He, Shuai Zhang, Anqi Li, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P060&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P060
+- Original Paper: https://aclanthology.org/2024.findings-emnlp.34/
+- Abstract: Developing specialized dialogue systems for mental health support requires multi-turn conversation data, which has recently garnered increasing attention. However, gathering and releasing large-scale, real-life multi-turn conversations that could facilitate advancements in mental health support presents challenges in data privacy protection and the time and cost involved in crowdsourcing. To address these challenges, we introduce SMILE, a single-turn to multi-turn inclusive language expansion technique that prompts ChatGPT to rewrite public single-turn dialogues into multi-turn ones. Our work begins by analyzing language transformation and validating the feasibility of our proposed method. We conduct a study on dialogue diversity, including lexical features, semantic features, and dialogue topics, demonstrating the effectiveness of our method. Further, we employ our method to generate a large-scale, lifelike, and diverse dialogue dataset named SMILECHAT, consisting of 55k dialogues. Finally, we utilize the collected corpus to develop a mental health chatbot, MeChat. To better assess the quality of SMILECHAT, we collect a small-scale real-life counseling dataset conducted by data anonymization. Both automatic and human evaluations demonstrate significant improvements in our dialogue system and confirm that SMILECHAT is high-quality. Code, data, and model are publicly available at https://github.com/qiuhuachuan/smile .
+
+### [P056] Understanding the Therapeutic Relationship between Counselors and Clients in Online Text-based Counseling using LLMs
+- Published: 2024-11 | Venue: EMNLP 2024 Findings | Topic: empathy
+- Authors: Anqi Li, Yu Lu, Nirui Song, Shuai Zhang, Lizhi Ma, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P056&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P056
+- Original Paper: https://aclanthology.org/2024.findings-emnlp.69/
+- Abstract: Robust therapeutic relationships between counselors and clients are fundamental to counseling effectiveness. The assessment of therapeutic alliance is well-established in traditional face-to-face therapy but may not directly translate to text-based settings. With millions of individuals seeking support through online text-based counseling, understanding the relationship in such contexts is crucial.In this paper, we present an automatic approach using large language models (LLMs) to understand the development of therapeutic alliance in text-based counseling. We adapt a theoretically grounded framework specifically to the context of online text-based counseling and develop comprehensive guidelines for characterizing the alliance. We collect a comprehensive counseling dataset and conduct multiple expert evaluations on a subset based on this framework. Our LLM-based approach, combined with guidelines and simultaneous extraction of supportive evidence underlying its predictions, demonstrates effectiveness in identifying the therapeutic alliance. Through further LLM-based evaluations on additional conversations, our findings underscore the challenges counselors face in cultivating strong online relationships with clients. Furthermore, we demonstrate the potential of LLM-based feedback mechanisms to enhance counselors’ ability to build relationships, supported by a small-scale proof-of-concept.
+
+### [P051] PsyGUARD: An Automated System for Suicide Detection and Risk Assessment in Psychological Counseling
+- Published: 2024-11 | Venue: EMNLP 2024 | Topic: empathy
+- Authors: Huachuan Qiu, Lizhi Ma, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P051&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P051
+- Original Paper: https://aclanthology.org/2024.emnlp-main.264/
+- Abstract: As awareness of mental health issues grows, online counseling support services are becoming increasingly prevalent worldwide. Detecting whether users express suicidal ideation in text-based counseling services is crucial for identifying and prioritizing at-risk individuals. However, the lack of domain-specific systems to facilitate fine-grained suicide detection and corresponding risk assessment in online counseling poses a significant challenge for automated crisis intervention aimed at suicide prevention. In this paper, we propose PsyGUARD, an automated system for detecting suicide ideation and assessing risk in psychological counseling. To achieve this, we first develop a detailed taxonomy for detecting suicide ideation based on foundational theories. We then curate a large-scale, high-quality dataset called PsySUICIDE for suicide detection. To evaluate the capabilities of automated systems in fine-grained suicide detection, we establish a range of baselines. Subsequently, to assist automated services in providing safe, helpful, and tailored responses for further assessment, we propose to build a suite of risk assessment frameworks. Our study not only provides an insightful analysis of the effectiveness of automated risk assessment systems based on fine-grained suicide detection but also highlights their potential to improve mental health services on online counseling platforms. Code, data, and models are available at https://github.com/qiuhuachuan/PsyGUARD .
+
+### [P058] WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models
+- Published: 2024-08 | Venue: ACL 2024 | Topic: world
+- Authors: Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, Dong Yu
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P058&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P058
+- Original Paper: https://aclanthology.org/2024.acl-long.371/
+- Abstract: The rapid advancement of large language models (LLMs) has led to a new era marked by the development of autonomous applications in real-world scenarios, which drives innovation in creating advanced web agents. Existing web agents typically only handle one input modality and are evaluated only in simplified web simulators or static web snapshots, greatly limiting their applicability in real-world scenarios. To bridge this gap, we introduce WebVoyager, an innovative Large Multimodal Model (LMM) powered web agent that can complete user instructions end-to-end by interacting with real-world websites. Moreover, we establish a new benchmark by compiling real-world tasks from 15 popular websites and introduce an automatic evaluation protocol leveraging multimodal understanding abilities of GPT-4V to evaluate open-ended web agents. We show that WebVoyager achieves a 59.1% task success rate on our benchmark, significantly surpassing the performance of both GPT-4 (All Tools) and the WebVoyager (text-only) setups, underscoring the exceptional capability of WebVoyager. The proposed automatic evaluation metric achieves 85.3% agreement with human judgment, indicating its effectiveness in providing reliable and accurate assessments of web agents.
+
+### [P075] Contrastive Learning of Sentence Embeddings from Scratch
+- Published: 2023-12 | Venue: EMNLP 2023 | Topic: foundation
+- Authors: Junlei Zhang, Zhenzhong Lan, Junxian He
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P075&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P075
+- Original Paper: https://aclanthology.org/2023.emnlp-main.238/
+- Abstract: Contrastive learning has been the dominant approach to train state-of-the-art sentence embeddings. Previous studies have typically learned sentence embeddings either through the use of human-annotated natural language inference (NLI) data or via large-scale unlabeled sentences in an unsupervised manner. However, even in the case of unlabeled data, their acquisition presents challenges in certain domains due to various reasons. due to copyright restrictions, data distribution issues, and messy formats, among other factors. To address these issues, we present SynCSE, a contrastive learning framework that trains sentence embeddings with synthetic data. Specifically, we explore utilizing large language models to synthesize the required data samples for contrastive learning, including (1) producing positive and negative annotations given unlabeled sentences SynCSE-partial, and (2) generating sentences along with their corresponding annotations from scratch SynCSE-scratch. Notably, SynCSE-scratch constitutes the first contrastive learning method to learn sentence embeddings from scratch without manually collecting any data sample. Experimental results on sentence similarity and reranking tasks indicate that both SynCSE-partial and SynCSE-scratch greatly outperform unsupervised baselines, and SynCSE-partial even achieves comparable performance to the supervised models in most settings.
+
+### [P077] Uni-Encoder: A Fast and Accurate Response Selection Paradigm for Generation-Based Dialogue Systems
+- Published: 2023-07 | Venue: ACL 2023 Findings | Topic: foundation
+- Authors: Chiyu Song, Hongliang He, Haofei Yu, Pengfei Fang, Leyang Cui, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P077&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P077
+- Original Paper: https://aclanthology.org/2023.findings-acl.388/
+- Abstract: Sample-and-rank is a key decoding strategy for modern generation-based dialogue systems. It helps achieve diverse and high-quality responses by selecting an answer from a small pool of generated candidates. The current state-of-the-art ranking methods mainly use an encoding paradigm called Cross-Encoder, which separately encodes each context-candidate pair and ranks the candidates according to their fitness scores. However, Cross-Encoder repeatedly encodes the same lengthy context for each candidate, resulting in high computational costs. Poly-Encoder addresses the above problems by reducing the interaction between context and candidates, but with a price of performance drop. In this work, we develop a new paradigm called Uni-Encoder, that keeps the full attention over each pair as in Cross-Encoder while only encoding the context once, as in Poly-Encoder. Uni-Encoder encodes all the candidates with the context in one forward pass. We use the same positional embedding for all candidates to ensure they are treated equally and design a new attention mechanism to avoid confusion. Our Uni-Encoder can simulate other ranking paradigms using different attention and response concatenation methods. Extensive experiments show that our proposed paradigm achieves new state-of-the-art results on four benchmark datasets with high computational efficiency. For instance, it improves R10@1 by 2.9% with an approximately 4X faster inference speed on the Ubuntu V2 dataset.
+
+### [P074] Enhancing Grammatical Error Correction Systems with Explanations
+- Published: 2023-07 | Venue: ACL 2023 | Topic: foundation
+- Authors: Yuejiao Fei, Leyang Cui, Sen Yang, Wai Lam, Zhenzhong Lan, Shuming Shi
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P074&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P074
+- Original Paper: https://aclanthology.org/2023.acl-long.413/
+- Abstract: Grammatical error correction systems improve written communication by detecting and correcting language mistakes. To help language learners better understand why the GEC system makes a certain correction, the causes of errors (evidence words) and the corresponding error types are two key factors. To enhance GEC systems with explanations, we introduce EXPECT, a large dataset annotated with evidence words and grammatical error types. We propose several baselines and anlysis to understand this task. Furthermore, human evaluation verifies our explainable GEC system’s explanations can assist second-language learners in determining whether to accept a correction suggestion and in understanding the associated grammar rule.
+
+### [P073] Understanding Client Reactions in Online Mental Health Counseling
+- Published: 2023-07 | Venue: ACL 2023 | Topic: empathy
+- Authors: Anqi Li, Lizhi Ma, Yaling Mei, Hongliang He, Shuai Zhang, Huachuan Qiu, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P073&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P073
+- Original Paper: https://aclanthology.org/2023.acl-long.577/
+- Abstract: Communication success relies heavily on reading participants’ reactions. Such feedback is especially important for mental health counselors, who must carefully consider the client’s progress and adjust their approach accordingly. However, previous NLP research on counseling has mainly focused on studying counselors’ intervention strategies rather than their clients’ reactions to the intervention. This work aims to fill this gap by developing a theoretically grounded annotation framework that encompasses counselors’ strategies and client reaction behaviors. The framework has been tested against a large-scale, high-quality text-based counseling dataset we collected over the past two years from an online welfare counseling platform. Our study show how clients react to counselors’ strategies, how such reactions affect the final counseling outcomes, and how counselors can adjust their strategies in response to these reactions. We also demonstrate that this study can help counselors automatically predict their clients’ states.
+
+### [P084] Memformer: A Memory-Augmented Transformer for Sequence Modeling
+- Published: 2022-11 | Venue: AACL 2022 Findings | Topic: foundation
+- Authors: Qingyang Wu, Zhenzhong Lan, Kun Qian, Jing Gu, Alborz Geramifard, Zhou Yu
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P084&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P084
+- Original Paper: https://aclanthology.org/2022.findings-aacl.29/
+- Abstract: Transformers have reached remarkable success in sequence modeling. However, these models have efficiency issues as they need to store all the history token-level representations as memory. We present Memformer, an efficient neural network for sequence modeling, that utilizes an external dynamic memory to encode and retrieve past information. Our model achieves linear time complexity and constant memory space complexity when processing long sequences. We also propose a new optimization scheme, memory replay back-propagation (MRBP), which promotes long-range back-propagation through time with a significantly reduced memory requirement. Experimental results show that Memformer has achieved comparable performance compared against the baselines by using 8.1x less memory space and 3.2x faster on inference. Analysis of the attention pattern shows that our external memory slots can encode and retain important information through timesteps.
+
+### [P089] Do Transformer Modifications Transfer Across Implementations and Applications?
+- Published: 2021-11 | Venue: EMNLP 2021 | Topic: foundation
+- Authors: Sharan Narang, Hyung Won Chung, Yi Tay, William Fedus, Thibault Fevry, Michael Matena, Karishma Malkan, Noah Fiedel, Noam Shazeer, Zhenzhong Lan, Yanqi Zhou, Wei Li, Nan Ding, Jake Marcus, Adam Roberts, Colin Raffel
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P089&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P089
+- Original Paper: https://aclanthology.org/2021.emnlp-main.465/
+- Abstract: The research community has proposed copious modifications to the Transformer architecture since it was introduced over three years ago, relatively few of which have seen widespread adoption. In this paper, we comprehensively evaluate many of these modifications in a shared experimental setting that covers most of the common uses of the Transformer in natural language processing. Surprisingly, we find that most modifications do not meaningfully improve performance. Furthermore, most of the Transformer variants we found beneficial were either developed in the same codebase that we used or are relatively minor changes. We conjecture that performance improvements may strongly depend on implementation details and correspondingly make some recommendations for improving the generality of experimental results.
+
+### [P092] CLUE: A Chinese Language Understanding Evaluation Benchmark
+- Published: 2020-12 | Venue: COLING-MAIN 2020 | Topic: foundation
+- Authors: Liang Xu, Hai Hu, Xuanwei Zhang, Lu Li, Chenjie Cao, Yudong Li, Yechen Xu, Kai Sun, Dian Yu, Cong Yu, Yin Tian, Qianqian Dong, Weitang Liu, Bo Shi, Yiming Cui, Junyi Li, Jun Zeng, Rongzhao Wang, Weijian Xie, Yanting Li, Yina Patterson, Zuoyu Tian, Yiwen Zhang, He Zhou, Shaoweihua Liu, Zhe Zhao, Qipeng Zhao, Cong Yue, Xinrui Zhang, Zhengliang Yang, Kyle Richardson, Zhenzhong Lan
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P092&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P092
+- Original Paper: https://aclanthology.org/2020.coling-main.419/
+- Abstract: The advent of natural language understanding (NLU) benchmarks for English, such as GLUE and SuperGLUE allows new NLU models to be evaluated across a diverse set of tasks. These comprehensive benchmarks have facilitated a broad range of research and applications in natural language processing (NLP). The problem, however, is that most such benchmarks are limited to English, which has made it difficult to replicate many of the successes in English NLU for other languages. To help remedy this issue, we introduce the first large-scale Chinese Language Understanding Evaluation (CLUE) benchmark. CLUE is an open-ended, community-driven project that brings together 9 tasks spanning several well-established single-sentence/sentence-pair classification tasks, as well as machine reading comprehension, all on original Chinese text. To establish results on these tasks, we report scores using an exhaustive set of current state-of-the-art pre-trained Chinese models (9 in total). We also introduce a number of supplementary datasets and additional tools to help facilitate further progress on Chinese NLU. Our benchmark is released at https://www.cluebenchmarks.com
+
+### [P094] ALBERT: A Lite BERT for Self-supervised Learning of Language Representations
+- Published: 2020-04 | Venue: ICLR 2020 | Topic: foundation
+- Authors: Zhenzhong Lan, Mingda Chen, Sebastian Goodman, Kevin Gimpel, Piyush Sharma, Radu Soricut
+- On-site Page (EN): https://xinchenai.com/research-detail.html?id=P094&lang=en
+- On-site Page (ZH): https://xinchenai.com/research-detail.html?id=P094
+- Original Paper: https://openreview.net/forum?id=H1eA7AEtvS
+- Open-Source Code: https://github.com/google-research/albert
+- Abstract: Increasing model size when pretraining natural language representations often results in improved performance on downstream tasks. However, at some point further model increases become harder due to GPU/TPU memory limitations and longer training times. To address these problems, we present two parameter-reduction techniques to lower memory consumption and increase the training speed of BERT. Comprehensive empirical evidence shows that our proposed methods lead to models that scale much better compared to the original BERT. We also use a self-supervised loss that focuses on modeling inter-sentence coherence, and show it consistently helps downstream tasks with multi-sentence inputs. As a result, our best model establishes new state-of-the-art results on the GLUE, RACE, and SQuAD benchmarks while having fewer parameters compared to BERT-large.
+
+## 4. Official News Archive (36 Published Articles)
+
+- **2026-11-17** [模型与产品] Westlake Xinchen and Ant Research Jointly Release Reciprocal World Model Duo / 西湖心辰与蚂蚁技术研究院共同发布双向世界模型 Duo
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A005
+  - EN URL: https://xinchenai.com/news-detail.html?id=A005&lang=en
+  - Summary (EN): Coordinating intent understanding with audiovisual generation so intelligent agents can perceive, decide, and respond in continuous full-duplex interaction.
+  - Summary (ZH): 通过意图理解与视听生成的协同，让智能主体在持续交互中感知、决策与回应。
+- **2026-11-13** [公司新闻] Westlake Xinchen Attends 2026 Google GrCN App Summit on Sustainable AI App Growth / 西湖心辰出席 2026 Google 大中华区移动应用峰会，分享 AI 应用长期增长实践
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W001
+  - EN URL: https://xinchenai.com/news-detail.html?id=W001&lang=en
+  - Summary (EN): On November 12, 2026, Westlake Xinchen Co-founder and President Yu Jia joined the Google GrCN App Summit in Hangzhou to discuss user experience, monetization, and long-term growth for AI super apps.
+  - Summary (ZH): 2026年11月12日，Google 大中华区移动应用峰会（GrCN App Summit）在杭州举行。西湖心辰受邀出席，联合创始人兼总裁俞佳参与“打造 AI 超级应用：走出狂热，步入长青”圆桌论坛，与行业嘉宾交流 AI 应用的用户体验、商业化路径与长期发展。
+- **2026-11-04** [技术动态] Zhenzhong Lan Speaks at Chinagraph 2026 on Diffusion Models and Interactive Worlds / 蓝振忠出席 Chinagraph 2026，分享扩散模型与可交互世界的研究思考
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W002
+  - EN URL: https://xinchenai.com/news-detail.html?id=W002&lang=en
+  - Summary (EN): On October 30, 2026, Westlake Xinchen Founder Zhenzhong Lan delivered a keynote at Chinagraph 2026 on what makes a world worth interacting with—from text interaction to video world models.
+  - Summary (ZH): 2026年10月30日，西湖心辰创始人蓝振忠受邀参加第十六届中国计算机图形学大会（Chinagraph 2026）“可交互世界模型”技术论坛，作“怎样的世界值得交互？从文本交互体验看视频世界模型的发展”主题报告。
+- **2026-10-30** [公司新闻] Westlake Xinchen Named to KPMG China Yangtze River Delta Smart Economy Leaders List / 西湖心辰入选毕马威中国长三角智能经济新质领袖榜单
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W003
+  - EN URL: https://xinchenai.com/news-detail.html?id=W003&lang=en
+  - Summary (EN): On October 30, 2026, Westlake Xinchen was selected for KPMG China's Future Unicorn list of Smart Economy New Quality Leaders in Shanghai.
+  - Summary (ZH): 2026年10月30日，“未来独角兽——毕马威中国长三角智能经济新质领袖榜单”在上海发布，西湖心辰入选。
+- **2026-08-21** [公司新闻] Westlake Xinchen Named Among 2025–2026 Most Valuable AI Companies for Investment / 西湖心辰获评 2025—2026 年度人工智能最具投资价值企业
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W005
+  - EN URL: https://xinchenai.com/news-detail.html?id=W005&lang=en
+  - Summary (EN): At the 2026 Jiaziguangnian Tech Industry Investment Conference, Westlake Xinchen was recognized on the 2025–2026 Most Valuable AI Companies for Investment list.
+  - Summary (ZH): 在“激流·2026甲子引力X·科技产业投资大会”上，西湖心辰入选“2025—2026年度人工智能最具投资价值企业”榜单。
+- **2026-08-03** [公司新闻] Westlake Xinchen Raises Hundreds of Millions RMB in Series B+ Financing / 西湖心辰完成数亿元 B+ 轮融资，加速模型研发与全球业务拓展
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A018
+  - EN URL: https://xinchenai.com/news-detail.html?id=A018&lang=en
+  - Summary (EN): Led by GF Xinde with participation from multiple institutional and strategic investors to accelerate diffusion language models and native multimodal interactive products.
+  - Summary (ZH): 广发信德领投，多家机构参与，持续支持扩散语言模型和原生多模态实时互动产品研发。
+- **2025-05-21** [公司新闻] Westlake Xinchen Joins Fudan University Course on Digital Inclusion for Senior Communities / 聊会小天走进敬老家园，参与复旦大学老龄数字包容课程实践
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W009
+  - EN URL: https://xinchenai.com/news-detail.html?id=W009&lang=en
+  - Summary (EN): On May 20, 2025, Westlake Xinchen's AI companion product joined Fudan University faculty and students in a senior community digital inclusion workshop in Shanghai.
+  - Summary (ZH): 2025年5月20日，复旦大学《老龄数字包容与治理》课程师生走进上海市宝山区张庙街道雨花敬老家园，开展数字包容与情感陪伴实践。西湖心辰研发的AI心理陪伴产品“聊会小天”参与本次活动，为老人提供体验数字情感交流的新方式。
+- **2025-04-25** [公司新闻] Westlake Xinchen Named to 2025 Hangzhou Quasi-Unicorn List and Top 10 Xihu Rising Tech Enterprises / 西湖心辰再度入选杭州准独角兽榜单，并获西湖区十大“潜龙”企业称号
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W010
+  - EN URL: https://xinchenai.com/news-detail.html?id=W010&lang=en
+  - Summary (EN): For the second consecutive year, Westlake Xinchen was named to the Hangzhou Quasi-Unicorn list and recognized among Xihu District's Top 10 Rising Tech Enterprises.
+  - Summary (ZH): 2025年4月24日，第九届万物生长大会发布《2025杭州独角兽与准独角兽企业榜单》，西湖心辰连续第二年入选杭州准独角兽企业名单。4月25日，公司受邀参加万物生长·2025西湖独角兽创新生态大会，并获评杭州西湖区十大“潜龙”企业。
+- **2024-10-15** [技术动态] Three Mental Health Dialogue Papers from Zhenzhong Lan's Lab Accepted to EMNLP 2024 / 蓝振忠实验室三项心理支持对话研究成果被 EMNLP 2024 录用
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A040
+  - Summary (ZH): PsyGUARD、SMILE与咨访关系理解研究，分别探索风险识别、多轮对话数据及关系评估。
+- **2024-09-25** [公司新闻] Xinchen Lingo Showcases End-to-End Voice Interaction at Apsara Conference 2024 / 心辰 Lingo 亮相 2024 云栖大会，展示端到端语音交互
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W018
+  - Summary (ZH): 2024年云栖大会期间，西湖心辰携端到端通用语音大模型“心辰Lingo”参展，展示我们在语音理解、自然语言交互与语音生成方面的研发成果。
+- **2024-09-25** [公司新闻] Westlake Xinchen Shares Multimodal AI Practices at Slush Shanghai 2024 / 西湖心辰出席 S 创上海 2024，分享多模态 AI 应用实践
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W017
+  - Summary (ZH): 近日，西湖心辰联合创始人兼首席运营官俞佳受邀出席S创上海2024科技创新大会，参与实时AI主题圆桌讨论，分享公司在端到端多模态模型及应用落地方面的实践。
+- **2024-09-12** [公司新闻] Westlake Xinchen Exhibits Xinchen Lingo and Partner Products at CIFTIS 2024 / 西湖心辰亮相 2024 服贸会，展示心辰 Lingo 及合作产品
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A142
+  - Summary (ZH): AI智能服务机器人与汤姆猫儿童陪伴机器人展示端到端语音模型的应用。
+- **2024-09-06** [公司新闻] Westlake Xinchen Explores AI Emotional Companionship for Social Good at Inclusion Conference / 聊会小天亮相外滩大会，共探 AI 心理陪伴的公益实践
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A144
+  - Summary (ZH): 围绕医疗健康与公益议题，分享公益AI心理陪伴产品的研发思路和交互探索。
+- **2024-09-05** [公司新闻] Founder Zhenzhong Lan Receives 2024 InTech Award / 西湖心辰创始人蓝振忠获 2024 年度 InTech 科技奖
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A143
+  - Summary (ZH): 持续探索大模型、语音交互与情感理解，让研究成果服务实际沟通需求。
+- **2024-09-05** [模型与产品] Westlake Xinchen Launches Xinchen Lingo for End-to-End Voice Interaction / 心辰 Lingo 正式发布，推进端到端语音交互
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A042
+  - Summary (ZH): 从语音理解到自然表达，心辰Lingo面向持续沟通场景构建端到端交互能力。
+- **2024-08-28** [模型与产品] AI Emotional Companion Mini Program Launches on Alipay / 聊会小天支付宝小程序上线，拓展多端 AI 心理陪伴服务
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W021
+  - Summary (ZH): 聊会小天支付宝小程序正式上线，进一步拓展微信、支付宝及H5等多端服务渠道，让用户能够在熟悉的平台上获得AI情感陪伴。
+- **2024-08-20** [技术动态] Technical Note on Xinchen Lingo: Capabilities and Applications of End-to-End Voice Interaction / 心辰 Lingo 技术观察：端到端语音交互的能力与应用
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W022
+  - Summary (ZH): 语音承载着语义、语气、节奏和情绪等多种交流信息。西湖心辰研发心辰Lingo端到端语音大模型，希望将这些信息更充分地融入AI的理解与回应过程，为持续、自然的人机交流提供基础。
+- **2024-08-09** [技术动态] From Understanding Sound to Understanding Conversation: The Direction of Xinchen Lingo / 从理解声音到理解交流：心辰 Lingo 的研发方向
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W023
+  - Summary (ZH): 2024年8月1日，西湖心辰公布心辰Lingo端到端语音大模型。围绕“打造陪伴10亿人的AI伙伴”的愿景，我们将对自然语言与情感交互的研究进一步延伸到语音场景。
+- **2024-07-24** [公司新闻] Hospital AI Assistant Launches for Psychological Support and Multimodal Report Interpretation / 市一小西上线，推进 AI 心理支持与多模态报告解读
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A138
+  - Summary (ZH): 西湖大学深度学习实验室与杭州市第一人民医院联合探索面向公众的智能健康服务。
+- **2024-07-04** [技术动态] Engineering AI Emotional Companionship: Long-Term Dialogue, Memory, and User Trust / AI 情感陪伴的研发实践：长程对话、记忆与用户信任
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W028
+  - Summary (ZH): 情感陪伴是西湖心辰长期关注的AI应用方向。围绕用户在日常交流中的需求，我们持续研究长程对话、情感感知和个性化表达，希望让AI能够理解连续发生的交流，并保持稳定、连贯的回应。
+- **2024-05-25** [公司新闻] Westlake Xinchen Participates in National Youth Mental Health Day Initiative / 聊会小天亮相全国大中学生心理健康日主题活动
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A055
+  - Summary (ZH): 围绕长程对话与AI心理陪伴，与学生心理健康领域的专家及一线工作者交流。
+- **2024-05-24** [公司新闻] Westlake Xinchen Partners with Meinian Health to Build AI Assistant / 西湖心辰携手美年健康，研发美年小星 AI 销售助手
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W031
+  - Summary (ZH): 西湖心辰与美年健康围绕健康体检服务开展产研合作，联合研发“美年小星”AI销售助手。项目自2023年下旬启动，以企业专属知识库与AI销售助手相结合，为销售沟通和客户服务提供支持。
+- **2024-05-14** [技术动态] Perspectives on AI Emotional Perception from Real-Time Multimodal Interaction / 从多模态实时交互看 AI 情感感知的研发方向
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W032
+  - Summary (ZH): GPT-4o展示的语音与视觉实时交互能力，让更自然的人机交流受到广泛关注。对于西湖心辰而言，理解情绪、维持对话记忆和提供个性化回应，是公司自成立以来持续投入的研发方向。
+- **2024-05-09** [公司新闻] Fashion Diffusion Featured on CCTV for AI Apparel Design / Fashion Diffusion 亮相央视，展示 AI 服装设计应用
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A056
+  - Summary (ZH): 西湖心辰与知衣科技联合研发的服装行业模型，将生成技术融入设计流程。
+- **2024-04-26** [公司新闻] Westlake Xinchen Selected for 2024 Hangzhou Quasi-Unicorn & China Future Unicorn Top 100 / 西湖心辰入选 2024 杭州准独角兽与中国未来独角兽 TOP100 榜单
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W035
+  - Summary (ZH): 在近日举行的万物生长大会上，西湖心辰入选《2024杭州独角兽&准独角兽企业榜单》中的准独角兽企业名单，并进入《2024中国未来独角兽TOP100企业榜单》。
+- **2024-04-14** [技术动态] SMILE Research: Scaling Multi-Turn Mental Health Dialogue Data from Single-Turn QA / SMILE 研究：从单轮问答构建多轮心理支持对话数据
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W037
+  - Summary (ZH): 面向心理健康支持的对话系统，需要高质量、多轮次的训练数据。西湖大学蓝振忠实验室博士生丘华川围绕这一问题开展研究，提出SMILE（Single-turn to Multi-turn Inclusive Language Expansion），探索将单轮问答扩展为多轮交流的方法。
+- **2023-09-01** [公司新闻] Westlake Foundation Model Completes Regulatory Filing for Public Access / 西湖大模型通过备案，面向公众开放服务
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A060
+  - Summary (ZH): 持续完善通用多模态模型能力，推进面向企业与个人用户的产品和服务。
+- **2023-07-09** [模型与产品] Westlake Xinchen Releases Westlake Foundation Model and Deepens Partnership with Tom Cat / 西湖心辰发布西湖大模型，深化与汤姆猫的战略合作
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A075
+  - Summary (ZH): 在成立两周年之际发布自研通用大模型，围绕长期记忆、情感感知和多模态交互推进研发。
+- **2023-05-24** [公司新闻] Westlake Xinchen and Zhiyi Tech Jointly Launch Fashion Diffusion / 西湖心辰与知衣科技联合推出 Fashion Diffusion
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A083
+  - Summary (ZH): 结合图像生成技术与服装行业数据，为款式创作、快速改款和方案测试提供支持。
+- **2023-05-22** [技术动态] Three Papers from Zhenzhong Lan's Lab Accepted to ACL 2023 / 蓝振忠实验室三篇论文被 ACL 2023 录用
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A081
+  - Summary (ZH): 研究涵盖心理咨询对话理解、可解释语法纠错及高效回复选择。
+- **2023-04-23** [公司新闻] Westlake Xinchen Secures Strategic Investment Led by Tom Cat with BlueRun Ventures / 西湖心辰获汤姆猫战略领投，蓝驰创投继续跟投
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A087
+  - Summary (ZH): 本轮融资用于多模态大模型研发迭代及业务拓展，推进模型技术与IP交互场景结合。
+- **2023-03-27** [公司新闻] Westlake Xinchen Raises Multi-Million-Dollar Pre-A Round Led by Baidu Ventures / 西湖心辰完成数百万美元 Pre-A 轮融资，百度风投领投
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A093
+  - Summary (ZH): 凯泰资本及西湖教育基金会可持续发展平台跟投，支持团队建设与多模态模型研发。
+- **2022-04-29** [公司新闻] Westlake Xinchen Opens Free AI Psychological Support API for Public Welfare / 西湖心辰开放 AI 心理支持公益接口，支持疫情期间的情绪关怀
+  - ZH URL: https://xinchenai.com/news-detail.html?id=W047
+  - Summary (ZH): 为支持疫情期间的心理关怀服务，西湖心辰于2022年4月面向机构、公益组织及团体开放“小天”AI心理支持服务接口，希望通过更多平台为有需要的人提供交流与倾诉的入口。
+- **2021-12-23** [公司新闻] Westlake Xinchen Completes Nearly $10M Angel Round / 西湖心辰完成近千万美元天使轮融资
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A110
+  - Summary (ZH): 蓝驰创投、凯泰资本与西湖科创投共同投资，支持AI产品研发与业务拓展。
+- **2021-10-29** [公司新闻] Founder Zhenzhong Lan Named to MIT Technology Review Innovators Under 35 Asia Pacific / 蓝振忠入选亚太地区“35岁以下科技创新35人”
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A111
+  - Summary (ZH): 持续探索自然语言处理、长期对话与AI心理支持的交叉研究。
+- **2021-07-12** [技术动态] Zhenzhong Lan's Lab Introduces Conversational AI Companion Research / 蓝振忠实验室探索 AI 心理陪伴，推出对话机器人“小天”
+  - ZH URL: https://xinchenai.com/news-detail.html?id=A114
+  - Summary (ZH): 从倾听与持续交流出发，探索自然语言处理技术在心理支持场景中的应用。
+
+## 5. Open Career Roles (16 Roles in Hangzhou)
+
+- **AI 导演（出海短剧）** (内容与增长, 杭州市) — 负责 AI 真人短剧从剧本拆解、创意提炼、分镜设计，到图像与视频生成、后期合成及成片交付的全流程制作。
+  - URL: https://xinchenai.com/career-detail.html?id=ai-director
+- **资深产品经理（AI 互动叙事）** (产品, 杭州市) — 定义 AI 互动叙事产品方向与核心体验，围绕角色、情境、冲突和关系推进设计有参与感的叙事交互，并与算法团队打磨生成体验。
+  - URL: https://xinchenai.com/career-detail.html?id=senior-pm-interactive-narrative
+- **AI 互动影游产品经理** (产品, 杭州市) — 负责 AI 互动影游的产品设计与迭代，明确目标用户、核心玩法和体验路径，结合预制内容与实时生成推动原型验证与上线。
+  - URL: https://xinchenai.com/career-detail.html?id=pm-ai-interactive-video-game
+- **算法工程研发** (工程研发, 杭州市) — 将模型、推理脚本及算法原型封装为标准化服务，负责模型部署发布流程、推理吞吐与延迟优化及服务可观测性建设。
+  - URL: https://xinchenai.com/career-detail.html?id=algo-engineering-rd
+- **资深算法工程研发工程师** (工程研发, 杭州市) — 主导核心大模型与多模态算法服务架构设计及推理加速落地，围绕高并发低延迟持续优化吞吐、显存与线上服务成本。
+  - URL: https://xinchenai.com/career-detail.html?id=algo-engineering-rd-senior
+- **多模态算法工程师** (算法研究, 杭州市) — 负责可控角色图像/视频生成、角色一致性与画质速度优化，搭建多模态数据飞轮并推进 SDXL/Flux/Wan 等前沿技术落地。
+  - URL: https://xinchenai.com/career-detail.html?id=multimodal-algo-engineer
+- **AI 多模态产品经理｜实时视频生成方向** (产品, 杭州市) — 负责实时视频生成与全双工视听交互方向的产品规划与体验定义，协同多模态算法与工程团队推动前沿能力落地。
+  - URL: https://xinchenai.com/career-detail.html?id=pm-realtime-video-gen
+- **量化策略研究员** (算法研究, 杭州市) — 挖掘金融市场量价、基本面及另类数据中的有效 Alpha 信号，结合机器学习与前沿序列建模研发高夏普量化策略。
+  - URL: https://xinchenai.com/career-detail.html?id=quant-researcher
+- **客户端开发工程师（Android/iOS）** (工程研发, 杭州市) — 负责海内外 AI 消费级产品的 Android/iOS 核心功能与流式音视频交互开发，持续打磨客户端流畅度与稳定性。
+  - URL: https://xinchenai.com/career-detail.html?id=client-engineer-mobile
+- **Java 后端开发工程师（AI 方向）** (工程研发, 杭州市) — 负责海外 AI 产品后端服务设计、开发与线上维护，建设数据模型、缓存与搜索能力，并推动大模型相关能力工程化落地。
+  - URL: https://xinchenai.com/career-detail.html?id=java-backend-ai
+- **AI 内容运营总监** (内容与增长, 杭州市) — 负责 AI 消费级产品的内容与 UGC 生态，搭建角色、故事与创作者运营体系，对内容供给、消费、留存及商业化结果负责。
+  - URL: https://xinchenai.com/career-detail.html?id=ai-content-ops-director
+- **AI 产品总监** (产品, 杭州市) — 全面负责公司核心 AI 消费级产品的战略规划、矩阵布局与商业化落地，协同模型与内容团队打造差异化体验。
+  - URL: https://xinchenai.com/career-detail.html?id=ai-product-director
+- **AI Infra 工程师** (工程研发, 杭州市) — 负责大规模 GPU 集群训练基础设施搭建与分布式优化（3D 并行 / ZeRO / MoE EP），保障千亿级模型训练稳定性与高吞吐。
+  - URL: https://xinchenai.com/career-detail.html?id=ai-infra-engineer
+- **基础模型工程师（面向基座模型）** (算法研究, 杭州市) — 参与下一代扩散语言模型、长上下文推理与多模态基座模型的预训练与后训练算法研发，探索架构创新与大规模 RL 对齐。
+  - URL: https://xinchenai.com/career-detail.html?id=foundation-model-engineer
+- **海外广告素材设计师** (内容与增长, 杭州市) — 负责出海产品在 Google / Meta / TikTok 等平台的图片与视频广告素材制作，深度结合 AIGC 工具与买量数据快速迭代爆款。
+  - URL: https://xinchenai.com/career-detail.html?id=overseas-ad-designer
+- **游戏化产品经理** (产品, 杭州市) — 负责 AI 互动产品中的游戏化机制与成长体系设计，围绕好感度、剧情解锁与任务激励持续提升长期留存与商业化表现。
+  - URL: https://xinchenai.com/career-detail.html?id=gamification-pm
+
+## 6. Contact & Compliance
+- Legal Entity: 西湖心辰(杭州)科技有限公司 / Westlake Xinchen (Hangzhou) Technology Co., Ltd.
+- Business Email: Seele@xinchenai.com (Contact: Wang Yu / 王宇)
+- HR / Recruiting Email: hr@xinchenai.com
+- Working Hours: 9:00–18:00 (Weekdays, UTC+8)
+- Address: 浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室 (Room 604, 6F, Building 6, Yunchuang Jiagu R&D Center, Xihu District, Hangzhou, Zhejiang, China)
+- ICP Filing: 浙ICP备2021033514号
+- Algorithm Filing: 网信算备330106313612201230011号（西湖大模型内容生成算法）

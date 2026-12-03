@@ -1459,7 +1459,10 @@
     document.documentElement.lang = next === 'en' ? 'en' : 'zh-CN';
     persistLang(next, !silent);
 
-    if (origTitle === null || (next === 'en' && /[\u4e00-\u9fff]/.test(document.title))) {
+    if (origTitle === null) {
+      const titleEl = document.querySelector('title');
+      origTitle = (titleEl && titleEl.getAttribute('data-zh-title')) || document.title;
+    } else if (next === 'en' && /[\u4e00-\u9fff]/.test(document.title)) {
       origTitle = document.title;
     }
 

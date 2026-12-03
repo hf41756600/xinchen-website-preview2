@@ -23,8 +23,13 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/career-detail.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/career-detail.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/career-detail.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -243,6 +248,7 @@ html:not([lang="en"]) .cd-title-row h1,
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/career-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script>
 (() => {
   'use strict';
@@ -250,7 +256,7 @@ html:not([lang="en"]) .cd-title-row h1,
   const isEn = () => window.xcLang === 'en';
   const t = s => (window.xcT ? window.xcT(s) : s);
 
-  const JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
+  let JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
   const CATS = Array.isArray(window.XC_JOB_CATS) ? window.XC_JOB_CATS : [];
   const catLabel = (key, en) => {
     const f = CATS.find(c => c.key === key);
@@ -260,21 +266,23 @@ html:not([lang="en"]) .cd-title-row h1,
   // 原型安全查询（严格 Array.prototype.find，防 toString / constructor 污染）
   const params = new URLSearchParams(location.search);
   const rawId = params.get('id') || '';
-  const job = JOBS.find(j => j.id === rawId) || JOBS[0];
+  let job = JOBS.find(j => j.id === rawId) || JOBS[0];
   if (!job) return;
 
-  // 注入 JobPosting JSON-LD
-  const ld = document.createElement('script');
-  ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: job.title,
-    hiringOrganization: { '@type': 'Organization', name: '西湖心辰 Westlake Xinchen' },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: '杭州', addressCountry: 'CN' } },
-    description: (job.duties || []).concat(job.reqs || []).join(' ')
-  });
-  document.head.appendChild(ld);
+  // 注入 JobPosting JSON-LD（若服务端尚未注入）
+  if (!document.head.querySelector('script[type="application/ld+json"][data-ssr-ld]')) {
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      title: job.title,
+      hiringOrganization: { '@type': 'Organization', name: '西湖心辰 Westlake Xinchen' },
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: '杭州', addressCountry: 'CN' } },
+      description: (job.duties || []).concat(job.reqs || []).join(' ')
+    });
+    document.head.appendChild(ld);
+  }
 
   // 弹窗开关与表单引用（先声明供 render 绑定按钮）
   const modal = document.getElementById('applyModal');
@@ -284,8 +292,10 @@ html:not([lang="en"]) .cd-title-row h1,
   const capCtx = capCanvas.getContext('2d');
   const CAP_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let captchaCode = '';
+  let serverCaptchaId = '';
 
-  function drawCaptcha() {
+  function drawLocalCaptcha() {
+    serverCaptchaId = '';
     captchaCode = '';
     for (let i = 0; i < 4; i++) {
       captchaCode += CAP_CHARS[Math.floor(Math.random() * CAP_CHARS.length)];
@@ -318,6 +328,24 @@ html:not([lang="en"]) .cd-title-row h1,
       capCtx.fillText(captchaCode[i], 0, 0);
       capCtx.restore();
     }
+  }
+
+  async function drawCaptcha() {
+    if (window.xcApi) {
+      const srv = await window.xcApi.fetchCaptcha();
+      if (srv && srv.captchaId && srv.svg) {
+        serverCaptchaId = srv.captchaId;
+        captchaCode = '';
+        const img = new Image();
+        img.onload = () => {
+          capCtx.clearRect(0, 0, capCanvas.width, capCanvas.height);
+          capCtx.drawImage(img, 0, 0, capCanvas.width, capCanvas.height);
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(srv.svg);
+        return;
+      }
+    }
+    drawLocalCaptcha();
   }
   capCanvas.addEventListener('click', drawCaptcha);
   document.getElementById('captchaRefresh').addEventListener('click', drawCaptcha);
@@ -424,6 +452,15 @@ html:not([lang="en"]) .cd-title-row h1,
     lastLang = window.xcLang;
     renderJob();
   });
+  window.addEventListener('xc:dataupdated', () => {
+    JOBS = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : JOBS;
+    const matched = JOBS.find(j => j.id === rawId) || JOBS[0];
+    if (matched) {
+      job = matched;
+      renderJob();
+    }
+  });
+  if (window.xcApi) window.xcApi.sync({ careers: true });
 
   // 严格白名单与合并 ≤ 20MB 校验
   const MAX_TOTAL_BYTES = 20 * 1024 * 1024;
@@ -496,9 +533,13 @@ html:not([lang="en"]) .cd-title-row h1,
     attachHint.textContent = t(`✓ 已添加 ${list.length} 个附件：${list.map(f => f.name).join('、')}`);
   });
 
-  // 严格表单校验提交
-  form.addEventListener('submit', e => {
+  // 严格表单校验并对接后端 POST /api/careers/apply（纯静态环境保留预览兜底）
+  const MAX_RESUME_BYTES = 10 * 1024 * 1024;
+  let submitting = false;
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (submitting) return;
     const name = document.getElementById('applyName').value.trim();
     const dial = document.getElementById('applyDial').value;
     const phone = document.getElementById('applyPhone').value.replace(/[\s\-]/g, '');
@@ -523,7 +564,7 @@ html:not([lang="en"]) .cd-title-row h1,
       document.getElementById('applyEmail').focus();
       return;
     }
-    if (!capVal || capVal !== captchaCode) {
+    if (!capVal || (!serverCaptchaId && capVal !== captchaCode)) {
       window.xcToast('验证码输入错误，请重新输入');
       document.getElementById('applyCaptcha').value = '';
       drawCaptcha();
@@ -532,6 +573,11 @@ html:not([lang="en"]) .cd-title-row h1,
     }
     if (!resumeFile) {
       window.xcToast('请先点击「选择文件」上传您的个人简历');
+      resumeZone.classList.add('err');
+      return;
+    }
+    if (resumeFile.size > MAX_RESUME_BYTES) {
+      window.xcToast('简历单文件大小不能超过 10MB');
       resumeZone.classList.add('err');
       return;
     }
@@ -544,11 +590,54 @@ html:not([lang="en"]) .cd-title-row h1,
       return;
     }
 
+    if (serverCaptchaId && window.xcApi) {
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origLabel = submitBtn ? submitBtn.textContent : '';
+      submitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isEn() ? 'Submitting…' : '投递中…';
+      }
+      try {
+        const fd = new FormData();
+        fd.append('jobId', job.id);
+        fd.append('name', name);
+        fd.append('dialCode', dial);
+        fd.append('phone', phone);
+        fd.append('school', school);
+        fd.append('major', major);
+        fd.append('email', email);
+        fd.append('captchaId', serverCaptchaId);
+        fd.append('captcha', capVal);
+        fd.append('privacyAgreed', 'true');
+        fd.append('resume', resumeFile);
+        for (let i = 0; i < attachFiles.length; i++) {
+          fd.append('attachments', attachFiles[i]);
+        }
+        await window.xcApi.submitCareerApplication(fd);
+      } catch (err) {
+        window.xcToast(err.message || '提交失败，请稍后重试');
+        if (err.code === 'INVALID_CAPTCHA') {
+          document.getElementById('applyCaptcha').value = '';
+          drawCaptcha();
+          document.getElementById('applyCaptcha').focus();
+        }
+        return;
+      } finally {
+        submitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
+      }
+    }
+
     form.style.display = 'none';
     doneBox.style.display = 'block';
     form.reset();
     resumeFile = null;
     attachFiles = [];
+    serverCaptchaId = '';
     resumeZone.classList.remove('has-file', 'err');
     attachZone.classList.remove('has-file', 'err');
     resumeHint.textContent = t('支持 pdf / doc / docx / ppt / pptx / jpg / jpeg / png / txt');

@@ -23,8 +23,13 @@
 <link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/news-detail.html">
 <link rel="alternate" hreflang="en" href="https://xinchenai.com/news-detail.html?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://xinchenai.com/news-detail.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt" href="https://xinchenai.com/llms.txt">
+<link rel="alternate" type="application/rss+xml" title="西湖心辰 RSS Feed" href="https://xinchenai.com/rss.xml">
 <link rel="icon" href="favicon.ico" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -215,6 +220,7 @@ html:not([lang="en"]) .nd-hd h1,
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script>
 (() => {
   'use strict';
@@ -224,26 +230,28 @@ html:not([lang="en"]) .nd-hd h1,
   const isEn = () => window.xcLang === 'en';
   const CAT_EN = { model_product: 'Models & Products', company: 'Company', tech: 'Engineering' };
 
-  const ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
+  let ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : [];
   const params = new URLSearchParams(window.location.search);
   const reqId = params.get('id') || 'A005';
   let rawIdx = ALL_NEWS.findIndex(n => n.id === reqId);
   if (rawIdx < 0) rawIdx = 0;
-  const item = ALL_NEWS[rawIdx];
+  let item = ALL_NEWS[rawIdx];
   if (!item) return;
 
-  // 注入 NewsArticle JSON-LD
-  const ld = document.createElement('script');
-  ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: item.title_zh,
-    datePublished: item.publish_date,
-    author: { '@type': 'Organization', name: item.author || '西湖心辰' },
-    description: item.summary_zh
-  });
-  document.head.appendChild(ld);
+  // 注入 NewsArticle JSON-LD（若服务端尚未注入）
+  if (!document.head.querySelector('script[type="application/ld+json"][data-ssr-ld]')) {
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: item.title_zh,
+      datePublished: item.publish_date,
+      author: { '@type': 'Organization', name: item.author || '西湖心辰' },
+      description: item.summary_zh
+    });
+    document.head.appendChild(ld);
+  }
 
   function render() {
     const en = isEn();
@@ -385,6 +393,16 @@ html:not([lang="en"]) .nd-hd h1,
     lastLang = window.xcLang;
     render();
   });
+  window.addEventListener('xc:dataupdated', () => {
+    ALL_NEWS = Array.isArray(window.XC_NEWS) ? window.XC_NEWS : ALL_NEWS;
+    rawIdx = ALL_NEWS.findIndex(n => n.id === reqId);
+    if (rawIdx < 0) rawIdx = 0;
+    if (ALL_NEWS[rawIdx]) {
+      item = ALL_NEWS[rawIdx];
+      render();
+    }
+  });
+  if (window.xcApi) window.xcApi.sync({ news: true });
 })();
 </script>
 </body>
