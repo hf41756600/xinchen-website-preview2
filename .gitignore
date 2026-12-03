@@ -1,0 +1,9 @@
+.DS_Store
+server/node_modules/
+server/.env
+server/.env.local
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+server/uploads/*
+!server/uploads/.gitkeep

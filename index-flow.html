@@ -1448,6 +1448,7 @@ html[lang^="zh"] .copy h1 {
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/site-data.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/kv-assets.js"></script>
 <script src="assets/js/home-kv-webgl.js"></script>
 <script src="assets/js/earth-mask.js"></script>
@@ -2805,10 +2806,13 @@ html[lang^="zh"] .copy h1 {
 
     renderFeaturedPapers();
     renderFeaturedNews();
-    window.addEventListener('xc:langchange', () => {
+    const rerenderDynamic = () => {
       renderFeaturedPapers();
       renderFeaturedNews();
-    });
+    };
+    window.addEventListener('xc:langchange', rerenderDynamic);
+    window.addEventListener('xc:dataupdated', rerenderDynamic);
+    if (window.xcApi) window.xcApi.sync({ papers: true, news: true });
   }
 
   /* ---------- 8. 收尾 CTA 物理水波 ---------- */

@@ -1,0 +1,52 @@
+# Local Aliyun-parity stack: Website + Backend + MySQL 8.0
+# Usage: cd server && docker compose up --build
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_password
+      MYSQL_DATABASE: xinchen_website
+      MYSQL_USER: xinchen
+      MYSQL_PASSWORD: xinchen_dev_password
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "xinchen", "-pxinchen_dev_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      DB_CLIENT: mysql2
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: xinchen
+      DB_PASSWORD: xinchen_dev_password
+      DB_NAME: xinchen_website
+      JWT_SECRET: local-compose-jwt-secret-replace-in-prod-32chars
+      ADMIN_INIT_USERNAME: admin
+      ADMIN_INIT_PASSWORD: ChangeMe123!
+      SMTP_DRY_RUN: "true"
+      DEFAULT_HR_EMAIL: hr@xinchenai.com
+    volumes:
+      - web_uploads:/app/server/uploads
+
+volumes:
+  mysql_data:
+  web_uploads:
