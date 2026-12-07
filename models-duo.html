@@ -28,177 +28,52 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <link rel="stylesheet" href="assets/css/models.css">
-<style>
-.duo-sim { background: #04130e; color: #e6f7f0; position: relative; }
-.duo-sim canvas { width: 100%; height: 320px; display: block; }
-.duo-hud-row {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-  padding: 16px 22px; background: #071e16; border-top: 1px solid rgba(16, 214, 148, .18);
-  font-size: var(--fs-xs);
-}
-.duo-hud-cell b { display: block; font: 600 var(--fs-xs)/1.2 var(--f-body); color: #34d399; }
-.duo-hud-cell span { display: block; margin-top: 6px; color: rgba(255, 255, 255, .86); }
-.duo-paper-card {
-  margin-top: 24px;
-  display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: center;
-  padding: 20px; border-radius: 18px; background: #fff; border: 1px solid var(--card-border);
-  transition: transform .24s var(--ease), border-color .24s, box-shadow .24s;
-}
-.duo-paper-card:hover { transform: translateY(-2px); border-color: rgba(4, 108, 78, .35); box-shadow: 0 18px 40px -22px rgba(4, 108, 78, .22); }
-.duo-paper-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
-.duo-paper-card h3 { margin: 8px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.4; }
-.duo-paper-card p { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.65; }
-@media (max-width: 800px) {
-  .duo-hud-row { grid-template-columns: 1fr; }
-  .duo-paper-card { grid-template-columns: 1fr; }
-}
-</style>
 </head>
 <body class="md-page j" data-nav="models">
 <canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
 <div id="xc-nav-mount"></div>
 
 <main>
-  <section class="md-hero j">
+  <section class="md-banner j">
     <div class="xc-wrap">
-      <div class="md-badges rv in">
-        <span class="md-pill">与蚂蚁技术研究院联合研发</span>
-        <span class="md-date">2026.11</span>
-      </div>
-      <h1 class="md-h1 rv in">Duo 双向世界模型</h1>
-      <p class="md-lead rv in">将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</p>
-      <div class="md-actions rv in">
-        <a class="xc-btn xc-btn-jade xc-arr-link on-dark" href="#duo-demo"><span>观看交互演示</span><span class="xc-circ-arr"></span></a>
-        <a class="xc-btn xc-btn-outline xc-arr-link" href="research-detail.html?id=P002"><span>查看关联论文</span><span class="xc-circ-arr"></span></a>
-      </div>
-
-      <div class="md-metrics rv in">
-        <div class="md-metric">
-          <b>全双工交互</b>
-          <strong>边听边看边回应</strong>
-          <span>无需等待说完，支持自然打断</span>
+      <div class="md-banner-in rv in">
+        <div class="md-badges">
+          <span class="md-pill">与蚂蚁技术研究院联合研发</span>
+          <span class="md-date">2026.11</span>
         </div>
-        <div class="md-metric">
-          <b>实时意图决策</b>
-          <strong>理解显性与隐性意图</strong>
-          <span>实时判断何时倾听、何时介入</span>
+        <h1 class="md-h1">Duo 双向世界模型</h1>
+        <p class="md-lead">将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。</p>
+        <div class="md-actions">
+          <a class="xc-btn xc-btn-jade xc-arr-link on-dark" href="#api-entry" data-toast="API 体验页面链接待产品确认后直跳"><span>立即体验</span><span class="xc-circ-arr"></span></a>
+          <a class="xc-btn xc-btn-outline xc-arr-link" href="research-detail.html?id=P002"><span>前往开源与论文</span><span class="xc-circ-arr"></span></a>
         </div>
-        <div class="md-metric">
-          <b>视听联合生成</b>
-          <strong>音画同步一致</strong>
-          <span>语音韵律、口型与微表情协同生成</span>
+
+        <div class="md-banner-visual">
+          <img src="assets/data/paper_img/duo.jpg" alt="Duo 双向世界模型" decoding="async">
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 01 核心架构：双向世界模型 -->
-  <section class="md-sec">
-    <div class="xc-wrap">
-      <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">01</span><h2>核心架构：双向世界模型</h2></div>
-      </div>
-      <p class="md-sec-desc rv">将智能体的内部认知与视听行为表达视为构成交互世界的同等核心要素，而非把推理剥离为外部控制模块，从而实现连续、低延迟的双向实时信息流</p>
-
-      <div class="md-grid-3 rv">
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.8"/><path d="M3.2 10h13.6M10 3.2c2.2 2 2.2 11.6 0 13.6M10 3.2c-2.2 2-2.2 11.6 0 13.6"/></svg></div>
-          <h3>自回归意图持续决策</h3>
-          <p>将自回归建模用于连续交互推理与参与时机判断，实时决定何时倾听、何时介入，而非局限于静态指令理解</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3 7h14M13.5 3.8 17 7l-3.5 3.2M17 13H3M6.5 9.8 3 13l3.5 3.2"/></svg></div>
-          <h3>意图与视听统一时间线</h3>
-          <p>构建块级条件与模块专属注意力掩码，在统一时间线上精准同步交互意图与音视频联合生成流</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.7-4.2"/><path d="M16 3.5v3.2h-3.2"/><path d="M7.5 10.2 9.4 12l3.4-3.6"/></svg></div>
-          <h3>双路滚动蒸馏</h3>
-          <p>基于自回归生成的意图轨迹与合成视听历史开展双路滚动蒸馏，显著缓解长时交互中的分布偏移</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 全双工实时交互体验亮点 -->
-  <section class="md-sec soft">
-    <div class="xc-wrap">
-      <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">02</span><h2>全双工实时交互体验亮点</h2></div>
-      </div>
-      <p class="md-sec-desc rv">面向更接近人类直觉的实时视听陪伴与交互场景，打造低延迟、具身化的自然对话体验</p>
-
-      <div class="md-grid-3 rv">
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><path d="M3.5 10h2.2l1.8-4.5 3 9 2-4.5h4"/></svg></div>
-          <h3>自然打断与即时接话</h3>
-          <p>在模型回应过程中用户可随时插话或转换话题，意图模块实时感知并平滑切换回应</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7.2 12.2c.8 1.2 1.8 1.8 2.8 1.8s2-.6 2.8-1.8"/><circle cx="7.5" cy="8.2" r=".9" fill="currentColor"/><circle cx="12.5" cy="8.2" r=".9" fill="currentColor"/></svg></div>
-          <h3>细粒度情绪感知</h3>
-          <p>综合语气、停顿与视觉表情识别用户当下情绪状态，给出有温度的视听反馈</p>
-        </article>
-        <article class="md-card">
-          <div class="md-ico"><svg viewBox="0 0 20 20"><rect x="2.8" y="4.5" width="10.4" height="11" rx="2"/><path d="m13.2 8.4 4-2.4v8l-4-2.4z"/></svg></div>
-          <h3>视听同步联合生成</h3>
-          <p>声音韵律、口型、微表情与画面动态协同生成，保持连贯自然的在场感</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 实时交互架构示意与关联论文 -->
-  <section class="md-sec" id="duo-demo">
-    <div class="xc-wrap">
-      <div class="md-sec-hd rv">
-        <div class="md-sec-l"><span class="md-num">03</span><h2>全双工视听交互演示台与关联论文</h2></div>
-        <span class="md-mat-tag">交互示意</span>
-      </div>
-      <p class="md-sec-desc rv">展示 Duo 双向世界模型在全双工实时交互与视听联合生成中的响应机制，点击下方控制按钮可即时触发「用户自然打断」与「情绪状态切换」</p>
-
-      <div class="md-stage rv">
-        <div class="md-stage-bar">
-          <div class="md-tabs" id="duoControls">
-            <button type="button" class="md-tab on" data-state="normal">正常全双工对话</button>
-            <button type="button" class="md-tab" data-state="bargein">模拟用户自然打断</button>
-            <button type="button" class="md-tab" data-state="empathy">切换共情安慰语气</button>
+        <div class="md-banner-specs">
+          <div class="md-banner-spec">
+            <b>全双工交互</b>
+            <span>边听边看边回应，无需等待说完即可自然打断与无缝接话</span>
           </div>
-          <span style="font:500 var(--fs-xs)/1 var(--f-body);color:var(--accent)">实时交互流程</span>
-        </div>
-        <div class="duo-sim">
-          <canvas id="duoLiveCanvas"></canvas>
-          <div class="duo-hud-row">
-            <div class="duo-hud-cell"><b>输入感知</b><span id="duoInTxt" data-i18n-managed="1">持续监听语音韵律与面部表情关键点</span></div>
-            <div class="duo-hud-cell"><b>意图决策</b><span id="duoIntentTxt" data-i18n-managed="1">稳定倾听，保持温和视线接触与点头反馈</span></div>
-            <div class="duo-hud-cell"><b>视听生成</b><span id="duoOutTxt" data-i18n-managed="1">同步生成语音流、自然口型与轻松微笑</span></div>
+          <div class="md-banner-spec">
+            <b>实时意图决策</b>
+            <span>统一感知显性与隐性情绪信号，动态把握倾听与介入时机</span>
+          </div>
+          <div class="md-banner-spec">
+            <b>视听联合生成</b>
+            <span>声音韵律、口型与面部微表情在同一时间线上协同生成</span>
           </div>
         </div>
       </div>
-
-      <a class="duo-paper-card rv" href="research-detail.html?id=P002">
-        <img src="assets/data/paper_img/duo.jpg" alt="Duo Reciprocal World Model Demo" loading="lazy" decoding="async">
-        <div>
-          <span class="md-pill" style="display:inline-flex" data-no-i18n="1">arXiv 2026.11</span>
-          <h3 data-no-i18n="1">Duo: A Reciprocal World Model for Full-Duplex Interaction</h3>
-          <p>深入阅读 Duo 技术论文、开源项目主页与交互演示详情，了解双向世界模型如何统一意图理解与实时音视频协同生成。</p>
-        </div>
-      </a>
     </div>
   </section>
 
   <section class="md-switch">
     <div class="xc-wrap">
       <h2 class="rv">探索其他核心模型</h2>
-      <div class="md-sw-grid rv">
-        <a class="md-sw-card" href="models-llada.html">
-          <div class="md-sw-body">
-            <span class="sw-ey" style="color:var(--violet)">与蚂蚁集团联合研发</span>
-            <h3>LLaDA 系列</h3>
-            <p>从 8B 基座与稀疏 MoE 到千亿规模与词元原地编辑的开源扩散模型家族</p>
-          </div>
-          <span class="sw-go" aria-hidden="true"><span class="xc-circ-arr"></span></span>
-        </a>
+      <div class="md-sw-grid single rv">
         <a class="md-sw-card" href="models-westlake.html">
           <div class="md-sw-body">
             <span class="sw-ey" style="color:var(--cobalt)">西湖心辰自研</span>
@@ -216,121 +91,5 @@
 <script src="assets/js/brand-svg.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
-<script>
-(() => {
-  const t = s => (window.xcT ? window.xcT(s) : s);
-  const REDUCED = false;
-  const cv = document.getElementById('duoLiveCanvas');
-  const ctx = cv.getContext('2d');
-  const inTxt = document.getElementById('duoInTxt');
-  const intTxt = document.getElementById('duoIntentTxt');
-  const outTxt = document.getElementById('duoOutTxt');
-  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), mode = 'normal', pulse = 0;
-  let visible = true, rafId = 0;
-
-  const COPY = {
-    normal: ['持续监听语音韵律与面部表情关键点', '稳定倾听，保持温和视线接触与点头反馈', '同步生成语音流、自然口型与轻松微笑'],
-    bargein: ['检测到用户突然插话与抬手打断姿态', '实时感知打断，平滑衰减原语音并切换话题', '即时衔接新语境回答，无机械截断与卡顿'],
-    empathy: ['识别到低沉语速、长停顿与微微皱眉信号', '进入情绪共鸣，放缓语速并提升语气温润度', '同步输出柔和声线与关切神态，保持真实在场感']
-  };
-
-  function drawFrame(now) {
-    if (!W || !H) return;
-    const sec = now / 1000;
-    pulse *= 0.96;
-    ctx.fillStyle = '#04130e'; ctx.fillRect(0, 0, W, H);
-
-    const cx = W * 0.5, cy = H * 0.5;
-    const baseR = 54 + pulse * 18 + (REDUCED ? 0 : Math.sin(sec * 2.4) * 3);
-    const grd = ctx.createRadialGradient(cx, cy, 4, cx, cy, baseR * 2.2);
-    grd.addColorStop(0, mode === 'bargein' ? 'rgba(73,169,247,0.34)' : 'rgba(16,214,148,0.30)');
-    grd.addColorStop(1, 'rgba(4,19,14,0)');
-    ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(cx, cy, baseR * 2.2, 0, Math.PI * 2); ctx.fill();
-
-    for (let s = 0; s < 2; s++) {
-      const isIn = s === 0;
-      const y0 = isIn ? H * 0.36 : H * 0.64;
-      const col = isIn ? (mode === 'bargein' ? '73, 169, 247' : '148, 226, 255') : '16, 214, 148';
-      for (let layer = 0; layer < 3; layer++) {
-        ctx.beginPath();
-        for (let x = 24; x <= W - 24; x += 4) {
-          const nx = (x - 24) / (W - 48);
-          const env = Math.sin(nx * Math.PI);
-          const amp = (mode === 'bargein' && isIn ? 34 : mode === 'empathy' ? 14 : 22) * env * (1 - layer * 0.25);
-          const freq = mode === 'empathy' ? 8 : 13;
-          const speed = isIn ? 3.2 : -2.8;
-          const phase = REDUCED ? 1.2 : sec * speed;
-          const y = y0 + Math.sin(nx * freq + phase + layer * 1.1) * amp * Math.cos(nx * 4 - (REDUCED ? 0.4 : sec * 1.3));
-          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = `rgba(${col}, ${(0.75 - layer * 0.22).toFixed(2)})`;
-        ctx.lineWidth = layer === 0 ? 2.1 : 1.1;
-        ctx.stroke();
-      }
-    }
-
-    const en = window.xcLang === 'en';
-    ctx.strokeStyle = mode === 'bargein' ? 'rgba(73,169,247,0.85)' : 'rgba(16,214,148,0.8)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '600 12px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(en ? 'Intent Core' : '意图决策', cx, cy - 3);
-    ctx.fillStyle = '#34d399'; ctx.font = '500 11px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(
-      mode === 'bargein' ? (en ? 'Barge-In Pivot' : '打断切换')
-        : mode === 'empathy' ? (en ? 'Empathy Tone' : '共情回应')
-        : (en ? 'Full-Duplex' : '全双工'),
-      cx, cy + 15
-    );
-    ctx.textAlign = 'left';
-  }
-
-  function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
-  function loop(now) {
-    rafId = 0;
-    if (!visible || document.hidden) return;
-    drawFrame(now);
-    if (!REDUCED) rafId = requestAnimationFrame(loop);
-  }
-  function kick() {
-    if (REDUCED) { drawFrame(performance.now()); return; }
-    if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(loop);
-  }
-
-  function resize() {
-    const r = cv.getBoundingClientRect();
-    W = Math.max(300, r.width); H = Math.max(220, r.height);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawFrame(performance.now());
-  }
-  resize(); window.addEventListener('resize', resize);
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => {
-      visible = es[0].isIntersecting;
-      if (visible) kick(); else stopLoop();
-    }, { rootMargin: '120px' }).observe(cv);
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopLoop(); else kick(); });
-
-  const applyCopy = () => {
-    [inTxt.textContent, intTxt.textContent, outTxt.textContent] = COPY[mode].map(t);
-  };
-  document.querySelectorAll('#duoControls [data-state]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#duoControls [data-state]').forEach(b => b.classList.remove('on'));
-      btn.classList.add('on');
-      mode = btn.dataset.state;
-      pulse = 1;
-      applyCopy();
-      if (REDUCED) drawFrame(performance.now());
-    });
-  });
-  window.addEventListener('xc:langchange', applyCopy);
-  applyCopy();
-  kick();
-})();
-</script>
 </body>
 </html>

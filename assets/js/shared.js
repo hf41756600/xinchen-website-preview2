@@ -50,24 +50,15 @@
               <div class="nv-drop" role="menu">
                 <div class="nv-drop-grid">
                   <div class="nv-drop-col">
-                    <div class="nv-drop-group">与蚂蚁集团联合研发</div>
-                    <a class="nv-drop-item" href="models-llada.html" role="menuitem">
+                    <div class="nv-drop-group">西湖心辰自研</div>
+                    <a class="nv-drop-item" href="models-westlake.html" role="menuitem">
                       <div>
-                        <div class="nv-drop-t">LLaDA 系列 <span class="nv-drop-tag v">2026.07</span></div>
-                        <div class="nv-drop-d">从 8B 到千亿规模与原地编辑的开源扩散模型家族（含 dInfer 推理框架）</div>
+                        <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2024.09</span></div>
+                        <div class="nv-drop-d">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</div>
                       </div>
                     </a>
                   </div>
                   <div class="nv-drop-col nv-drop-col-r">
-                    <div class="nv-drop-block">
-                      <div class="nv-drop-group">西湖心辰自研</div>
-                      <a class="nv-drop-item" href="models-westlake.html" role="menuitem">
-                        <div>
-                          <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2024.09</span></div>
-                          <div class="nv-drop-d">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</div>
-                        </div>
-                      </a>
-                    </div>
                     <div class="nv-drop-block">
                       <div class="nv-drop-group">与蚂蚁技术研究院联合研发</div>
                       <a class="nv-drop-item" href="models-duo.html" role="menuitem">
@@ -113,7 +104,6 @@
             <svg class="nv-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
           </button>
           <div class="nv-mob-sub" id="nvMobModelsSub">
-            <a href="models-llada.html"><b>LLaDA 系列</b><small>开源扩散模型家族</small></a>
             <a href="models-westlake.html"><b>Westlake 扩散语言模型</b><small>自研并行思维链</small></a>
             <a href="models-duo.html"><b>Duo 双向世界模型</b><small>全双工视听交互</small></a>
             <a href="index.html#models"><b>查看全部模型 →</b></a>
@@ -146,10 +136,9 @@
           <div class="xc-ft-cols">
             <div class="xc-ft-col">
               <h4>模型与研究</h4>
-              <a href="models-llada.html">LLaDA 系列</a>
               <a href="models-westlake.html">Westlake 系列</a>
               <a href="models-duo.html">Duo 世界模型</a>
-              <a href="index.html#demo">能力演示</a>
+              <a href="index.html#paradigm">能力演示</a>
               <a href="research.html">研究成果</a>
             </div>
             <div class="xc-ft-col">
@@ -163,15 +152,7 @@
               <div class="xc-ft-pop-wrap">
                 <a href="#contact" data-ft-pop-trigger aria-expanded="false">商务合作</a>
                 <div class="xc-ft-pop" role="dialog" aria-label="商务合作">
-                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">联系人</span><span class="xc-ft-pop-v">王宇</span></div>
                   <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">商务邮箱</span><span class="xc-ft-pop-v"><a href="mailto:Seele@xinchenai.com" data-copy-email="Seele@xinchenai.com" data-no-i18n="1">Seele@xinchenai.com</a></span></div>
-                </div>
-              </div>
-              <div class="xc-ft-pop-wrap">
-                <a href="#support" data-ft-pop-trigger aria-expanded="false">服务与支持</a>
-                <div class="xc-ft-pop xc-ft-pop-wide" role="dialog" aria-label="服务与支持">
-                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">工作时间</span><span class="xc-ft-pop-v">9:00-18:00（工作日）</span></div>
-                  <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">公司地址</span><span class="xc-ft-pop-v">浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室</span></div>
                 </div>
               </div>
               <a href="privacy.html">隐私政策</a>
@@ -708,6 +689,36 @@
     }
   };
 
+  /* ---------- 弱网图片防定位框闪烁：未解码完成先隐藏，解码后淡入 ---------- */
+  function initImageLoadGuard() {
+    const bindImg = (img) => {
+      if (!img || img.dataset.xcImgGuarded || img.classList.contains('ink-layer')) return;
+      img.dataset.xcImgGuarded = '1';
+      if (img.complete && img.naturalWidth > 0) return;
+      img.classList.add('xc-img-pending');
+      const reveal = () => {
+        if (img.naturalWidth > 0) {
+          img.classList.add('xc-img-ready');
+          requestAnimationFrame(() => img.classList.remove('xc-img-pending'));
+        }
+      };
+      img.addEventListener('load', () => {
+        if (typeof img.decode === 'function') img.decode().then(reveal).catch(reveal);
+        else reveal();
+      }, { once: true });
+    };
+    document.querySelectorAll('img').forEach(bindImg);
+    if ('MutationObserver' in window) {
+      new MutationObserver(muts => {
+        muts.forEach(m => m.addedNodes.forEach(n => {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === 'IMG') bindImg(n);
+          else if (n.querySelectorAll) n.querySelectorAll('img').forEach(bindImg);
+        }));
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     mountHeader();
     mountFooter();
@@ -718,6 +729,7 @@
     window.addEventListener('xc:langchange', syncBrandLogos);
     initReveals();
     initScrollSpy();
+    initImageLoadGuard();
     if (!isHome) initPageWater();
   });
 })();

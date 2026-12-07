@@ -1199,7 +1199,28 @@
     '并行编辑': 'Parallel Edit',
     '智能体扩散语言模型': 'Agentic Diffusion LLM',
     '融合并行解码、原地修正与强化学习对齐，显著跃升代码与代理能力': 'Unites parallel decoding, in-place repair, and RL alignment for agentic coding',
-    '扩展至 100B 规模，系统验证扩散语言模型的扩展规律': 'Scales to 100B parameters, systematically validating diffusion LLM scaling laws'
+    '扩展至 100B 规模，系统验证扩散语言模型的扩展规律': 'Scales to 100B parameters, systematically validating diffusion LLM scaling laws',
+
+    /* Dec 2026 homepage compare + 2-card models + minimalist model banners */
+    '不同于传统自回归模型逐词串行输出，扩散范式全局并行推演、多轮校准收敛，在速度与全局优化上实现跨越式提升。': 'Unlike sequential token-by-token autoregressive models, diffusion reasons in parallel across the full sequence and refines globally for dramatic gains in speed and optimization.',
+    '核心模型，': 'Core Models, ',
+    '聚焦自研并行扩散语言模型与全双工双向世界模型，贯通深度推理与实时视听交互': 'Focused on our proprietary parallel diffusion LLM and full-duplex reciprocal world model across deep reasoning and live audiovisual interaction.',
+    '实时感知、意图决策与视听同步': 'Live perception, intent & AV synthesis',
+    '实时理解显性与隐性交互意图': 'Understands explicit and implicit user intent in real time',
+    '视听联合': 'Joint A/V',
+    '面向深度推理与高并发结构化生成的并行思维链扩散语言模型，支持全局双向建模与多轮原地修正。': 'A parallel chain-of-thought diffusion language model built for deep reasoning and high-concurrency structured generation with bidirectional context and in-place refinement.',
+    '将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。': 'Unifies intent understanding, affective perception, and audiovisual generation on one timeline for real-time full-duplex interaction.',
+    '立即体验': 'Try Now',
+    'API 体验页面链接待产品确认后直跳': 'Direct API playground URL will be linked once confirmed.',
+    '前往开源主页': 'Open Source',
+    '前往开源与论文': 'Open Source & Paper',
+    '同一轮次同步展开多条推理路径，打破自回归逐字串行瓶颈': 'Expands multiple reasoning paths together each step, breaking left-to-right sequential bottlenecks.',
+    '同时感知完整前文与后文，在生成过程中提前消除逻辑冲突': 'Attends past and future context jointly to catch and resolve logical conflicts early.',
+    '仅对存疑词元重采样与局部重写，兼顾复杂任务精度与吞吐': 'Resamples and rewrites only uncertain tokens in place to balance reasoning depth and speed.',
+    '边听边看边回应，无需等待说完即可自然打断与无缝接话': 'Listen, see, and respond simultaneously with seamless natural barge-in.',
+    '统一感知显性与隐性情绪信号，动态把握倾听与介入时机': 'Tracks explicit and subtle affective cues to decide when to listen or engage in real time.',
+    '声音韵律、口型与面部微表情在同一时间线上协同生成': 'Co-generates voice prosody, lip-sync, and micro-expressions on a single unified timeline.',
+    '多轮原地修正': 'In-Place Refinement'
   };
 
   const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

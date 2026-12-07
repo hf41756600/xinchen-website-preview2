@@ -153,12 +153,32 @@
     // 子页不渲染飞鸟和机器视觉 HUD，隐藏叠加画布
     if (cv) cv.style.display = 'none';
 
+    function revealInkImg(img) {
+      if (!img || img.classList.contains('ink-loaded')) return;
+      const done = () => {
+        if (img.naturalWidth > 0) {
+          requestAnimationFrame(() => img.classList.add('ink-loaded'));
+        }
+      };
+      if (typeof img.decode === 'function') {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
     function hydrateStageLayers(onlyFg) {
       hero.querySelectorAll('.ink-stage img[data-src]').forEach(img => {
         if (onlyFg && img.dataset.fg !== '1') return;
-        if (img.getAttribute('src')) return;
+        img.setAttribute('alt', '');
+        if (img.getAttribute('src')) {
+          if (img.complete && img.naturalWidth > 0) revealInkImg(img);
+          return;
+        }
         const key = img.dataset.src;
+        img.addEventListener('load', () => revealInkImg(img), { once: true });
         img.src = (window.XC_SCENE_ASSETS && window.XC_SCENE_ASSETS[key]) || key;
+        if (img.complete && img.naturalWidth > 0) revealInkImg(img);
       });
     }
 
