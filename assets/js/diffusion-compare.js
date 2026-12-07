@@ -178,41 +178,43 @@
       root.querySelector('#dcReplayBtn')?.addEventListener('click', () => playCurrent());
     }
 
-    /* ==================== TAB 1: WORD（词块并行 vs. 逐词串行） ==================== */
+    /* ==================== TAB 1: WORD（左右分栏：词块全句并行 vs. 逐词串行） ==================== */
     async function runWord(stage, myId) {
       const en = isEn();
       const words = en ? WORD_EN : WORD_ZH;
       const noisePool = en ? NOISE_CODE : NOISE_ZH;
       stage.innerHTML = `
-        <div class="dc-word-wrap">
-          <div class="dc-word-band diff">
-            <div class="dc-band-hd">
-              <div class="dc-band-l">
-                <span class="dc-dot diff"></span>
-                <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-                <span class="dc-pill diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
-              </div>
-              <div class="dc-band-stat diff"><strong id="dcWStatL">0</strong><span>${en ? 'rounds' : '轮并行'}</span></div>
+        <div class="dc-split">
+          <div class="dc-pane diff">
+            <div class="dc-pane-hd">
+              <span class="dc-dot diff"></span>
+              <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
+              <span class="dc-pane-tag diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksL">
               ${words.map(() => `<span class="dc-tok noise">···</span>`).join('')}
             </div>
             <div class="dc-progress"><i class="diff" id="dcWBarL" style="width:0%"></i></div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'All token positions predicted and refined simultaneously' : '全部位置同时预测，4 轮并行写定整句'}</span>
+              <div class="dc-metric inline diff"><strong id="dcWStatL">0</strong><span>${en ? 'rounds' : '轮并行'}</span></div>
+            </div>
           </div>
 
-          <div class="dc-word-band ar">
-            <div class="dc-band-hd">
-              <div class="dc-band-l">
-                <span class="dc-dot ar"></span>
-                <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-                <span class="dc-pill ar">${en ? 'Sequential Token-by-Token' : '逐字串行生成'}</span>
-              </div>
-              <div class="dc-band-stat ar"><strong id="dcWStatR">0</strong><span>${en ? 'steps' : '步串行'}</span></div>
+          <div class="dc-pane ar">
+            <div class="dc-pane-hd">
+              <span class="dc-dot ar"></span>
+              <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
+              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐字串行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksR">
               ${words.map(() => `<span class="dc-tok idle">&nbsp;</span>`).join('')}
             </div>
             <div class="dc-progress"><i class="ar" id="dcWBarR" style="width:0%"></i></div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'Generates strictly one token after another from left to right' : '必须等待前一个词输出后才能预测下一个词'}</span>
+              <div class="dc-metric inline ar"><strong id="dcWStatR">0</strong><span>${en ? 'steps' : '步串行'}</span></div>
+            </div>
           </div>
         </div>
       `;

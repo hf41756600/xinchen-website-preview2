@@ -218,7 +218,7 @@ html[lang^="zh"] .copy h1 {
 }
 .hsec.first .hwrap { padding-top: 76px; }
 .hsec.first { pointer-events: none; }
-.hsec.first .hd, .hsec.first .shot, .hsec.first .three { pointer-events: auto; }
+.hsec.first .hd, .hsec.first .shot, .hsec.first .dc-wrap, .hsec.first .three { pointer-events: auto; }
 
 .hd.c { text-align: center; max-width: 720px; margin: 0 auto; }
 .tg {
@@ -699,7 +699,11 @@ html[lang^="zh"] .copy h1 {
 .dc-band-stat.diff strong { color: var(--cobalt); }
 .dc-band-stat.ar strong { color: #64748b; }
 
-.dc-tokens { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; }
+.dc-tokens {
+  display: flex; flex-wrap: wrap; align-content: flex-start; gap: 9px;
+  min-height: 168px; padding: 18px; border-radius: 14px;
+  background: #f8fafd; border: 1px solid #e8eef6;
+}
 .dc-tok {
   min-width: 48px; height: 42px; padding: 0 13px;
   display: inline-flex; align-items: center; justify-content: center;
