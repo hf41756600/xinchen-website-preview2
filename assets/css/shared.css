@@ -429,6 +429,9 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   overflow: hidden;
   pointer-events: none;
 }
+.ink-hero.gl-ready .ink-stage {
+  z-index: 5;
+}
 .ink-hero.gl-ready .ink-stage > :not([data-fg="1"]) {
   display: none;
 }

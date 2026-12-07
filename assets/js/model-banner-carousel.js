@@ -1,293 +1,235 @@
 /* ==========================================================================
-   西湖心辰模型页 — 沉浸式多特性抽象视觉轮播 Banner 引擎
-   设计特点：
-   - 每个核心特性对应独立的抽象符号光学视觉世界（实时 Retina 60fps 光学体积渲染 + 鼠标视差）：
-     1. parallel      并行思维链：七层等轴透视钴蓝光带并行展开，脉冲信号跨路径同步演进
-     2. bidirectional 双向全局建模：左右双股对称折射弧波相向交汇，于中心焦平面消除冲突达成共振
-     3. refinement    多轮原地修正：外围柔和噪声微光周期性向内收束，凝结为锐利多面体同心光学晶核
-   - 支持左右玻璃箭头切换、底部三特性联动切换条、键盘左右键、触控滑动与悬停暂停自动轮播
+   西湖心辰模型页 — 沉浸式多特性 WebGL2 光学玻璃雕塑轮播 Banner
+   美学原则：零杂乱线框、零廉价科幻圆环/散点；以纯连续 GPU 光场与磨砂折射玻璃
+   材质（Apple / James Turrell 极简光学雕塑质感）抽象表达三大特性：
+   01 parallel      并行思维链：五道平行折射钴蓝棱镜光带同步流动
+   02 bidirectional 双向全局建模：左右双拱磨砂光学透镜相向交汇于中心光池
+   03 refinement    多轮原地修正：极简斜切钴蓝晶体棱柱在柔雾与锐利折光间呼吸收敛
    ========================================================================== */
 (function () {
   'use strict';
 
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const VS = `#version 300 es
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
 
-  function drawSceneParallel(ctx, W, H, t, px, py) {
-    // 1. 深邃午夜钴蓝光学基底
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#04091b');
-    bg.addColorStop(0.55, '#071333');
-    bg.addColorStop(1, '#091b47');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+  const FS = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec2 uPtr;
+uniform int uMode; // 0 = parallel, 1 = bidirectional, 2 = refinement
+out vec4 o;
 
-    const cx = W * 0.64 + px * 26;
-    const cy = H * 0.46 + py * 16;
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
 
-    // 体积氛围光晕
-    const g1 = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * 0.62);
-    g1.addColorStop(0, 'rgba(37, 99, 235, 0.42)');
-    g1.addColorStop(0.45, 'rgba(0, 72, 255, 0.18)');
-    g1.addColorStop(1, 'rgba(4, 9, 27, 0)');
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, W, H);
+float sdRoundBox(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
 
-    // 7 条并行思维链光带（同时横向展开并向右侧汇聚成并行思维扇面）
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const lanes = 7;
-    const xStart = W * 0.14 + px * 10;
-    const xEnd = W * 0.98 + px * 32;
-    const pulseX = (t * 0.24) % 1; // 同步跨所有并行通道推进的光脉冲（象征同一轮次并行推理）
+// 01 · 并行思维链：极简斜向磨砂玻璃光栅与五道并行钴蓝光带同步穿过
+vec3 sceneParallel(vec2 uv, vec2 p, float t) {
+  vec3 col = mix(vec3(0.016, 0.032, 0.095), vec3(0.030, 0.072, 0.195), smoothstep(-0.6, 0.9, p.x));
+  col = mix(col, vec3(0.012, 0.025, 0.078), smoothstep(-0.3, 0.8, -p.y));
 
-    for (let i = 0; i < lanes; i++) {
-      const norm = (i / (lanes - 1)) - 0.5; // -0.5 .. 0.5
-      const y0 = cy + norm * H * 0.68;
-      const y1 = cy + norm * H * 0.56 + Math.sin(t * 0.7 + i * 0.6) * 10;
-      const ctrlX = (xStart + xEnd) * 0.52;
-      const ctrlY = cy + norm * H * 0.86 + Math.cos(t * 0.65 + i * 0.9) * 14;
+  // 微倾斜光学棱镜坐标系
+  vec2 q = p - vec2(0.24, 0.04) - uPtr * vec2(0.05, 0.03);
+  float a = -0.16;
+  mat2 rot = mat2(cos(a), -sin(a), sin(a), cos(a));
+  vec2 rq = rot * q;
 
-      // 宽玻璃折射光带
-      const bandGrad = ctx.createLinearGradient(xStart, y0, xEnd, y1);
-      bandGrad.addColorStop(0, 'rgba(0, 72, 255, 0)');
-      bandGrad.addColorStop(0.28, `rgba(37, 99, 235, ${(0.18 - Math.abs(norm) * 0.16).toFixed(3)})`);
-      bandGrad.addColorStop(0.66, `rgba(96, 165, 250, ${(0.34 - Math.abs(norm) * 0.22).toFixed(3)})`);
-      bandGrad.addColorStop(1, 'rgba(147, 197, 253, 0.04)');
+  // 柔和全局钴蓝氛围体积光
+  float amb = exp(-dot(q * vec2(0.85, 1.15), q * vec2(0.85, 1.15)) * 1.45);
+  col += vec3(0.02, 0.24, 0.88) * amb * 0.62;
 
-      ctx.strokeStyle = bandGrad;
-      ctx.lineWidth = 18 - Math.abs(norm) * 14;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(xStart, y0);
-      ctx.quadraticCurveTo(ctrlX, ctrlY, xEnd, y1);
-      ctx.stroke();
+  // 5 块极简平行磨砂光学玻璃条（纯连续体积光，无杂乱线条）
+  float wave = fract(t * 0.14);
+  float waveX = mix(-1.05, 1.15, wave);
+  for (int i = -2; i <= 2; i++) {
+    float fi = float(i);
+    float laneY = fi * 0.165 + sin(t * 0.45 + fi * 0.4) * 0.008;
+    float dy = rq.y - laneY;
 
-      // 细锐光学棱线
-      const lineGrad = ctx.createLinearGradient(xStart, y0, xEnd, y1);
-      lineGrad.addColorStop(0, 'rgba(147, 197, 253, 0)');
-      lineGrad.addColorStop(0.35, 'rgba(147, 197, 253, 0.42)');
-      lineGrad.addColorStop(0.72, 'rgba(219, 234, 254, 0.72)');
-      lineGrad.addColorStop(1, 'rgba(96, 165, 250, 0.08)');
-      ctx.strokeStyle = lineGrad;
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.moveTo(xStart, y0);
-      ctx.quadraticCurveTo(ctrlX, ctrlY, xEnd, y1);
-      ctx.stroke();
+    // 玻璃条软体积折射带
+    float body = smoothstep(0.068, 0.0, abs(dy)) * smoothstep(-0.85, -0.05, rq.x) * smoothstep(1.15, 0.35, rq.x);
+    // 上沿锐利冰白折光高光（模拟厚玻璃切割倒角）
+    float bevel = exp(-pow((dy - 0.026) / 0.0085, 2.0)) * smoothstep(-0.75, 0.05, rq.x) * smoothstep(1.08, 0.45, rq.x);
+    // 跨五条通道同步推进的柔和光潮（象征多路并行推理）
+    float dx = rq.x - (waveX - abs(fi) * 0.035);
+    float pulse = exp(-dx * dx * 6.5) * smoothstep(0.065, 0.0, abs(dy));
 
-      // 同一轮次跨 7 条并行路径同步亮起的推理节点
-      for (let k = 0; k < 2; k++) {
-        const u = (pulseX + k * 0.5 + i * 0.012) % 1;
-        const omt = 1 - u;
-        const nx = omt * omt * xStart + 2 * omt * u * ctrlX + u * u * xEnd;
-        const ny = omt * omt * y0 + 2 * omt * u * ctrlY + u * u * y1;
-        const env = Math.sin(u * Math.PI);
-        const ng = ctx.createRadialGradient(nx, ny, 0.5, nx, ny, 22);
-        ng.addColorStop(0, `rgba(224, 242, 254, ${(0.85 * env).toFixed(3)})`);
-        ng.addColorStop(0.35, `rgba(59, 130, 246, ${(0.45 * env).toFixed(3)})`);
-        ng.addColorStop(1, 'rgba(0, 72, 255, 0)');
-        ctx.fillStyle = ng;
-        ctx.beginPath();
-        ctx.arc(nx, ny, 22, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // 纵向同步扫描波面（象征同轮并行计算切面）
-    const scanX = xStart + pulseX * (xEnd - xStart);
-    const scanG = ctx.createLinearGradient(scanX - 42, 0, scanX + 42, 0);
-    scanG.addColorStop(0, 'rgba(59, 130, 246, 0)');
-    scanG.addColorStop(0.5, `rgba(147, 197, 253, ${(0.16 * Math.sin(pulseX * Math.PI)).toFixed(3)})`);
-    scanG.addColorStop(1, 'rgba(59, 130, 246, 0)');
-    ctx.fillStyle = scanG;
-    ctx.fillRect(scanX - 42, 0, 84, H);
-
-    ctx.restore();
+    float depthFade = 1.0 - abs(fi) * 0.14;
+    col += vec3(0.04, 0.28, 0.96) * body * 0.38 * depthFade;
+    col += vec3(0.42, 0.72, 1.00) * bevel * 0.56 * depthFade;
+    col += vec3(0.76, 0.90, 1.00) * pulse * 0.52 * depthFade;
   }
 
-  function drawSceneBidirectional(ctx, W, H, t, px, py) {
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#04091a');
-    bg.addColorStop(0.5, '#071436');
-    bg.addColorStop(1, '#040c24');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+  // 右侧细腻竖向长虹压花玻璃折射质感（极克制的光学纵纹）
+  float flute = 0.5 + 0.5 * sin(p.x * 62.0 + t * 0.35);
+  float fluteMask = smoothstep(0.0, 0.85, p.x) * amb;
+  col += vec3(0.24, 0.52, 1.0) * pow(flute, 5.0) * fluteMask * 0.09;
 
-    const cx = W * 0.62 + px * 24;
-    const cy = H * 0.47 + py * 16;
+  return col;
+}
 
-    // 中心双向交汇焦平面光辉
-    const core = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(W, H) * 0.52);
-    core.addColorStop(0, 'rgba(147, 197, 253, 0.44)');
-    core.addColorStop(0.22, 'rgba(37, 99, 235, 0.34)');
-    core.addColorStop(0.58, 'rgba(0, 72, 255, 0.10)');
-    core.addColorStop(1, 'rgba(4, 9, 26, 0)');
-    ctx.fillStyle = core;
-    ctx.fillRect(0, 0, W, H);
+// 02 · 双向全局建模：左右双曲面钴蓝光学透镜相向凝望，中间孕育纯净平衡光池
+vec3 sceneBidirectional(vec2 uv, vec2 p, float t) {
+  vec3 col = mix(vec3(0.015, 0.030, 0.092), vec3(0.028, 0.068, 0.190), smoothstep(-0.7, 0.8, p.x));
 
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+  vec2 c = p - vec2(0.26, 0.03) - uPtr * vec2(0.045, 0.03);
+  float breath = sin(t * 0.65) * 0.018;
 
-    // 左右两组对称相向的玻璃折射波弧（前文 + 后文双向涌向全局焦平面）
-    const arcs = 11;
-    for (let side of [-1, 1]) {
-      for (let i = 0; i < arcs; i++) {
-        const k = (i + 1) / arcs;
-        const radX = W * (0.09 + k * 0.34);
-        const radY = H * (0.14 + k * 0.44);
-        const shift = side * (W * 0.16 * (1 - k * 0.55));
-        const ox = cx + shift;
-        const wave = Math.sin(t * 1.15 - k * 3.8 * side) * 6;
-        const alpha = (0.42 - k * 0.28) * (0.78 + 0.22 * Math.sin(t * 1.4 - k * 4.5));
+  // 中心柔和对称光池（前文与后文交汇后的全局平衡光辉）
+  float centerGlow = exp(-dot(c * vec2(1.15, 1.35), c * vec2(1.15, 1.35)) * 2.4);
+  col += vec3(0.06, 0.34, 1.00) * centerGlow * 0.72;
+  col += vec3(0.68, 0.86, 1.00) * exp(-dot(c * vec2(2.6, 1.8), c * vec2(2.6, 1.8)) * 5.2) * 0.42;
 
-        ctx.strokeStyle = i % 3 === 0
-          ? `rgba(191, 219, 254, ${(alpha * 1.15).toFixed(3)})`
-          : `rgba(59, 130, 246, ${(alpha * 0.95).toFixed(3)})`;
-        ctx.lineWidth = i % 3 === 0 ? 1.7 : 1.05;
-        ctx.beginPath();
-        const a0 = side < 0 ? -Math.PI * 0.44 : Math.PI * 0.56;
-        const a1 = side < 0 ? Math.PI * 0.44 : Math.PI * 1.44;
-        ctx.ellipse(ox + wave * side, cy, radX, radY, 0, a0, a1);
-        ctx.stroke();
-      }
-    }
+  // 左、右两片镜像对称的曲面光学玻璃雕塑（纯 SDF 柔润曲面，绝无交叉线网）
+  for (int s = 0; s < 2; s++) {
+    float side = s == 0 ? -1.0 : 1.0;
+    vec2 center = vec2(side * (0.48 + breath), 0.0);
+    float dOuter = length((c - center) * vec2(1.0, 0.88)) - 0.46;
+    float dInner = length((c - center * 1.18) * vec2(1.0, 0.84)) - 0.43;
+    // 月牙形光学厚透镜截面
+    float lens = max(dOuter, -dInner);
 
-    // 双向交织连贯光流（两股相反相位余弦场在中心共振叠加）
-    for (let s = 0; s < 5; s++) {
-      const amp = H * (0.05 + s * 0.032);
-      const dir = s % 2 === 0 ? 1 : -1;
-      const g = ctx.createLinearGradient(W * 0.15, cy, W * 0.98, cy);
-      g.addColorStop(0, 'rgba(37, 99, 235, 0)');
-      g.addColorStop(0.52, s === 0 ? 'rgba(224, 242, 254, 0.72)' : 'rgba(96, 165, 250, 0.32)');
-      g.addColorStop(1, 'rgba(37, 99, 235, 0)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = s === 0 ? 2.0 : 1.1;
-      ctx.beginPath();
-      for (let x = W * 0.12; x <= W; x += 6) {
-        const u = (x - cx) / (W * 0.42);
-        const env = Math.exp(-u * u * 1.5);
-        const y = cy + Math.sin(u * 4.6 - t * 1.6 * dir + s * 1.1) * amp * env;
-        if (x === W * 0.12) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
+    // 柔润玻璃体积填充
+    float fill = smoothstep(0.025, -0.025, lens);
+    // 面向中心一侧的镜面冰蓝折光亮边
+    float faceCenter = smoothstep(-0.08, 0.25, -side * (c.x - center.x));
+    float rim = exp(-abs(dOuter) * 46.0) * faceCenter;
+    float softCaustic = exp(-max(lens, 0.0) * 14.0) * faceCenter;
 
-    // 中心全局共振竖轴微芒
-    const axis = ctx.createLinearGradient(cx, cy - H * 0.38, cx, cy + H * 0.38);
-    axis.addColorStop(0, 'rgba(147, 197, 253, 0)');
-    axis.addColorStop(0.5, 'rgba(224, 242, 254, 0.55)');
-    axis.addColorStop(1, 'rgba(147, 197, 253, 0)');
-    ctx.strokeStyle = axis;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - H * 0.38);
-    ctx.lineTo(cx, cy + H * 0.38);
-    ctx.stroke();
-
-    ctx.restore();
+    col = mix(col, col + vec3(0.05, 0.25, 0.88) * 0.46, fill * 0.82);
+    col += vec3(0.18, 0.46, 1.00) * softCaustic * 0.36;
+    col += vec3(0.72, 0.84, 1.00) * rim * 0.72;
   }
 
-  function drawSceneRefinement(ctx, W, H, t, px, py) {
-    const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#04091b');
-    bg.addColorStop(0.55, '#081538');
-    bg.addColorStop(1, '#050d24');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+  // 一道极柔缓的水平平衡光带穿过中心焦平面
+  float horizon = exp(-pow(c.y / 0.018, 2.0)) * exp(-c.x * c.x * 2.2);
+  col += vec3(0.58, 0.78, 1.00) * horizon * 0.34;
 
-    const cx = W * 0.65 + px * 24;
-    const cy = H * 0.47 + py * 16;
-    const R = Math.min(W, H) * 0.40;
+  return col;
+}
 
-    // 周期性去噪收敛脉冲（0 = 柔和散景噪声, 1 = 锐利水晶晶核）
-    const focus = 0.5 + 0.5 * Math.sin(t * 0.95);
+// 03 · 多轮原地修正：单块极简斜切钴蓝光学晶体，在柔雾散景与锐利清透间从容呼吸
+vec3 sceneRefinement(vec2 uv, vec2 p, float t) {
+  vec3 col = mix(vec3(0.014, 0.028, 0.088), vec3(0.032, 0.075, 0.205), smoothstep(-0.7, 0.85, p.x));
 
-    const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, R * 1.9);
-    glow.addColorStop(0, `rgba(147, 197, 253, ${(0.34 + focus * 0.22).toFixed(3)})`);
-    glow.addColorStop(0.32, 'rgba(0, 72, 255, 0.26)');
-    glow.addColorStop(0.7, 'rgba(15, 23, 42, 0.05)');
-    glow.addColorStop(1, 'rgba(4, 9, 27, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+  vec2 c = p - vec2(0.28, 0.02) - uPtr * vec2(0.045, 0.03);
+  // 极轻微的建筑透视倾斜
+  float ang = -0.14 + sin(t * 0.32) * 0.025;
+  mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
+  vec2 rc = rot * c;
 
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
+  // 呼吸对焦周期：0.0 = 外缘柔焦磨砂，1.0 = 晶体棱边极致清透锐利
+  float clarity = 0.5 + 0.5 * sin(t * 0.72);
+  float edgeBlur = mix(0.048, 0.008, clarity);
 
-    // 外圈柔焦散景粒子 -> 向内收敛对齐至同心多面晶体环
-    const count = 84;
-    for (let i = 0; i < count; i++) {
-      const ring = i % 3;
-      const baseA = (i / count) * Math.PI * 2 + t * (0.14 - ring * 0.04) * (ring % 2 === 0 ? 1 : -1);
-      const targetR = R * (0.42 + ring * 0.26);
-      const jitterR = (hash(i * 5.7) - 0.5) * R * 0.68 * (1 - focus * 0.72);
-      const jitterA = (hash(i * 9.1) - 0.5) * 0.55 * (1 - focus * 0.78);
-      const r = targetR + jitterR;
-      const a = baseA + jitterA;
-      const x = cx + Math.cos(a) * r * 1.24;
-      const y = cy + Math.sin(a) * r * 0.76;
-      const pr = 1.6 + (1 - focus) * (2.5 + hash(i * 3.1) * 4.5);
-      const op = 0.22 + focus * 0.58;
-      const pg = ctx.createRadialGradient(x, y, 0.2, x, y, pr * 2.4);
-      pg.addColorStop(0, `rgba(219, 234, 254, ${op.toFixed(3)})`);
-      pg.addColorStop(0.5, `rgba(59, 130, 246, ${(op * 0.45).toFixed(3)})`);
-      pg.addColorStop(1, 'rgba(0, 72, 255, 0)');
-      ctx.fillStyle = pg;
-      ctx.beginPath();
-      ctx.arc(x, y, pr * 2.4, 0, Math.PI * 2);
-      ctx.fill();
+  // 背面温暖深蓝光学晕影
+  float halo = exp(-dot(c * vec2(0.95, 1.05), c * vec2(0.95, 1.05)) * 2.1);
+  col += vec3(0.02, 0.26, 0.92) * halo * 0.68;
+
+  // 三层由大到小叠加的极简圆角光学玻璃体（外层轻雾 -> 中层磨砂 -> 核心锐利晶块）
+  float d3 = sdRoundBox(rc - vec2(-0.04, 0.02), vec2(0.40, 0.27), 0.07);
+  float d2 = sdRoundBox(rc, vec2(0.31, 0.21), 0.055);
+  float d1 = sdRoundBox(rc + vec2(0.045, -0.02), vec2(0.22, 0.15), 0.04);
+
+  // 外层大气柔雾层
+  float f3 = smoothstep(0.085, -0.04, d3);
+  col += vec3(0.05, 0.24, 0.78) * f3 * 0.26;
+  col += vec3(0.30, 0.58, 1.00) * exp(-abs(d3) * 16.0) * 0.18;
+
+  // 中层半透磨砂玻璃层
+  float f2 = smoothstep(edgeBlur * 1.4, -0.015, d2);
+  float grad2 = smoothstep(-0.32, 0.32, rc.x - rc.y * 0.6);
+  col = mix(col, col + mix(vec3(0.04, 0.20, 0.68), vec3(0.14, 0.48, 1.00), grad2) * 0.52, f2 * 0.85);
+  col += vec3(0.55, 0.78, 1.00) * exp(-abs(d2) / max(edgeBlur * 0.9, 0.009)) * 0.34;
+
+  // 核心锐利蓝宝石棱块（右侧折光面极致清晰）
+  float f1 = smoothstep(edgeBlur, -0.006, d1);
+  float sheen = smoothstep(-0.24, 0.24, rc.x * 0.85 + rc.y * 0.55);
+  vec3 crystal = mix(vec3(0.06, 0.30, 0.92), vec3(0.36, 0.68, 1.00), sheen);
+  col = mix(col, col * 0.65 + crystal * 0.72, f1 * 0.92);
+
+  // 锐利光学倒角高光（清晰度上升时如钻石边缘般精准点亮）
+  float rimSharp = exp(-abs(d1) / mix(0.024, 0.0045, clarity));
+  float rimLight = smoothstep(-0.15, 0.25, rc.x + rc.y * 0.4);
+  col += vec3(0.74, 0.85, 1.00) * rimSharp * (0.35 + 0.65 * rimLight) * (0.45 + 0.55 * clarity);
+
+  return col;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+
+  vec3 col;
+  if (uMode == 0) col = sceneParallel(uv, p, uTime);
+  else if (uMode == 1) col = sceneBidirectional(uv, p, uTime);
+  else col = sceneRefinement(uv, p, uTime);
+
+  // 电影级柔和色阶压缩 + 极细腻光学胶片颗粒防色带
+  col = col / (1.0 + col * 0.28);
+  col = pow(max(col, 0.0), vec3(0.95));
+  col += (hash(gl_FragCoord.xy + fract(uTime) * 37.0) - 0.5) / 255.0 * 2.2;
+
+  o = vec4(col, 1.0);
+}`;
+
+  function initWebGLRenderer(canvas, modeIdx) {
+    const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    if (!gl) return null;
+    const comp = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    let prog;
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, comp(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, comp(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    } catch (e) {
+      return null;
     }
+    const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uPtr = gl.getUniformLocation(prog, 'uPtr');
+    const uMode = gl.getUniformLocation(prog, 'uMode');
+    const vao = gl.createVertexArray();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // 多层同心玻璃折射环（由外圈柔雾到核心锐利）
-    for (let k = 0; k < 5; k++) {
-      const f = (k + 1) / 5;
-      const rx = R * (0.28 + f * 0.88);
-      const ry = R * (0.19 + f * 0.58);
-      const tilt = -0.22 + k * 0.09 + Math.sin(t * 0.5 + k) * 0.04;
-      const crisp = (1 - f * 0.68) * (0.45 + focus * 0.55);
-
-      ctx.strokeStyle = k < 2
-        ? `rgba(219, 234, 254, ${(crisp * 0.85).toFixed(3)})`
-        : `rgba(96, 165, 250, ${(crisp * 0.52).toFixed(3)})`;
-      ctx.lineWidth = k < 2 ? 1.8 : 1.0 + (1 - focus) * 1.2;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, tilt, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // 核心锐利几何八面晶核（收敛瞬间绽放清澈折光）
-    const coreR = R * (0.26 + focus * 0.05);
-    const rot = t * 0.22;
-    const pts = [];
-    for (let v = 0; v < 6; v++) {
-      const a = rot + (v * Math.PI) / 3;
-      pts.push([cx + Math.cos(a) * coreR * 1.12, cy + Math.sin(a) * coreR * 0.86]);
-    }
-    ctx.strokeStyle = `rgba(224, 242, 254, ${(0.35 + focus * 0.55).toFixed(3)})`;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
-    ctx.closePath();
-    ctx.stroke();
-    // 内部结晶折射棱线
-    ctx.strokeStyle = `rgba(147, 197, 253, ${(0.18 + focus * 0.32).toFixed(3)})`;
-    ctx.lineWidth = 0.85;
-    for (let v = 0; v < 3; v++) {
-      ctx.beginPath();
-      ctx.moveTo(pts[v][0], pts[v][1]);
-      ctx.lineTo(pts[v + 3][0], pts[v + 3][1]);
-      ctx.stroke();
-    }
-
-    ctx.restore();
+    return {
+      resize(w, h) {
+        canvas.width = Math.max(2, Math.round(w * dpr));
+        canvas.height = Math.max(2, Math.round(h * dpr));
+      },
+      draw(t, px, py) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(prog);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, t);
+        gl.uniform2f(uPtr, px, py);
+        gl.uniform1i(uMode, modeIdx);
+        gl.bindVertexArray(vao);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
   }
 
-  const RENDERERS = {
-    parallel: drawSceneParallel,
-    bidirectional: drawSceneBidirectional,
-    refinement: drawSceneRefinement
-  };
+  const MODE_MAP = { parallel: 0, bidirectional: 1, refinement: 2 };
 
   function mountFeatureCarousel(root) {
     if (!root) return;
@@ -305,25 +247,18 @@
     let lastTs = performance.now();
     let ptrX = 0, ptrY = 0, tgtX = 0, tgtY = 0;
 
-    // 为每张 Slide 准备高分 Retina Canvas
-    const slideCanvases = slides.map(sl => {
+    const renderers = slides.map(sl => {
       const cv = sl.querySelector('canvas.md-fcar-canvas');
-      const mode = cv ? cv.dataset.scene : null;
-      return { sl, cv, ctx: cv ? cv.getContext('2d') : null, mode, w: 960, h: 440 };
+      const m = cv ? (MODE_MAP[cv.dataset.scene] ?? 0) : 0;
+      const glr = cv ? initWebGLRenderer(cv, m) : null;
+      return { sl, glr };
     });
 
     function resizeAll() {
       if (!stage) return;
       const r = stage.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
-      slideCanvases.forEach(item => {
-        if (!item.cv || !item.ctx) return;
-        item.w = r.width;
-        item.h = r.height;
-        item.cv.width = Math.round(r.width * DPR);
-        item.cv.height = Math.round(r.height * DPR);
-        item.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      });
+      renderers.forEach(item => item.glr && item.glr.resize(r.width, r.height));
     }
     resizeAll();
     if ('ResizeObserver' in window) new ResizeObserver(resizeAll).observe(stage);
@@ -391,8 +326,8 @@
       lastTs = now;
       if (!inView) return;
 
-      ptrX += (tgtX - ptrX) * 0.08;
-      ptrY += (tgtY - ptrY) * 0.08;
+      ptrX += (tgtX - ptrX) * 0.07;
+      ptrY += (tgtY - ptrY) * 0.07;
 
       if (!paused) {
         elapsed += dt * 1000;
@@ -403,22 +338,16 @@
       }
 
       const t = now * 0.001;
-      // 渲染当前与正在淡出的光学画布
-      slideCanvases.forEach((item, i) => {
-        if (!item.ctx || !item.mode) return;
-        const opacity = i === cur ? 1 : parseFloat(getComputedStyle(item.sl).opacity || '0');
-        if (opacity <= 0.01) return;
-        const fn = RENDERERS[item.mode];
-        if (fn) fn(item.ctx, item.w, item.h, t, ptrX, ptrY);
+      renderers.forEach((item, i) => {
+        if (!item.glr) return;
+        const op = i === cur ? 1 : parseFloat(getComputedStyle(item.sl).opacity || '0');
+        if (op <= 0.01) return;
+        item.glr.draw(t, ptrX, ptrY);
       });
     }
 
     applyActive(0);
-    // 首帧立即绘制所有 3 张画布避免切换闪黑
-    slideCanvases.forEach(item => {
-      const fn = item.ctx && RENDERERS[item.mode];
-      if (fn) fn(item.ctx, item.w, item.h, 0.4, 0, 0);
-    });
+    renderers.forEach(item => item.glr && item.glr.draw(1.1, 0, 0));
     requestAnimationFrame(tick);
   }
 

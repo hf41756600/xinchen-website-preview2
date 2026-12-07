@@ -18,7 +18,6 @@
   const prefersReduced = () => false;
 
   function getLogoSvg() {
-    if (window.xcLang === 'en' && window.XC_BRAND_SVG_EN) return window.XC_BRAND_SVG_EN;
     return window.XC_BRAND_SVG || '<span style="font-weight:700;font-size:var(--fs-base)">西湖心辰</span>';
   }
 
