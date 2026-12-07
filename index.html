@@ -809,11 +809,14 @@ html[lang^="zh"] .copy h1 {
 .dc-sc.ar-cur { background: #334155; color: #fff; }
 .dc-sc.ar-done { background: #fff; color: #475569; }
 
-/* 具身动作对比 */
-.dc-emb-svg {
-  width: 100%; height: auto; display: block;
-  border-radius: 14px; background: #fbfcfe; border: 1px solid #e8eef6;
+/* 具身动作对比（1:1 复刻原版 Figma 3D 6-DOF CAD 机械臂双栏对比） */
+.dc-emb-host {
+  width: 100%; border-radius: 14px; overflow: hidden;
+  background: #fbfcfe; border: 1px solid #e8eef6;
 }
+.dc-emb-host svg { width: 100%; height: auto; display: block; }
+@keyframes embPulse { 0% { opacity: .75; transform: scale(.86); } 70% { opacity: 0; transform: scale(1.42); } 100% { opacity: 0; transform: scale(1.42); } }
+.emb-pulse-ring { transform-box: fill-box; transform-origin: center; animation: embPulse 2.2s ease-out infinite; }
 .dc-chunk-bars {
   margin-top: 12px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
 }
@@ -1492,6 +1495,7 @@ html[lang^="zh"] .copy h1 {
 <script src="assets/js/home-kv-webgl.js"></script>
 <script src="assets/js/earth-mask.js"></script>
 <script src="assets/js/dot-earth.js"></script>
+<script src="assets/js/demo-cad-svgs.js"></script>
 <script src="assets/js/diffusion-compare.js"></script>
 <script>
 (() => {

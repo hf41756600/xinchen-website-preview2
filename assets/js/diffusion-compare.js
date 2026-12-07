@@ -603,44 +603,356 @@
       await Promise.all([leftTask, rightTask]);
     }
 
-    /* ==================== TAB 5: EMBODIED（整段动作块平滑规划 vs. 逐帧串行停顿） ==================== */
+    /* ==================== TAB 5: EMBODIED（双栏 1:1 Figma 原版 3D 6-DOF CAD 机械臂对比） ==================== */
+    function mountCadArmInstance(hostEl, prefix, isDiff, en) {
+      if (!hostEl || !window.XC_DEMO_SVGS || !window.XC_DEMO_SVGS.embodied) return null;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const quint = x => { x = clamp(x, 0, 1); return x * x * x * (10 + x * (-15 + 6 * x)); };
+
+      // 独立命名空间重写 SVG 内所有 id 与 url(#id)，保证左右两台 3D 机械臂零 ID 冲突
+      let raw = window.XC_DEMO_SVGS.embodied
+        .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
+        .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}${id})`);
+      if (!isDiff) {
+        // 右侧传统自回归整体切换为冷静灰蓝金属系，突出左侧 Westlake 钴蓝主视觉
+        raw = raw
+          .replace(/#0048FF/gi, '#64748B')
+          .replace(/#49A9F7/gi, '#94A3B8')
+          .replace(/#93C5FD/gi, '#CBD5E1')
+          .replace(/#D6EBFF/gi, '#E2E8F0')
+          .replace(/#EFF6FF/gi, '#F1F5F9')
+          .replace(/#EFF7FF/gi, '#F1F5F9');
+      }
+      hostEl.innerHTML = raw;
+
+      const svg = hostEl.querySelector('svg');
+      if (!svg) return null;
+      if (en) {
+        svg.querySelectorAll('tspan').forEach(ts => {
+          const txt = (ts.textContent || '').trim();
+          if (txt === '起始位') ts.textContent = 'Start';
+          else if (txt === '目标托盘') ts.textContent = 'Target Tray';
+        });
+      }
+      const qid = id => svg.querySelector('#' + prefix + id);
+      const ns = 'http://www.w3.org/2000/svg';
+      const elNS = (tag, attrs = {}) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        return el;
+      };
+
+      const cad = qid('cad-bezier-6dof-arm-coaxial');
+      if (!cad) return null;
+      const defs = svg.querySelector('defs') || svg.insertBefore(elNS('defs'), svg.firstChild);
+      const accent = isDiff ? '#0048FF' : '#64748B';
+
+      const dynGrads = document.createElementNS(ns, 'g');
+      dynGrads.innerHTML = `
+        <linearGradient id="${prefix}CadSide" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#E6ECF3"/><stop offset="100%" stop-color="#CFD8E3"/>
+        </linearGradient>
+        <linearGradient id="${prefix}CadFace" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="78%" stop-color="#F6F9FC"/><stop offset="100%" stop-color="#EAEFF5"/>
+        </linearGradient>
+        <linearGradient id="${prefix}CadDrum" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8FAFC"/><stop offset="52%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>`;
+      while (dynGrads.firstChild) defs.appendChild(dynGrads.firstChild);
+
+      const startGhost = qid('Group_2');
+      const shadowGrp = qid('Vector_37');
+      ['Vector_38', 'Vector_39', 'Vector_40', 'Group_17', 'Group_18', 'Group_19', 'Group_20', 'Group_21'].forEach(id => qid(id)?.remove());
+
+      const leaderDot = qid('Vector_127');
+      const leaderLine = qid('Vector_128');
+      const callout = qid('callout-active');
+      const calloutTspan = callout?.querySelector('tspan');
+      const calloutRects = callout ? Array.from(callout.querySelectorAll('rect')) : [];
+      const pillW = en ? 96 : (isDiff ? 82 : 90);
+      calloutRects.forEach(r => r.setAttribute('width', String(pillW)));
+      const wpDots = [qid('Vector_32'), qid('Vector_34'), qid('Vector_36')];
+
+      // 右侧自回归：隐藏整段平滑预规划虚线弧，改为「逐帧逐步生成的折线轨迹 + 仅 1 步短程前瞻」
+      let arTrailPast = null, arTrailNext = null, arKnotsGrp = null;
+      const origArc = qid('Vector_30');
+      if (!isDiff && origArc) {
+        origArc.setAttribute('opacity', '0');
+        wpDots.forEach(d => d && d.setAttribute('opacity', '0'));
+        const arTrajGrp = elNS('g', { 'pointer-events': 'none' });
+        arTrailPast = elNS('path', { fill: 'none', stroke: '#64748B', 'stroke-width': '1.05', 'stroke-dasharray': '2.4 1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        arTrailNext = elNS('path', { fill: 'none', stroke: '#94A3B8', 'stroke-width': '0.9', 'stroke-dasharray': '1.4 2.2', 'stroke-linecap': 'round', opacity: '0.85' });
+        arKnotsGrp = elNS('g');
+        arTrajGrp.append(arTrailPast, arTrailNext, arKnotsGrp);
+        cad.insertBefore(arTrajGrp, origArc);
+      }
+
+      const dropLinesGrp = elNS('g', { 'pointer-events': 'none' });
+      const armBackGrp = elNS('g');
+      const jawLeftGrp = elNS('g');
+      const cupUnitGrp = elNS('g');
+      const jawRightGrp = elNS('g');
+      const wristHeadGrp = elNS('g');
+      const armFrontGrp = elNS('g');
+
+      const insertRef = qid('Group_4') || leaderDot;
+      [dropLinesGrp, armBackGrp, jawLeftGrp, cupUnitGrp, jawRightGrp, wristHeadGrp, armFrontGrp].forEach(g => cad.insertBefore(g, insertRef));
+
+      ['Group_4', 'Group_5', 'Group_6'].forEach(id => { const el = qid(id); if (el) jawLeftGrp.appendChild(el); });
+      ['Group_7', 'Group_8'].forEach(id => { const el = qid(id); if (el) cupUnitGrp.appendChild(el); });
+      ['Group_9', 'Group_10', 'Group_11', 'Vector_63', 'Vector_64'].forEach(id => { const el = qid(id); if (el) jawRightGrp.appendChild(el); });
+      ['Group_12', 'Group_13', 'Vector_74', 'Group_14', 'Vector_78', 'Group_15', 'Vector_89', 'Group_16', 'Vector_91'].forEach(id => { const el = qid(id); if (el) wristHeadGrp.appendChild(el); });
+
+      const dLineL = elNS('line', { stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.5' });
+      const dLineC = elNS('line', { stroke: accent, 'stroke-width': '0.42', 'stroke-dasharray': '1.7 1.5', opacity: '0.52' });
+      const dLineR = elNS('line', { stroke: '#94A3B8', 'stroke-width': '0.38', 'stroke-dasharray': '1.6 1.5' });
+      dropLinesGrp.append(dLineL, dLineC, dLineR);
+
+      if (isDiff && shadowGrp) {
+        const fx = elNS('g', { 'pointer-events': 'none' });
+        fx.innerHTML = `<ellipse cx="229.2" cy="181.2" rx="10" ry="5.8" fill="none" stroke="${accent}" stroke-width="0.9" class="emb-pulse-ring"/>`;
+        cad.insertBefore(fx, shadowGrp);
+      }
+
+      // 原版 3D ISO 30° 投影与固定基座 6-DOF 逆运动学
+      const C30 = Math.cos(Math.PI / 6), S30 = 0.5;
+      const OX = 135.35, OY = 147.08;
+      const proj = p => [OX + (p[0] - p[1]) * C30, OY + (p[0] + p[1]) * S30 - p[2]];
+      const add3 = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s];
+      const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const norm3 = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+      const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+      const BASE = [-130, -90, 155], L1 = 125, L2 = 150, WRIST_DZ = 59.17;
+      const REF_CUP_X = 161.63, REF_CUP_Y = 123.46, REF_SHAD_X = 161.63, REF_SHAD_Y = 157.92;
+      const TX = 92.88, TY = -15.48, TRAY_Z = 4.73;
+
+      function solveIK3D(W) {
+        const dx = W[0] - BASE[0], dy = W[1] - BASE[1], dz = W[2] - BASE[2];
+        const yaw = Math.atan2(dy, dx);
+        const r = Math.hypot(dx, dy);
+        const d = clamp(Math.hypot(r, dz), Math.abs(L1 - L2) + 2, L1 + L2 - 1);
+        const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+        const phi = Math.atan2(dz, r);
+        const th1 = phi - Math.acos(cosA);
+        const er = L1 * Math.cos(th1), ez = L1 * Math.sin(th1);
+        const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+        const E = [BASE[0] + er * cyw, BASE[1] + er * syw, BASE[2] + ez];
+        const th12 = Math.atan2(dz - ez, r - er);
+        return { E, W, th1, th12, ax: [-syw, cyw, 0], e1: [cyw, syw, 0], e2: [0, 0, 1] };
+      }
+
+      const polyStr = pts => 'M' + pts.map(p => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join('L') + 'Z';
+      function extrudedSidePath(ptsB, ptsF) {
+        const n = ptsF.length, ex = ptsF[0][0] - ptsB[0][0], ey = ptsF[0][1] - ptsB[0][1], px = -ey, py = ex;
+        let iMin = 0, iMax = 0, vMin = Infinity, vMax = -Infinity;
+        for (let i = 0; i < n; i++) {
+          const v = ptsF[i][0] * px + ptsF[i][1] * py;
+          if (v < vMin) { vMin = v; iMin = i; }
+          if (v > vMax) { vMax = v; iMax = i; }
+        }
+        const walk = (from, to) => { const arr = []; for (let i = from; ; i = (i + 1) % n) { arr.push(i); if (i === to) break; } return arr; };
+        const arcA = walk(iMin, iMax), arcB = walk(iMax, iMin);
+        const mA = arcA[arcA.length >> 1], mB = arcB[arcB.length >> 1];
+        const backArc = (ptsF[mA][0] * ex + ptsF[mA][1] * ey) < (ptsF[mB][0] * ex + ptsF[mB][1] * ey) ? arcA : arcB;
+        const out = [];
+        for (let k = 0; k < backArc.length; k++) out.push(ptsB[backArc[k]]);
+        for (let k = backArc.length - 1; k >= 0; k--) out.push(ptsF[backArc[k]]);
+        return polyStr(out);
+      }
+
+      function renderLinkSVG(P0, P1, rad, ax, offBack, offFront) {
+        const u = norm3(sub3(P1, P0)), v = norm3(cross3(ax, u)), seg = 11, pts3 = [], ptsIn = [];
+        for (let i = 0; i <= seg; i++) {
+          const a = -Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
+          pts3.push(add3(add3(P1, u, ca * rad), v, sa * rad));
+          ptsIn.push(add3(add3(P1, u, ca * rad * 0.72), v, sa * rad * 0.72));
+        }
+        for (let i = 0; i <= seg; i++) {
+          const a = Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
+          pts3.push(add3(add3(P0, u, ca * rad), v, sa * rad));
+          ptsIn.push(add3(add3(P0, u, ca * rad * 0.72), v, sa * rad * 0.72));
+        }
+        const ptsB = pts3.map(p => proj(add3(p, ax, offBack)));
+        const ptsF = pts3.map(p => proj(add3(p, ax, offFront)));
+        const ptsFI = ptsIn.map(p => proj(add3(p, ax, offFront)));
+        return `
+          <path d="${extrudedSidePath(ptsB, ptsF)}" fill="url(#${prefix}CadSide)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(ptsF)}" fill="url(#${prefix}CadFace)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(ptsFI)}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>`;
+      }
+
+      function renderServoDrumSVG(C, R, ax, e1, e2, offBack, offFront, rotAngle, nBolts, showDetails = true) {
+        const seg = 24;
+        const ring = (rad, off) => {
+          const arr = [];
+          for (let i = 0; i < seg; i++) {
+            const a = (Math.PI * 2 * i) / seg;
+            arr.push(proj(add3(add3(add3(C, e1, Math.cos(a) * rad), e2, Math.sin(a) * rad), ax, off)));
+          }
+          return arr;
+        };
+        const outerB = ring(R, offBack), outerF = ring(R, offFront), midSeam = ring(R, (offBack + offFront) * 0.5);
+        let html = `
+          <path d="${extrudedSidePath(outerB, outerF)}" fill="url(#${prefix}CadDrum)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
+          <path d="${polyStr(midSeam)}" fill="none" stroke="#94A3B8" stroke-width="0.24" opacity="0.65"/>
+          <path d="${polyStr(outerF)}" fill="#FFFFFF" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>`;
+        if (!showDetails) return html;
+        html += `
+          <path d="${polyStr(ring(R * 0.85, offFront))}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>
+          <path d="${polyStr(ring(R * 0.56, offFront))}" fill="#F1F5F9" stroke="#64748B" stroke-width="0.32"/>
+          <path d="${polyStr(ring(R * 0.28, offFront))}" fill="#334155" stroke="#1E293B" stroke-width="0.32"/>`;
+        const pTick0 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.08), e2, Math.sin(rotAngle) * R * 0.08), ax, offFront));
+        const pTick1 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.50), e2, Math.sin(rotAngle) * R * 0.50), ax, offFront));
+        html += `<line x1="${pTick0[0].toFixed(2)}" y1="${pTick0[1].toFixed(2)}" x2="${pTick1[0].toFixed(2)}" y2="${pTick1[1].toFixed(2)}" stroke="${accent}" stroke-width="0.7" stroke-linecap="round"/>`;
+        const bRad = R * 0.71;
+        for (let k = 0; k < nBolts; k++) {
+          const a = rotAngle + (Math.PI * 2 * k) / nBolts;
+          const bp = proj(add3(add3(add3(C, e1, Math.cos(a) * bRad), e2, Math.sin(a) * bRad), ax, offFront));
+          html += `<circle cx="${bp[0].toFixed(2)}" cy="${bp[1].toFixed(2)}" r="${(R * 0.072).toFixed(2)}" fill="#FFFFFF" stroke="#64748B" stroke-width="0.28"/>`;
+        }
+        return html;
+      }
+
+      const ARC_KEYS = [[0.00, 0.00], [0.28, 34.46], [0.55, 56.26], [0.78, 42.28], [1.00, 16.00]];
+      function sampleArcZ(s) {
+        s = clamp(s, 0, 1);
+        let i = 0;
+        while (i < ARC_KEYS.length - 2 && s > ARC_KEYS[i + 1][0]) i++;
+        const p0 = ARC_KEYS[Math.max(0, i - 1)], p1 = ARC_KEYS[i], p2 = ARC_KEYS[i + 1], p3 = ARC_KEYS[Math.min(ARC_KEYS.length - 1, i + 2)];
+        const h = p2[0] - p1[0], t = clamp((s - p1[0]) / h, 0, 1);
+        const m1 = (p2[1] - p0[1]) / (p2[0] - p0[0] || 1) * h, m2 = (p3[1] - p1[1]) / (p3[0] - p1[0] || 1) * h;
+        const t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * p1[1] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[1] + (t3 - t2) * m2;
+      }
+
+      function evalPlan(u, jitterZ = 0) {
+        u = clamp(u, 0, 8);
+        let cup = [0, 0, 0], grip = [0, 0, 23], jaw = 4.6, ghostOp = 0;
+        if (u < 1.2) {
+          const f = quint(u / 1.2);
+          grip = [lerp(12, 0, f), lerp(-2, 0, f), lerp(34, 22, f)];
+        } else if (u < 2.0) {
+          const f = quint((u - 1.2) / 0.8);
+          grip = [0, 0, lerp(22, 0, f)];
+        } else if (u < 2.5) {
+          const f = quint((u - 2.0) / 0.5);
+          grip = [0, 0, 0]; jaw = lerp(4.6, 0, f);
+        } else if (u < 3.4) {
+          const f = quint((u - 2.5) / 0.9), s = f * 0.28, z = sampleArcZ(s) + jitterZ;
+          cup = [TX * s, TY * s, z]; grip = cup; jaw = 0; ghostOp = clamp(f * 1.4, 0, 0.65);
+        } else if (u < 6.4) {
+          const f = quint((u - 3.4) / 3.0), s = 0.28 + f * 0.72, z = sampleArcZ(s) + jitterZ;
+          cup = [TX * s, TY * s, z]; grip = cup; jaw = 0; ghostOp = 0.65;
+        } else if (u < 7.1) {
+          const f = quint((u - 6.4) / 0.7), z = lerp(16.0, TRAY_Z, f);
+          cup = [TX, TY, z]; grip = cup; jaw = 0; ghostOp = 0.65;
+        } else if (u < 7.5) {
+          const f = quint((u - 7.1) / 0.4);
+          cup = [TX, TY, TRAY_Z]; grip = [TX, TY, TRAY_Z]; jaw = lerp(0, 4.6, f); ghostOp = 0.65;
+        } else {
+          const f = quint((u - 7.5) / 0.5);
+          cup = [TX, TY, TRAY_Z]; grip = [TX, TY, lerp(TRAY_Z, 23.0, f)]; jaw = 4.6; ghostOp = 0.65;
+        }
+        return { cup, grip, jaw, ghostOp };
+      }
+
+      return function renderPose(u, labelText, jitterZ = 0) {
+        const { cup, grip, jaw, ghostOp } = evalPlan(u, jitterZ);
+        const cupScr = proj(cup), gripScr = proj(grip), groundScr = proj([cup[0], cup[1], 0]);
+        const ik = solveIK3D([grip[0], grip[1], grip[2] + WRIST_DZ]);
+
+        armBackGrp.innerHTML =
+          renderLinkSVG(BASE, ik.E, 7.6, ik.ax, -9.8, -2.6) +
+          renderServoDrumSVG(ik.E, 9.6, ik.ax, ik.e1, ik.e2, -2.8, 5.2, ik.th1, 8, true) +
+          renderServoDrumSVG(ik.W, 7.0, ik.ax, ik.e1, ik.e2, -2.5, 5.2, ik.th12, 6, false);
+
+        armFrontGrp.innerHTML =
+          renderLinkSVG(ik.E, ik.W, 6.2, ik.ax, 5.2, 11.8) +
+          renderServoDrumSVG(ik.W, 6.5, ik.ax, ik.e1, ik.e2, 11.8, 14.2, ik.th12, 6, true);
+
+        const wdx = gripScr[0] - REF_CUP_X, wdy = gripScr[1] - REF_CUP_Y;
+        const jx = jaw * C30, jy = jaw * S30;
+        wristHeadGrp.setAttribute('transform', `translate(${wdx.toFixed(2)},${wdy.toFixed(2)})`);
+        jawLeftGrp.setAttribute('transform', `translate(${(wdx - jx).toFixed(2)},${(wdy - jy).toFixed(2)})`);
+        jawRightGrp.setAttribute('transform', `translate(${(wdx + jx).toFixed(2)},${(wdy + jy).toFixed(2)})`);
+
+        const cdx = cupScr[0] - REF_CUP_X, cdy = cupScr[1] - REF_CUP_Y;
+        cupUnitGrp.setAttribute('transform', `translate(${cdx.toFixed(2)},${cdy.toFixed(2)})`);
+        if (startGhost) startGhost.setAttribute('opacity', ghostOp.toFixed(2));
+
+        const liftH = Math.max(0, groundScr[1] - cupScr[1]);
+        if (shadowGrp) {
+          shadowGrp.setAttribute('transform', `translate(${(groundScr[0] - REF_SHAD_X).toFixed(2)},${(groundScr[1] - REF_SHAD_Y).toFixed(2)})`);
+          shadowGrp.setAttribute('opacity', liftH < 1.5 ? '0' : clamp(liftH / 14, 0.2, 1).toFixed(2));
+        }
+        if (liftH > 2.2) {
+          dropLinesGrp.setAttribute('opacity', clamp((liftH - 2) / 10, 0, 1).toFixed(2));
+          dLineL.setAttribute('x1', (cupScr[0] - 6.7).toFixed(1)); dLineL.setAttribute('y1', (cupScr[1] - 3.9).toFixed(1));
+          dLineL.setAttribute('x2', (groundScr[0] - 6.7).toFixed(1)); dLineL.setAttribute('y2', (groundScr[1] - 3.9).toFixed(1));
+          dLineC.setAttribute('x1', cupScr[0].toFixed(1)); dLineC.setAttribute('y1', cupScr[1].toFixed(1));
+          dLineC.setAttribute('x2', groundScr[0].toFixed(1)); dLineC.setAttribute('y2', groundScr[1].toFixed(1));
+          dLineR.setAttribute('x1', (cupScr[0] + 6.7).toFixed(1)); dLineR.setAttribute('y1', (cupScr[1] + 3.9).toFixed(1));
+          dLineR.setAttribute('x2', (groundScr[0] + 6.7).toFixed(1)); dLineR.setAttribute('y2', (groundScr[1] + 3.9).toFixed(1));
+        } else {
+          dropLinesGrp.setAttribute('opacity', '0');
+        }
+
+        const progS = clamp(cup[0] / TX, 0, 1);
+        if (isDiff) {
+          wpDots.forEach((d, i) => {
+            if (d) d.setAttribute('fill', progS >= [0.54, 0.77, 0.98][i] ? accent : 'white');
+          });
+        } else if (arTrailPast && arTrailNext && arKnotsGrp) {
+          // 逐帧生成的离散折线节点（带轻微高度偏差，体现无全局规划的局部贪心预测）
+          const arSteps = [0.0, 0.16, 0.34, 0.52, 0.68, 0.84, 1.0];
+          const arOffZ = [0, 7.5, -6.0, 8.2, -5.5, 6.2, 0];
+          const knotPt = (idx) => {
+            const s = arSteps[idx];
+            const z = s === 1 ? TRAY_Z : sampleArcZ(s) + arOffZ[idx];
+            const p = proj([TX * s, TY * s, z]);
+            return [p[0], p[1] - 11.2];
+          };
+          const curMid = [cupScr[0], cupScr[1] - 11.2];
+          if (u < 2.55) {
+            arTrailPast.setAttribute('d', '');
+            const k1 = knotPt(1);
+            arTrailNext.setAttribute('d', `M${curMid[0].toFixed(1)} ${curMid[1].toFixed(1)}L${k1[0].toFixed(1)} ${k1[1].toFixed(1)}`);
+            arKnotsGrp.innerHTML = '';
+          } else {
+            const pts = [knotPt(0)];
+            let nextIdx = arSteps.length - 1;
+            for (let i = 1; i < arSteps.length; i++) {
+              if (progS >= arSteps[i]) pts.push(knotPt(i));
+              else { nextIdx = i; break; }
+            }
+            const pastD = 'M' + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L') + `L${curMid[0].toFixed(1)} ${curMid[1].toFixed(1)}`;
+            arTrailPast.setAttribute('d', pastD);
+            if (progS < 0.99) {
+              const kn = knotPt(nextIdx);
+              arTrailNext.setAttribute('d', `M${curMid[0].toFixed(1)} ${curMid[1].toFixed(1)}L${kn[0].toFixed(1)} ${kn[1].toFixed(1)}`);
+            } else {
+              arTrailNext.setAttribute('d', '');
+            }
+            arKnotsGrp.innerHTML = pts.slice(1).map(p =>
+              `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6" fill="#FFFFFF" stroke="#64748B" stroke-width="0.75"/>`
+            ).join('');
+          }
+        }
+
+        const axDot = gripScr[0] + 12.8, ayDot = gripScr[1] - 8.1;
+        const maxPillX = 346 - pillW;
+        const pillX = clamp(axDot + 24, 198, maxPillX), pillY = clamp(ayDot - 24, 24, 118);
+        if (leaderDot) leaderDot.setAttribute('transform', `translate(${(axDot - 174.44).toFixed(2)},${(ayDot - 115.38).toFixed(2)})`);
+        if (leaderLine) leaderLine.setAttribute('d', `M${(axDot + 1.8).toFixed(1)} ${ayDot.toFixed(1)}L${(pillX - 10).toFixed(1)} ${(pillY + 9.8).toFixed(1)}H${(pillX - 2).toFixed(1)}`);
+        if (callout) callout.setAttribute('transform', `translate(${(pillX - 210.375).toFixed(2)},${(pillY - 94.375).toFixed(2)})`);
+        if (calloutTspan && labelText) calloutTspan.textContent = labelText;
+      };
+    }
+
     function runEmbodied(stage, myId) {
       const en = isEn();
-      const buildSceneSvg = (prefix, color, isDiff) => `
-        <svg class="dc-emb-svg" viewBox="0 0 420 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 等轴桌面 -->
-          <path d="M24 166 L195 108 L396 154 L222 214 Z" fill="#f8fafc" stroke="#dbe3ef" stroke-width="1.2"/>
-          <path d="M24 166 L222 214 L222 221 L24 173 Z" fill="#eef2f8"/>
-          <path d="M222 214 L396 154 L396 161 L222 221 Z" fill="#e2e8f0"/>
-          <!-- 左侧起始底座 -->
-          <ellipse cx="110" cy="156" rx="22" ry="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2.5"/>
-          <text x="110" y="182" text-anchor="middle" fill="#64748b" font-size="10">${en ? 'Start' : '起始位'}</text>
-          <!-- 右侧目标托盘 -->
-          <ellipse cx="304" cy="154" rx="34" ry="16" fill="${isDiff ? '#eef4ff' : '#f1f5f9'}" stroke="${color}" stroke-width="1.4"/>
-          <ellipse cx="304" cy="154" rx="24" ry="11" fill="none" stroke="${color}" stroke-opacity="0.35" stroke-dasharray="3 2"/>
-          <text x="304" y="184" text-anchor="middle" fill="${color}" font-size="10" font-weight="600">${en ? 'Target Tray' : '目标托盘'}</text>
-          <!-- 预测轨迹线 -->
-          <path id="${prefix}Path" d="${isDiff ? 'M110 144 C146 60, 268 56, 304 142' : 'M110 144 L140 112 L168 122 L202 88 L234 108 L266 96 L288 126 L304 142'}"
-                stroke="${color}" stroke-width="${isDiff ? '2.2' : '1.6'}" stroke-dasharray="${isDiff ? '0' : '4 3'}" stroke-opacity="${isDiff ? '0.85' : '0.6'}" fill="none"/>
-          <!-- 8 个动作块节点 -->
-          <g id="${prefix}Dots"></g>
-          <!-- 机械臂连杆与夹爪 -->
-          <g id="${prefix}Arm">
-            <rect x="34" y="128" width="26" height="14" rx="4" fill="#334155"/>
-            <line id="${prefix}Link1" x1="47" y1="128" x2="88" y2="74" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-            <line id="${prefix}Link2" x1="88" y1="74" x2="110" y2="122" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>
-            <circle id="${prefix}Joint" cx="88" cy="74" r="5" fill="#fff" stroke="#334155" stroke-width="2"/>
-            <path id="${prefix}Grip" d="M102 122 L102 132 M118 122 L118 132 M102 122 L118 122" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <!-- 桌面杯子 -->
-          <g id="${prefix}Cup" transform="translate(110, 144)">
-            <ellipse cx="0" cy="7" rx="11" ry="5" fill="rgba(15,23,42,.12)"/>
-            <path d="M-9 -12 L-7 6 C-7 9 7 9 7 6 L9 -12 Z" fill="#fff" stroke="${color}" stroke-width="1.5"/>
-            <ellipse cx="0" cy="-12" rx="9" ry="4" fill="${isDiff ? '#dbeafe' : '#e2e8f0'}" stroke="${color}" stroke-width="1.4"/>
-          </g>
-        </svg>
-      `;
-
       stage.innerHTML = `
         <div class="dc-split">
           <div class="dc-pane diff">
@@ -649,104 +961,108 @@
               <b>${en ? 'Westlake Diffusion Policy' : 'Westlake 扩散策略'}</b>
               <span class="dc-pane-tag diff">${en ? '8-Step Action Chunk' : '一次预测 8 步动作块'}</span>
             </div>
-            ${buildSceneSvg('dcEmbL', '#0048ff', true)}
+            <div class="dc-emb-host" id="dcCadL"></div>
             <div class="dc-chunk-bars diff" id="dcBarsL">${'<i></i>'.repeat(8)}</div>
             <div class="dc-pane-foot">
-              <span class="dc-foot-note" id="dcEmbNoteL">${en ? 'Continuous smooth trajectory planned in 1 pass' : '整段平滑轨迹一次成型，零停顿落盘'}</span>
-              <div class="dc-metric inline diff"><strong id="dcEmbNumL">1.4s</strong><span>${en ? '1 chunk plan' : '1 次整段规划'}</span></div>
+              <span class="dc-foot-note">${en ? 'Continuous smooth 6-DOF trajectory planned in 1 pass' : '一次规划整段连续轨迹，平滑无停顿落盘'}</span>
+              <div class="dc-metric inline diff"><strong id="dcEmbNumL">0.0s</strong><span>${en ? '1 chunk plan' : '1 次整段规划'}</span></div>
             </div>
           </div>
           <div class="dc-pane ar">
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Policy' : '传统自回归策略'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Myopic Step-by-Step' : '逐帧串行预测'}</span>
+              <span class="dc-pane-tag ar">${en ? 'Serial Step-by-Step' : '逐帧串行预测'}</span>
             </div>
-            ${buildSceneSvg('dcEmbR', '#64748b', false)}
+            <div class="dc-emb-host" id="dcCadR"></div>
             <div class="dc-chunk-bars ar" id="dcBarsR">${'<i></i>'.repeat(8)}</div>
             <div class="dc-pane-foot">
-              <span class="dc-foot-note" id="dcEmbNoteR">${en ? 'Pausing to re-predict after each micro-step…' : '每步需重新等待预测，轨迹停顿抖动'}</span>
+              <span class="dc-foot-note">${en ? 'Pauses to predict every frame with trajectory jitter' : '每步需停顿等待预测，轨迹不连贯'}</span>
               <div class="dc-metric inline ar"><strong id="dcEmbNumR">0.0s</strong><span>${en ? '8 serial steps' : '8 次串行预测'}</span></div>
             </div>
           </div>
         </div>
       `;
 
+      const poseL = mountCadArmInstance(stage.querySelector('#dcCadL'), 'dcL_', true, en);
+      const poseR = mountCadArmInstance(stage.querySelector('#dcCadR'), 'dcR_', false, en);
       const barsL = Array.from(stage.querySelectorAll('#dcBarsL i'));
       const barsR = Array.from(stage.querySelectorAll('#dcBarsR i'));
-      const cupL = stage.querySelector('#dcEmbLCup');
-      const cupR = stage.querySelector('#dcEmbRCup');
-      const l1L = stage.querySelector('#dcEmbLLink1'), l2L = stage.querySelector('#dcEmbLLink2'), jL = stage.querySelector('#dcEmbLJoint'), gL = stage.querySelector('#dcEmbLGrip');
-      const l1R = stage.querySelector('#dcEmbRLink1'), l2R = stage.querySelector('#dcEmbRLink2'), jR = stage.querySelector('#dcEmbRJoint'), gR = stage.querySelector('#dcEmbRGrip');
-      const dotsL = stage.querySelector('#dcEmbLDots'), dotsR = stage.querySelector('#dcEmbRDots');
-      const numL = stage.querySelector('#dcEmbNumL'), numR = stage.querySelector('#dcEmbNumR');
+      const numL = stage.querySelector('#dcEmbNumL');
+      const numR = stage.querySelector('#dcEmbNumR');
 
-      // 8 步平滑贝塞尔采样（左侧扩散）
-      const bez = (t) => {
-        const u = 1 - t;
-        const x = u*u*u*110 + 3*u*u*t*146 + 3*u*t*t*268 + t*t*t*304;
-        const y = u*u*u*144 + 3*u*u*t*60 + 3*u*t*t*56 + t*t*t*142;
-        return [x, y];
+      const stageLbl = (u) => {
+        const step = Math.max(1, Math.min(8, Math.round(u) || 1));
+        if (en) return (u < 1.35 ? 'Detecting' : u < 3.45 ? 'Grasping' : u < 6.45 ? 'Moving' : 'Placed') + ` t=${step}`;
+        return (u < 1.35 ? '识别中' : u < 3.45 ? '抓取中' : u < 6.45 ? '移动中' : '已放置') + ` t=${step}`;
       };
-      // 8 步折线抖动采样（右侧自回归）
-      const arPts = [[110,144],[140,112],[168,122],[202,88],[234,108],[266,96],[288,126],[304,142]];
 
-      // 左侧 8 个控制点在起始瞬间一次性点亮（整段规划）
-      dotsL.innerHTML = Array.from({ length: 8 }, (_, i) => {
-        const [x, y] = bez(i / 7);
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#0048ff" fill-opacity="0.9"/>`;
-      }).join('');
+      const DUR_L = 2600;   // 左侧扩散：2.6 秒丝滑连续完成整段 8 拍动作块
+      const DUR_R = 6800;   // 右侧自回归：6.8 秒逐帧停顿完成
+      const HOLD_END = 1800;
+      const RESET_DUR = 900;
+      const CYCLE = DUR_R + HOLD_END + RESET_DUR;
 
-      function poseArm(l1, l2, jt, gp, x, y) {
-        const bx = 47, by = 128;
-        const gx = x, gy = y - 18;
-        const mx = (bx + gx) * 0.5 - 12;
-        const my = Math.min(by, gy) - 42;
-        l1.setAttribute('x2', mx.toFixed(1)); l1.setAttribute('y2', my.toFixed(1));
-        l2.setAttribute('x1', mx.toFixed(1)); l2.setAttribute('y1', my.toFixed(1));
-        l2.setAttribute('x2', gx.toFixed(1)); l2.setAttribute('y2', gy.toFixed(1));
-        jt.setAttribute('cx', mx.toFixed(1)); jt.setAttribute('cy', my.toFixed(1));
-        gp.setAttribute('d', `M${(gx - 8).toFixed(1)} ${gy.toFixed(1)} L${(gx - 8).toFixed(1)} ${(gy + 10).toFixed(1)} M${(gx + 8).toFixed(1)} ${gy.toFixed(1)} L${(gx + 8).toFixed(1)} ${(gy + 10).toFixed(1)} M${(gx - 8).toFixed(1)} ${gy.toFixed(1)} L${(gx + 8).toFixed(1)} ${gy.toFixed(1)}`);
-      }
+      let startT = null;
+      const quint = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (10 + x * (-15 + 6 * x)); };
 
-      const startT = performance.now();
-      const DUR_L = 1400;
-      const DUR_R = 5200;
+      // 立即绘制首帧，绝不空白
+      if (poseL) poseL(0, stageLbl(0), 0);
+      if (poseR) poseR(0, stageLbl(0), 0);
 
       function tick(now) {
         if (myId !== runId) return;
-        const elap = now - startT;
+        if (startT === null) startT = now;
+        const elap = Math.max(0, now - startT) % CYCLE;
 
-        // 左侧扩散：丝滑单次缓动完成
-        const pL = Math.min(1, elap / DUR_L);
-        const eL = pL < 0.5 ? 2 * pL * pL : 1 - Math.pow(-2 * pL + 2, 2) / 2;
-        const [xL, yL] = bez(eL);
-        cupL.setAttribute('transform', `translate(${xL.toFixed(1)}, ${yL.toFixed(1)})`);
-        poseArm(l1L, l2L, jL, gL, xL, yL);
-        const doneL = Math.min(8, Math.max(1, Math.ceil(pL * 8)));
-        barsL.forEach((b, i) => b.classList.toggle('on', i < doneL));
-        numL.textContent = (pL * 1.4).toFixed(1) + 's';
+        let uL = 0, uR = 0, waitR = false, jitterR = 0;
+        let dispL = 0, dispR = 0;
 
-        // 右侧自回归：每一步前进后强制停顿 45% 时长模拟串行推理等待
-        const pR = Math.min(1, elap / DUR_R);
-        const segFloat = pR * 7;
-        const segIdx = Math.min(6, Math.floor(segFloat));
-        const segFrac = segFloat - segIdx;
-        // 前 45% 卡顿等待推理，后 55% 移动到下一点
-        const moveFrac = segFrac < 0.45 ? 0 : (segFrac - 0.45) / 0.55;
-        const a = arPts[segIdx], b = arPts[segIdx + 1];
-        const xR = pR >= 1 ? arPts[7][0] : a[0] + (b[0] - a[0]) * moveFrac;
-        const yR = pR >= 1 ? arPts[7][1] : a[1] + (b[1] - a[1]) * moveFrac;
-        cupR.setAttribute('transform', `translate(${xR.toFixed(1)}, ${yR.toFixed(1)})`);
-        poseArm(l1R, l2R, jR, gR, xR, yR);
-        const doneR = Math.min(8, Math.floor(segFloat) + 1);
-        barsR.forEach((bEl, i) => bEl.classList.toggle('on', i < doneR));
-        dotsR.innerHTML = arPts.slice(0, doneR).map(pt => `<circle cx="${pt[0]}" cy="${pt[1]}" r="2.8" fill="#64748b"/>`).join('');
-        numR.textContent = (pR * 5.8).toFixed(1) + 's';
+        if (elap <= DUR_R + HOLD_END) {
+          // 左侧扩散策略：平滑连续推进 0 -> 8
+          const pL = Math.min(1, elap / DUR_L);
+          uL = pL * 8;
+          dispL = pL * 1.4;
 
-        if (pR < 1) {
-          rafHandle = requestAnimationFrame(tick);
+          // 右侧自回归策略：每一步前 42% 冻结等待推理预测，后 58% 伴随微抖动推进
+          const pR = Math.min(1, elap / DUR_R);
+          if (pR >= 1) {
+            uR = 8; dispR = 5.8;
+          } else {
+            const segF = pR * 8;
+            const segI = Math.min(7, Math.floor(segF));
+            const frac = segF - segI;
+            waitR = frac < 0.42;
+            const move = waitR ? 0 : quint((frac - 0.42) / 0.58);
+            uR = segI + move;
+            jitterR = waitR ? 0 : Math.sin(move * Math.PI) * (segI % 2 === 0 ? 5.2 : -4.2);
+            dispR = pR * 5.8;
+          }
+        } else {
+          // 平滑轻盈复位准备下一轮循环
+          const rf = quint((elap - DUR_R - HOLD_END) / RESET_DUR);
+          uL = 8 * (1 - rf);
+          uR = 8 * (1 - rf);
+          dispL = 1.4;
+          dispR = 5.8;
         }
+
+        const doneL = Math.max(1, Math.min(8, Math.ceil(uL || 0.01)));
+        const doneR = Math.max(1, Math.min(8, Math.ceil(uR || 0.01)));
+        barsL.forEach((b, i) => b.classList.toggle('on', i < doneL));
+        barsR.forEach((b, i) => b.classList.toggle('on', i < doneR));
+        numL.textContent = dispL.toFixed(1) + 's';
+        numR.textContent = dispR.toFixed(1) + 's';
+
+        if (poseL) poseL(uL, stageLbl(uL), 0);
+        if (poseR) {
+          const rLbl = waitR
+            ? (en ? `Predicting t=${doneR}…` : `等待预测 t=${doneR}…`)
+            : stageLbl(uR);
+          poseR(uR, rLbl, jitterR);
+        }
+
+        rafHandle = requestAnimationFrame(tick);
       }
       rafHandle = requestAnimationFrame(tick);
     }
