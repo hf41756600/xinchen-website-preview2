@@ -147,16 +147,16 @@
 }
 
 .vision-pgrid {
-  margin-top: 44px;
+  margin-top: 38px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 .vision-pcard {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-radius: 22px;
+  border-radius: 20px;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid #e8eef6;
@@ -170,7 +170,7 @@
 }
 .vision-canvas-box {
   position: relative;
-  height: 214px;
+  height: 188px;
   background: linear-gradient(180deg, #f6f9ff 0%, #fbfdff 100%);
   border-bottom: 1px solid rgba(15, 23, 42, .05);
   overflow: hidden;
@@ -182,21 +182,21 @@
   height: 100%;
 }
 .vision-pbody {
-  padding: 24px 26px 28px;
+  padding: 20px 20px 24px;
   flex: 1;
 }
 .vision-pbody h3 {
   margin: 0;
-  font-size: var(--fs-lg);
+  font-size: var(--fs-md);
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--ink);
   line-height: 1.4;
 }
 .vision-pbody p {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: var(--fs-sm);
-  line-height: 1.78;
+  line-height: 1.75;
   color: var(--graphite);
 }
 
@@ -337,7 +337,7 @@
     </div>
   </section>
 
-  <!-- 模块 3 · 我们的愿景（宣言双栏 + 三张抽象交互式粒子卡片） -->
+  <!-- 模块 3 · 我们的愿景（宣言双栏 + 右栏对齐三张抽象交互式粒子卡片） -->
   <section class="ab-vision" id="vision">
     <div class="xc-wrap">
       <div class="vision-frame">
@@ -345,37 +345,37 @@
         <div class="vision-content">
           <p class="vision-lead rv">开创能让每个人受益的 AGI 智能时代，<br class="v-br">打造陪伴十亿人的 AI 智能伴侣。</p>
           <p class="vision-note rv">我们相信，通用智能不只用来回答问题，更应该理解人、陪伴人，成为日常生活的一部分。</p>
-        </div>
-      </div>
 
-      <div class="vision-pgrid">
-        <article class="vision-pcard rv">
-          <div class="vision-canvas-box">
-            <canvas data-vision-particle="paradigm" aria-hidden="true"></canvas>
+          <div class="vision-pgrid">
+            <article class="vision-pcard rv">
+              <div class="vision-canvas-box">
+                <canvas data-vision-particle="paradigm" aria-hidden="true"></canvas>
+              </div>
+              <div class="vision-pbody">
+                <h3>重构底层范式</h3>
+                <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
+              </div>
+            </article>
+            <article class="vision-pcard rv">
+              <div class="vision-canvas-box">
+                <canvas data-vision-particle="realtime" aria-hidden="true"></canvas>
+              </div>
+              <div class="vision-pbody">
+                <h3>迈向实时交互</h3>
+                <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
+              </div>
+            </article>
+            <article class="vision-pcard rv">
+              <div class="vision-canvas-box">
+                <canvas data-vision-particle="companion" aria-hidden="true"></canvas>
+              </div>
+              <div class="vision-pbody">
+                <h3>与每个人同行</h3>
+                <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
+              </div>
+            </article>
           </div>
-          <div class="vision-pbody">
-            <h3>重构底层范式</h3>
-            <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
-          </div>
-        </article>
-        <article class="vision-pcard rv">
-          <div class="vision-canvas-box">
-            <canvas data-vision-particle="realtime" aria-hidden="true"></canvas>
-          </div>
-          <div class="vision-pbody">
-            <h3>迈向实时交互</h3>
-            <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
-          </div>
-        </article>
-        <article class="vision-pcard rv">
-          <div class="vision-canvas-box">
-            <canvas data-vision-particle="companion" aria-hidden="true"></canvas>
-          </div>
-          <div class="vision-pbody">
-            <h3>与每个人同行</h3>
-            <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
-          </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>

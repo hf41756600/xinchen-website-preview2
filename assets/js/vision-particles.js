@@ -25,13 +25,8 @@
     let visible = true;
     let rafId = 0;
 
-    // 配色方案：三卡各具克制的高级层次，主调紧扣西湖心辰视觉体系
-    const PALETTES = {
-      paradigm: ['#0048ff', '#2563eb', '#3b82f6', '#60a5fa', '#1e3a8a'],
-      realtime: ['#0d9488', '#14b8a6', '#0048ff', '#38bdf8', '#0f766e'],
-      companion: ['#3730a3', '#4f46e5', '#2563eb', '#6366f1', '#60a5fa']
-    };
-    const palette = PALETTES[mode] || PALETTES.paradigm;
+    // 统一品牌钴蓝色系：三张卡片保持高度一致的西湖心辰钴蓝主调，仅用深浅明度区分层次
+    const palette = ['#0048ff', '#1e5eff', '#3b82f6', '#60a5fa', '#1e3a8a'];
 
     // 确定性伪随机，保证视觉分布克制优雅
     const hash = n => {
@@ -202,19 +197,11 @@
       const t = now * 0.001;
       ctx.clearRect(0, 0, W, H);
 
-      // 柔和的中心氛围微光（贴合浅瓷底色，极克制不喧宾夺主）
+      // 统一柔和的西湖钴蓝中心氛围微光
       const cx = W * 0.5, cy = H * 0.5;
       const bgGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(W, H) * 0.56);
-      if (mode === 'paradigm') {
-        bgGlow.addColorStop(0, 'rgba(0, 72, 255, 0.075)');
-        bgGlow.addColorStop(1, 'rgba(0, 72, 255, 0)');
-      } else if (mode === 'realtime') {
-        bgGlow.addColorStop(0, 'rgba(13, 148, 136, 0.08)');
-        bgGlow.addColorStop(1, 'rgba(0, 72, 255, 0)');
-      } else {
-        bgGlow.addColorStop(0, 'rgba(79, 70, 229, 0.08)');
-        bgGlow.addColorStop(1, 'rgba(79, 70, 229, 0)');
-      }
+      bgGlow.addColorStop(0, 'rgba(0, 72, 255, 0.072)');
+      bgGlow.addColorStop(1, 'rgba(0, 72, 255, 0)');
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, W, H);
 
@@ -300,11 +287,7 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < maxLinkSq) {
             const op = (1 - Math.sqrt(d2) / Math.sqrt(maxLinkSq)) * 0.16;
-            ctx.strokeStyle = mode === 'realtime'
-              ? `rgba(13, 148, 136, ${op.toFixed(3)})`
-              : (mode === 'companion'
-                ? `rgba(79, 70, 229, ${op.toFixed(3)})`
-                : `rgba(0, 72, 255, ${op.toFixed(3)})`);
+            ctx.strokeStyle = `rgba(0, 72, 255, ${op.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
