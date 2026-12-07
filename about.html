@@ -51,29 +51,74 @@
 }
 .ab-intro p:last-child { margin-bottom: 0; }
 
-.founder-box {
+/* 创始人沉浸式大图卡片（分尺寸适配图片延展留白，保证人物与文字双向可读性） */
+.founder-card {
+  position: relative;
   margin-top: 26px;
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 44px;
-  align-items: start;
-  padding: 40px 42px;
-  border-radius: 22px;
-  background: #f8f9fc;
-  border: 1px solid #eef1f6;
+  min-height: 520px;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #141210;
+  box-shadow: 0 26px 64px -28px rgba(15, 23, 42, .28), 0 6px 18px -8px rgba(15, 23, 42, .12);
 }
-.fnd-photo {
-  width: 200px;
-  height: 200px;
-  border-radius: 16px;
-  object-fit: cover;
+.founder-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
-  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, .22);
+  width: 100%;
+  height: 100%;
 }
-.fnd-bio h3 { margin: 0; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); letter-spacing: -.015em; }
-.fnd-bio p { margin: 14px 0 0; font-size: var(--fs-base); line-height: 1.85; color: var(--graphite); }
+.founder-bg img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 86% 18%;
+}
+/* 桌面端定向渐隐遮罩：仅柔和压暗左侧延展木墙留白，右侧人物与白板 100% 透亮无遮挡 */
+.founder-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 13, 11, .84) 0%,
+    rgba(19, 16, 13, .74) 36%,
+    rgba(21, 18, 15, .42) 51%,
+    rgba(21, 18, 15, .08) 62%,
+    rgba(21, 18, 15, 0) 70%
+  );
+}
+.fnd-overlay {
+  position: relative;
+  z-index: 2;
+  width: min(55%, 610px);
+  padding: 46px 28px 46px 50px;
+  color: #fff;
+}
+.fnd-overlay h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .28);
+}
+.fnd-overlay p {
+  margin: 16px 0 0;
+  font-size: 14.5px;
+  line-height: 1.84;
+  color: rgba(255, 255, 255, .90);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .25);
+}
 
-/* 我们的愿景（MiniMax / Kimi 极简宣言式双栏排版） */
+/* 我们的愿景（宣言双栏 + 三张抽象交互式粒子卡片） */
 .ab-vision { padding: 36px 0 68px; position: relative; z-index: 2; }
 .vision-frame {
   border-top: 1px solid #e6ebf2;
@@ -94,36 +139,64 @@
   text-wrap: balance;
 }
 .vision-note {
-  margin: 20px 0 0;
+  margin: 18px 0 0;
   max-width: 640px;
   font-size: var(--fs-base);
   line-height: 1.85;
   color: var(--muted);
 }
-.vision-list {
-  margin-top: 48px;
-  border-top: 1px solid #e6ebf2;
-}
-.vision-item {
+
+.vision-pgrid {
+  margin-top: 44px;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 32px;
-  padding: 28px 0;
-  border-bottom: 1px solid #e6ebf2;
-  align-items: baseline;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
-.vision-item h3 {
+.vision-pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8eef6;
+  box-shadow: 0 18px 42px -28px rgba(15, 23, 42, .14);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease);
+}
+.vision-pcard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 72, 255, .22);
+  box-shadow: 0 24px 52px -26px rgba(0, 72, 255, .16);
+}
+.vision-canvas-box {
+  position: relative;
+  height: 214px;
+  background: linear-gradient(180deg, #f6f9ff 0%, #fbfdff 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, .05);
+  overflow: hidden;
+  cursor: crosshair;
+}
+.vision-canvas-box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.vision-pbody {
+  padding: 24px 26px 28px;
+  flex: 1;
+}
+.vision-pbody h3 {
   margin: 0;
   font-size: var(--fs-lg);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--ink);
-  line-height: 1.45;
+  line-height: 1.4;
 }
-.vision-item p {
-  margin: 0;
-  font-size: var(--fs-base);
-  line-height: 1.82;
+.vision-pbody p {
+  margin: 10px 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.78;
   color: var(--graphite);
 }
 
@@ -144,18 +217,72 @@
 }
 .ab-join-btn:hover { background: #eef3ff; transform: translateY(-1px); color: var(--cobalt); }
 
+/* 平板与小屏笔记本断点：微调人物锚点与左侧留白区宽度 */
+@media (max-width: 1120px) {
+  .founder-card { min-height: 490px; }
+  .founder-bg img { object-position: 90% 16%; }
+  .founder-card::after {
+    background: linear-gradient(
+      90deg,
+      rgba(16, 13, 11, .88) 0%,
+      rgba(19, 16, 13, .78) 42%,
+      rgba(21, 18, 15, .44) 58%,
+      rgba(21, 18, 15, 0) 74%
+    );
+  }
+  .fnd-overlay { width: min(60%, 540px); padding: 38px 20px 38px 36px; }
+}
 @media (max-width: 1024px) {
   .ab-intro { margin-top: -48px; }
-  .founder-box { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; }
-  .vision-frame { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; }
+  .vision-frame { grid-template-columns: 1fr; gap: 22px; padding-top: 40px; }
+  .vision-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
   .ab-join-banner { padding: 28px 24px; }
+}
+@media (max-width: 900px) {
+  .vision-pgrid { grid-template-columns: 1fr; gap: 18px; }
+  .vision-canvas-box { height: 200px; }
+}
+/* 移动端断点：切换竖版下延展底图，上半屏完整展示人物与白板，下半屏顺滑过渡至深色文字区 */
+@media (max-width: 767px) {
+  .founder-card {
+    min-height: 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    border-radius: 22px;
+    background: #0d1117;
+  }
+  .founder-bg {
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 896 / 1200;
+  }
+  .founder-bg img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+  }
+  .founder-card::after {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 17, 23, 0) 0%,
+      rgba(13, 17, 23, 0) 240px,
+      rgba(13, 17, 23, .72) 330px,
+      #0d1117 420px
+    );
+  }
+  .fnd-overlay {
+    width: 100%;
+    max-width: none;
+    padding: clamp(238px, 68vw, 340px) 22px 28px;
+  }
+  .fnd-overlay h3 { font-size: 23px; }
+  .fnd-overlay p { font-size: 13.8px; line-height: 1.78; margin-top: 12px; }
 }
 @media (max-width: 640px) {
   .ab-vision { padding: 24px 0 52px; }
   .vision-lead { font-size: 24px; line-height: 1.45; }
   .v-br { display: none; }
-  .vision-list { margin-top: 34px; }
-  .vision-item { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
 }
 </style>
 </head>
@@ -192,13 +319,16 @@
     </div>
   </section>
 
-  <!-- 模块 2 · 创始人 #founder -->
+  <!-- 模块 2 · 创始人 #founder（沉浸式延展大图卡片，桌面端左侧留白排版、移动端竖版下延展排版） -->
   <section class="ab-sec" id="founder" style="padding-top:28px;padding-bottom:44px">
     <div class="xc-wrap">
       <h2 class="ab-h2 rv">创始人</h2>
-      <div class="founder-box rv">
-        <img class="fnd-photo" src="assets/logos/founder_lan_200.png" alt="蓝振忠 Danny" width="200" height="200" loading="lazy">
-        <div class="fnd-bio">
+      <div class="founder-card rv">
+        <picture class="founder-bg">
+          <source media="(max-width: 767px)" srcset="assets/images/founder-immersive-mobile.jpg">
+          <img src="assets/images/founder-immersive-wide.jpg" alt="蓝振忠 Danny" loading="eager" decoding="async">
+        </picture>
+        <div class="fnd-overlay">
           <h3>蓝振忠 Danny</h3>
           <p>西湖心辰公司创始人、卡内基梅隆大学（CMU）人工智能博士、自然语言处理预训练语言模型“ALBERT”第一作者（学术引用 10,000+，Google Scholar，2026.11），曾任谷歌人工智能研究院科学家，是 2021 年度《麻省理工科技评论》评选的亚太地区“35岁以下科技创新35人”之一。</p>
           <p>2020 年 6 月受聘于西湖大学，创办深度学习实验室并担任博士生导师。长期致力于研究自然语言处理、计算机视觉及深度学习的结合应用，在国际顶会及期刊发表论文 30 余篇，并担任 TPAMI、TIP、TMM 等国际期刊的审稿人，ACM Multimedia、CVPR、ECCV 等多个国际顶会程序委员会委员，研究成果已被应用于 Google News、Google Assistant 等数亿级用户产品中；近年来带领团队聚焦扩散语言模型与双向世界模型等下一代基础架构研发。</p>
@@ -207,7 +337,7 @@
     </div>
   </section>
 
-  <!-- 模块 3 · 我们的愿景（参考 MiniMax / Kimi 极简宣言式双栏排版） -->
+  <!-- 模块 3 · 我们的愿景（宣言双栏 + 三张抽象交互式粒子卡片） -->
   <section class="ab-vision" id="vision">
     <div class="xc-wrap">
       <div class="vision-frame">
@@ -215,22 +345,37 @@
         <div class="vision-content">
           <p class="vision-lead rv">开创能让每个人受益的 AGI 智能时代，<br class="v-br">打造陪伴十亿人的 AI 智能伴侣。</p>
           <p class="vision-note rv">我们相信，通用智能不只用来回答问题，更应该理解人、陪伴人，成为日常生活的一部分。</p>
-
-          <div class="vision-list">
-            <div class="vision-item rv">
-              <h3>重构底层范式</h3>
-              <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
-            </div>
-            <div class="vision-item rv">
-              <h3>迈向实时交互</h3>
-              <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
-            </div>
-            <div class="vision-item rv">
-              <h3>与每个人同行</h3>
-              <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
-            </div>
-          </div>
         </div>
+      </div>
+
+      <div class="vision-pgrid">
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="paradigm" aria-hidden="true"></canvas>
+          </div>
+          <div class="vision-pbody">
+            <h3>重构底层范式</h3>
+            <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
+          </div>
+        </article>
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="realtime" aria-hidden="true"></canvas>
+          </div>
+          <div class="vision-pbody">
+            <h3>迈向实时交互</h3>
+            <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
+          </div>
+        </article>
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="companion" aria-hidden="true"></canvas>
+          </div>
+          <div class="vision-pbody">
+            <h3>与每个人同行</h3>
+            <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -256,5 +401,6 @@
 <script src="assets/js/scene-duanqiao-assets.js"></script>
 <script src="assets/js/westlake-webgl-hero.js"></script>
 <script src="assets/js/westlake-hero.js"></script>
+<script src="assets/js/vision-particles.js"></script>
 </body>
 </html>

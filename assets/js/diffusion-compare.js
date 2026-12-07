@@ -441,9 +441,9 @@
               <span class="dc-pane-tag diff">${en ? 'Parallel Block Denoising' : '全局并行去噪'}</span>
             </div>
             <pre class="dc-code" id="dcCodeL"></pre>
-            <div class="dc-metric diff">
-              <strong id="dcCodeNumL">0</strong>
-              <span>${en ? 'iterations' : '轮迭代'}</span>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'Line count & token lengths refine in parallel across 14 passes' : '整段行数与词元长度同步演进，14 轮并行收束'}</span>
+              <div class="dc-metric inline diff"><strong id="dcCodeNumL">0</strong><span>${en ? 'iterations' : '轮迭代'}</span></div>
             </div>
           </div>
           <div class="dc-pane ar">
@@ -453,9 +453,9 @@
               <span class="dc-pane-tag ar">${en ? 'Left-to-Right Decoding' : '逐词串行解码'}</span>
             </div>
             <pre class="dc-code" id="dcCodeR"></pre>
-            <div class="dc-metric ar">
-              <strong id="dcCodeNumR">0</strong>
-              <span>${en ? 'iterations' : '轮迭代'}</span>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'Appends one token after another strictly from line 1 downward' : '从首行逐词串行推进，迭代步数随长度线性增长'}</span>
+              <div class="dc-metric inline ar"><strong id="dcCodeNumR">0</strong><span>${en ? 'iterations' : '轮迭代'}</span></div>
             </div>
           </div>
         </div>
@@ -481,7 +481,6 @@
         }
         return rawParts.map((tk, pi) => ({
           ...tk,
-          // 全局随机分布在 1..14 轮收敛，高频结构词略早收敛，复杂表达式略晚收敛
           lockStep: 1 + ((li * 5 + pi * 11 + (tk.isCm ? 3 : 0)) % 14)
         }));
       });
@@ -499,7 +498,7 @@
             if (li < tokenized.length) {
               const line = tokenized[li];
               let out = '';
-              // 早期轮次：行尾可能动态收缩（少几个未定稿词）或膨胀（多 1~2 个试探词）
+              let visCols = 0;
               const shrinkTail = step <= 5 && ((li + step) % 3 === 0);
               const maxTok = shrinkTail ? Math.max(4, Math.floor(line.length * (0.58 + step * 0.07))) : line.length;
 
@@ -507,34 +506,34 @@
                 const tk = line[pi];
                 if (tk.ws) {
                   out += tk.text;
+                  visCols += tk.text.length;
                 } else if (step > tk.lockStep) {
                   out += tk.isCm ? `<span class="dc-cm">${esc(tk.text)}</span>` : highlightPyCodePart(tk.text);
+                  visCols += tk.text.length;
                 } else if (step === tk.lockStep) {
                   out += `<span class="dc-fresh-tok">${esc(tk.text)}</span>`;
+                  visCols += tk.text.length;
                 } else {
-                  // 变长草稿 token：有时短至 1 字符，有时长至 12 字符，让整行长度真实伸缩！
                   const h = li * 41 + pi * 19 + step * 29;
-                  if (step <= 4 && (h % 5 === 0)) {
-                    // 偶尔两个草稿词并存，令行宽临时拉长
-                    const w1 = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h);
-                    const w2 = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h + 7);
-                    out += `<span class="dc-noise-tok">${esc(w1)} ${esc(w2)}</span>`;
-                  } else {
-                    const draft = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h);
-                    out += `<span class="dc-noise-tok">${esc(draft)}</span>`;
+                  const draft = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h);
+                  // 控制草稿总列宽在 76 字符内，既能呈现真实行长伸缩又绝不触发横向滚动条闪烁
+                  const capped = visCols + draft.length > 74 ? draft.slice(0, Math.max(1, 74 - visCols)) : draft;
+                  if (capped) {
+                    out += `<span class="dc-noise-tok">${esc(capped)}</span>`;
+                    visCols += capped.length;
                   }
                 }
               }
 
-              // 早期某些行尾临时冒出试探性参数/注释并在后续轮次收敛删除
-              if (step <= 6 && !shrinkTail && ((li * 3 + step) % 4 === 1)) {
+              if (step <= 6 && !shrinkTail && visCols < 64 && ((li * 3 + step) % 4 === 1)) {
                 const extra = pick(DRAFT_CODE_TOKS, li * 17 + step * 13);
-                out += ` <span class="dc-noise-tok">${esc(extra)}</span>`;
+                if (visCols + extra.length + 1 <= 75) {
+                  out += ` <span class="dc-noise-tok">${esc(extra)}</span>`;
+                }
               }
 
               htmlRows.push(`<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${out}</span></div>`);
             } else {
-              // 临时试探的额外草稿行（第 12、13 行），随收敛自然消失
               const draftLn = DRAFT_EXTRA_LINES[(li - tokenized.length + step) % DRAFT_EXTRA_LINES.length];
               htmlRows.push(`<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span class="dc-noise-tok">${esc(draftLn)}</span></div>`);
             }
@@ -578,7 +577,7 @@
       await Promise.all([leftTask, rightTask]);
     }
 
-    /* ==================== TAB 3: AGENTS（真实实时滚动双终端对比：块级离散扩散变换 vs. 逐字串行流式） ==================== */
+    /* ==================== TAB 3: AGENTS（与其余 Tab 统一 UI 结构 + 真实块级离散扩散终端） ==================== */
     async function runAgents(stage, myId) {
       const en = isEn();
       const diffLines = en ? AGENT_DIFF_EN : AGENT_DIFF_ZH;
@@ -590,24 +589,28 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-time diff" id="dcAgTimeL">00.00s</span>
+              <span class="dc-pane-tag diff">${en ? 'Parallel Tool Orchestration' : '多步并行调度'}</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermL"></div>
-              <div class="dc-term-badge" id="dcAgBadge">
-                <strong>3.6×</strong>
-                <span>${en ? 'faster' : '更快'}</span>
-              </div>
+            </div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note" id="dcAgNoteL">${en ? 'Multi-line tool calls & files denoised in parallel blocks' : '多行工具调用与文件配置整块并行扩散生成'}</span>
+              <div class="dc-metric inline diff"><strong id="dcAgTimeL">0.0s</strong><span id="dcAgUnitL">${en ? 'elapsed' : '总耗时'}</span></div>
             </div>
           </div>
           <div class="dc-pane ar">
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-time ar" id="dcAgTimeR">00.00s</span>
+              <span class="dc-pane-tag ar">${en ? 'Sequential Execution' : '单步串行执行'}</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermR"></div>
+            </div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'Streams every log & file sequentially one step at a time' : '逐行逐字串行等待输出，链路耗时线性累积'}</span>
+              <div class="dc-metric inline ar"><strong id="dcAgTimeR">0.0s</strong><span>${en ? 'elapsed' : '总耗时'}</span></div>
             </div>
           </div>
         </div>
@@ -617,12 +620,12 @@
       const termR = stage.querySelector('#dcTermR');
       const timeL = stage.querySelector('#dcAgTimeL');
       const timeR = stage.querySelector('#dcAgTimeR');
-      const badge = stage.querySelector('#dcAgBadge');
+      const unitL = stage.querySelector('#dcAgUnitL');
       const ok = () => myId === runId;
 
-      const fmtSec = sec => (sec < 10 ? '0' : '') + sec.toFixed(2) + 's';
+      const fmtSec = sec => sec.toFixed(1) + 's';
 
-      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格并弹出 3.6×，右侧继续跑表直至完成
+      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格，右侧继续跑表直至完成
       const startWall = performance.now();
       let leftDoneAt = null;
       let rightDoneAt = null;
@@ -658,7 +661,6 @@
       function renderDiffusedBody(text, step, totalSteps, rowSeed) {
         if (step >= totalSteps) return esc(text);
         const tokens = text.match(/\s+|[A-Za-z0-9_./:-]+|[\u4e00-\u9fff]{1,2}|[^\s]/g) || [text];
-        // 早期帧整体长度也会轻微呼吸（与真实离散扩散一致）
         const activeCount = step <= 2
           ? Math.max(2, Math.round(tokens.length * (0.78 + step * 0.14)))
           : tokens.length;
@@ -667,17 +669,15 @@
         for (let ti = 0; ti < lim; ti++) {
           const tok = tokens[ti];
           if (/^\s+$/.test(tok)) { html += tok; continue; }
-          // 分散在 2..totalSteps-1 步并行收敛，绝非从左到右！
           const lockStep = 2 + ((rowSeed * 7 + ti * 13) % (totalSteps - 2));
           if (step > lockStep) {
             html += esc(tok);
           } else if (step === lockStep) {
             html += `<span class="dc-tcommit">${esc(tok)}</span>`;
           } else {
-            // 离散噪声态：参考 Mercury 2 终端真实乱码扩散感（可变长度符号/字符跳变）
             const isCjk = /[\u4e00-\u9fff]/.test(tok);
             const rawLen = isCjk ? tok.length * 2 : tok.length;
-            const vary = ((rowSeed + ti + step) % 3) - 1; // -1, 0, +1 长度微变
+            const vary = ((rowSeed + ti + step) % 3) - 1;
             const nLen = Math.max(1, Math.min(10, rawLen + vary));
             let scr = '';
             for (let k = 0; k < nLen; k++) {
@@ -691,7 +691,6 @@
 
       // 左侧扩散智能体：先快速打印系统启动行，随后每个任务阶段整块同时进入离散噪声 -> 并行去噪收束！
       const leftTask = (async () => {
-        // 将日志拆成「启动段 + 4 个并行扩散块」
         const blocks = [];
         let cur = [];
         let curBoot = !!diffLines[0]?.boot;
@@ -725,7 +724,6 @@
               if (item.kind !== 'blank') await sleep(85);
             }
           } else {
-            // 整块（2~8 行）同时挂载，并经历 8 帧真实离散扩散去噪（~520ms）
             const mounted = blk.items.map((item, bi) => {
               const shell = buildRowShell(item, true);
               termL.appendChild(shell.el);
@@ -739,7 +737,6 @@
               mounted.forEach(({ item, shell, seed }) => {
                 if (item.kind === 'blank') return;
                 const bodyHtml = renderDiffusedBody(item.text || '', s, DENOISE_STEPS, seed);
-                // 早期纯噪声帧也对前缀做柔和淡入
                 const preHtml = s <= 2 ? `<span class="dc-tnoise">${shell.prefix ? '· ' : ''}</span>` : shell.prefix;
                 shell.el.innerHTML = `${shell.tsHtml}${preHtml}${bodyHtml}`;
               });
@@ -752,7 +749,7 @@
         if (!ok()) return;
         leftDoneAt = (performance.now() - startWall) / 1000;
         timeL.textContent = fmtSec(leftDoneAt);
-        if (badge) badge.classList.add('show');
+        if (unitL) unitL.textContent = en ? 'total · 3.6× faster' : '总耗时（快 3.6 倍）';
       })();
 
       // 右侧自回归智能体：同等启动后，逐行逐字串行流式缓慢输出，伴随光标与持续滚动

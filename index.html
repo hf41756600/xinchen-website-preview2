@@ -405,7 +405,7 @@ html[lang^="zh"] .copy h1 {
 .mx-badge.wl-a { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .82); font-weight: 500; }
 .mx-badge.wl-b { background: #dce6ff; color: #0048ff; font-family: var(--f-mono); }
 .mx-badge.duo-a { background: rgba(255, 255, 255, .10); color: rgba(255, 255, 255, .86); font-weight: 500; }
-.mx-badge.duo-b { background: rgba(16, 185, 129, .18); color: #5eead4; font-weight: 500; }
+.mx-badge.duo-b { background: rgba(16, 185, 129, .18); color: #5eead4; font-family: var(--f-mono); font-weight: 600; }
 
 .mx-llada-card h3 { margin: 16px 0 0; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); letter-spacing: -.02em; }
 .mx-llada-card .mx-sub { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--w-graphite); }
@@ -461,13 +461,16 @@ html[lang^="zh"] .copy h1 {
   position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
 }
 .mx-card-inner { position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1; }
-.mx-westlake-card h3 { margin: 16px 0 0; font-size: var(--fs-xl); font-weight: 700; color: #fff; letter-spacing: -.02em; }
-.mx-westlake-card .mx-sub { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.65; color: rgba(226, 234, 255, .68); }
+.mx-westlake-card h3, .mx-duo-card h3 { margin: 16px 0 0; font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; color: #fff; letter-spacing: -.02em; }
+.mx-westlake-card .mx-sub, .mx-duo-card .mx-sub { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.65; min-height: 46px; }
+.mx-westlake-card .mx-sub { color: rgba(226, 234, 255, .68); }
 
 /* Westlake 暗盒扩散进度交互区 */
 .wl-stage-box {
   margin-top: 22px;
   padding: 18px 20px 20px;
+  min-height: 146px;
+  display: flex; flex-direction: column; justify-content: space-between;
   border-radius: 16px;
   background: rgba(255, 255, 255, .04);
   border: 1px solid rgba(255, 255, 255, .10);
@@ -551,7 +554,7 @@ html[lang^="zh"] .copy h1 {
   overflow: hidden;
   isolation: isolate;
   clip-path: inset(0 round 26px);
-  padding: 32px 34px 30px;
+  padding: 32px 34px 28px;
   border-radius: 26px;
   color: #fff;
   background-color: #061812;
@@ -563,12 +566,12 @@ html[lang^="zh"] .copy h1 {
   display: flex;
   flex-direction: column;
 }
-.mx-duo-card h3 { margin: 18px 0 0; font-size: var(--fs-xl); font-weight: 700; color: #fff; letter-spacing: -.02em; }
-.mx-westlake-card .mx-sub, .mx-duo-card .mx-sub { min-height: 46px; }
 .mx-duo-card .mx-sub { color: rgba(214, 240, 229, .76); }
 .duo-stage-box {
   margin-top: 22px;
-  padding: 18px 20px 18px;
+  padding: 18px 20px 20px;
+  min-height: 146px;
+  display: flex; flex-direction: column; justify-content: space-between;
   border-radius: 16px;
   background: rgba(255, 255, 255, .045);
   border: 1px solid rgba(110, 231, 183, .16);
@@ -762,7 +765,7 @@ html[lang^="zh"] .copy h1 {
 .dc-pane-time.ar { color: #64748b; background: #f1f5f9; }
 .dc-term-wrap {
   position: relative;
-  height: 332px;
+  height: 278px;
   border-radius: 14px;
   background: #f8fafd;
   border: 1px solid #e8eef6;
