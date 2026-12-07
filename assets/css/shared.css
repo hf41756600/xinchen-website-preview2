@@ -407,7 +407,7 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   position: relative;
   z-index: 3;
   width: 100%;
-  height: clamp(340px, 26vw, 460px);
+  height: clamp(340px, 31vw, 760px);
   overflow: hidden;
   background: #eeeef1;
   user-select: none;
@@ -495,7 +495,7 @@ img.xc-img-ready {
 .ink-hero-copy {
   position: absolute;
   left: 50%;
-  top: 124px;
+  top: clamp(114px, 30%, 224px);
   transform: translateX(-50%);
   width: min(920px, calc(100% - 48px));
   text-align: center;

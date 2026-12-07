@@ -125,14 +125,12 @@ vec3 layeredScene(vec2 uv, float lod, float reflMode){
   return applyCeladonInk(c, uPaper);
 }
 
-// Aspect-preserving uniform fit anchored to the waterline (uHorizon):
-// Never stretches mountains, willows, pavilions, pagoda, or bridge regardless of viewport width!
+// Pure uniform cover-fit anchored to the waterline (uHorizon), identical to homepage home-kv-webgl.js:
+// Always covers 100% width & height with zero aspect distortion and zero repeated edge pixels on ultrawide!
 vec3 paintFit(vec2 res){
   float waterY = (1.0 - uHorizon) * uImgRes.y;
   float skyH = (1.0 - uHorizon) * res.y;
   float sc = max(res.x / uImgRes.x, res.y / uImgRes.y);
-  float maxSc = skyH / max(waterY - 96.0, 1.0);
-  sc = min(sc, max(res.y / uImgRes.y, maxSc));
   return vec3(sc, (res.x - uImgRes.x * sc) * 0.5, skyH - waterY * sc);
 }
 
@@ -591,11 +589,7 @@ void main(){
     } : null;
 
     function getUniformScale(w, h) {
-      const waterY = WATERLINE * PAINT_H;
-      const skyH = WATERLINE * h;
-      let sc = Math.max(w / PAINT_W, h / PAINT_H);
-      const maxSc = skyH / Math.max(waterY - 96, 1);
-      return Math.min(sc, Math.max(h / PAINT_H, maxSc));
+      return Math.max(w / PAINT_W, h / PAINT_H);
     }
 
     function prepareBoat(img) {

@@ -360,16 +360,14 @@
       H = Math.max(260, r.height);
       aspect = W / H;
 
-      // 保持 .ink-stage 严格 1920:660 等比缩放到水线锚点，与 WebGL paintFit() 像素级对齐，绝不随页宽拉伸前景垂柳/荷叶
+      // 保持 .ink-stage 严格 1920:660 等比 cover 缩放到水线锚点，与 WebGL paintFit() 像素级对齐，超宽屏零拉伸、零边缘重复像素
       const stageEl = hero.querySelector('.ink-stage');
       if (stageEl) {
         const paintW = (cfg.webgl && cfg.webgl.paintW) || 1920;
         const paintH = (cfg.webgl && cfg.webgl.paintH) || 660;
         const waterY = cfg.waterline * paintH;
         const skyH = cfg.waterline * H;
-        let sc = Math.max(W / paintW, H / paintH);
-        const maxSc = skyH / Math.max(waterY - 96, 1);
-        sc = Math.min(sc, Math.max(H / paintH, maxSc));
+        const sc = Math.max(W / paintW, H / paintH);
         const sw = paintW * sc;
         const sh = paintH * sc;
         const ox = (W - sw) * 0.5;
