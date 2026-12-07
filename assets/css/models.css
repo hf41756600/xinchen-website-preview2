@@ -51,7 +51,7 @@
 .md-metric span { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.55; color: var(--muted); }
 
 /* 章节头：IBM Plex Mono 22px 编号 + 标题 + 内联素材标签（对齐 Figma 01/02/03） */
-.md-sec { padding: 52px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+.md-sec { padding: 52px 0; border-bottom: 1px solid var(--line); position: relative; }
 .md-sec.soft { background: #fafbfd; }
 .md-sec-hd { display: flex; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
 .md-sec-l { display: flex; align-items: baseline; gap: 12px; }
@@ -106,7 +106,7 @@
 .md-tab.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 /* 底部探索其他核心模型（严格对齐 Figma 01/02/03 紧凑横向双栏 + 右侧圆形箭头） */
-.md-switch { padding: 68px 0 84px; position: relative; z-index: 2; background: #fafbfd; }
+.md-switch { padding: 68px 0 84px; position: relative; background: #fafbfd; }
 .md-switch h2 { margin: 0 0 22px; font-size: var(--fs-xl); font-weight: 700; color: var(--ink); }
 .md-sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .md-sw-grid.single { grid-template-columns: 1fr; }

@@ -428,8 +428,8 @@
 
     const cell = 4;
     const tint = [190, 204, 226], shade = [80, 98, 130], HA = 122, SA = 98;
-    const SKIP = '.xc-footer, .nv, .ink-hero, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .sch-mini, .paper-row, .nw-featured, .nw-card, .founder-box, .logo-tile, .uni-tile, .pt-tile, .partner-tile, .cul-card, .culture-card, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .rd-code-box, .xc-modal, .pr-card';
-    const WALL_SEL = '.xc-footer, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .paper-row, .nw-featured, .nw-card, .founder-box, .pt-tile, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .pr-card';
+    const SKIP = '.xc-footer, .nv, .ink-hero, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .sch-mini, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vp-card, .ab-join-banner, .logo-tile, .uni-tile, .pt-tile, .partner-tile, .culture-card, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .rd-code-box, .xc-modal, .pr-card';
+    const WALL_SEL = '.xc-footer, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vp-card, .ab-join-banner, .pt-tile, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .pr-card';
     const heroEl = document.querySelector('.ink-hero');
     const earthWrap = document.querySelector('[data-dot-earth]');
 
