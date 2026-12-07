@@ -130,14 +130,20 @@
     return highlightPyCodePart(raw.slice(0, hashIdx)) + `<span class="dc-cm">${esc(raw.slice(hashIdx))}</span>`;
   }
 
-  /* ---------- 3. 智能体真实终端执行流（左右独立轨迹，实时滚动） ---------- */
+  /* ---------- 3. 智能体真实终端执行流（启动日志 + 多阶段并行扩散去噪 vs. 逐字串行流式） ---------- */
+  const NOISE_GLYPHS = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ0123456789!@#$%^&*_+=~?';
   const AGENT_DIFF_ZH = [
-    { ts: '09:02:11', kind: 'info', text: '正在初始化项目结构与视觉设计令牌...' },
-    { ts: '09:02:11', kind: 'ok', text: '已分析品牌定位与 4 个核心页面信息架构' },
-    { kind: 'sub2', text: 'index.html / gallery.html / about.html / contact.html' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: '已载入配置：design_config.yaml' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: '当前推理引擎：westlake-diffusion' },
+    { kind: 'blank', boot: true },
+    { kind: 'div', boot: true, text: '========== 任务初始化 ==========' },
+    { ts: '09:02:02', kind: 'info', text: '正在并行规划 4 页信息架构与视觉设计令牌...' },
+    { ts: '09:02:02', kind: 'ok', text: '已生成站点拓扑：index.html / gallery.html / about.html / contact.html' },
+    { ts: '09:02:02', kind: 'ok', text: '输出目录就绪：./dist/studio_web/' },
     { kind: 'blank' },
-    { ts: '09:02:11', kind: 'info', text: '并行生成 HTML、Tailwind CSS 与交互模块...' },
-    { ts: '09:02:12', kind: 'ok', text: '4 个响应式页面骨架生成完成（语义化结构 + SEO 元数据）' },
+    { ts: '09:02:02', kind: 'info', text: '并行生成 HTML、Tailwind CSS 与交互模块...' },
+    { ts: '09:02:03', kind: 'ok', text: '4 个响应式页面骨架生成完成（语义化结构 + SEO 元数据）' },
     { kind: 'sub', ok: true, text: '自定义主题配置已写入（色彩、字体层级、栅格间距）' },
     { kind: 'sub', ok: true, text: '核心交互脚本已并行输出：' },
     { kind: 'sub2', text: '- 作品轮播控制（自动播放、触控滑动）' },
@@ -145,54 +151,64 @@
     { kind: 'sub2', text: '- 联系表单前端校验与提交状态反馈' },
     { kind: 'sub2', text: '- 响应式导航抽屉与首屏入场动效' },
     { kind: 'blank' },
-    { ts: '09:02:12', kind: 'info', text: '生成工程配置与构建脚本：' },
+    { ts: '09:02:03', kind: 'info', text: '生成工程配置与构建验证脚本：' },
     { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
     { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
     { kind: 'sub', ok: true, text: '生产构建校验通过 (npm run build, 0 warnings)' },
     { kind: 'sub', ok: true, text: 'Lighthouse 性能与无障碍检测通过 (98 / 100)' },
     { kind: 'blank' },
-    { kind: 'div', text: '===== 智能体任务执行完成 =====' },
-    { ts: '09:02:14', kind: 'info', text: '产物已保存至：./dist/studio_web/' },
-    { ts: '09:02:14', kind: 'info', text: '沙箱资源已释放，可立即预览交付。' }
+    { kind: 'div', text: '========== 智能体执行完成 ==========' },
+    { ts: '09:02:04', kind: 'info', text: '产物已保存至：./dist/studio_web/' },
+    { ts: '09:02:04', kind: 'info', text: '沙箱资源已释放，可立即预览交付。' }
   ];
 
   const AGENT_AR_ZH = [
-    { ts: '09:02:11', kind: 'info', text: '正在读取任务需求并规划单步执行序列...' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: '已载入配置：design_config.yaml' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: '当前推理引擎：autoregressive-llm' },
+    { kind: 'blank', boot: true },
+    { kind: 'div', boot: true, text: '========== 任务初始化 ==========' },
+    { ts: '09:02:02', kind: 'info', text: '正在读取任务需求并规划单步执行序列...' },
     { kind: 'sub', arr: true, text: '步骤 1：梳理页面结构与栅格规范' },
     { kind: 'sub', arr: true, text: '步骤 2：逐页编写 HTML 文档骨架' },
-    { ts: '09:02:13', kind: 'ok', text: '已完成 index.html 主体结构' },
-    { ts: '09:02:14', kind: 'ok', text: '已完成 gallery.html 与 about.html' },
-    { ts: '09:02:15', kind: 'ok', text: '已完成 contact.html 表单区域' },
+    { ts: '09:02:04', kind: 'ok', text: '已完成 index.html 主体结构' },
+    { ts: '09:02:05', kind: 'ok', text: '已完成 gallery.html 与 about.html' },
+    { ts: '09:02:06', kind: 'ok', text: '已完成 contact.html 表单区域' },
     { kind: 'blank' },
-    { ts: '09:02:16', kind: 'info', text: '正在顺序生成样式系统...' },
+    { ts: '09:02:07', kind: 'info', text: '正在顺序生成样式系统...' },
     { kind: 'sub', arr: true, text: '采用 BEM 命名规范组织基础样式' },
     { kind: 'sub', arr: true, text: '编写移动端优先媒体查询断点' },
     { kind: 'sub', arr: true, text: '提取首屏关键 CSS 内联以减少阻塞' },
     { kind: 'blank' },
-    { ts: '09:02:18', kind: 'info', text: '逐个生成 JavaScript 功能模块：' },
+    { ts: '09:02:09', kind: 'info', text: '逐个生成 JavaScript 功能模块：' },
     { kind: 'sub', arr: true, text: '商品与作品卡片筛选逻辑' },
     { kind: 'sub', arr: true, text: '图片画廊缩放与懒加载监听' },
     { kind: 'sub', arr: true, text: '表单字段逐项校验与错误提示' },
     { kind: 'sub', arr: true, text: '移动端菜单折叠切换逻辑' },
     { kind: 'blank' },
-    { ts: '09:02:20', kind: 'info', text: '正在补充工程与打包配置文件：' },
+    { ts: '09:02:11', kind: 'info', text: '正在补充工程与打包配置文件：' },
     { kind: 'sub', ok: true, text: 'Tailwind CSS 主题配置文件' },
     { kind: 'sub', ok: true, text: 'PostCSS 编译链路配置' },
     { kind: 'sub', ok: true, text: 'ESLint 与 Prettier 格式规则' },
     { kind: 'sub', ok: true, text: 'Webpack 资源打包与压缩配置' },
     { kind: 'blank' },
-    { ts: '09:02:22', kind: 'div', text: '===== 智能体任务执行完成 =====' },
-    { ts: '09:02:22', kind: 'info', text: '文件已输出至：./website_designs/' },
-    { ts: '09:02:22', kind: 'info', text: '运行环境资源已释放。' }
+    { ts: '09:02:13', kind: 'div', text: '========== 智能体执行完成 ==========' },
+    { ts: '09:02:13', kind: 'info', text: '文件已输出至：./website_designs/' },
+    { ts: '09:02:13', kind: 'info', text: '运行环境资源已释放。' }
   ];
 
   const AGENT_DIFF_EN = [
-    { ts: '09:02:11', kind: 'info', text: 'Initializing workspace & design tokens...' },
-    { ts: '09:02:11', kind: 'ok', text: 'Analyzed brand brief & 4-page sitemap' },
-    { kind: 'sub2', text: 'index.html, gallery.html, about.html, contact.html' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Configuration loaded from design_config.yaml' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Selected model: westlake-diffusion' },
+    { kind: 'blank', boot: true },
+    { kind: 'div', boot: true, text: '========== TASK INITIALIZATION ==========' },
+    { ts: '09:02:02', kind: 'info', text: 'Planning 4-page architecture & design tokens in parallel...' },
+    { ts: '09:02:02', kind: 'ok', text: 'Sitemap ready: index.html, gallery.html, about.html, contact.html' },
+    { ts: '09:02:02', kind: 'ok', text: 'Output directory initialized: ./dist/studio_web/' },
     { kind: 'blank' },
-    { ts: '09:02:11', kind: 'info', text: 'Generating HTML, Tailwind CSS, and JavaScript...' },
-    { ts: '09:02:12', kind: 'ok', text: 'HTML skeleton for 4 pages generated in parallel' },
+    { ts: '09:02:02', kind: 'info', text: 'Generating HTML, Tailwind CSS, and JavaScript...' },
+    { ts: '09:02:03', kind: 'ok', text: 'HTML skeleton for 4 pages generated in parallel' },
     { kind: 'sub', ok: true, text: 'Tailwind config with custom theme (colors, fonts, spacing)' },
     { kind: 'sub', ok: true, text: 'JavaScript modules emitted:' },
     { kind: 'sub2', text: '- Carousel logic (auto-play, touch swipe)' },
@@ -200,45 +216,50 @@
     { kind: 'sub2', text: '- Form validation + submit state handler' },
     { kind: 'sub2', text: '- Responsive drawer & motion hooks' },
     { kind: 'blank' },
-    { ts: '09:02:12', kind: 'info', text: 'Framework setup files:' },
+    { ts: '09:02:03', kind: 'info', text: 'Framework setup & build verification:' },
     { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
     { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
     { kind: 'sub', ok: true, text: 'build script verified (npm run build, 0 warnings)' },
     { kind: 'sub', ok: true, text: 'Lighthouse audit passed (98 / 100)' },
     { kind: 'blank' },
-    { kind: 'div', text: '===== AGENT SHUTDOWN =====' },
-    { ts: '09:02:14', kind: 'info', text: 'Assets saved to: ./dist/studio_web/' },
-    { ts: '09:02:14', kind: 'info', text: 'Resources released. Ready for preview.' }
+    { kind: 'div', text: '========== AGENT SHUTDOWN ==========' },
+    { ts: '09:02:04', kind: 'info', text: 'Assets saved to: ./dist/studio_web/' },
+    { ts: '09:02:04', kind: 'info', text: 'Resources released. Ready for preview.' }
   ];
 
   const AGENT_AR_EN = [
-    { ts: '09:02:11', kind: 'info', text: 'Reading task specification sequentially...' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Configuration loaded from design_config.yaml' },
+    { ts: '09:02:01', kind: 'info', boot: true, text: 'Selected model: autoregressive-llm' },
+    { kind: 'blank', boot: true },
+    { kind: 'div', boot: true, text: '========== TASK INITIALIZATION ==========' },
+    { ts: '09:02:02', kind: 'info', text: 'Reading task specification sequentially...' },
     { kind: 'sub', arr: true, text: 'Step 1: Outlining layout grid & breakpoints' },
     { kind: 'sub', arr: true, text: 'Step 2: Writing HTML pages one by one' },
-    { ts: '09:02:13', kind: 'ok', text: 'Generated index.html markup' },
-    { ts: '09:02:14', kind: 'ok', text: 'Generated gallery.html & about.html' },
-    { ts: '09:02:15', kind: 'ok', text: 'Generated contact.html form layout' },
+    { ts: '09:02:04', kind: 'ok', text: 'Generated index.html markup' },
+    { ts: '09:02:05', kind: 'ok', text: 'Generated gallery.html & about.html' },
+    { ts: '09:02:06', kind: 'ok', text: 'Generated contact.html form layout' },
     { kind: 'blank' },
-    { ts: '09:02:16', kind: 'info', text: 'Writing stylesheet architecture...' },
+    { ts: '09:02:07', kind: 'info', text: 'Writing stylesheet architecture...' },
     { kind: 'sub', arr: true, text: 'BEM naming convention' },
     { kind: 'sub', arr: true, text: 'Mobile-first media queries' },
     { kind: 'sub', arr: true, text: 'Critical CSS inlined for performance' },
     { kind: 'blank' },
-    { ts: '09:02:18', kind: 'info', text: 'JavaScript modules generated sequentially:' },
+    { ts: '09:02:09', kind: 'info', text: 'JavaScript modules generated sequentially:' },
     { kind: 'sub', arr: true, text: 'Catalog filter & sort functionality' },
     { kind: 'sub', arr: true, text: 'Image gallery with zoom & lazy loading' },
     { kind: 'sub', arr: true, text: 'Form field validation handler' },
     { kind: 'sub', arr: true, text: 'Navigation menu toggle script' },
     { kind: 'blank' },
-    { ts: '09:02:20', kind: 'info', text: 'Framework config files:' },
+    { ts: '09:02:11', kind: 'info', text: 'Framework config files:' },
     { kind: 'sub', ok: true, text: 'Tailwind CSS config with custom theme' },
     { kind: 'sub', ok: true, text: 'PostCSS configuration' },
     { kind: 'sub', ok: true, text: 'ESLint + Prettier configuration' },
     { kind: 'sub', ok: true, text: 'Webpack bundler setup' },
     { kind: 'blank' },
-    { ts: '09:02:22', kind: 'div', text: '===== AGENT SHUTDOWN =====' },
-    { ts: '09:02:22', kind: 'info', text: 'Design files saved to: ./website_designs/' },
-    { ts: '09:02:22', kind: 'info', text: 'Resources released.' }
+    { ts: '09:02:13', kind: 'div', text: '========== AGENT SHUTDOWN ==========' },
+    { ts: '09:02:13', kind: 'info', text: 'Design files saved to: ./website_designs/' },
+    { ts: '09:02:13', kind: 'info', text: 'Resources released.' }
   ];
 
   /* ---------- 4. 经典唯一解 9×9 数独（30 已知数 + 51 待填格） ---------- */
@@ -380,12 +401,12 @@
                 el.className = 'dc-tok morph';
               }
             });
-            await sleep(82);
+            await sleep(110);
           }
           if (!ok()) return;
           statL.textContent = String(round);
           barL.style.width = `${Math.round((round / rounds) * 100)}%`;
-          await sleep(55);
+          await sleep(65);
         }
         if (!ok()) return;
         elsL.forEach((el, i) => { el.textContent = words[i]; el.className = 'dc-tok done'; });
@@ -557,7 +578,7 @@
       await Promise.all([leftTask, rightTask]);
     }
 
-    /* ==================== TAB 3: AGENTS（真实实时滚动双终端对比，参考 Inception Instant Agents） ==================== */
+    /* ==================== TAB 3: AGENTS（真实实时滚动双终端对比：块级离散扩散变换 vs. 逐字串行流式） ==================== */
     async function runAgents(stage, myId) {
       const en = isEn();
       const diffLines = en ? AGENT_DIFF_EN : AGENT_DIFF_ZH;
@@ -569,7 +590,7 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-time diff" id="dcAgTimeL">0.00s</span>
+              <span class="dc-pane-time diff" id="dcAgTimeL">00.00s</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermL"></div>
@@ -583,7 +604,7 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-time ar" id="dcAgTimeR">0.00s</span>
+              <span class="dc-pane-time ar" id="dcAgTimeR">00.00s</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermR"></div>
@@ -599,80 +620,173 @@
       const badge = stage.querySelector('#dcAgBadge');
       const ok = () => myId === runId;
 
-      function formatAgentLine(item, isDiff, sliceLen) {
-        if (item.kind === 'blank') return '<div class="dc-tline blank"></div>';
-        const fullText = item.text || '';
-        const shown = typeof sliceLen === 'number' ? fullText.slice(0, sliceLen) : fullText;
-        const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
-        if (item.kind === 'div') {
-          return `<div class="dc-tline ${isDiff ? 'div' : 'div-ar'}">${tsHtml}${esc(shown)}</div>`;
+      const fmtSec = sec => (sec < 10 ? '0' : '') + sec.toFixed(2) + 's';
+
+      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格并弹出 3.6×，右侧继续跑表直至完成
+      const startWall = performance.now();
+      let leftDoneAt = null;
+      let rightDoneAt = null;
+      function tickClock() {
+        if (!ok()) return;
+        const sec = (performance.now() - startWall) / 1000;
+        if (leftDoneAt === null) timeL.textContent = fmtSec(sec);
+        if (rightDoneAt === null) timeR.textContent = fmtSec(sec);
+        if (leftDoneAt === null || rightDoneAt === null) {
+          rafHandle = requestAnimationFrame(tickClock);
         }
-        const prefix = (item.kind === 'ok' || item.ok)
+      }
+      rafHandle = requestAnimationFrame(tickClock);
+
+      function buildRowShell(item, isDiff) {
+        const el = document.createElement('div');
+        if (item.kind === 'blank') {
+          el.className = 'dc-tline blank';
+          return { el, tsHtml: '', prefix: '' };
+        }
+        const cls = item.kind === 'div'
+          ? (isDiff ? 'div' : 'div-ar')
+          : (item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? (isDiff ? 'ok' : 'ok-ar') : '')));
+        el.className = 'dc-tline ' + cls;
+        const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
+        const prefix = item.kind === 'div' ? '' : ((item.kind === 'ok' || item.ok)
           ? `<span class="${isDiff ? 'dc-chk' : 'dc-chk-ar'}">✓</span>`
-          : (item.arr ? `<span class="dc-arr">→</span>` : '');
-        const cls = item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? (isDiff ? 'ok' : 'ok-ar') : ''));
-        return `<div class="dc-tline ${cls}">${tsHtml}${prefix}${esc(shown)}</div>`;
+          : (item.arr ? '<span class="dc-arr">→</span>' : ''));
+        return { el, tsHtml, prefix };
       }
 
-      // 左侧扩散智能体：并行块式突发输出，2.6 秒内完成全部 22 行并弹出 3.6× 更快
-      const leftTask = (async () => {
-        const total = diffLines.length;
-        const targetSec = 3.12;
-        const t0 = performance.now();
-        let idx = 0;
-        const chunks = [3, 1, 3, 5, 1, 5, 1, 3]; // 并行成块吐出日志
-        for (const sz of chunks) {
-          if (!ok()) return;
-          const end = Math.min(total, idx + sz);
-          for (let i = idx; i < end; i++) {
-            termL.insertAdjacentHTML('beforeend', formatAgentLine(diffLines[i], true));
+      // 将单行文案按词/片段拆分并按给定去噪步渲染：纯噪声乱码 -> 并行钴蓝亮起 -> 清晰定稿
+      function renderDiffusedBody(text, step, totalSteps, rowSeed) {
+        if (step >= totalSteps) return esc(text);
+        const tokens = text.match(/\s+|[A-Za-z0-9_./:-]+|[\u4e00-\u9fff]{1,2}|[^\s]/g) || [text];
+        // 早期帧整体长度也会轻微呼吸（与真实离散扩散一致）
+        const activeCount = step <= 2
+          ? Math.max(2, Math.round(tokens.length * (0.78 + step * 0.14)))
+          : tokens.length;
+        const lim = Math.min(tokens.length, activeCount);
+        let html = '';
+        for (let ti = 0; ti < lim; ti++) {
+          const tok = tokens[ti];
+          if (/^\s+$/.test(tok)) { html += tok; continue; }
+          // 分散在 2..totalSteps-1 步并行收敛，绝非从左到右！
+          const lockStep = 2 + ((rowSeed * 7 + ti * 13) % (totalSteps - 2));
+          if (step > lockStep) {
+            html += esc(tok);
+          } else if (step === lockStep) {
+            html += `<span class="dc-tcommit">${esc(tok)}</span>`;
+          } else {
+            // 离散噪声态：参考 Mercury 2 终端真实乱码扩散感（可变长度符号/字符跳变）
+            const isCjk = /[\u4e00-\u9fff]/.test(tok);
+            const rawLen = isCjk ? tok.length * 2 : tok.length;
+            const vary = ((rowSeed + ti + step) % 3) - 1; // -1, 0, +1 长度微变
+            const nLen = Math.max(1, Math.min(10, rawLen + vary));
+            let scr = '';
+            for (let k = 0; k < nLen; k++) {
+              scr += pick(NOISE_GLYPHS, rowSeed * 37 + ti * 19 + step * 29 + k * 11);
+            }
+            html += `<span class="dc-tnoise">${esc(scr)}</span>`;
           }
-          idx = end;
-          termL.scrollTop = termL.scrollHeight;
-          const frac = idx / total;
-          timeL.textContent = (frac * targetSec).toFixed(2) + 's';
-          await sleep(230 + (sz === 1 ? 40 : 95));
+        }
+        return html;
+      }
+
+      // 左侧扩散智能体：先快速打印系统启动行，随后每个任务阶段整块同时进入离散噪声 -> 并行去噪收束！
+      const leftTask = (async () => {
+        // 将日志拆成「启动段 + 4 个并行扩散块」
+        const blocks = [];
+        let cur = [];
+        let curBoot = !!diffLines[0]?.boot;
+        for (const item of diffLines) {
+          const isB = !!item.boot;
+          if (isB !== curBoot) {
+            if (cur.length) blocks.push({ boot: curBoot, items: cur });
+            cur = [item];
+            curBoot = isB;
+          } else if (!isB && item.kind === 'blank') {
+            if (cur.length) blocks.push({ boot: false, items: cur });
+            blocks.push({ boot: true, items: [item] });
+            cur = [];
+          } else {
+            cur.push(item);
+          }
+        }
+        if (cur.length) blocks.push({ boot: curBoot, items: cur });
+
+        let globalRow = 0;
+        for (const blk of blocks) {
+          if (!ok()) return;
+          if (blk.boot) {
+            for (const item of blk.items) {
+              if (!ok()) return;
+              const { el, tsHtml, prefix } = buildRowShell(item, true);
+              if (item.kind !== 'blank') el.innerHTML = `${tsHtml}${prefix}${esc(item.text || '')}`;
+              termL.appendChild(el);
+              termL.scrollTop = termL.scrollHeight;
+              globalRow++;
+              if (item.kind !== 'blank') await sleep(85);
+            }
+          } else {
+            // 整块（2~8 行）同时挂载，并经历 8 帧真实离散扩散去噪（~520ms）
+            const mounted = blk.items.map((item, bi) => {
+              const shell = buildRowShell(item, true);
+              termL.appendChild(shell.el);
+              return { item, shell, seed: globalRow + bi + 1 };
+            });
+            globalRow += blk.items.length;
+
+            const DENOISE_STEPS = 8;
+            for (let s = 1; s <= DENOISE_STEPS; s++) {
+              if (!ok()) return;
+              mounted.forEach(({ item, shell, seed }) => {
+                if (item.kind === 'blank') return;
+                const bodyHtml = renderDiffusedBody(item.text || '', s, DENOISE_STEPS, seed);
+                // 早期纯噪声帧也对前缀做柔和淡入
+                const preHtml = s <= 2 ? `<span class="dc-tnoise">${shell.prefix ? '· ' : ''}</span>` : shell.prefix;
+                shell.el.innerHTML = `${shell.tsHtml}${preHtml}${bodyHtml}`;
+              });
+              termL.scrollTop = termL.scrollHeight;
+              await sleep(s === 1 ? 95 : 68);
+            }
+            await sleep(75);
+          }
         }
         if (!ok()) return;
-        timeL.textContent = targetSec.toFixed(2) + 's';
+        leftDoneAt = (performance.now() - startWall) / 1000;
+        timeL.textContent = fmtSec(leftDoneAt);
         if (badge) badge.classList.add('show');
       })();
 
-      // 右侧自回归智能体：逐行流式缓慢输出，伴随实时光标与持续滚动（11.24s）
+      // 右侧自回归智能体：同等启动后，逐行逐字串行流式缓慢输出，伴随光标与持续滚动
       const rightTask = (async () => {
-        const total = arLines.length;
-        const targetSec = 11.24;
-        for (let i = 0; i < total; i++) {
+        for (let i = 0; i < arLines.length; i++) {
           if (!ok()) return;
           const item = arLines[i];
           if (item.kind === 'blank') {
             termR.insertAdjacentHTML('beforeend', '<div class="dc-tline blank"></div>');
-            await sleep(95);
+            await sleep(80);
             continue;
           }
-          const cls = item.kind === 'div' ? 'div-ar' : (item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? 'ok-ar' : '')));
-          const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
-          const prefix = item.kind === 'div' ? '' : ((item.kind === 'ok' || item.ok)
-            ? '<span class="dc-chk-ar">✓</span>'
-            : (item.arr ? '<span class="dc-arr">→</span>' : ''));
-          const rowEl = document.createElement('div');
-          rowEl.className = 'dc-tline ' + cls;
-          termR.appendChild(rowEl);
+          const { el, tsHtml, prefix } = buildRowShell(item, false);
+          termR.appendChild(el);
+          if (item.boot) {
+            el.innerHTML = `${tsHtml}${prefix}${esc(item.text || '')}`;
+            termR.scrollTop = termR.scrollHeight;
+            await sleep(85);
+            continue;
+          }
           const full = item.text || '';
-          const steps = Math.max(3, Math.min(7, Math.ceil(full.length / 5)));
+          const steps = Math.max(4, Math.min(9, Math.ceil(full.length / 4)));
           for (let s = 1; s <= steps; s++) {
             if (!ok()) return;
             const cut = Math.round((s / steps) * full.length);
-            rowEl.innerHTML = `${tsHtml}${prefix}${esc(full.slice(0, cut))}${s < steps ? '<span class="dc-caret"></span>' : ''}`;
+            el.innerHTML = `${tsHtml}${prefix}${esc(full.slice(0, cut))}${s < steps ? '<span class="dc-caret"></span>' : ''}`;
             termR.scrollTop = termR.scrollHeight;
-            const frac = (i + s / steps) / total;
-            timeR.textContent = (frac * targetSec).toFixed(2) + 's';
-            if (s < steps) await sleep(44);
+            if (s < steps) await sleep(54);
           }
-          await sleep(item.ts ? 135 : 65);
+          await sleep(item.ts ? 145 : 70);
         }
         if (!ok()) return;
-        timeR.textContent = targetSec.toFixed(2) + 's';
+        rightDoneAt = (performance.now() - startWall) / 1000;
+        timeR.textContent = fmtSec(rightDoneAt);
       })();
 
       await Promise.all([leftTask, rightTask]);
