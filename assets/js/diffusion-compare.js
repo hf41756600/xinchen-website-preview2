@@ -14,9 +14,34 @@
   const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-  /* 非严格绑定的随机字符池：模拟真实离散词元从噪声态动态收束（非模糊马赛克） */
-  const NOISE_ZH = '云水光影思流构度维码算析序行风澜清微知远明生合达境';
-  const NOISE_CODE = 'abcdefghijklmnopqrstuvwxyz0123456789_()[]:.=+-<>';
+  /* 变长候选词池：模拟真实离散扩散中不同长度词元的动态演化 */
+  const DRAFT_ZH = [
+    '模型', '架构', '并行推理', '西湖', '研究', '前沿', '基础', '算法',
+    '范式', '深度', '实验室', '突破', '演进', '智能', '系统', '边界',
+    '扩散', '理论', '真实', '交互', '新世代', '能力', '探索', '计算'
+  ];
+  const DRAFT_EN = [
+    'model', 'next', 'AI', 'parallel', 'research', 'paradigm', 'foundation',
+    'deep', 'lab', 'beyond', 'diffusion', 'system', 'scale', 'token',
+    'world', 'theory', 'fast', 'global', 'context', 'real'
+  ];
+  const DRAFT_CODE_TOKS = [
+    'x', 't', 'ctx', 'seq', 'pad', 'mask', 'logits_t', 'hidden', 'probs',
+    'step_k', 'torch', 'dim=-1', 'attn_mask', 'batch_tokens', 'float32',
+    'is_causal', 'unmask_idx', 'score', 'buf', 'k', 'n_steps', 'device',
+    'model_out', 'pred_ids', 'threshold', 'seq_len', 'draft', 'mask_id',
+    'keep_mask', 'q_val', 'tensor', 'idx'
+  ];
+  const DRAFT_COMMENT_WORDS = [
+    'parallel', 'decode', 'tokens', 'global', 'context', 'mask', 'step',
+    'bidirectional', 'refine', 'confidence', 'tensor', 'sequence', 'update',
+    'sample', 'unmask', 'latent', 'block', 'batch', 'forward'
+  ];
+  const DRAFT_EXTRA_LINES = [
+    '    # Iteratively refine uncertain masked positions across batch',
+    '    mask_ratio = max(0.0, 1.0 - (step + 1) / steps)',
+    '    return tokens.squeeze(0)'
+  ];
   const pick = (pool, seed) => pool[Math.abs(Math.floor(seed)) % pool.length];
 
   const TABS = [
@@ -33,16 +58,16 @@
       zh: '代码生成',
       en: 'Code',
       icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 6.5 3.2 10l3.6 3.5M13.2 6.5 16.8 10l-3.6 3.5M11.2 4.8l-2.4 10.4"/></svg>',
-      promptZh: '编写一个并发扩散块级并行解码函数',
-      promptEn: 'Write a parallel block-diffusion decoding function'
+      promptZh: '编写一个并行扩散文本生成解码函数',
+      promptEn: 'Write a parallel diffusion text generation function'
     },
     {
       id: 'agents',
       zh: '智能体任务',
       en: 'Agents',
       icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2.4"/><path d="M6.5 9.2 8.5 11l-2 1.8M10.5 12.8h3"/></svg>',
-      promptZh: '规划并执行多文件代码重构与测试验证',
-      promptEn: 'Plan and execute multi-file refactor & unit test suite'
+      promptZh: '为一家创意工作室设计并构建完整官网',
+      promptEn: 'Design a website for a small business'
     },
     {
       id: 'sudoku',
@@ -62,49 +87,158 @@
     }
   ];
 
-  /* ---------- 1. 文本词块数据（参考 Inception 词块对比） ---------- */
-  const WORD_ZH = ['雨后', '的', '西湖', '水面', '如镜', '，', '并行', '思考', '让', '整句', '同时', '成形'];
-  const WORD_EN = ['West', 'Lake', 'mirrors', 'the', 'sky', 'as', 'every', 'token', 'emerges', 'in', 'parallel', '.'];
-
-  /* ---------- 2. 代码对比数据（10 行标准 Python） ---------- */
-  const CODE_LINES = [
-    'def parallel_decode(model, prompt, max_steps=14):',
-    '    tokens = init_masked_block(prompt, length=64)',
-    '    for step in range(max_steps):',
-    '        logits = model.forward_bidirectional(tokens)',
-    '        probs, draft = logits.softmax(-1).max(-1)',
-    '        commit = probs >= confidence_threshold(step)',
-    '        tokens = where(commit, draft, tokens)',
-    '        if all_committed(tokens):',
-    '            break',
-    '    return detokenize(tokens)'
+  /* ---------- 1. 文本词块最终确认文案 ---------- */
+  const WORD_ZH = [
+    '西湖心辰', '是一家', '专注', '下一代', '基础模型', '范式', '的', '人工智能', '研究公司', '，',
+    '脱胎于', '西湖大学', '深度学习', '实验室', '，',
+    '心辰', '持续努力', '突破', '自回归模型', '的', '既有边界', '，',
+    '推动', '新一代', '基础架构', '从理论', '走向', '真实交互', '。'
+  ];
+  const WORD_EN = [
+    'Westlake', 'Xinchen', 'is', 'an', 'AI', 'research', 'company', 'focused', 'on',
+    'next-gen', 'foundation', 'model', 'paradigms,', 'born', 'from', 'Westlake',
+    'University’s', 'Deep', 'Learning', 'Lab,', 'pushing', 'beyond', 'autoregressive',
+    'limits', 'to', 'bring', 'new', 'architectures', 'to', 'life.'
   ];
 
-  function highlightPy(raw) {
+  /* ---------- 2. 代码对比最终确认代码（11 行标准 PyTorch 扩散解码） ---------- */
+  const CODE_LINES = [
+    '@torch.inference_mode()',
+    'def diffusion_text_generate(model, seq_len=64, steps=16):',
+    '    # Initialize entire sequence with [MASK] upfront',
+    '    tokens = torch.full((1, seq_len), model.mask_id, device=model.device)',
+    '    for step in range(steps):',
+    '        logits = model(tokens, is_causal=False)  # Bidirectional global context',
+    '        probs, preds = logits.softmax(dim=-1).max(dim=-1)',
+    '        # Unmask high-confidence tokens across the sequence in parallel',
+    '        keep = probs >= torch.quantile(probs.float(), 1 - (step + 1) / steps)',
+    '        tokens = torch.where(keep, preds, model.mask_id)',
+    '    return tokens'
+  ];
+
+  function highlightPyCodePart(raw) {
     return esc(raw)
-      .replace(/\b(def|for|in|if|break|return)\b/g, '<span class="dc-kw">$1</span>')
-      .replace(/\b(parallel_decode|init_masked_block|forward_bidirectional|softmax|max|confidence_threshold|where|all_committed|detokenize|range)\b/g, '<span class="dc-fn">$1</span>')
+      .replace(/(@torch\.inference_mode)/g, '<span class="dc-dec">$1</span>')
+      .replace(/\b(def|for|in|if|break|return|False|True|None)\b/g, '<span class="dc-kw">$1</span>')
+      .replace(/\b(diffusion_text_generate|full|range|softmax|max|quantile|float|where)\b/g, '<span class="dc-fn">$1</span>')
       .replace(/\b(\d+)\b/g, '<span class="dc-num">$1</span>');
   }
 
-  /* ---------- 3. 智能体执行流对比数据 ---------- */
-  const AGENT_ZH = [
-    { tag: 'INIT', text: '启动多步代码重构智能体，载入项目依赖图 (18 个模块)' },
-    { tag: 'PLAN', text: '并行拆解子任务：接口签名迁移、缓存锁重构、边界测试补全' },
-    { tag: 'READ', text: '✓ 已同步索引 router.py / cache_pool.py / scheduler.py' },
-    { tag: 'EDIT', text: '✓ 写入异步上下文锁与分片 TTL 淘汰逻辑 (+42 / -19 行)' },
-    { tag: 'EDIT', text: '✓ 对齐 6 处下游调用签名，消除循环引用警告' },
-    { tag: 'TEST', text: '✓ pytest 24/24 项单元测试全部通过，耗时 0.18s' },
-    { tag: 'DONE', text: '全部重构与回归验证收敛完成，已生成变更摘要' }
+  function highlightPy(raw) {
+    const hashIdx = raw.indexOf('#');
+    if (hashIdx === -1) return highlightPyCodePart(raw);
+    return highlightPyCodePart(raw.slice(0, hashIdx)) + `<span class="dc-cm">${esc(raw.slice(hashIdx))}</span>`;
+  }
+
+  /* ---------- 3. 智能体真实终端执行流（左右独立轨迹，实时滚动） ---------- */
+  const AGENT_DIFF_ZH = [
+    { ts: '09:02:11', kind: 'info', text: '正在初始化项目结构与视觉设计令牌...' },
+    { ts: '09:02:11', kind: 'ok', text: '已分析品牌定位与 4 个核心页面信息架构' },
+    { kind: 'sub2', text: 'index.html / gallery.html / about.html / contact.html' },
+    { kind: 'blank' },
+    { ts: '09:02:11', kind: 'info', text: '并行生成 HTML、Tailwind CSS 与交互模块...' },
+    { ts: '09:02:12', kind: 'ok', text: '4 个响应式页面骨架生成完成（语义化结构 + SEO 元数据）' },
+    { kind: 'sub', ok: true, text: '自定义主题配置已写入（色彩、字体层级、栅格间距）' },
+    { kind: 'sub', ok: true, text: '核心交互脚本已并行输出：' },
+    { kind: 'sub2', text: '- 作品轮播控制（自动播放、触控滑动）' },
+    { kind: 'sub2', text: '- 高清灯箱预览控制器（键盘与手势支持）' },
+    { kind: 'sub2', text: '- 联系表单前端校验与提交状态反馈' },
+    { kind: 'sub2', text: '- 响应式导航抽屉与首屏入场动效' },
+    { kind: 'blank' },
+    { ts: '09:02:12', kind: 'info', text: '生成工程配置与构建脚本：' },
+    { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
+    { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
+    { kind: 'sub', ok: true, text: '生产构建校验通过 (npm run build, 0 warnings)' },
+    { kind: 'sub', ok: true, text: 'Lighthouse 性能与无障碍检测通过 (98 / 100)' },
+    { kind: 'blank' },
+    { kind: 'div', text: '===== 智能体任务执行完成 =====' },
+    { ts: '09:02:14', kind: 'info', text: '产物已保存至：./dist/studio_web/' },
+    { ts: '09:02:14', kind: 'info', text: '沙箱资源已释放，可立即预览交付。' }
   ];
-  const AGENT_EN = [
-    { tag: 'INIT', text: 'Starting multi-step refactor agent, loading dependency graph (18 modules)' },
-    { tag: 'PLAN', text: 'Decomposing tasks in parallel: API migration, cache lock, edge-case tests' },
-    { tag: 'READ', text: '✓ Indexed router.py / cache_pool.py / scheduler.py simultaneously' },
-    { tag: 'EDIT', text: '✓ Applied async context lock & sharded TTL eviction (+42 / -19 lines)' },
-    { tag: 'EDIT', text: '✓ Aligned 6 downstream call signatures, zero circular imports' },
-    { tag: 'TEST', text: '✓ pytest 24/24 unit tests passed in 0.18s' },
-    { tag: 'DONE', text: 'Refactor and regression verification converged cleanly' }
+
+  const AGENT_AR_ZH = [
+    { ts: '09:02:11', kind: 'info', text: '正在读取任务需求并规划单步执行序列...' },
+    { kind: 'sub', arr: true, text: '步骤 1：梳理页面结构与栅格规范' },
+    { kind: 'sub', arr: true, text: '步骤 2：逐页编写 HTML 文档骨架' },
+    { ts: '09:02:13', kind: 'ok', text: '已完成 index.html 主体结构' },
+    { ts: '09:02:14', kind: 'ok', text: '已完成 gallery.html 与 about.html' },
+    { ts: '09:02:15', kind: 'ok', text: '已完成 contact.html 表单区域' },
+    { kind: 'blank' },
+    { ts: '09:02:16', kind: 'info', text: '正在顺序生成样式系统...' },
+    { kind: 'sub', arr: true, text: '采用 BEM 命名规范组织基础样式' },
+    { kind: 'sub', arr: true, text: '编写移动端优先媒体查询断点' },
+    { kind: 'sub', arr: true, text: '提取首屏关键 CSS 内联以减少阻塞' },
+    { kind: 'blank' },
+    { ts: '09:02:18', kind: 'info', text: '逐个生成 JavaScript 功能模块：' },
+    { kind: 'sub', arr: true, text: '商品与作品卡片筛选逻辑' },
+    { kind: 'sub', arr: true, text: '图片画廊缩放与懒加载监听' },
+    { kind: 'sub', arr: true, text: '表单字段逐项校验与错误提示' },
+    { kind: 'sub', arr: true, text: '移动端菜单折叠切换逻辑' },
+    { kind: 'blank' },
+    { ts: '09:02:20', kind: 'info', text: '正在补充工程与打包配置文件：' },
+    { kind: 'sub', ok: true, text: 'Tailwind CSS 主题配置文件' },
+    { kind: 'sub', ok: true, text: 'PostCSS 编译链路配置' },
+    { kind: 'sub', ok: true, text: 'ESLint 与 Prettier 格式规则' },
+    { kind: 'sub', ok: true, text: 'Webpack 资源打包与压缩配置' },
+    { kind: 'blank' },
+    { ts: '09:02:22', kind: 'div', text: '===== 智能体任务执行完成 =====' },
+    { ts: '09:02:22', kind: 'info', text: '文件已输出至：./website_designs/' },
+    { ts: '09:02:22', kind: 'info', text: '运行环境资源已释放。' }
+  ];
+
+  const AGENT_DIFF_EN = [
+    { ts: '09:02:11', kind: 'info', text: 'Initializing workspace & design tokens...' },
+    { ts: '09:02:11', kind: 'ok', text: 'Analyzed brand brief & 4-page sitemap' },
+    { kind: 'sub2', text: 'index.html, gallery.html, about.html, contact.html' },
+    { kind: 'blank' },
+    { ts: '09:02:11', kind: 'info', text: 'Generating HTML, Tailwind CSS, and JavaScript...' },
+    { ts: '09:02:12', kind: 'ok', text: 'HTML skeleton for 4 pages generated in parallel' },
+    { kind: 'sub', ok: true, text: 'Tailwind config with custom theme (colors, fonts, spacing)' },
+    { kind: 'sub', ok: true, text: 'JavaScript modules emitted:' },
+    { kind: 'sub2', text: '- Carousel logic (auto-play, touch swipe)' },
+    { kind: 'sub2', text: '- Lightbox gallery controller' },
+    { kind: 'sub2', text: '- Form validation + submit state handler' },
+    { kind: 'sub2', text: '- Responsive drawer & motion hooks' },
+    { kind: 'blank' },
+    { ts: '09:02:12', kind: 'info', text: 'Framework setup files:' },
+    { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
+    { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
+    { kind: 'sub', ok: true, text: 'build script verified (npm run build, 0 warnings)' },
+    { kind: 'sub', ok: true, text: 'Lighthouse audit passed (98 / 100)' },
+    { kind: 'blank' },
+    { kind: 'div', text: '===== AGENT SHUTDOWN =====' },
+    { ts: '09:02:14', kind: 'info', text: 'Assets saved to: ./dist/studio_web/' },
+    { ts: '09:02:14', kind: 'info', text: 'Resources released. Ready for preview.' }
+  ];
+
+  const AGENT_AR_EN = [
+    { ts: '09:02:11', kind: 'info', text: 'Reading task specification sequentially...' },
+    { kind: 'sub', arr: true, text: 'Step 1: Outlining layout grid & breakpoints' },
+    { kind: 'sub', arr: true, text: 'Step 2: Writing HTML pages one by one' },
+    { ts: '09:02:13', kind: 'ok', text: 'Generated index.html markup' },
+    { ts: '09:02:14', kind: 'ok', text: 'Generated gallery.html & about.html' },
+    { ts: '09:02:15', kind: 'ok', text: 'Generated contact.html form layout' },
+    { kind: 'blank' },
+    { ts: '09:02:16', kind: 'info', text: 'Writing stylesheet architecture...' },
+    { kind: 'sub', arr: true, text: 'BEM naming convention' },
+    { kind: 'sub', arr: true, text: 'Mobile-first media queries' },
+    { kind: 'sub', arr: true, text: 'Critical CSS inlined for performance' },
+    { kind: 'blank' },
+    { ts: '09:02:18', kind: 'info', text: 'JavaScript modules generated sequentially:' },
+    { kind: 'sub', arr: true, text: 'Catalog filter & sort functionality' },
+    { kind: 'sub', arr: true, text: 'Image gallery with zoom & lazy loading' },
+    { kind: 'sub', arr: true, text: 'Form field validation handler' },
+    { kind: 'sub', arr: true, text: 'Navigation menu toggle script' },
+    { kind: 'blank' },
+    { ts: '09:02:20', kind: 'info', text: 'Framework config files:' },
+    { kind: 'sub', ok: true, text: 'Tailwind CSS config with custom theme' },
+    { kind: 'sub', ok: true, text: 'PostCSS configuration' },
+    { kind: 'sub', ok: true, text: 'ESLint + Prettier configuration' },
+    { kind: 'sub', ok: true, text: 'Webpack bundler setup' },
+    { kind: 'blank' },
+    { ts: '09:02:22', kind: 'div', text: '===== AGENT SHUTDOWN =====' },
+    { ts: '09:02:22', kind: 'info', text: 'Design files saved to: ./website_designs/' },
+    { ts: '09:02:22', kind: 'info', text: 'Resources released.' }
   ];
 
   /* ---------- 4. 经典唯一解 9×9 数独（30 已知数 + 51 待填格） ---------- */
@@ -178,11 +312,12 @@
       root.querySelector('#dcReplayBtn')?.addEventListener('click', () => playCurrent());
     }
 
-    /* ==================== TAB 1: WORD（左右分栏：词块全句并行 vs. 逐词串行） ==================== */
+    /* ==================== TAB 1: WORD（左右分栏：变长词块并行收敛 vs. 逐词串行） ==================== */
     async function runWord(stage, myId) {
       const en = isEn();
       const words = en ? WORD_EN : WORD_ZH;
-      const noisePool = en ? NOISE_CODE : NOISE_ZH;
+      const draftPool = en ? DRAFT_EN : DRAFT_ZH;
+      const rounds = 6;
       stage.innerHTML = `
         <div class="dc-split">
           <div class="dc-pane diff">
@@ -192,11 +327,11 @@
               <span class="dc-pane-tag diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksL">
-              ${words.map(() => `<span class="dc-tok noise">···</span>`).join('')}
+              ${words.map((_, i) => `<span class="dc-tok noise">${esc(pick(draftPool, i * 3 + 1))}</span>`).join('')}
             </div>
             <div class="dc-progress"><i class="diff" id="dcWBarL" style="width:0%"></i></div>
             <div class="dc-pane-foot">
-              <span class="dc-foot-note">${en ? 'All token positions predicted and refined simultaneously' : '全部位置同时预测，4 轮并行写定整句'}</span>
+              <span class="dc-foot-note">${en ? 'All token positions predicted and refined in parallel' : '全部位置同时预测，6 轮并行收束整段文本'}</span>
               <div class="dc-metric inline diff"><strong id="dcWStatL">0</strong><span>${en ? 'rounds' : '轮并行'}</span></div>
             </div>
           </div>
@@ -205,7 +340,7 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐字串行生成'}</span>
+              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐词串行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksR">
               ${words.map(() => `<span class="dc-tok idle">&nbsp;</span>`).join('')}
@@ -227,34 +362,30 @@
       const barR = stage.querySelector('#dcWBarR');
       const ok = () => myId === runId;
 
-      // 每个词块对应的收敛轮次（非严格左到右，分散在 1..4 轮）
-      const lockAt = words.map((_, i) => 1 + ((i * 5 + 2) % 4));
+      // 每个词块对应的收敛轮次（全局分散在 1..6 轮，非从左到右）
+      const lockAt = words.map((_, i) => 1 + ((i * 7 + 3) % rounds));
 
-      // 并行启动左侧扩散（4 轮快速收敛 ~1.0s）与右侧自回归（12 步缓慢吐出 ~3.6s）
       const leftTask = (async () => {
-        for (let round = 1; round <= 4; round++) {
+        for (let round = 1; round <= rounds; round++) {
           if (!ok()) return;
-          // 每轮中非定稿词块做 3 帧动态字符跳变（非马赛克）
-          for (let sub = 0; sub < 3; sub++) {
+          for (let sub = 0; sub < 2; sub++) {
             if (!ok()) return;
             elsL.forEach((el, i) => {
-              if (round > lockAt[i] || (round === lockAt[i] && sub === 2)) {
+              if (round > lockAt[i] || (round === lockAt[i] && sub === 1)) {
                 el.textContent = words[i];
                 el.className = 'dc-tok ' + (round === lockAt[i] ? 'fresh' : 'done');
               } else {
-                const len = Math.max(1, words[i].length);
-                let s = '';
-                for (let k = 0; k < Math.min(len, 4); k++) s += pick(noisePool, i * 17 + round * 7 + sub * 11 + k * 5);
-                el.textContent = s;
+                // 使用变长真实候选词，宽度随去噪动态伸缩
+                el.textContent = pick(draftPool, i * 13 + round * 19 + sub * 7);
                 el.className = 'dc-tok morph';
               }
             });
-            await sleep(75);
+            await sleep(82);
           }
           if (!ok()) return;
           statL.textContent = String(round);
-          barL.style.width = `${round * 25}%`;
-          await sleep(60);
+          barL.style.width = `${Math.round((round / rounds) * 100)}%`;
+          await sleep(55);
         }
         if (!ok()) return;
         elsL.forEach((el, i) => { el.textContent = words[i]; el.className = 'dc-tok done'; });
@@ -268,7 +399,7 @@
           if (i > 0) elsR[i - 1].className = 'dc-tok ar-done';
           statR.textContent = String(i + 1);
           barR.style.width = `${Math.round(((i + 1) / words.length) * 100)}%`;
-          await sleep(270);
+          await sleep(170);
         }
         if (!ok()) return;
         if (elsR.length) elsR[elsR.length - 1].className = 'dc-tok ar-done';
@@ -277,7 +408,7 @@
       await Promise.all([leftTask, rightTask]);
     }
 
-    /* ==================== TAB 2: CODE（参考 Inception 图 1 左右分栏） ==================== */
+    /* ==================== TAB 2: CODE（真实变长 BPE 扩散：行数与行长动态伸缩收敛） ==================== */
     async function runCode(stage, myId) {
       const en = isEn();
       stage.innerHTML = `
@@ -315,72 +446,122 @@
       const numR = stage.querySelector('#dcCodeNumR');
       const ok = () => myId === runId;
 
-      // 将 10 行拆成 token 片段用于非严格绑定动态扩散
+      // 将 11 行拆分到语义 token（保留缩进与注释区分）
       const tokenized = CODE_LINES.map((ln, li) => {
-        const parts = ln.match(/\s+|[A-Za-z_]\w*|\d+|[^\sA-Za-z0-9_]/g) || [ln];
-        return parts.map((p, pi) => ({
-          text: p,
-          ws: /^\s+$/.test(p),
-          lockStep: 1 + ((li * 5 + pi * 7) % 14)
+        const hashIdx = ln.indexOf('#');
+        const codePart = hashIdx === -1 ? ln : ln.slice(0, hashIdx);
+        const cmPart = hashIdx === -1 ? '' : ln.slice(hashIdx);
+        const rawParts = [];
+        const codeMatches = codePart.match(/\s+|@?[A-Za-z_]\w*|\d+|[^\sA-Za-z0-9_]/g) || [];
+        codeMatches.forEach(p => rawParts.push({ text: p, ws: /^\s+$/.test(p), isCm: false }));
+        if (cmPart) {
+          const cmMatches = cmPart.match(/\s+|#|\[MASK\]|[A-Za-z0-9_-]+|[^\sA-Za-z0-9_#-]/g) || [];
+          cmMatches.forEach(p => rawParts.push({ text: p, ws: /^\s+$/.test(p), isCm: true }));
+        }
+        return rawParts.map((tk, pi) => ({
+          ...tk,
+          // 全局随机分布在 1..14 轮收敛，高频结构词略早收敛，复杂表达式略晚收敛
+          lockStep: 1 + ((li * 5 + pi * 11 + (tk.isCm ? 3 : 0)) % 14)
         }));
       });
+
+      // 每一轮总行数动态呼吸：从 8 行起草 → 扩展到 13 行 → 剪枝收缩到精准 11 行
+      const linePlan = [8, 12, 13, 12, 13, 12, 11, 11, 11, 11, 11, 11, 11, 11];
 
       const leftTask = (async () => {
         for (let step = 1; step <= 14; step++) {
           if (!ok()) return;
-          const html = tokenized.map((line, li) => {
-            const inner = line.map((tk, pi) => {
-              if (tk.ws) return tk.text;
-              if (step > tk.lockStep) return highlightPy(tk.text);
-              if (step === tk.lockStep) return `<span class="dc-fresh-tok">${esc(tk.text)}</span>`;
-              // 非严格绑定动态字符（跳变随机符号/标识符，绝不是模糊马赛克）
-              const len = Math.max(1, Math.min(tk.text.length, 6));
-              let scr = '';
-              for (let k = 0; k < len; k++) scr += pick(NOISE_CODE, li * 31 + pi * 13 + step * 19 + k * 7);
-              return `<span class="dc-noise-tok">${esc(scr)}</span>`;
-            }).join('');
-            return `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${inner}</span></div>`;
-          }).join('');
-          elL.innerHTML = html;
+          const targetCount = linePlan[step - 1];
+          const htmlRows = [];
+
+          for (let li = 0; li < targetCount; li++) {
+            if (li < tokenized.length) {
+              const line = tokenized[li];
+              let out = '';
+              // 早期轮次：行尾可能动态收缩（少几个未定稿词）或膨胀（多 1~2 个试探词）
+              const shrinkTail = step <= 5 && ((li + step) % 3 === 0);
+              const maxTok = shrinkTail ? Math.max(4, Math.floor(line.length * (0.58 + step * 0.07))) : line.length;
+
+              for (let pi = 0; pi < maxTok; pi++) {
+                const tk = line[pi];
+                if (tk.ws) {
+                  out += tk.text;
+                } else if (step > tk.lockStep) {
+                  out += tk.isCm ? `<span class="dc-cm">${esc(tk.text)}</span>` : highlightPyCodePart(tk.text);
+                } else if (step === tk.lockStep) {
+                  out += `<span class="dc-fresh-tok">${esc(tk.text)}</span>`;
+                } else {
+                  // 变长草稿 token：有时短至 1 字符，有时长至 12 字符，让整行长度真实伸缩！
+                  const h = li * 41 + pi * 19 + step * 29;
+                  if (step <= 4 && (h % 5 === 0)) {
+                    // 偶尔两个草稿词并存，令行宽临时拉长
+                    const w1 = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h);
+                    const w2 = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h + 7);
+                    out += `<span class="dc-noise-tok">${esc(w1)} ${esc(w2)}</span>`;
+                  } else {
+                    const draft = pick(tk.isCm ? DRAFT_COMMENT_WORDS : DRAFT_CODE_TOKS, h);
+                    out += `<span class="dc-noise-tok">${esc(draft)}</span>`;
+                  }
+                }
+              }
+
+              // 早期某些行尾临时冒出试探性参数/注释并在后续轮次收敛删除
+              if (step <= 6 && !shrinkTail && ((li * 3 + step) % 4 === 1)) {
+                const extra = pick(DRAFT_CODE_TOKS, li * 17 + step * 13);
+                out += ` <span class="dc-noise-tok">${esc(extra)}</span>`;
+              }
+
+              htmlRows.push(`<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${out}</span></div>`);
+            } else {
+              // 临时试探的额外草稿行（第 12、13 行），随收敛自然消失
+              const draftLn = DRAFT_EXTRA_LINES[(li - tokenized.length + step) % DRAFT_EXTRA_LINES.length];
+              htmlRows.push(`<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span class="dc-noise-tok">${esc(draftLn)}</span></div>`);
+            }
+          }
+
+          elL.innerHTML = htmlRows.join('');
           numL.textContent = String(step);
-          await sleep(85);
+          await sleep(115);
         }
         if (!ok()) return;
         elL.innerHTML = CODE_LINES.map((ln, li) => `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${highlightPy(ln)}</span></div>`).join('');
       })();
 
-      // 右侧自回归：逐 token 缓慢爬行，对应 87 次串行前向
-      const allTokens = [];
-      tokenized.forEach((line, li) => {
-        line.forEach(tk => { if (!tk.ws) allTokens.push({ li, tk }); });
+      // 右侧自回归：从第 1 行起逐 token 串行推进（共 94 次迭代）
+      const arPieces = [];
+      CODE_LINES.forEach((ln, li) => {
+        const toks = ln.match(/\s+|@?[A-Za-z_]\w*|\d+|[^\sA-Za-z0-9_]/g) || [ln];
+        toks.forEach(t => arPieces.push({ li, text: t }));
       });
-      const flatText = CODE_LINES.join('\n');
-      const totalChars = flatText.length;
+      const totalIters = 94;
 
       const rightTask = (async () => {
-        const totalIters = 87;
         for (let it = 1; it <= totalIters; it++) {
           if (!ok()) return;
-          const cut = Math.round((it / totalIters) * totalChars);
-          const curLines = flatText.slice(0, cut).split('\n');
-          elR.innerHTML = CODE_LINES.map((_, li) => {
-            const txt = curLines[li] || '';
-            const isCur = li === curLines.length - 1 && it < totalIters;
-            return `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${highlightPy(txt)}${isCur ? '<span class="dc-caret"></span>' : ''}</span></div>`;
+          const cut = Math.min(arPieces.length, Math.max(1, Math.round((it / totalIters) * arPieces.length)));
+          const built = [];
+          for (let k = 0; k < cut; k++) {
+            const p = arPieces[k];
+            built[p.li] = (built[p.li] || '') + p.text;
+          }
+          const lastLi = Math.max(0, built.length - 1);
+          elR.innerHTML = built.map((txt, li) => {
+            const isCur = li === lastLi && it < totalIters;
+            return `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${highlightPy(txt || '')}${isCur ? '<span class="dc-caret"></span>' : ''}</span></div>`;
           }).join('');
           numR.textContent = String(it);
-          await sleep(52);
+          await sleep(56);
         }
       })();
 
       await Promise.all([leftTask, rightTask]);
     }
 
-    /* ==================== TAB 3: AGENTS（参考 Inception 图 3 左右分栏日志） ==================== */
+    /* ==================== TAB 3: AGENTS（真实实时滚动双终端对比，参考 Inception Instant Agents） ==================== */
     async function runAgents(stage, myId) {
       const en = isEn();
-      const rows = en ? AGENT_EN : AGENT_ZH;
-      const noisePool = en ? NOISE_CODE : NOISE_ZH;
+      const diffLines = en ? AGENT_DIFF_EN : AGENT_DIFF_ZH;
+      const arLines = en ? AGENT_AR_EN : AGENT_AR_ZH;
 
       stage.innerHTML = `
         <div class="dc-split">
@@ -388,82 +569,110 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'Parallel Tool Orchestration' : '多步并行调度'}</span>
+              <span class="dc-pane-time diff" id="dcAgTimeL">0.00s</span>
             </div>
-            <div class="dc-logs" id="dcLogL"></div>
-            <div class="dc-metric diff">
-              <strong id="dcAgTimeL">0.0s</strong>
-              <span>${en ? 'elapsed' : '总耗时'}</span>
+            <div class="dc-term-wrap">
+              <div class="dc-term" id="dcTermL"></div>
+              <div class="dc-term-badge" id="dcAgBadge">
+                <strong>3.6×</strong>
+                <span>${en ? 'faster' : '更快'}</span>
+              </div>
             </div>
           </div>
           <div class="dc-pane ar">
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Sequential Execution' : '单步串行执行'}</span>
+              <span class="dc-pane-time ar" id="dcAgTimeR">0.00s</span>
             </div>
-            <div class="dc-logs" id="dcLogR"></div>
-            <div class="dc-metric ar">
-              <strong id="dcAgTimeR">0.0s</strong>
-              <span>${en ? 'elapsed' : '总耗时'}</span>
+            <div class="dc-term-wrap">
+              <div class="dc-term" id="dcTermR"></div>
             </div>
           </div>
         </div>
       `;
 
-      const logL = stage.querySelector('#dcLogL');
-      const logR = stage.querySelector('#dcLogR');
+      const termL = stage.querySelector('#dcTermL');
+      const termR = stage.querySelector('#dcTermR');
       const timeL = stage.querySelector('#dcAgTimeL');
       const timeR = stage.querySelector('#dcAgTimeR');
+      const badge = stage.querySelector('#dcAgBadge');
       const ok = () => myId === runId;
 
-      // 左侧扩散：多步同步快速起草并在 7 个微步内全局收敛（展示 2.1s）
+      function formatAgentLine(item, isDiff, sliceLen) {
+        if (item.kind === 'blank') return '<div class="dc-tline blank"></div>';
+        const fullText = item.text || '';
+        const shown = typeof sliceLen === 'number' ? fullText.slice(0, sliceLen) : fullText;
+        const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
+        if (item.kind === 'div') {
+          return `<div class="dc-tline ${isDiff ? 'div' : 'div-ar'}">${tsHtml}${esc(shown)}</div>`;
+        }
+        const prefix = (item.kind === 'ok' || item.ok)
+          ? `<span class="${isDiff ? 'dc-chk' : 'dc-chk-ar'}">✓</span>`
+          : (item.arr ? `<span class="dc-arr">→</span>` : '');
+        const cls = item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? (isDiff ? 'ok' : 'ok-ar') : ''));
+        return `<div class="dc-tline ${cls}">${tsHtml}${prefix}${esc(shown)}</div>`;
+      }
+
+      // 左侧扩散智能体：并行块式突发输出，2.6 秒内完成全部 22 行并弹出 3.6× 更快
       const leftTask = (async () => {
-        const steps = 7;
-        for (let s = 1; s <= steps; s++) {
+        const total = diffLines.length;
+        const targetSec = 3.12;
+        const t0 = performance.now();
+        let idx = 0;
+        const chunks = [3, 1, 3, 5, 1, 5, 1, 3]; // 并行成块吐出日志
+        for (const sz of chunks) {
           if (!ok()) return;
-          logL.innerHTML = rows.map((r, ri) => {
-            const lockAt = 2 + Math.floor((ri * 5) / rows.length);
-            const settled = s >= lockAt;
-            let body = r.text;
-            if (!settled) {
-              const chars = Array.from(r.text);
-              body = chars.map((ch, ci) => {
-                if (/[\s✓/().\-+0-9]/.test(ch)) return ch;
-                return (ci + s * 3) % 3 === 0 ? ch : pick(noisePool, ri * 17 + ci * 7 + s * 11);
-              }).join('');
-            }
-            const cls = settled ? (ri === rows.length - 1 ? 'done hi' : 'done') : 'morph';
-            return `<div class="dc-log-row ${cls}"><span class="dc-log-tag diff">${r.tag}</span><span>${esc(body)}</span></div>`;
-          }).join('');
-          timeL.textContent = (s * 0.3).toFixed(1) + 's';
-          await sleep(170);
+          const end = Math.min(total, idx + sz);
+          for (let i = idx; i < end; i++) {
+            termL.insertAdjacentHTML('beforeend', formatAgentLine(diffLines[i], true));
+          }
+          idx = end;
+          termL.scrollTop = termL.scrollHeight;
+          const frac = idx / total;
+          timeL.textContent = (frac * targetSec).toFixed(2) + 's';
+          await sleep(230 + (sz === 1 ? 40 : 95));
         }
         if (!ok()) return;
-        logL.innerHTML = rows.map((r, ri) => `<div class="dc-log-row done${ri === rows.length - 1 ? ' hi' : ''}"><span class="dc-log-tag diff">${r.tag}</span><span>${esc(r.text)}</span></div>`).join('');
-        timeL.textContent = '2.1s';
+        timeL.textContent = targetSec.toFixed(2) + 's';
+        if (badge) badge.classList.add('show');
       })();
 
-      // 右侧自回归：逐行逐字缓慢吐出（展示 11.8s）
+      // 右侧自回归智能体：逐行流式缓慢输出，伴随实时光标与持续滚动（11.24s）
       const rightTask = (async () => {
-        const totalChars = rows.reduce((a, r) => a + r.text.length, 0);
-        const ticks = 59;
-        for (let tk = 1; tk <= ticks; tk++) {
+        const total = arLines.length;
+        const targetSec = 11.24;
+        for (let i = 0; i < total; i++) {
           if (!ok()) return;
-          let budget = Math.round((tk / ticks) * totalChars);
-          const html = [];
-          for (let ri = 0; ri < rows.length; ri++) {
-            if (budget <= 0) break;
-            const r = rows[ri];
-            const slice = r.text.slice(0, budget);
-            const isTyping = budget < r.text.length;
-            budget -= r.text.length;
-            html.push(`<div class="dc-log-row ar-done"><span class="dc-log-tag ar">${r.tag}</span><span>${esc(slice)}${isTyping ? '<span class="dc-caret"></span>' : ''}</span></div>`);
+          const item = arLines[i];
+          if (item.kind === 'blank') {
+            termR.insertAdjacentHTML('beforeend', '<div class="dc-tline blank"></div>');
+            await sleep(95);
+            continue;
           }
-          logR.innerHTML = html.join('');
-          timeR.textContent = ((tk / ticks) * 11.8).toFixed(1) + 's';
-          await sleep(75);
+          const cls = item.kind === 'div' ? 'div-ar' : (item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? 'ok-ar' : '')));
+          const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
+          const prefix = item.kind === 'div' ? '' : ((item.kind === 'ok' || item.ok)
+            ? '<span class="dc-chk-ar">✓</span>'
+            : (item.arr ? '<span class="dc-arr">→</span>' : ''));
+          const rowEl = document.createElement('div');
+          rowEl.className = 'dc-tline ' + cls;
+          termR.appendChild(rowEl);
+          const full = item.text || '';
+          const steps = Math.max(3, Math.min(7, Math.ceil(full.length / 5)));
+          for (let s = 1; s <= steps; s++) {
+            if (!ok()) return;
+            const cut = Math.round((s / steps) * full.length);
+            rowEl.innerHTML = `${tsHtml}${prefix}${esc(full.slice(0, cut))}${s < steps ? '<span class="dc-caret"></span>' : ''}`;
+            termR.scrollTop = termR.scrollHeight;
+            const frac = (i + s / steps) / total;
+            timeR.textContent = (frac * targetSec).toFixed(2) + 's';
+            if (s < steps) await sleep(44);
+          }
+          await sleep(item.ts ? 135 : 65);
         }
+        if (!ok()) return;
+        timeR.textContent = targetSec.toFixed(2) + 's';
       })();
 
       await Promise.all([leftTask, rightTask]);
