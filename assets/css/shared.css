@@ -407,13 +407,14 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   position: relative;
   z-index: 3;
   width: 100%;
-  height: clamp(340px, 22vw, 380px);
+  height: clamp(340px, 26vw, 460px);
   overflow: hidden;
   background: #eeeef1;
   user-select: none;
 }
 .ink-hero.has-webgl {
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
   z-index: 2;
 }
 .ink-hero.gl-ready {

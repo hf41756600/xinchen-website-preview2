@@ -125,10 +125,21 @@ vec3 layeredScene(vec2 uv, float lod, float reflMode){
   return applyCeladonInk(c, uPaper);
 }
 
+// Aspect-preserving uniform fit anchored to the waterline (uHorizon):
+// Never stretches mountains, willows, pavilions, pagoda, or bridge regardless of viewport width!
+vec3 paintFit(vec2 res){
+  float waterY = (1.0 - uHorizon) * uImgRes.y;
+  float skyH = (1.0 - uHorizon) * res.y;
+  float sc = max(res.x / uImgRes.x, res.y / uImgRes.y);
+  float maxSc = skyH / max(waterY - 96.0, 1.0);
+  sc = min(sc, max(res.y / uImgRes.y, maxSc));
+  return vec3(sc, (res.x - uImgRes.x * sc) * 0.5, skyH - waterY * sc);
+}
+
 vec3 paintScene(vec2 fc, vec2 res, float t, float reflMode){
-  vec2 uv = vec2(fc.x / res.x, 1.0 - fc.y / res.y);
-  float sc = res.x / uImgRes.x;
-  float lod = max(0.0, log2(uAtlasS / max(sc, 1e-4)));
+  vec3 pf = paintFit(res);
+  vec2 uv = vec2((fc.x - pf.y) / (uImgRes.x * pf.x), ((res.y - fc.y) - pf.z) / (uImgRes.y * pf.x));
+  float lod = max(0.0, log2(uAtlasS / max(pf.x, 1e-4)));
   vec3 c = uHasAtlas > 0.5 ? layeredScene(uv, lod, reflMode) : uPaper;
   vec2 p = fc / res;
   float X = (p.x - 0.5) * res.x / res.y, Y = p.y - uHorizon;
@@ -300,10 +311,10 @@ void main(){
 
     // Projecting shallow foreground bank below waterline (e.g. right willow peninsula y=450..464)
     if (uShoreBankIdx >= 0 && uHasAtlas > 0.5) {
-      vec2 uvTop = vec2(p.x, 1.0 - p.y);
+      vec3 pf = paintFit(uRes);
+      vec2 uvTop = vec2((FC.x - pf.y) / (uImgRes.x * pf.x), ((uRes.y - FC.y) - pf.z) / (uImgRes.y * pf.x));
       if (uvTop.y < uShoreBankFadeY) {
-        float sc = uRes.x / uImgRes.x;
-        float lod = max(0.0, log2(uAtlasS / max(sc, 1e-4)));
+        float lod = max(0.0, log2(uAtlasS / max(pf.x, 1e-4)));
         vec4 sb = sampleLayer(uShoreBankIdx, uvTop, lod);
         float bankMask = 1.0 - smoothstep(uShoreBankFadeY - 0.012, uShoreBankFadeY, uvTop.y);
         sb *= bankMask;
@@ -564,6 +575,9 @@ void main(){
     const boatSpec = glSpec.boat || null;
     const boatState = boatSpec ? {
       u: boatSpec.startU ?? 0.2005, // 启动时精准停在 Figma 初始构图位，随后匀速从左向右缓缓行舟
+      waterY_px: boatSpec.waterlineY ?? 506,
+      hullW_px: boatSpec.hullW ?? 232,
+      hullH_px: boatSpec.hullH ?? 27,
       waterV: 1.0 - (boatSpec.waterlineY ?? 506) / PAINT_H,
       hullW: (boatSpec.hullW ?? 232) / PAINT_W,
       hullH: (boatSpec.hullH ?? 27) / PAINT_H,
@@ -575,6 +589,14 @@ void main(){
       lastWakeT: 0,
       lastWakeW: null
     } : null;
+
+    function getUniformScale(w, h) {
+      const waterY = WATERLINE * PAINT_H;
+      const skyH = WATERLINE * h;
+      let sc = Math.max(w / PAINT_W, h / PAINT_H);
+      const maxSc = skyH / Math.max(waterY - 96, 1);
+      return Math.min(sc, Math.max(h / PAINT_H, maxSc));
+    }
 
     function prepareBoat(img) {
       const Wd = img.naturalWidth, Hh = img.naturalHeight;
@@ -910,12 +932,20 @@ void main(){
       set1(pr, 'uShoreBankFadeY', SHORE_BANK_FADE_Y);
 
       if (boatState && BOAT_META) {
-        const boatDrawU = boatState.u - parCur * (boatState.px / PAINT_W);
+        const uSc = getUniformScale(W, Hc);
+        const bwUv = (boatState.hullW_px * uSc) / W;
+        const bhUv = (boatState.hullH_px * uSc) / Hc;
+        const boatDrawU = boatState.u - parCur * (boatState.px * uSc / W);
+        const waterRow = WATERLINE * PAINT_H;
+        const boatV = clamp(HORIZON - ((boatState.waterY_px - waterRow) * uSc) / Hc, 0.04, HORIZON - 0.02);
+        boatState.hullW = bwUv;
+        boatState.hullH = bhUv;
+        boatState.waterV = boatV;
         set1(pr, 'uHasBoat', 1);
         set1(pr, 'uBoatLod', BOAT_META.lod);
         set4(pr, 'uBoatBox', BOAT_META.box[0], BOAT_META.box[1], BOAT_META.box[2], BOAT_META.box[3]);
-        set4(pr, 'uBoatPos', boatDrawU, boatState.waterV + boatState.bobV, boatState.fade, boatState.pitch);
-        set2(pr, 'uBoatSize', boatState.hullW, boatState.hullH);
+        set4(pr, 'uBoatPos', boatDrawU, boatV + boatState.bobV, boatState.fade, boatState.pitch);
+        set2(pr, 'uBoatSize', bwUv, bhUv);
       } else {
         set1(pr, 'uHasBoat', 0);
       }

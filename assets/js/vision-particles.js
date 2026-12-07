@@ -110,36 +110,39 @@
           });
         }
       } else {
-        // 3. 与每个人同行：双核温润共振同心星轨（抽象映射长期陪伴与十亿级个体共振）
-        const rings = [
-          { n: 26, rx: 0.11, ry: 0.14, side: -1 },
-          { n: 38, rx: 0.20, ry: 0.25, side: -1 },
-          { n: 26, rx: 0.11, ry: 0.14, side: 1 },
-          { n: 38, rx: 0.20, ry: 0.25, side: 1 },
-          { n: 64, rx: 0.36, ry: 0.36, side: 0 },
-          { n: 36, rx: 0.43, ry: 0.41, side: 0 }
+        // 3. 与每个人同行：清晰凝练的三轨莫比乌斯 ∞ 共振双环（抽象映射人与智能双向奔赴与长期陪伴）
+        const aX = W * 0.34;
+        const aY = H * 0.29;
+        const lanes = [
+          { n: 64, off: -7.5, speed: 0.32, rBase: 1.45, alphaBase: 0.72 },
+          { n: 72, off: 0,    speed: 0.36, rBase: 1.75, alphaBase: 0.92 },
+          { n: 64, off: 7.5,  speed: 0.30, rBase: 1.35, alphaBase: 0.64 }
         ];
         let idx = 0;
-        rings.forEach((rg, ri) => {
-          for (let j = 0; j < rg.n; j++) {
+        lanes.forEach((ln, li) => {
+          for (let j = 0; j < ln.n; j++) {
             idx++;
-            const a = (j / rg.n) * Math.PI * 2 + ri * 0.37;
-            const jitter = (hash(idx * 5.9) - 0.5) * 6.5;
-            const ox = cx + rg.side * W * 0.115;
-            const bx = ox + Math.cos(a) * (W * rg.rx + jitter);
-            const by = cy + Math.sin(a) * (H * rg.ry + jitter);
+            const phi = (j / ln.n) * Math.PI * 2;
+            const s = Math.sin(phi), c = Math.cos(phi);
+            const denom = 1 + s * s;
+            const x0 = (aX * c) / denom;
+            const y0 = (aY * s * c * 1.48) / denom;
+            // 沿法线微偏移形成立体丝带厚度（极克制，绝不散乱）
+            const nx = -y0 * 0.04;
+            const ny = x0 * 0.04;
+            const bx = cx + x0 + nx + (hash(idx * 5.3) - 0.5) * 1.8;
+            const by = cy + y0 + ny + (hash(idx * 7.9) - 0.5) * 1.8;
             particles.push({
               x: bx, y: by, vx: 0, vy: 0,
               bx, by,
-              angle: a,
-              rx: W * rg.rx + jitter,
-              ry: H * rg.ry + jitter,
-              side: rg.side,
-              speed: (rg.side === 0 ? 0.14 : (rg.side < 0 ? 0.24 : -0.22)) * (0.85 + hash(idx * 3.3) * 0.3),
-              phase: hash(idx * 7.1) * Math.PI * 2,
-              r: rg.side === 0 ? (1.05 + hash(idx * 2.9) * 1.2) : (1.35 + hash(idx * 4.3) * 1.5),
-              alpha: rg.side === 0 ? (0.28 + hash(idx * 8.3) * 0.36) : (0.48 + hash(idx * 6.1) * 0.46),
-              color: palette[(ri + j) % palette.length]
+              phi,
+              laneOff: ln.off,
+              aX, aY,
+              speed: ln.speed,
+              phase: hash(idx * 6.7) * Math.PI * 2,
+              r: ln.rBase + hash(idx * 4.1) * 0.65,
+              alpha: ln.alphaBase - hash(idx * 3.1) * 0.16,
+              color: palette[(li + j) % palette.length]
             });
           }
         });
@@ -241,11 +244,23 @@
             ty = cy + wave + p.spread * 0.6;
           }
         } else {
-          const a = p.angle + t * p.speed;
-          const breath = 1 + Math.sin(t * 1.15 + p.phase) * 0.045;
-          const ox = cx + p.side * W * (0.11 + Math.sin(t * 0.8) * 0.015);
-          tx = ox + Math.cos(a) * p.rx * breath;
-          ty = cy + Math.sin(a) * p.ry * breath;
+          // 莫比乌斯 ∞ 丝带：沿伯努利双纽线参数方程平滑流动，并带轻微三维翻转呼吸
+          const phi = p.phi + t * p.speed;
+          const s = Math.sin(phi), c = Math.cos(phi);
+          const denom = 1 + s * s;
+          const x0 = (p.aX * c) / denom;
+          const y0 = (p.aY * s * c * 1.48) / denom;
+          // 计算切线方向以沿丝带法线精确展开三轨间距
+          const eps = 0.015;
+          const s2 = Math.sin(phi + eps), c2 = Math.cos(phi + eps);
+          const d2 = 1 + s2 * s2;
+          const dx = (p.aX * c2) / d2 - x0;
+          const dy = (p.aY * s2 * c2 * 1.48) / d2 - y0;
+          const len = Math.hypot(dx, dy) || 1;
+          const twist = Math.cos(phi * 0.5 + t * 0.45);
+          const off = p.laneOff * (0.55 + 0.45 * twist);
+          tx = cx + x0 + (-dy / len) * off;
+          ty = cy + y0 + (dx / len) * off;
         }
 
         // 鼠标交互物理斥力 + 拖尾旋涡打散
