@@ -30,10 +30,11 @@
   --f-body: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --f-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* 全站统一字号标尺（8 级语义字号 · 彻底消除零散字号） */
+  /* 全站统一字号标尺（语义字号 · 彻底消除零散字号） */
   --fs-xs: 12px;
   --fs-sm: 14px;
   --fs-base: 16px;
+  --fs-md: 18px;
   --fs-lg: 20px;
   --fs-xl: 24px;
   --fs-2xl: clamp(28px, 2.6vw, 36px);
@@ -407,7 +408,7 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   position: relative;
   z-index: 3;
   width: 100%;
-  height: clamp(340px, 31vw, 760px);
+  height: clamp(320px, 24vw, 450px);
   overflow: hidden;
   background: #eeeef1;
   user-select: none;
@@ -498,7 +499,7 @@ img.xc-img-ready {
 .ink-hero-copy {
   position: absolute;
   left: 50%;
-  top: clamp(114px, 30%, 224px);
+  top: clamp(104px, 31%, 168px);
   transform: translateX(-50%);
   width: min(920px, calc(100% - 48px));
   text-align: center;

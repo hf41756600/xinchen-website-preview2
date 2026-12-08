@@ -241,39 +241,53 @@
   .vision-pgrid { grid-template-columns: 1fr; gap: 18px; }
   .vision-canvas-box { height: 200px; }
 }
-/* 移动端断点：切换竖版下延展底图，上半屏完整展示人物与白板，下半屏顺滑过渡至深色文字区 */
+/* 移动端断点：切换竖版下延展底图，百分比锁定遮罩与文字起止位置，确保 390px–767px 全宽区间人物清晰、文字高对比 */
 @media (max-width: 767px) {
   .founder-card {
     min-height: 0;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: stretch;
     border-radius: 22px;
     background: #0d1117;
   }
+  .founder-card::after {
+    display: none;
+  }
   .founder-bg {
-    bottom: auto;
+    position: relative;
+    inset: auto;
+    width: 100%;
     height: auto;
     aspect-ratio: 896 / 1200;
+    flex: none;
+  }
+  .founder-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 17, 23, 0) 0%,
+      rgba(13, 17, 23, 0) 48%,
+      rgba(13, 17, 23, .76) 60%,
+      rgba(13, 17, 23, .95) 74%,
+      #0d1117 88%,
+      #0d1117 100%
+    );
   }
   .founder-bg img {
     height: 100%;
     object-fit: cover;
     object-position: 50% 0%;
   }
-  .founder-card::after {
-    background: linear-gradient(
-      180deg,
-      rgba(13, 17, 23, 0) 0%,
-      rgba(13, 17, 23, 0) 240px,
-      rgba(13, 17, 23, .72) 330px,
-      #0d1117 420px
-    );
-  }
   .fnd-overlay {
     width: 100%;
     max-width: none;
-    padding: clamp(238px, 68vw, 340px) 22px 28px;
+    margin-top: -54%;
+    padding: 0 22px 28px;
   }
   .fnd-overlay h3 { font-size: 23px; }
   .fnd-overlay p { font-size: 13.8px; line-height: 1.78; margin-top: 12px; }
@@ -395,7 +409,7 @@
 
 <div id="xc-footer-mount"></div>
 <script src="assets/js/brand-svg.js"></script>
-<script src="assets/js/i18n.js?v=20261202"></script>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
 <script src="assets/js/scene-duanqiao-assets.js"></script>
 <script src="assets/js/westlake-webgl-hero.js"></script>

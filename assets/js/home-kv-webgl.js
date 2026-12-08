@@ -12,9 +12,11 @@ const kvGot = new Set();
 let inkBloomStart = 0;
 let inkBloomVal = 0;
 let inkAssetsReady = false;
+let kvFallbackTimer = 0;
 function kvReady(k){
   kvGot.add(k);
   if (k === 'all' || (kvGot.has('layers') && kvGot.has('lantern'))) {
+    if (kvFallbackTimer) { clearTimeout(kvFallbackTimer); kvFallbackTimer = 0; }
     if (!inkAssetsReady) {
       inkAssetsReady = true;
       inkBloomStart = performance.now();
@@ -22,6 +24,14 @@ function kvReady(k){
     requestAnimationFrame(() => requestAnimationFrame(() => kv.classList.add('ready')));
   }
 }
+kvFallbackTimer = setTimeout(() => {
+  if (!kv.classList.contains('ready')) {
+    if (!inkAssetsReady && typeof activateStaticFallback === 'function') {
+      activateStaticFallback();
+    }
+    kvReady('all');
+  }
+}, 4000);
 const hctx = hud.getContext('2d');
 const reduced = false;
 const autoplay = !reduced && location.hash === '#autoplay';
