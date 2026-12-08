@@ -53,7 +53,7 @@ html:not([lang="en"]) .art-hd h1,
 .art-authors b { color: var(--ink); font-weight: 600; }
 .art-authors-toggle {
   margin-left: 6px; padding: 0; border: none; background: transparent;
-  font: 500 var(--fs-xs)/1 var(--f-sans); color: var(--ash);
+  font: 500 var(--fs-xs)/1 var(--f-body); color: var(--ash);
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
   transition: color .2s;
 }
@@ -510,7 +510,9 @@ html:not([lang="en"]) .art-hd h1,
     // 上一篇 / 下一篇
     const prevP = PAPERS[(idx - 1 + PAPERS.length) % PAPERS.length];
     const nextP = PAPERS[(idx + 1) % PAPERS.length];
-    document.getElementById('paperPrevNext').innerHTML = `
+    const prevNextEl = document.getElementById('paperPrevNext');
+    prevNextEl.setAttribute('aria-label', en ? 'Article navigation' : '文章翻页');
+    prevNextEl.innerHTML = `
       <a class="pn-card" href="research-detail.html?id=${encodeURIComponent(prevP.id)}${langQ}">
         <span>${en ? '← Previous Paper' : '← 上一篇研究'}</span>
         <strong>${esc(prevP.title)}</strong>

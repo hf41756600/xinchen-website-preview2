@@ -135,6 +135,8 @@ html:not([lang="en"]) .cd-title-row h1,
 }
 @media (max-width: 640px) {
   .cd-page { padding: 98px 0 72px; }
+  .phone-code { width: 74px; padding: 0 6px; }
+  .xc-modal { padding: 22px 20px; }
 }
 </style>
 </head>
@@ -421,7 +423,9 @@ html:not([lang="en"]) .cd-title-row h1,
     const nextJ = JOBS[(curIdx + 1) % JOBS.length];
     const prevTitle = en ? (prevJ.title_en || prevJ.title) : prevJ.title;
     const nextTitle = en ? (nextJ.title_en || nextJ.title) : nextJ.title;
-    document.getElementById('jobPrevNext').innerHTML = `
+    const jobPrevNextEl = document.getElementById('jobPrevNext');
+    jobPrevNextEl.setAttribute('aria-label', en ? 'Role navigation' : '职位翻页');
+    jobPrevNextEl.innerHTML = `
       <a class="pn-card" href="career-detail.html?id=${encodeURIComponent(prevJ.id)}${langQ}">
         <span>${en ? '← Previous Role' : '← 上一个职位'}</span>
         <strong data-no-i18n="1">${esc(prevTitle)}</strong>

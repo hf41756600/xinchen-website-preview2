@@ -243,6 +243,23 @@
 }
 /* 移动端断点：切换竖版下延展底图，百分比锁定遮罩与文字起止位置，确保 390px–767px 全宽区间人物清晰、文字高对比 */
 @media (max-width: 767px) {
+  .ab-hero {
+    height: auto;
+    min-height: 280px;
+    padding: 96px 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ab-hero .ink-hero-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+    width: min(920px, calc(100% - 36px));
+  }
+  .ab-intro { margin-top: 0; padding: 12px 0 24px; }
   .founder-card {
     min-height: 0;
     flex-direction: column;
@@ -305,7 +322,7 @@
 
 <main>
   <!-- 01 · 断桥残雪水墨分层视差首屏（使用 data-src 驱动内联资源，杜绝重复加载） -->
-  <section class="ink-hero" data-scene="duanqiao" aria-label="断桥残雪 · 关于我们首屏">
+  <section class="ink-hero ab-hero" data-scene="duanqiao" aria-label="断桥残雪 · 关于我们首屏">
     <div class="ink-stage" aria-hidden="true">
       <img class="ink-layer" data-src="assets/scenes/sudi/l1a_left_mt.png" alt="" data-px="8" style="left:0%;top:22.42%;width:47.92%;height:61.82%;opacity:0.64">
       <img class="ink-layer" data-src="assets/scenes/sudi/l1b_right_mt.png" alt="" data-px="10" style="left:47.29%;top:18.18%;width:52.71%;height:46.97%;opacity:0.67">

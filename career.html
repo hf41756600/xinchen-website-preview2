@@ -384,6 +384,7 @@
     }).join('');
 
     if (pagerHost) {
+      pagerHost.setAttribute('aria-label', en ? 'Roles pagination' : '职位分页');
       if (totalPages <= 1) {
         pagerHost.style.display = 'none';
         pagerHost.innerHTML = '';

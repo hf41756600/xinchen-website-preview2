@@ -139,7 +139,7 @@
     '断桥残雪 · 关于我们首屏': 'Melting Snow on Broken Bridge · About Hero',
     '首屏': 'Hero',
 
-    /* ---------- index.html & index-flow.html ---------- */
+    /* ---------- index.html ---------- */
     '让信息，在心灵之海中涌现': 'Where Intelligence Emerges in Parallel',
     '以扩散范式，重构语言推理与实时世界交互': 'Reimagining language reasoning and real-time interaction through diffusion.',
     '了解模型': 'Our Models',
@@ -945,7 +945,8 @@
     '的申请，招聘团队将在 3 个工作日内通过短信或邮件与您联系。': '. Our recruiting team will reach out via SMS or email within 3 business days.',
     '返回职位详情': 'Back to Role Details',
     '请输入姓名': 'Enter your full name',
-    '请输入手机号': 'Enter your phone number',
+    '请输入手机号': 'Phone number',
+    '国家区号': 'Country code',
     '请输入学校名称': 'Enter your university',
     '请输入专业名称': 'Enter your major',
     '请输入验证码': 'Enter verification code',
