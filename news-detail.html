@@ -375,7 +375,9 @@ html:not([lang="en"]) .nd-hd h1,
     if (pIdx < 0) pIdx = 0;
     const prevN = navPool[(pIdx - 1 + navPool.length) % navPool.length];
     const nextN = navPool[(pIdx + 1) % navPool.length];
-    document.getElementById('ndPrevNext').innerHTML = `
+    const ndPrevNextEl = document.getElementById('ndPrevNext');
+    ndPrevNextEl.setAttribute('aria-label', en ? 'News navigation' : '新闻翻页');
+    ndPrevNextEl.innerHTML = `
       <a class="pn-card" href="news-detail.html?id=${encodeURIComponent(prevN.id)}${langQ}">
         <span>${en ? '← Previous Article' : '← 上一篇新闻'}</span>
         <strong>${esc(en ? (prevN.title_en || prevN.title_zh) : prevN.title_zh)}</strong>

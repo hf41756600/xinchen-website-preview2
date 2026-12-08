@@ -6,68 +6,68 @@
 
 User-agent: *
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 # Explicitly welcome major search and AI retrieval crawlers for GEO/SEO
 User-agent: GPTBot
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: Claude-Web
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: Baiduspider
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 
 User-agent: Bytespider
 Allow: /
-Disallow: /index-flow.html
+Disallow: /models-llada.html
 Disallow: /api/admin/
 Disallow: /server/
 

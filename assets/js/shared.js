@@ -80,13 +80,13 @@
             <a class="nv-link ${activeKey === 'career' ? 'active' : ''}" href="career.html">加入我们</a>
           </nav>
           <div class="nv-act">
-            <div class="lsw" id="lsw" data-no-i18n="1">
+            <div class="lsw" id="lsw">
               <button type="button" class="lsw-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">
                 ${GLOBE_SVG}
-                <span class="lsw-cur">中文</span>
+                <span class="lsw-cur" data-no-i18n="1">中文</span>
                 <svg class="nv-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
               </button>
-              <ul class="lsw-menu" role="listbox">
+              <ul class="lsw-menu" role="listbox" data-no-i18n="1">
                 <li><button type="button" class="sel" data-lang="zh" role="option" aria-selected="true">简体中文</button></li>
                 <li><button type="button" data-lang="en" role="option" aria-selected="false">English</button></li>
               </ul>
@@ -428,8 +428,8 @@
 
     const cell = 4;
     const tint = [190, 204, 226], shade = [80, 98, 130], HA = 122, SA = 98;
-    const SKIP = '.xc-footer, .nv, .ink-hero, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .sch-mini, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vp-card, .ab-join-banner, .logo-tile, .uni-tile, .pt-tile, .partner-tile, .culture-card, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .rd-code-box, .xc-modal, .pr-card';
-    const WALL_SEL = '.xc-footer, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vp-card, .ab-join-banner, .pt-tile, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .pr-card';
+    const SKIP = '.xc-footer, .nv, .ink-hero, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .sch-mini, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vision-pcard, .ab-join-banner, .logo-tile, .uni-tile, .pt-tile, .partner-tile, .culture-card, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .rd-code-box, .xc-modal, .pr-card';
+    const WALL_SEL = '.xc-footer, .rs-papers, .ab-sec.soft, .rs-featured, .rs-card, .sch-lead, .paper-row, .nw-featured, .nw-card, .founder-box, .founder-card, .vision-pcard, .ab-join-banner, .pt-tile, .job-side, .job-card, .hr-bar, .md-card, .md-metric, .md-stage, .md-fcar-stage, .md-fcar-tab, .md-banner-visual, .md-sw-card, .art-cover-box, .nd-cover, .rel-card, .pn-card, .pr-card';
     const heroEl = document.querySelector('.ink-hero');
     const earthWrap = document.querySelector('[data-dot-earth]');
 
@@ -688,23 +688,27 @@
     }
   };
 
-  /* ---------- 弱网图片防定位框闪烁：未解码完成先隐藏，解码后淡入 ---------- */
+  /* ---------- 弱网图片防定位框闪烁：未解码完成先隐藏，解码后淡入（带失败与超时兜底） ---------- */
   function initImageLoadGuard() {
     const bindImg = (img) => {
       if (!img || img.dataset.xcImgGuarded || img.classList.contains('ink-layer')) return;
       img.dataset.xcImgGuarded = '1';
-      if (img.complete && img.naturalWidth > 0) return;
+      if (img.complete) return;
       img.classList.add('xc-img-pending');
-      const reveal = () => {
-        if (img.naturalWidth > 0) {
-          img.classList.add('xc-img-ready');
-          requestAnimationFrame(() => img.classList.remove('xc-img-pending'));
-        }
+      let done = false;
+      const reveal = (isOk) => {
+        if (done) return;
+        done = true;
+        clearTimeout(fallbackTimer);
+        if (isOk) img.classList.add('xc-img-ready');
+        requestAnimationFrame(() => img.classList.remove('xc-img-pending'));
       };
+      const fallbackTimer = setTimeout(() => reveal(false), 4000);
       img.addEventListener('load', () => {
-        if (typeof img.decode === 'function') img.decode().then(reveal).catch(reveal);
-        else reveal();
+        if (typeof img.decode === 'function') img.decode().then(() => reveal(true)).catch(() => reveal(true));
+        else reveal(true);
       }, { once: true });
+      img.addEventListener('error', () => reveal(false), { once: true });
     };
     document.querySelectorAll('img').forEach(bindImg);
     if ('MutationObserver' in window) {

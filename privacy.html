@@ -34,7 +34,11 @@
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
 .pv-page { padding: 104px 0 88px; }
-.pv-wrap { max-width: 780px; margin: 0 auto; padding: 0 var(--pad-x); }
+.pv-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) {
+  .pv-page { padding: 96px 0 72px; }
+  .pv-wrap { padding: 0 16px; }
+}
 .pv-kicker { display: inline-block; font: 600 var(--fs-xs)/1 var(--f-mono); letter-spacing: .1em; color: var(--cobalt); margin-bottom: 12px; }
 .pv-page h1 { margin: 0; font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
 .pv-date { margin-top: 10px; font-size: var(--fs-xs); color: var(--ash); font-family: var(--f-mono); }

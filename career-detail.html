@@ -140,6 +140,8 @@ html:not([lang="en"]) .cd-title-row h1,
 }
 @media (max-width: 640px) {
   .cd-page { padding: 98px 0 72px; }
+  .phone-code { width: 74px; padding: 0 6px; }
+  .xc-modal { padding: 22px 20px; }
 }
 </style>
 </head>
@@ -364,16 +366,29 @@ html:not([lang="en"]) .cd-title-row h1,
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
+  const LOC_EN_MAP = { '杭州市': 'Hangzhou', '杭州': 'Hangzhou', '北京市': 'Beijing', '上海市': 'Shanghai', '深圳市': 'Shenzhen', '远程': 'Remote' };
+  const locText = (j, en) => {
+    const raw = (j && j.location) ? j.location : '杭州市';
+    if (!en) return raw;
+    return j.location_en || LOC_EN_MAP[raw] || raw;
+  };
+
   function renderJob() {
     const en = isEn();
     const langQ = en ? '&lang=en' : '';
-    const locLabel = en ? 'Hangzhou' : '杭州市';
+    const locLabel = locText(job, en);
     const catText = catLabel(job.category, en);
-    const pageTitle = `${job.title} - ${en ? 'Careers - Westlake Xinchen' : '加入西湖心辰'}`;
+    const jobTitle = en ? (job.title_en || job.title) : job.title;
+    const jobSummary = en ? (job.summary_en || job.summary) : job.summary;
+    const jobDuties = en ? (job.duties_en || job.duties || []) : (job.duties || []);
+    const jobReqs = en ? (job.reqs_en || job.reqs || []) : (job.reqs || []);
+    const jobBonus = en ? (job.bonus_en || job.bonus) : job.bonus;
+    const jobNote = en ? (job.note_en || job.note) : job.note;
+    const pageTitle = `${jobTitle} - ${en ? 'Careers - Westlake Xinchen' : '加入西湖心辰'}`;
     if (window.xcSetSeo) {
       window.xcSetSeo({
         title: pageTitle,
-        description: job.summary || job.title,
+        description: jobSummary || jobTitle,
         url: `https://xinchenai.com/career-detail.html?id=${encodeURIComponent(job.id)}${langQ}`
       });
     } else {
@@ -381,20 +396,20 @@ html:not([lang="en"]) .cd-title-row h1,
     }
 
     const modalTitle = document.getElementById('applyModalTitle');
-    if (modalTitle) modalTitle.textContent = en ? `Apply: ${job.title}` : `申请职位：${job.title}`;
+    if (modalTitle) modalTitle.textContent = en ? `Apply: ${jobTitle}` : `申请职位：${jobTitle}`;
     const doneRole = document.getElementById('doneRoleName');
-    if (doneRole) doneRole.textContent = job.title;
+    if (doneRole) doneRole.textContent = jobTitle;
 
-    const bonusHtml = Array.isArray(job.bonus) && job.bonus.length
+    const bonusHtml = Array.isArray(jobBonus) && jobBonus.length
       ? `<section class="cd-sec">
           <h2>${en ? 'Preferred Qualifications' : '加分项'}</h2>
-          <ul class="cd-list" data-no-i18n="1">${job.bonus.map((b, i) => `<li>${i + 1}. ${esc(b)}</li>`).join('')}</ul>
+          <ul class="cd-list" data-no-i18n="1">${jobBonus.map((b, i) => `<li>${i + 1}. ${esc(b)}</li>`).join('')}</ul>
         </section>`
       : '';
-    const noteHtml = job.note
+    const noteHtml = jobNote
       ? `<section class="cd-sec">
           <h2>${en ? 'Application Note' : '投递须知'}</h2>
-          <p style="margin:0;font-size:var(--fs-base);line-height:1.82;color:var(--ink-2)" data-no-i18n="1">${esc(job.note)}</p>
+          <p style="margin:0;font-size:var(--fs-base);line-height:1.82;color:var(--ink-2)" data-no-i18n="1">${esc(jobNote)}</p>
         </section>`
       : '';
 
@@ -402,7 +417,7 @@ html:not([lang="en"]) .cd-title-row h1,
       <div class="cd-hd">
         <div>
           <div class="cd-title-row">
-            <h1 data-no-i18n="1">${esc(job.title)}</h1>
+            <h1 data-no-i18n="1">${esc(jobTitle)}</h1>
           </div>
           <div class="cd-meta">${esc(locLabel)} &nbsp;|&nbsp; ${esc(catText)}</div>
         </div>
@@ -410,12 +425,12 @@ html:not([lang="en"]) .cd-title-row h1,
 
       <section class="cd-sec">
         <h2>${en ? 'Responsibilities' : '岗位职责'}</h2>
-        <ul class="cd-list" data-no-i18n="1">${(job.duties || []).map((d, i) => `<li>${i + 1}. ${esc(d)}</li>`).join('')}</ul>
+        <ul class="cd-list" data-no-i18n="1">${jobDuties.map((d, i) => `<li>${i + 1}. ${esc(d)}</li>`).join('')}</ul>
       </section>
 
       <section class="cd-sec">
         <h2>${en ? 'Qualifications' : '任职要求'}</h2>
-        <ul class="cd-list" data-no-i18n="1">${(job.reqs || []).map((r, i) => `<li>${i + 1}. ${esc(r)}</li>`).join('')}</ul>
+        <ul class="cd-list" data-no-i18n="1">${jobReqs.map((r, i) => `<li>${i + 1}. ${esc(r)}</li>`).join('')}</ul>
       </section>
 
       ${bonusHtml}
@@ -434,14 +449,18 @@ html:not([lang="en"]) .cd-title-row h1,
     const curIdx = JOBS.findIndex(j => j.id === job.id);
     const prevJ = JOBS[(curIdx - 1 + JOBS.length) % JOBS.length];
     const nextJ = JOBS[(curIdx + 1) % JOBS.length];
-    document.getElementById('jobPrevNext').innerHTML = `
+    const prevTitle = en ? (prevJ.title_en || prevJ.title) : prevJ.title;
+    const nextTitle = en ? (nextJ.title_en || nextJ.title) : nextJ.title;
+    const jobPrevNextEl = document.getElementById('jobPrevNext');
+    jobPrevNextEl.setAttribute('aria-label', en ? 'Role navigation' : '职位翻页');
+    jobPrevNextEl.innerHTML = `
       <a class="pn-card" href="career-detail.html?id=${encodeURIComponent(prevJ.id)}${langQ}">
         <span>${en ? '← Previous Role' : '← 上一个职位'}</span>
-        <strong data-no-i18n="1">${esc(prevJ.title)}</strong>
+        <strong data-no-i18n="1">${esc(prevTitle)}</strong>
       </a>
       <a class="pn-card r" href="career-detail.html?id=${encodeURIComponent(nextJ.id)}${langQ}">
         <span>${en ? 'Next Role →' : '下一个职位 →'}</span>
-        <strong data-no-i18n="1">${esc(nextJ.title)}</strong>
+        <strong data-no-i18n="1">${esc(nextTitle)}</strong>
       </a>`;
   }
 

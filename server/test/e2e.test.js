@@ -312,7 +312,9 @@ try {
     assert.equal(r301.status, 301);
     assert.equal(r301.headers.get('location'), '/models-llada.html?lang=en');
 
-    const flowRes = await fetch(`${BASE}/index-flow.html`);
+    const flowRes = await fetch(`${BASE}/index-flow.html`, { redirect: 'manual' });
+    assert.equal(flowRes.status, 301);
+    assert.equal(flowRes.headers.get('location'), '/');
     assert.equal(flowRes.headers.get('x-robots-tag'), 'noindex, nofollow');
   });
 

@@ -156,6 +156,7 @@
     function revealInkImg(img) {
       if (!img || img.classList.contains('ink-loaded')) return;
       const done = () => {
+        if (img.classList.contains('ink-loaded')) return;
         if (img.naturalWidth > 0) {
           requestAnimationFrame(() => img.classList.add('ink-loaded'));
         }
@@ -168,17 +169,29 @@
     }
 
     function hydrateStageLayers(onlyFg) {
-      hero.querySelectorAll('.ink-stage img[data-src]').forEach(img => {
+      hero.querySelectorAll('.ink-stage img.ink-layer').forEach(img => {
         if (onlyFg && img.dataset.fg !== '1') return;
         img.setAttribute('alt', '');
-        if (img.getAttribute('src')) {
+        const revealSafely = () => {
           if (img.complete && img.naturalWidth > 0) revealInkImg(img);
+        };
+        if (img.getAttribute('src')) {
+          if (img.complete && img.naturalWidth > 0) {
+            revealInkImg(img);
+          } else {
+            img.addEventListener('load', () => revealInkImg(img), { once: true });
+            img.addEventListener('error', () => img.classList.add('ink-loaded'), { once: true });
+            setTimeout(revealSafely, 3500);
+          }
           return;
         }
         const key = img.dataset.src;
+        if (!key) return;
         img.addEventListener('load', () => revealInkImg(img), { once: true });
+        img.addEventListener('error', () => img.classList.add('ink-loaded'), { once: true });
         img.src = (window.XC_SCENE_ASSETS && window.XC_SCENE_ASSETS[key]) || key;
         if (img.complete && img.naturalWidth > 0) revealInkImg(img);
+        else setTimeout(revealSafely, 3500);
       });
     }
 

@@ -42,7 +42,7 @@
 }
 .nw-featured {
   display: grid;
-  grid-template-columns: 1.44fr 1fr;
+  grid-template-columns: 1.54fr 1fr;
   border-radius: 24px;
   overflow: hidden;
   background: #ffffff;
@@ -57,11 +57,10 @@
 }
 .nw-feat-cov {
   position: relative;
-  min-height: 310px;
+  min-height: 278px;
   overflow: hidden;
-  background: #f5f7fb;
+  background: #0f172a;
 }
-.nw-feat-cov .cov-bg,
 .nw-card-cov .cov-bg {
   position: absolute;
   inset: -16px;
@@ -73,7 +72,17 @@
   transform: scale(1.06);
   pointer-events: none;
 }
-.nw-feat-cov .cov-fg,
+.nw-feat-cov .cov-fg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform .48s var(--ease);
+}
 .nw-card-cov .cov-fg {
   position: absolute;
   inset: 0;
@@ -143,7 +152,7 @@
 .nw-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -20px rgba(15, 23, 42, .14); border-color: #cbd5e1; }
 .nw-card-cov {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.15 / 1;
   overflow: hidden;
   background: #f5f7fb;
 }
@@ -172,7 +181,7 @@
 @media (max-width: 1024px) {
   .nw-main { margin-top: -48px; }
   .nw-featured { grid-template-columns: 1fr; }
-  .nw-feat-cov { min-height: 220px; aspect-ratio: 16 / 10; }
+  .nw-feat-cov { min-height: 0; aspect-ratio: 2.15 / 1; }
   .nw-feat-body { padding: 24px 22px; }
   .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
@@ -306,7 +315,6 @@
       featHost.innerHTML = `
         <a class="nw-featured" href="news-detail.html?id=${encodeURIComponent(featured.id)}${langQ}">
           <div class="nw-feat-cov">
-            <img class="cov-bg" src="${esc(featured.cover_url)}" alt="" aria-hidden="true">
             <img class="cov-fg" src="${esc(featured.cover_url)}" alt="${esc(fTitle)}" loading="eager">
           </div>
           <div class="nw-feat-body">

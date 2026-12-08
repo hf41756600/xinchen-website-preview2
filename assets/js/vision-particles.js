@@ -194,9 +194,26 @@
       lastPtr.has = false;
     });
 
+    function shouldRun() {
+      return visible && !document.hidden;
+    }
+
+    function ensureLoop() {
+      if (shouldRun() && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
     function frame(now) {
-      rafId = requestAnimationFrame(frame);
-      if (!visible) return;
+      rafId = 0;
+      if (!shouldRun()) return;
       const t = now * 0.001;
       ctx.clearRect(0, 0, W, H);
 
@@ -324,6 +341,7 @@
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+      if (shouldRun()) rafId = requestAnimationFrame(frame);
     }
 
     resize();
@@ -334,13 +352,29 @@
     }
 
     if ('IntersectionObserver' in window) {
+      visible = false;
       new IntersectionObserver(es => {
         visible = es[0].isIntersecting;
+        if (shouldRun()) ensureLoop();
+        else stopLoop();
       }, { threshold: 0.05 }).observe(card);
     }
 
-    rafId = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(rafId);
+    document.addEventListener('visibilitychange', () => {
+      if (shouldRun()) ensureLoop();
+      else stopLoop();
+    });
+
+    // 绘制首帧静态基态，进入视口后自动启动动画循环
+    if (shouldRun()) ensureLoop();
+    else {
+      const prevVis = visible;
+      visible = true;
+      frame(performance.now());
+      visible = prevVis;
+      stopLoop();
+    }
+    return () => stopLoop();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

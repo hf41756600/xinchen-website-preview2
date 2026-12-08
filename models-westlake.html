@@ -46,15 +46,15 @@
         <h1 class="md-h1" style="margin-top:0">Westlake 扩散语言模型</h1>
         <p class="md-lead">面向深度推理与高并发结构化生成的并行思维链扩散语言模型，支持全局双向建模与多轮原地修正。</p>
         <div class="md-actions">
-          <a class="xc-btn xc-btn-primary xc-arr-link on-dark" href="#api-entry" data-toast="API 体验页面链接待产品确认后直跳"><span>立即体验</span><span class="xc-circ-arr"></span></a>
+          <a class="xc-btn xc-btn-primary xc-arr-link on-dark" href="index.html#paradigm"><span>体验交互演示</span><span class="xc-circ-arr"></span></a>
         </div>
 
         <!-- 沉浸式多特性抽象视觉轮播 Banner：一景一特性，支持左右切换与底部联动 -->
         <div class="md-fcar" data-model-carousel tabindex="0" aria-label="Westlake 核心特性展示">
           <div class="md-fcar-stage">
+            <canvas class="md-fcar-canvas" data-carousel-canvas aria-hidden="true"></canvas>
             <!-- 01 · 并行思维链 -->
-            <div class="md-fcar-slide is-active" aria-hidden="false">
-              <canvas class="md-fcar-canvas" data-scene="parallel" aria-hidden="true"></canvas>
+            <div class="md-fcar-slide is-active" data-scene="parallel" aria-hidden="false">
               <div class="md-fcar-copy">
                 <div class="md-fcar-ey">
                   <span class="md-fcar-sym" aria-hidden="true">
@@ -68,8 +68,7 @@
             </div>
 
             <!-- 02 · 双向全局建模 -->
-            <div class="md-fcar-slide" aria-hidden="true">
-              <canvas class="md-fcar-canvas" data-scene="bidirectional" aria-hidden="true"></canvas>
+            <div class="md-fcar-slide" data-scene="bidirectional" aria-hidden="true">
               <div class="md-fcar-copy">
                 <div class="md-fcar-ey">
                   <span class="md-fcar-sym" aria-hidden="true">
@@ -83,8 +82,7 @@
             </div>
 
             <!-- 03 · 多轮原地修正 -->
-            <div class="md-fcar-slide" aria-hidden="true">
-              <canvas class="md-fcar-canvas" data-scene="refinement" aria-hidden="true"></canvas>
+            <div class="md-fcar-slide" data-scene="refinement" aria-hidden="true">
               <div class="md-fcar-copy">
                 <div class="md-fcar-ey">
                   <span class="md-fcar-sym" aria-hidden="true">
@@ -109,17 +107,17 @@
             <button type="button" class="md-fcar-tab is-active" role="tab" aria-selected="true">
               <span class="md-fcar-prog" aria-hidden="true"><i></i></span>
               <span class="md-fcar-tab-hd"><span class="md-fcar-tab-num">01</span><b>并行思维链</b></span>
-              <span class="md-fcar-tab-desc">同一轮次同步展开多条推理路径，打破自回归逐字串行瓶颈</span>
+              <span class="md-fcar-tab-desc">多路径同步展开，告别逐字串行等待</span>
             </button>
             <button type="button" class="md-fcar-tab" role="tab" aria-selected="false">
               <span class="md-fcar-prog" aria-hidden="true"><i></i></span>
               <span class="md-fcar-tab-hd"><span class="md-fcar-tab-num">02</span><b>双向全局建模</b></span>
-              <span class="md-fcar-tab-desc">同时感知完整前文与后文，在生成过程中提前消除逻辑冲突</span>
+              <span class="md-fcar-tab-desc">前文后文同时可见，提前消解逻辑冲突</span>
             </button>
             <button type="button" class="md-fcar-tab" role="tab" aria-selected="false">
               <span class="md-fcar-prog" aria-hidden="true"><i></i></span>
               <span class="md-fcar-tab-hd"><span class="md-fcar-tab-num">03</span><b>多轮原地修正</b></span>
-              <span class="md-fcar-tab-desc">仅对存疑词元重采样与局部重写，兼顾复杂任务精度与吞吐</span>
+              <span class="md-fcar-tab-desc">存疑词元局部重写，兼顾精度与速度</span>
             </button>
           </div>
         </div>

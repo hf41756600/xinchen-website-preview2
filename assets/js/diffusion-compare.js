@@ -67,7 +67,7 @@
       en: 'Agents',
       icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2.4"/><path d="M6.5 9.2 8.5 11l-2 1.8M10.5 12.8h3"/></svg>',
       promptZh: '为一家创意工作室设计并构建完整官网',
-      promptEn: 'Design a website for a small business'
+      promptEn: 'Design and build a website for a creative studio'
     },
     {
       id: 'sudoku',
@@ -133,133 +133,133 @@
   /* ---------- 3. 智能体真实终端执行流（启动日志 + 多阶段并行扩散去噪 vs. 逐字串行流式） ---------- */
   const NOISE_GLYPHS = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ0123456789!@#$%^&*_+=~?';
   const AGENT_DIFF_ZH = [
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: '已载入配置：design_config.yaml' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: '当前推理引擎：westlake-diffusion' },
+    { ts: true, kind: 'info', boot: true, text: '正在启动 WebDesignAgent v3.2.1' },
+    { ts: true, kind: 'info', boot: true, text: '已载入配置：studio_design_config.yaml' },
+    { ts: true, kind: 'info', boot: true, text: '当前推理引擎：westlake-diffusion' },
     { kind: 'blank', boot: true },
     { kind: 'div', boot: true, text: '========== 任务初始化 ==========' },
-    { ts: '09:02:02', kind: 'info', text: '正在并行规划 4 页信息架构与视觉设计令牌...' },
-    { ts: '09:02:02', kind: 'ok', text: '已生成站点拓扑：index.html / gallery.html / about.html / contact.html' },
-    { ts: '09:02:02', kind: 'ok', text: '输出目录就绪：./dist/studio_web/' },
+    { ts: true, kind: 'info', text: '正在并行规划创意工作室 4 页信息架构与设计令牌...' },
+    { ts: true, kind: 'ok', text: '已生成站点拓扑：index.html / works.html / about.html / contact.html' },
+    { ts: true, kind: 'ok', text: '输出目录就绪：./dist/studio-web/' },
     { kind: 'blank' },
-    { ts: '09:02:02', kind: 'info', text: '并行生成 HTML、Tailwind CSS 与交互模块...' },
-    { ts: '09:02:03', kind: 'ok', text: '4 个响应式页面骨架生成完成（语义化结构 + SEO 元数据）' },
+    { ts: true, kind: 'info', text: '并行生成 HTML、Tailwind CSS 与交互模块...' },
+    { ts: true, kind: 'ok', text: '4 个响应式页面骨架生成完成（语义化结构 + SEO 元数据）' },
     { kind: 'sub', ok: true, text: '自定义主题配置已写入（色彩、字体层级、栅格间距）' },
     { kind: 'sub', ok: true, text: '核心交互脚本已并行输出：' },
-    { kind: 'sub2', text: '- 作品轮播控制（自动播放、触控滑动）' },
-    { kind: 'sub2', text: '- 高清灯箱预览控制器（键盘与手势支持）' },
-    { kind: 'sub2', text: '- 联系表单前端校验与提交状态反馈' },
+    { kind: 'sub2', text: '- 精选作品轮播控制（自动播放、触控滑动）' },
+    { kind: 'sub2', text: '- 作品集分类筛选与高清灯箱预览器' },
+    { kind: 'sub2', text: '- 项目合作表单校验与提交状态反馈' },
     { kind: 'sub2', text: '- 响应式导航抽屉与首屏入场动效' },
     { kind: 'blank' },
-    { ts: '09:02:03', kind: 'info', text: '生成工程配置与构建验证脚本：' },
+    { ts: true, kind: 'info', text: '生成工程配置与构建验证脚本：' },
     { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
     { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
     { kind: 'sub', ok: true, text: '生产构建校验通过 (npm run build, 0 warnings)' },
     { kind: 'sub', ok: true, text: 'Lighthouse 性能与无障碍检测通过 (98 / 100)' },
     { kind: 'blank' },
     { kind: 'div', text: '========== 智能体执行完成 ==========' },
-    { ts: '09:02:04', kind: 'info', text: '产物已保存至：./dist/studio_web/' },
-    { ts: '09:02:04', kind: 'info', text: '沙箱资源已释放，可立即预览交付。' }
+    { ts: true, kind: 'info', text: '产物已保存至：./dist/studio-web/' },
+    { ts: true, kind: 'info', text: '沙箱资源已释放，可立即预览交付。' }
   ];
 
   const AGENT_AR_ZH = [
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: '已载入配置：design_config.yaml' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: '当前推理引擎：autoregressive-llm' },
+    { ts: true, kind: 'info', boot: true, text: '正在启动 WebDesignAgent v3.2.1' },
+    { ts: true, kind: 'info', boot: true, text: '已载入配置：studio_design_config.yaml' },
+    { ts: true, kind: 'info', boot: true, text: '当前推理引擎：autoregressive-llm' },
     { kind: 'blank', boot: true },
     { kind: 'div', boot: true, text: '========== 任务初始化 ==========' },
-    { ts: '09:02:02', kind: 'info', text: '正在读取任务需求并规划单步执行序列...' },
+    { ts: true, kind: 'info', text: '正在读取工作室官网需求并规划单步执行序列...' },
     { kind: 'sub', arr: true, text: '步骤 1：梳理页面结构与栅格规范' },
     { kind: 'sub', arr: true, text: '步骤 2：逐页编写 HTML 文档骨架' },
-    { ts: '09:02:04', kind: 'ok', text: '已完成 index.html 主体结构' },
-    { ts: '09:02:05', kind: 'ok', text: '已完成 gallery.html 与 about.html' },
-    { ts: '09:02:06', kind: 'ok', text: '已完成 contact.html 表单区域' },
+    { ts: true, kind: 'ok', text: '已完成 index.html 品牌首页结构' },
+    { ts: true, kind: 'ok', text: '已完成 works.html 与 about.html' },
+    { ts: true, kind: 'ok', text: '已完成 contact.html 合作表单区域' },
     { kind: 'blank' },
-    { ts: '09:02:07', kind: 'info', text: '正在顺序生成样式系统...' },
-    { kind: 'sub', arr: true, text: '采用 BEM 命名规范组织基础样式' },
+    { ts: true, kind: 'info', text: '正在顺序生成样式系统...' },
+    { kind: 'sub', arr: true, text: '编写基础样式与字体层级规范' },
     { kind: 'sub', arr: true, text: '编写移动端优先媒体查询断点' },
     { kind: 'sub', arr: true, text: '提取首屏关键 CSS 内联以减少阻塞' },
     { kind: 'blank' },
-    { ts: '09:02:09', kind: 'info', text: '逐个生成 JavaScript 功能模块：' },
-    { kind: 'sub', arr: true, text: '商品与作品卡片筛选逻辑' },
-    { kind: 'sub', arr: true, text: '图片画廊缩放与懒加载监听' },
-    { kind: 'sub', arr: true, text: '表单字段逐项校验与错误提示' },
+    { ts: true, kind: 'info', text: '逐个生成 JavaScript 功能模块：' },
+    { kind: 'sub', arr: true, text: '作品集分类筛选与排序交互逻辑' },
+    { kind: 'sub', arr: true, text: '案例画廊缩放与懒加载监听' },
+    { kind: 'sub', arr: true, text: '合作表单字段逐项校验与错误提示' },
     { kind: 'sub', arr: true, text: '移动端菜单折叠切换逻辑' },
     { kind: 'blank' },
-    { ts: '09:02:11', kind: 'info', text: '正在补充工程与打包配置文件：' },
+    { ts: true, kind: 'info', text: '正在补充工程与打包配置文件：' },
     { kind: 'sub', ok: true, text: 'Tailwind CSS 主题配置文件' },
-    { kind: 'sub', ok: true, text: 'PostCSS 编译链路配置' },
+    { kind: 'sub', ok: true, text: 'PostCSS 与 Vite 编译配置' },
     { kind: 'sub', ok: true, text: 'ESLint 与 Prettier 格式规则' },
-    { kind: 'sub', ok: true, text: 'Webpack 资源打包与压缩配置' },
+    { kind: 'sub', ok: true, text: '生产构建打包与资源压缩配置' },
     { kind: 'blank' },
-    { ts: '09:02:13', kind: 'div', text: '========== 智能体执行完成 ==========' },
-    { ts: '09:02:13', kind: 'info', text: '文件已输出至：./website_designs/' },
-    { ts: '09:02:13', kind: 'info', text: '运行环境资源已释放。' }
+    { kind: 'div', text: '========== 智能体执行完成 ==========' },
+    { ts: true, kind: 'info', text: '产物已保存至：./dist/studio-web/' },
+    { ts: true, kind: 'info', text: '沙箱资源已释放。' }
   ];
 
   const AGENT_DIFF_EN = [
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Configuration loaded from design_config.yaml' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Selected model: westlake-diffusion' },
+    { ts: true, kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: true, kind: 'info', boot: true, text: 'Configuration loaded: studio_design_config.yaml' },
+    { ts: true, kind: 'info', boot: true, text: 'Selected engine: westlake-diffusion' },
     { kind: 'blank', boot: true },
     { kind: 'div', boot: true, text: '========== TASK INITIALIZATION ==========' },
-    { ts: '09:02:02', kind: 'info', text: 'Planning 4-page architecture & design tokens in parallel...' },
-    { ts: '09:02:02', kind: 'ok', text: 'Sitemap ready: index.html, gallery.html, about.html, contact.html' },
-    { ts: '09:02:02', kind: 'ok', text: 'Output directory initialized: ./dist/studio_web/' },
+    { ts: true, kind: 'info', text: 'Planning 4-page creative studio architecture & design tokens in parallel...' },
+    { ts: true, kind: 'ok', text: 'Sitemap ready: index.html / works.html / about.html / contact.html' },
+    { ts: true, kind: 'ok', text: 'Output directory initialized: ./dist/studio-web/' },
     { kind: 'blank' },
-    { ts: '09:02:02', kind: 'info', text: 'Generating HTML, Tailwind CSS, and JavaScript...' },
-    { ts: '09:02:03', kind: 'ok', text: 'HTML skeleton for 4 pages generated in parallel' },
-    { kind: 'sub', ok: true, text: 'Tailwind config with custom theme (colors, fonts, spacing)' },
-    { kind: 'sub', ok: true, text: 'JavaScript modules emitted:' },
-    { kind: 'sub2', text: '- Carousel logic (auto-play, touch swipe)' },
-    { kind: 'sub2', text: '- Lightbox gallery controller' },
-    { kind: 'sub2', text: '- Form validation + submit state handler' },
-    { kind: 'sub2', text: '- Responsive drawer & motion hooks' },
+    { ts: true, kind: 'info', text: 'Generating HTML, Tailwind CSS, and interactive modules...' },
+    { ts: true, kind: 'ok', text: '4 responsive page layouts generated in parallel (semantic HTML + SEO)' },
+    { kind: 'sub', ok: true, text: 'Custom theme config written (palette, typography scale, grid tokens)' },
+    { kind: 'sub', ok: true, text: 'Interactive JavaScript modules emitted in parallel:' },
+    { kind: 'sub2', text: '- Featured work carousel (auto-play & touch swipe)' },
+    { kind: 'sub2', text: '- Portfolio category filter & lightbox viewer' },
+    { kind: 'sub2', text: '- Inquiry form validation & submit state feedback' },
+    { kind: 'sub2', text: '- Responsive navigation drawer & entrance motion' },
     { kind: 'blank' },
-    { ts: '09:02:03', kind: 'info', text: 'Framework setup & build verification:' },
+    { ts: true, kind: 'info', text: 'Project configuration & build verification:' },
     { kind: 'sub', ok: true, text: 'package.json (tailwindcss, postcss, autoprefixer)' },
     { kind: 'sub', ok: true, text: 'postcss.config.js & vite.config.ts' },
-    { kind: 'sub', ok: true, text: 'build script verified (npm run build, 0 warnings)' },
-    { kind: 'sub', ok: true, text: 'Lighthouse audit passed (98 / 100)' },
+    { kind: 'sub', ok: true, text: 'Production build verified (npm run build, 0 warnings)' },
+    { kind: 'sub', ok: true, text: 'Lighthouse performance & a11y audit passed (98 / 100)' },
     { kind: 'blank' },
-    { kind: 'div', text: '========== AGENT SHUTDOWN ==========' },
-    { ts: '09:02:04', kind: 'info', text: 'Assets saved to: ./dist/studio_web/' },
-    { ts: '09:02:04', kind: 'info', text: 'Resources released. Ready for preview.' }
+    { kind: 'div', text: '========== TASK COMPLETED ==========' },
+    { ts: true, kind: 'info', text: 'Artifacts saved to: ./dist/studio-web/' },
+    { ts: true, kind: 'info', text: 'Sandbox released. Ready for preview.' }
   ];
 
   const AGENT_AR_EN = [
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Configuration loaded from design_config.yaml' },
-    { ts: '09:02:01', kind: 'info', boot: true, text: 'Selected model: autoregressive-llm' },
+    { ts: true, kind: 'info', boot: true, text: 'Starting WebDesignAgent v3.2.1' },
+    { ts: true, kind: 'info', boot: true, text: 'Configuration loaded: studio_design_config.yaml' },
+    { ts: true, kind: 'info', boot: true, text: 'Selected engine: autoregressive-llm' },
     { kind: 'blank', boot: true },
     { kind: 'div', boot: true, text: '========== TASK INITIALIZATION ==========' },
-    { ts: '09:02:02', kind: 'info', text: 'Reading task specification sequentially...' },
-    { kind: 'sub', arr: true, text: 'Step 1: Outlining layout grid & breakpoints' },
-    { kind: 'sub', arr: true, text: 'Step 2: Writing HTML pages one by one' },
-    { ts: '09:02:04', kind: 'ok', text: 'Generated index.html markup' },
-    { ts: '09:02:05', kind: 'ok', text: 'Generated gallery.html & about.html' },
-    { ts: '09:02:06', kind: 'ok', text: 'Generated contact.html form layout' },
+    { ts: true, kind: 'info', text: 'Reading creative studio brief and planning sequential steps...' },
+    { kind: 'sub', arr: true, text: 'Step 1: Outlining page hierarchy & grid breakpoints' },
+    { kind: 'sub', arr: true, text: 'Step 2: Authoring HTML skeletons page by page' },
+    { ts: true, kind: 'ok', text: 'Generated index.html landing layout' },
+    { ts: true, kind: 'ok', text: 'Generated works.html & about.html' },
+    { ts: true, kind: 'ok', text: 'Generated contact.html inquiry form' },
     { kind: 'blank' },
-    { ts: '09:02:07', kind: 'info', text: 'Writing stylesheet architecture...' },
-    { kind: 'sub', arr: true, text: 'BEM naming convention' },
-    { kind: 'sub', arr: true, text: 'Mobile-first media queries' },
-    { kind: 'sub', arr: true, text: 'Critical CSS inlined for performance' },
+    { ts: true, kind: 'info', text: 'Writing stylesheet architecture sequentially...' },
+    { kind: 'sub', arr: true, text: 'Base typography scale & design variables' },
+    { kind: 'sub', arr: true, text: 'Mobile-first responsive media queries' },
+    { kind: 'sub', arr: true, text: 'Critical above-the-fold CSS inlining' },
     { kind: 'blank' },
-    { ts: '09:02:09', kind: 'info', text: 'JavaScript modules generated sequentially:' },
-    { kind: 'sub', arr: true, text: 'Catalog filter & sort functionality' },
-    { kind: 'sub', arr: true, text: 'Image gallery with zoom & lazy loading' },
-    { kind: 'sub', arr: true, text: 'Form field validation handler' },
-    { kind: 'sub', arr: true, text: 'Navigation menu toggle script' },
+    { ts: true, kind: 'info', text: 'Generating JavaScript modules one by one:' },
+    { kind: 'sub', arr: true, text: 'Portfolio category filter & sort interaction' },
+    { kind: 'sub', arr: true, text: 'Case-study gallery zoom & lazy loading' },
+    { kind: 'sub', arr: true, text: 'Inquiry form field validation handler' },
+    { kind: 'sub', arr: true, text: 'Mobile navigation drawer toggle script' },
     { kind: 'blank' },
-    { ts: '09:02:11', kind: 'info', text: 'Framework config files:' },
-    { kind: 'sub', ok: true, text: 'Tailwind CSS config with custom theme' },
-    { kind: 'sub', ok: true, text: 'PostCSS configuration' },
-    { kind: 'sub', ok: true, text: 'ESLint + Prettier configuration' },
-    { kind: 'sub', ok: true, text: 'Webpack bundler setup' },
+    { ts: true, kind: 'info', text: 'Writing build & tooling configuration files:' },
+    { kind: 'sub', ok: true, text: 'Tailwind CSS custom theme configuration' },
+    { kind: 'sub', ok: true, text: 'PostCSS & Vite build pipeline config' },
+    { kind: 'sub', ok: true, text: 'ESLint & Prettier formatting rules' },
+    { kind: 'sub', ok: true, text: 'Production bundle & asset minification setup' },
     { kind: 'blank' },
-    { ts: '09:02:13', kind: 'div', text: '========== AGENT SHUTDOWN ==========' },
-    { ts: '09:02:13', kind: 'info', text: 'Design files saved to: ./website_designs/' },
-    { ts: '09:02:13', kind: 'info', text: 'Resources released.' }
+    { kind: 'div', text: '========== TASK COMPLETED ==========' },
+    { ts: true, kind: 'info', text: 'Artifacts saved to: ./dist/studio-web/' },
+    { ts: true, kind: 'info', text: 'Sandbox released.' }
   ];
 
   /* ---------- 4. 经典唯一解 9×9 数独（30 已知数 + 51 待填格） ---------- */
@@ -327,10 +327,14 @@
       root.querySelectorAll('[data-dctab]').forEach(btn => {
         btn.addEventListener('click', () => {
           curTab = btn.dataset.dctab;
+          visible = true;
           playCurrent();
         });
       });
-      root.querySelector('#dcReplayBtn')?.addEventListener('click', () => playCurrent());
+      root.querySelector('#dcReplayBtn')?.addEventListener('click', () => {
+        visible = true;
+        playCurrent();
+      });
     }
 
     /* ==================== TAB 1: WORD（左右分栏：变长词块并行收敛 vs. 逐词串行） ==================== */
@@ -624,11 +628,24 @@
       const ok = () => myId === runId;
 
       const fmtSec = sec => sec.toFixed(1) + 's';
+      const fmtLogTs = sec => {
+        const s = Math.max(0, sec);
+        const mins = Math.floor(s / 60);
+        const rem = (s - mins * 60).toFixed(1).padStart(4, '0');
+        return `${String(mins).padStart(2, '0')}:${rem}`;
+      };
 
-      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格，右侧继续跑表直至完成
+      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格，待右侧也完成后按真实耗时动态计算加速倍率
       const startWall = performance.now();
       let leftDoneAt = null;
       let rightDoneAt = null;
+      function updateSpeedup() {
+        if (leftDoneAt === null || rightDoneAt === null || !unitL) return;
+        const dispL = Number(leftDoneAt.toFixed(1));
+        const dispR = Number(rightDoneAt.toFixed(1));
+        const ratio = (dispR / Math.max(0.1, dispL)).toFixed(1);
+        unitL.textContent = en ? `total · ${ratio}× faster` : `总耗时（快 ${ratio} 倍）`;
+      }
       function tickClock() {
         if (!ok()) return;
         const sec = (performance.now() - startWall) / 1000;
@@ -650,7 +667,7 @@
           ? (isDiff ? 'div' : 'div-ar')
           : (item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? (isDiff ? 'ok' : 'ok-ar') : '')));
         el.className = 'dc-tline ' + cls;
-        const tsHtml = item.ts ? `<span class="dc-ts">[${item.ts}]</span>` : '';
+        const tsHtml = item.ts ? `<span class="dc-ts">[${fmtLogTs((performance.now() - startWall) / 1000)}]</span>` : '';
         const prefix = item.kind === 'div' ? '' : ((item.kind === 'ok' || item.ok)
           ? `<span class="${isDiff ? 'dc-chk' : 'dc-chk-ar'}">✓</span>`
           : (item.arr ? '<span class="dc-arr">→</span>' : ''));
@@ -749,17 +766,18 @@
         if (!ok()) return;
         leftDoneAt = (performance.now() - startWall) / 1000;
         timeL.textContent = fmtSec(leftDoneAt);
-        if (unitL) unitL.textContent = en ? 'total · 3.6× faster' : '总耗时（快 3.6 倍）';
+        if (unitL) unitL.textContent = en ? 'done · waiting AR' : '已完成 · 等待自回归';
+        updateSpeedup();
       })();
 
-      // 右侧自回归智能体：同等启动后，逐行逐字串行流式缓慢输出，伴随光标与持续滚动
+      // 右侧自回归智能体：同等启动后，按时间归一化步调逐行逐字串行流式输出（中英文耗时一致）
       const rightTask = (async () => {
         for (let i = 0; i < arLines.length; i++) {
           if (!ok()) return;
           const item = arLines[i];
           if (item.kind === 'blank') {
             termR.insertAdjacentHTML('beforeend', '<div class="dc-tline blank"></div>');
-            await sleep(80);
+            await sleep(70);
             continue;
           }
           const { el, tsHtml, prefix } = buildRowShell(item, false);
@@ -771,19 +789,21 @@
             continue;
           }
           const full = item.text || '';
-          const steps = Math.max(4, Math.min(9, Math.ceil(full.length / 4)));
+          const steps = 6;
+          const stepDelay = item.kind === 'div' ? 38 : 48;
           for (let s = 1; s <= steps; s++) {
             if (!ok()) return;
             const cut = Math.round((s / steps) * full.length);
             el.innerHTML = `${tsHtml}${prefix}${esc(full.slice(0, cut))}${s < steps ? '<span class="dc-caret"></span>' : ''}`;
             termR.scrollTop = termR.scrollHeight;
-            if (s < steps) await sleep(54);
+            if (s < steps) await sleep(stepDelay);
           }
-          await sleep(item.ts ? 145 : 70);
+          await sleep(item.ts ? 115 : 55);
         }
         if (!ok()) return;
         rightDoneAt = (performance.now() - startWall) / 1000;
         timeR.textContent = fmtSec(rightDoneAt);
+        updateSpeedup();
       })();
 
       await Promise.all([leftTask, rightTask]);
@@ -1082,57 +1102,102 @@
         return polyStr(out);
       }
 
-      function renderLinkSVG(P0, P1, rad, ax, offBack, offFront) {
-        const u = norm3(sub3(P1, P0)), v = norm3(cross3(ax, u)), seg = 11, pts3 = [], ptsIn = [];
-        for (let i = 0; i <= seg; i++) {
-          const a = -Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
-          pts3.push(add3(add3(P1, u, ca * rad), v, sa * rad));
-          ptsIn.push(add3(add3(P1, u, ca * rad * 0.72), v, sa * rad * 0.72));
-        }
-        for (let i = 0; i <= seg; i++) {
-          const a = Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
-          pts3.push(add3(add3(P0, u, ca * rad), v, sa * rad));
-          ptsIn.push(add3(add3(P0, u, ca * rad * 0.72), v, sa * rad * 0.72));
-        }
-        const ptsB = pts3.map(p => proj(add3(p, ax, offBack)));
-        const ptsF = pts3.map(p => proj(add3(p, ax, offFront)));
-        const ptsFI = ptsIn.map(p => proj(add3(p, ax, offFront)));
-        return `
-          <path d="${extrudedSidePath(ptsB, ptsF)}" fill="url(#${prefix}CadSide)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
-          <path d="${polyStr(ptsF)}" fill="url(#${prefix}CadFace)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
-          <path d="${polyStr(ptsFI)}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>`;
+      // 预建可复用 SVG 图元节点，彻底消除 60fps 帧循环中的 innerHTML 销毁/重建
+      function createLinkNodes(parent) {
+        const side = elNS('path', { fill: `url(#${prefix}CadSide)`, stroke: '#334155', 'stroke-width': '0.4', 'stroke-linejoin': 'round' });
+        const face = elNS('path', { fill: `url(#${prefix}CadFace)`, stroke: '#334155', 'stroke-width': '0.4', 'stroke-linejoin': 'round' });
+        const inner = elNS('path', { fill: 'none', stroke: '#94A3B8', 'stroke-width': '0.28' });
+        parent.append(side, face, inner);
+        return {
+          update(P0, P1, rad, ax, offBack, offFront) {
+            const u = norm3(sub3(P1, P0)), v = norm3(cross3(ax, u)), seg = 11, pts3 = [], ptsIn = [];
+            for (let i = 0; i <= seg; i++) {
+              const a = -Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
+              pts3.push(add3(add3(P1, u, ca * rad), v, sa * rad));
+              ptsIn.push(add3(add3(P1, u, ca * rad * 0.72), v, sa * rad * 0.72));
+            }
+            for (let i = 0; i <= seg; i++) {
+              const a = Math.PI * 0.5 + (Math.PI * i) / seg, ca = Math.cos(a), sa = Math.sin(a);
+              pts3.push(add3(add3(P0, u, ca * rad), v, sa * rad));
+              ptsIn.push(add3(add3(P0, u, ca * rad * 0.72), v, sa * rad * 0.72));
+            }
+            const ptsB = pts3.map(p => proj(add3(p, ax, offBack)));
+            const ptsF = pts3.map(p => proj(add3(p, ax, offFront)));
+            const ptsFI = ptsIn.map(p => proj(add3(p, ax, offFront)));
+            side.setAttribute('d', extrudedSidePath(ptsB, ptsF));
+            face.setAttribute('d', polyStr(ptsF));
+            inner.setAttribute('d', polyStr(ptsFI));
+          }
+        };
       }
 
-      function renderServoDrumSVG(C, R, ax, e1, e2, offBack, offFront, rotAngle, nBolts, showDetails = true) {
-        const seg = 24;
-        const ring = (rad, off) => {
-          const arr = [];
-          for (let i = 0; i < seg; i++) {
-            const a = (Math.PI * 2 * i) / seg;
-            arr.push(proj(add3(add3(add3(C, e1, Math.cos(a) * rad), e2, Math.sin(a) * rad), ax, off)));
+      function createServoDrumNodes(parent, R, nBolts, showDetails = true) {
+        const side = elNS('path', { fill: `url(#${prefix}CadDrum)`, stroke: '#334155', 'stroke-width': '0.4', 'stroke-linejoin': 'round' });
+        const seam = elNS('path', { fill: 'none', stroke: '#94A3B8', 'stroke-width': '0.24', opacity: '0.65' });
+        const face = elNS('path', { fill: '#FFFFFF', stroke: '#334155', 'stroke-width': '0.4', 'stroke-linejoin': 'round' });
+        parent.append(side, seam, face);
+        let r85 = null, r56 = null, r28 = null, tickLine = null, bolts = [];
+        if (showDetails) {
+          r85 = elNS('path', { fill: 'none', stroke: '#94A3B8', 'stroke-width': '0.28' });
+          r56 = elNS('path', { fill: '#F1F5F9', stroke: '#64748B', 'stroke-width': '0.32' });
+          r28 = elNS('path', { fill: '#334155', stroke: '#1E293B', 'stroke-width': '0.32' });
+          tickLine = elNS('line', { stroke: accent, 'stroke-width': '0.7', 'stroke-linecap': 'round' });
+          parent.append(r85, r56, r28, tickLine);
+          const boltR = (R * 0.072).toFixed(2);
+          for (let k = 0; k < nBolts; k++) {
+            const c = elNS('circle', { r: boltR, fill: '#FFFFFF', stroke: '#64748B', 'stroke-width': '0.28' });
+            parent.appendChild(c);
+            bolts.push(c);
           }
-          return arr;
-        };
-        const outerB = ring(R, offBack), outerF = ring(R, offFront), midSeam = ring(R, (offBack + offFront) * 0.5);
-        let html = `
-          <path d="${extrudedSidePath(outerB, outerF)}" fill="url(#${prefix}CadDrum)" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>
-          <path d="${polyStr(midSeam)}" fill="none" stroke="#94A3B8" stroke-width="0.24" opacity="0.65"/>
-          <path d="${polyStr(outerF)}" fill="#FFFFFF" stroke="#334155" stroke-width="0.4" stroke-linejoin="round"/>`;
-        if (!showDetails) return html;
-        html += `
-          <path d="${polyStr(ring(R * 0.85, offFront))}" fill="none" stroke="#94A3B8" stroke-width="0.28"/>
-          <path d="${polyStr(ring(R * 0.56, offFront))}" fill="#F1F5F9" stroke="#64748B" stroke-width="0.32"/>
-          <path d="${polyStr(ring(R * 0.28, offFront))}" fill="#334155" stroke="#1E293B" stroke-width="0.32"/>`;
-        const pTick0 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.08), e2, Math.sin(rotAngle) * R * 0.08), ax, offFront));
-        const pTick1 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.50), e2, Math.sin(rotAngle) * R * 0.50), ax, offFront));
-        html += `<line x1="${pTick0[0].toFixed(2)}" y1="${pTick0[1].toFixed(2)}" x2="${pTick1[0].toFixed(2)}" y2="${pTick1[1].toFixed(2)}" stroke="${accent}" stroke-width="0.7" stroke-linecap="round"/>`;
-        const bRad = R * 0.71;
-        for (let k = 0; k < nBolts; k++) {
-          const a = rotAngle + (Math.PI * 2 * k) / nBolts;
-          const bp = proj(add3(add3(add3(C, e1, Math.cos(a) * bRad), e2, Math.sin(a) * bRad), ax, offFront));
-          html += `<circle cx="${bp[0].toFixed(2)}" cy="${bp[1].toFixed(2)}" r="${(R * 0.072).toFixed(2)}" fill="#FFFFFF" stroke="#64748B" stroke-width="0.28"/>`;
         }
-        return html;
+        return {
+          update(C, ax, e1, e2, offBack, offFront, rotAngle) {
+            const seg = 24;
+            const ring = (rad, off) => {
+              const arr = [];
+              for (let i = 0; i < seg; i++) {
+                const a = (Math.PI * 2 * i) / seg;
+                arr.push(proj(add3(add3(add3(C, e1, Math.cos(a) * rad), e2, Math.sin(a) * rad), ax, off)));
+              }
+              return arr;
+            };
+            const outerB = ring(R, offBack), outerF = ring(R, offFront), midSeam = ring(R, (offBack + offFront) * 0.5);
+            side.setAttribute('d', extrudedSidePath(outerB, outerF));
+            seam.setAttribute('d', polyStr(midSeam));
+            face.setAttribute('d', polyStr(outerF));
+            if (!showDetails) return;
+            r85.setAttribute('d', polyStr(ring(R * 0.85, offFront)));
+            r56.setAttribute('d', polyStr(ring(R * 0.56, offFront)));
+            r28.setAttribute('d', polyStr(ring(R * 0.28, offFront)));
+            const pTick0 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.08), e2, Math.sin(rotAngle) * R * 0.08), ax, offFront));
+            const pTick1 = proj(add3(add3(add3(C, e1, Math.cos(rotAngle) * R * 0.50), e2, Math.sin(rotAngle) * R * 0.50), ax, offFront));
+            tickLine.setAttribute('x1', pTick0[0].toFixed(2));
+            tickLine.setAttribute('y1', pTick0[1].toFixed(2));
+            tickLine.setAttribute('x2', pTick1[0].toFixed(2));
+            tickLine.setAttribute('y2', pTick1[1].toFixed(2));
+            const bRad = R * 0.71;
+            for (let k = 0; k < nBolts; k++) {
+              const a = rotAngle + (Math.PI * 2 * k) / nBolts;
+              const bp = proj(add3(add3(add3(C, e1, Math.cos(a) * bRad), e2, Math.sin(a) * bRad), ax, offFront));
+              bolts[k].setAttribute('cx', bp[0].toFixed(2));
+              bolts[k].setAttribute('cy', bp[1].toFixed(2));
+            }
+          }
+        };
+      }
+
+      const link1Nodes = createLinkNodes(armBackGrp);
+      const drumENodes = createServoDrumNodes(armBackGrp, 9.6, 8, true);
+      const drumWBackNodes = createServoDrumNodes(armBackGrp, 7.0, 6, false);
+      const link2Nodes = createLinkNodes(armFrontGrp);
+      const drumWFrontNodes = createServoDrumNodes(armFrontGrp, 6.5, 6, true);
+      const arKnotNodes = [];
+      if (arKnotsGrp) {
+        for (let k = 0; k < 6; k++) {
+          const dot = elNS('circle', { r: '1.6', fill: '#FFFFFF', stroke: '#64748B', 'stroke-width': '0.75', opacity: '0' });
+          arKnotsGrp.appendChild(dot);
+          arKnotNodes.push(dot);
+        }
       }
 
       const ARC_KEYS = [[0.00, 0.00], [0.28, 34.46], [0.55, 56.26], [0.78, 42.28], [1.00, 16.00]];
@@ -1183,14 +1248,11 @@
         const cupScr = proj(cup), gripScr = proj(grip), groundScr = proj([cup[0], cup[1], 0]);
         const ik = solveIK3D([grip[0], grip[1], grip[2] + WRIST_DZ]);
 
-        armBackGrp.innerHTML =
-          renderLinkSVG(BASE, ik.E, 7.6, ik.ax, -9.8, -2.6) +
-          renderServoDrumSVG(ik.E, 9.6, ik.ax, ik.e1, ik.e2, -2.8, 5.2, ik.th1, 8, true) +
-          renderServoDrumSVG(ik.W, 7.0, ik.ax, ik.e1, ik.e2, -2.5, 5.2, ik.th12, 6, false);
-
-        armFrontGrp.innerHTML =
-          renderLinkSVG(ik.E, ik.W, 6.2, ik.ax, 5.2, 11.8) +
-          renderServoDrumSVG(ik.W, 6.5, ik.ax, ik.e1, ik.e2, 11.8, 14.2, ik.th12, 6, true);
+        link1Nodes.update(BASE, ik.E, 7.6, ik.ax, -9.8, -2.6);
+        drumENodes.update(ik.E, ik.ax, ik.e1, ik.e2, -2.8, 5.2, ik.th1);
+        drumWBackNodes.update(ik.W, ik.ax, ik.e1, ik.e2, -2.5, 5.2, ik.th12);
+        link2Nodes.update(ik.E, ik.W, 6.2, ik.ax, 5.2, 11.8);
+        drumWFrontNodes.update(ik.W, ik.ax, ik.e1, ik.e2, 11.8, 14.2, ik.th12);
 
         const wdx = gripScr[0] - REF_CUP_X, wdy = gripScr[1] - REF_CUP_Y;
         const jx = jaw * C30, jy = jaw * S30;
@@ -1239,7 +1301,7 @@
             arTrailPast.setAttribute('d', '');
             const k1 = knotPt(1);
             arTrailNext.setAttribute('d', `M${curMid[0].toFixed(1)} ${curMid[1].toFixed(1)}L${k1[0].toFixed(1)} ${k1[1].toFixed(1)}`);
-            arKnotsGrp.innerHTML = '';
+            for (let k = 0; k < arKnotNodes.length; k++) arKnotNodes[k].setAttribute('opacity', '0');
           } else {
             const pts = [knotPt(0)];
             let nextIdx = arSteps.length - 1;
@@ -1255,9 +1317,16 @@
             } else {
               arTrailNext.setAttribute('d', '');
             }
-            arKnotsGrp.innerHTML = pts.slice(1).map(p =>
-              `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6" fill="#FFFFFF" stroke="#64748B" stroke-width="0.75"/>`
-            ).join('');
+            const shown = pts.slice(1);
+            for (let k = 0; k < arKnotNodes.length; k++) {
+              if (k < shown.length) {
+                arKnotNodes[k].setAttribute('cx', shown[k][0].toFixed(1));
+                arKnotNodes[k].setAttribute('cy', shown[k][1].toFixed(1));
+                arKnotNodes[k].setAttribute('opacity', '1');
+              } else {
+                arKnotNodes[k].setAttribute('opacity', '0');
+              }
+            }
           }
         }
 
@@ -1317,13 +1386,14 @@
         return (u < 1.35 ? '识别中' : u < 3.45 ? '抓取中' : u < 6.45 ? '移动中' : '已放置') + ` t=${step}`;
       };
 
-      const DUR_L = 2600;   // 左侧扩散：2.6 秒丝滑连续完成整段 8 拍动作块
-      const DUR_R = 6800;   // 右侧自回归：6.8 秒逐帧停顿完成
+      const DUR_L = 2600;   // 左侧扩散：真实 2.6s 连续完成整段 8 拍动作块
+      const DUR_R = 6800;   // 右侧自回归：真实 6.8s 逐帧停顿完成
       const HOLD_END = 1800;
       const RESET_DUR = 900;
       const CYCLE = DUR_R + HOLD_END + RESET_DUR;
 
-      let startT = null;
+      let accumMs = 0;
+      let lastTickNow = null;
       const quint = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (10 + x * (-15 + 6 * x)); };
 
       // 立即绘制首帧，绝不空白
@@ -1331,23 +1401,32 @@
       if (poseR) poseR(0, stageLbl(0), 0);
 
       function tick(now) {
+        rafHandle = 0;
         if (myId !== runId) return;
-        if (startT === null) startT = now;
-        const elap = Math.max(0, now - startT) % CYCLE;
+        if (!visible || document.hidden) {
+          lastTickNow = null;
+          return;
+        }
+        if (lastTickNow !== null) {
+          accumMs = (accumMs + Math.min(80, Math.max(0, now - lastTickNow))) % CYCLE;
+        }
+        lastTickNow = now;
+        const elap = accumMs;
 
-        let uL = 0, uR = 0, waitR = false, jitterR = 0;
+        let uL = 0, uR = 0, waitR = false, jitterR = 0, resetting = false;
         let dispL = 0, dispR = 0;
 
         if (elap <= DUR_R + HOLD_END) {
-          // 左侧扩散策略：平滑连续推进 0 -> 8
+          // 左侧扩散策略：平滑连续推进 0 -> 8（显示真实耗时 0.0s -> 2.6s）
           const pL = Math.min(1, elap / DUR_L);
           uL = pL * 8;
-          dispL = pL * 1.4;
+          dispL = Math.min(DUR_L, elap) / 1000;
 
-          // 右侧自回归策略：每一步前 42% 冻结等待推理预测，后 58% 伴随微抖动推进
+          // 右侧自回归策略：每一步前 42% 冻结等待推理预测，后 58% 伴随微抖动推进（显示真实耗时 0.0s -> 6.8s）
           const pR = Math.min(1, elap / DUR_R);
+          dispR = Math.min(DUR_R, elap) / 1000;
           if (pR >= 1) {
-            uR = 8; dispR = 5.8;
+            uR = 8;
           } else {
             const segF = pR * 8;
             const segI = Math.min(7, Math.floor(segF));
@@ -1356,39 +1435,92 @@
             const move = waitR ? 0 : quint((frac - 0.42) / 0.58);
             uR = segI + move;
             jitterR = waitR ? 0 : Math.sin(move * Math.PI) * (segI % 2 === 0 ? 5.2 : -4.2);
-            dispR = pR * 5.8;
           }
         } else {
-          // 平滑轻盈复位准备下一轮循环
+          // 平滑复位准备下一轮循环：计时器同步回零
+          resetting = true;
           const rf = quint((elap - DUR_R - HOLD_END) / RESET_DUR);
           uL = 8 * (1 - rf);
           uR = 8 * (1 - rf);
-          dispL = 1.4;
-          dispR = 5.8;
+          dispL = (DUR_L / 1000) * (1 - rf);
+          dispR = (DUR_R / 1000) * (1 - rf);
         }
 
-        const doneL = Math.max(1, Math.min(8, Math.ceil(uL || 0.01)));
-        const doneR = Math.max(1, Math.min(8, Math.ceil(uR || 0.01)));
+        const doneL = resetting ? Math.floor(uL) : Math.max(1, Math.min(8, Math.ceil(uL || 0.01)));
+        const doneR = resetting ? Math.floor(uR) : Math.max(1, Math.min(8, Math.ceil(uR || 0.01)));
         barsL.forEach((b, i) => b.classList.toggle('on', i < doneL));
         barsR.forEach((b, i) => b.classList.toggle('on', i < doneR));
         numL.textContent = dispL.toFixed(1) + 's';
         numR.textContent = dispR.toFixed(1) + 's';
 
-        if (poseL) poseL(uL, stageLbl(uL), 0);
+        if (poseL) poseL(uL, resetting ? (en ? 'Resetting…' : '复位中…') : stageLbl(uL), 0);
         if (poseR) {
-          const rLbl = waitR
-            ? (en ? `Predicting t=${doneR}…` : `等待预测 t=${doneR}…`)
-            : stageLbl(uR);
+          const rLbl = resetting
+            ? (en ? 'Resetting…' : '复位中…')
+            : (waitR ? (en ? `Predicting t=${doneR}…` : `等待预测 t=${doneR}…`) : stageLbl(uR));
           poseR(uR, rLbl, jitterR);
         }
 
         rafHandle = requestAnimationFrame(tick);
       }
-      rafHandle = requestAnimationFrame(tick);
+
+      resumeEmbodied = () => {
+        if (myId !== runId || rafHandle || !visible || document.hidden) return;
+        lastTickNow = null;
+        rafHandle = requestAnimationFrame(tick);
+      };
+      resumeEmbodied();
+    }
+
+    let resumeEmbodied = null;
+
+    function renderIdlePreview() {
+      renderShell();
+      const stage = root.querySelector('#dcStage');
+      if (!stage) return;
+      const en = isEn();
+      const words = en ? WORD_EN : WORD_ZH;
+      const draftPool = en ? DRAFT_EN : DRAFT_ZH;
+      stage.innerHTML = `
+        <div class="dc-split">
+          <div class="dc-pane diff">
+            <div class="dc-pane-hd">
+              <span class="dc-dot diff"></span>
+              <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
+              <span class="dc-pane-tag diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
+            </div>
+            <div class="dc-tokens">
+              ${words.map((_, i) => `<span class="dc-tok noise">${esc(pick(draftPool, i * 3 + 1))}</span>`).join('')}
+            </div>
+            <div class="dc-progress"><i class="diff" style="width:0%"></i></div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'All token positions predicted and refined in parallel' : '全部位置同时预测，6 轮并行收束整段文本'}</span>
+              <div class="dc-metric inline diff"><strong>0</strong><span>${en ? 'rounds' : '轮并行'}</span></div>
+            </div>
+          </div>
+          <div class="dc-pane ar">
+            <div class="dc-pane-hd">
+              <span class="dc-dot ar"></span>
+              <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
+              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐词串行生成'}</span>
+            </div>
+            <div class="dc-tokens">
+              ${words.map(() => `<span class="dc-tok idle">&nbsp;</span>`).join('')}
+            </div>
+            <div class="dc-progress"><i class="ar" style="width:0%"></i></div>
+            <div class="dc-pane-foot">
+              <span class="dc-foot-note">${en ? 'Generates strictly one token after another from left to right' : '必须等待前一个词输出后才能预测下一个词'}</span>
+              <div class="dc-metric inline ar"><strong>0</strong><span>${en ? 'steps' : '步串行'}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function playCurrent() {
       cancelLoops();
+      resumeEmbodied = null;
+      startedOnce = true;
       const myId = runId;
       renderShell();
       const stage = root.querySelector('#dcStage');
@@ -1400,29 +1532,41 @@
       else if (curTab === 'embodied') runEmbodied(stage, myId);
     }
 
-    // 首次进入视口自动播放
+    // 先渲染静态初始帧以锁定模块高度（防布局抖动），绝不在用户滚到之前偷跑动画
+    renderIdlePreview();
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(es => {
         visible = es[0].isIntersecting;
         if (visible && !startedOnce) {
-          startedOnce = true;
           playCurrent();
+        } else if (visible && curTab === 'embodied' && resumeEmbodied) {
+          resumeEmbodied();
+        } else if (!visible && curTab === 'embodied' && rafHandle) {
+          cancelAnimationFrame(rafHandle);
+          rafHandle = 0;
         }
-      }, { threshold: 0.18 }).observe(root);
+      }, { threshold: 0.16 }).observe(root);
     } else {
-      startedOnce = true;
+      visible = true;
       playCurrent();
     }
 
-    // 先渲染首帧壳体（避免空白）
-    renderShell();
-    const initStage = root.querySelector('#dcStage');
-    if (initStage && !startedOnce) {
-      startedOnce = true;
-      playCurrent();
-    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (curTab === 'embodied' && rafHandle) {
+          cancelAnimationFrame(rafHandle);
+          rafHandle = 0;
+        }
+      } else if (visible && curTab === 'embodied' && resumeEmbodied) {
+        resumeEmbodied();
+      }
+    });
 
-    window.addEventListener('xc:langchange', () => playCurrent());
+    window.addEventListener('xc:langchange', () => {
+      if (startedOnce) playCurrent();
+      else renderIdlePreview();
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {

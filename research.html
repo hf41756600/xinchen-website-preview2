@@ -226,12 +226,38 @@
 @media (max-width: 1024px) {
   .rs-featured, .rs-grid, .scholar-grid, .paper-year-grp { grid-template-columns: 1fr; }
   .rs-featured { padding: 14px; }
+  .rs-feat-cov { aspect-ratio: 2.15 / 1; }
   .rs-feat-body { padding: 4px 6px 10px; }
   .sch-tracks { grid-template-columns: 1fr; }
   .sch-lead { flex-direction: column; align-items: flex-start; }
   .rs-search { width: 100%; }
   .rs-search-wrap { width: 100%; }
   .paper-row { padding: 20px; }
+}
+@media (max-width: 760px) {
+  .rs-hero {
+    height: auto;
+    min-height: 320px;
+    padding: 96px 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rs-hero .ink-hero-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+    width: min(920px, calc(100% - 36px));
+  }
+  html[lang="en"] .rs-hero .ink-hero-copy h1 {
+    font-size: clamp(24px, 6.6vw, 32px);
+    line-height: 1.18;
+  }
+  .rs-earth-sec { margin-top: 0; }
+  .rs-earth-sec .earth-canvas-wrap { top: 268px !important; }
+  .rs-articles-lift { margin-top: 32px; }
 }
 </style>
 </head>
@@ -241,7 +267,7 @@
 
 <main>
   <!-- 01 · 苏堤春晓水墨分层视差首屏（WebGL 渲染内联纹理，仅前景柳枝直接挂 src，杜绝重复加载） -->
-  <section class="ink-hero" data-scene="sudi" aria-label="苏堤春晓 · 研究首屏">
+  <section class="ink-hero rs-hero" data-scene="sudi" aria-label="苏堤春晓 · 研究首屏">
     <div class="ink-stage" aria-hidden="true">
       <img class="ink-layer" data-src="assets/scenes/sudi/l1a_left_mt.png" alt="" data-px="8" style="left:0%;top:22.42%;width:47.92%;height:61.82%">
       <img class="ink-layer" data-src="assets/scenes/sudi/l1b_right_mt.png" alt="" data-px="10" style="left:47.29%;top:18.18%;width:52.71%;height:46.97%">

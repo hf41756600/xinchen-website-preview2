@@ -147,10 +147,11 @@ export function createApp() {
     next();
   });
 
-  // Prevent indexing of internal preview flow page if visited directly
-  app.get('/index-flow.html', (_req, res, next) => {
+  // Redirect retired internal preview flow page cleanly to homepage
+  app.get('/index-flow.html', (req, res) => {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    next();
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(301, `/${qs}`);
   });
 
   const sendSeoHtml = (res, html) => {

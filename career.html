@@ -215,7 +215,8 @@
 }
 @media (max-width: 640px) {
   .cr-hero { padding: 100px 0 28px; }
-  .job-card { flex-direction: column; padding: 20px; }
+  .job-card { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
+  .job-share { margin-left: -10px; }
 }
 </style>
 </head>
@@ -268,6 +269,10 @@
           <div class="job-list" id="jobList" data-i18n-managed="1"></div>
           <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:var(--fs-sm)">当前暂无匹配岗位，请尝试切换类别或调整关键词。</div>
           <nav class="job-pager" id="jobPager" aria-label="职位分页" data-i18n-managed="1" style="display:none"></nav>
+          <div class="hr-bar">
+            <span>未找到完全匹配的岗位？欢迎将简历、论文或代表作发送至 <a href="mailto:Seele@xinchenai.com" data-no-i18n="1">Seele@xinchenai.com</a>，邮件标题注明关注方向</span>
+            <button type="button" class="hr-copy-btn" data-copy-email="Seele@xinchenai.com">复制联系邮箱</button>
+          </div>
         </div>
       </div>
     </div>
@@ -323,12 +328,23 @@
     });
   }
 
+  const LOC_EN_MAP = { '杭州市': 'Hangzhou', '杭州': 'Hangzhou', '北京市': 'Beijing', '上海市': 'Shanghai', '深圳市': 'Shenzhen', '远程': 'Remote' };
+  const locText = (j, en) => {
+    const raw = (j && j.location) ? j.location : '杭州市';
+    if (!en) return raw;
+    return j.location_en || LOC_EN_MAP[raw] || raw;
+  };
+
   function matches(j, q) {
     if (curCat !== 'all' && j.category !== curCat) return false;
     if (!q) return true;
     const hay = [
-      j.title, j.category, j.location, j.summary,
-      ...(j.duties || []), ...(j.reqs || []), ...(j.bonus || []), j.note || ''
+      j.title, j.title_en || '', j.category, j.location || '', j.location_en || '',
+      j.summary, j.summary_en || '',
+      ...(j.duties || []), ...(j.duties_en || []),
+      ...(j.reqs || []), ...(j.reqs_en || []),
+      ...(j.bonus || []), ...(j.bonus_en || []),
+      j.note || '', j.note_en || ''
     ].join(' ').toLowerCase();
     return hay.includes(q);
   }
@@ -351,20 +367,22 @@
     const start = (curPage - 1) * PAGE_SIZE;
     const pageItems = filtered.slice(start, start + PAGE_SIZE);
 
-    const locLabel = en ? 'Hangzhou' : '杭州市';
     const shareLbl = en ? 'Share' : '分享';
 
     listHost.innerHTML = pageItems.map(j => {
       const url = `career-detail.html?id=${encodeURIComponent(j.id)}${langQ}`;
       const catText = catLabel(j.category, en);
+      const locLabel = locText(j, en);
+      const titleText = en ? (j.title_en || j.title) : j.title;
+      const sumText = en ? (j.summary_en || j.summary) : j.summary;
       return `
         <article class="job-card" data-jcat="${esc(j.category)}">
           <div>
             <div class="job-title-row">
-              <a href="${url}"><h3 data-no-i18n="1">${esc(j.title)}</h3></a>
+              <a href="${url}"><h3 data-no-i18n="1">${esc(titleText)}</h3></a>
             </div>
             <div class="job-meta">${esc(locLabel)} &nbsp;|&nbsp; ${esc(catText)}</div>
-            <p class="job-desc" data-no-i18n="1">${esc(j.summary)}</p>
+            <p class="job-desc" data-no-i18n="1">${esc(sumText)}</p>
           </div>
           <button type="button" class="job-share" data-share="copy" data-share-url="${url}">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h3v3M6 10l7-7M13 9v4H3V3h4" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(shareLbl)}
@@ -373,6 +391,7 @@
     }).join('');
 
     if (pagerHost) {
+      pagerHost.setAttribute('aria-label', en ? 'Roles pagination' : '职位分页');
       if (totalPages <= 1) {
         pagerHost.style.display = 'none';
         pagerHost.innerHTML = '';

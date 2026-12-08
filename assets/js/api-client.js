@@ -95,9 +95,24 @@
           fetchJson('/careers?all=1').then(res => {
             if (!res || !Array.isArray(res.items)) return;
             anyOk = true;
-            const prevSig = sig(window.XC_JOBS);
-            window.XC_JOBS = res.items;
-            if (sig(res.items) !== prevSig) {
+            const prevList = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
+            const prevSig = sig(prevList);
+            const prevById = new Map(prevList.map(j => [j.id, j]));
+            const EN_KEYS = ['title_en', 'location_en', 'summary_en', 'duties_en', 'reqs_en', 'bonus_en', 'note_en'];
+            const merged = res.items.map(item => {
+              const fb = prevById.get(item.id);
+              if (!fb) return item;
+              const out = Object.assign({}, item);
+              for (let i = 0; i < EN_KEYS.length; i++) {
+                const k = EN_KEYS[i];
+                if ((out[k] == null || out[k] === '' || (Array.isArray(out[k]) && !out[k].length)) && fb[k] != null) {
+                  out[k] = fb[k];
+                }
+              }
+              return out;
+            });
+            window.XC_JOBS = merged;
+            if (sig(merged) !== prevSig) {
               changedKeys.push('careers');
             }
           })

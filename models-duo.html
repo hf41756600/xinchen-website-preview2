@@ -46,7 +46,7 @@
         <h1 class="md-h1" style="margin-top:0">Duo 双向世界模型</h1>
         <p class="md-lead">将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。</p>
         <div class="md-actions">
-          <a class="xc-btn xc-btn-jade xc-arr-link on-dark" href="#api-entry" data-toast="API 体验页面链接待产品确认后直跳"><span>立即体验</span><span class="xc-circ-arr"></span></a>
+          <button type="button" class="xc-btn xc-btn-jade xc-arr-link on-dark" id="duoAccessTrigger"><span>预约体验</span><span class="xc-circ-arr"></span></button>
           <a class="xc-btn xc-btn-outline xc-arr-link" href="research-detail.html?id=P002"><span>前往开源与论文</span><span class="xc-circ-arr"></span></a>
         </div>
 
@@ -88,9 +88,39 @@
   </section>
 </main>
 
+<div class="xc-modal-backdrop" id="duoAccessModal" role="dialog" aria-modal="true" aria-labelledby="duoAccessTitle">
+  <div class="xc-modal" style="width:min(480px,100%)">
+    <div class="xc-modal-hd">
+      <h3 id="duoAccessTitle">预约体验 Duo 双向世界模型</h3>
+      <button type="button" class="xc-modal-close" id="duoAccessClose" aria-label="关闭">×</button>
+    </div>
+    <p style="margin:0;font-size:var(--fs-sm);line-height:1.78;color:var(--graphite)">Duo 双向世界模型目前面向合作伙伴与研究机构定向开放体验，欢迎发送邮件与我们取得联系。</p>
+    <div style="margin-top:20px;padding:14px 16px;border-radius:14px;background:#f4fbf8;border:1px solid rgba(10,151,101,.18);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span style="font:600 var(--fs-sm)/1.4 var(--f-mono);color:#046c4e" data-no-i18n="1">Seele@xinchenai.com</span>
+      <button type="button" class="xc-btn xc-btn-outline" style="height:34px;padding:0 14px;font-size:var(--fs-xs)" data-copy-email="Seele@xinchenai.com">复制邮箱</button>
+    </div>
+    <div style="margin-top:22px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+      <a class="xc-btn xc-btn-jade xc-arr-link on-dark" style="height:40px;padding:0 22px;font-size:var(--fs-sm)" href="mailto:Seele@xinchenai.com?subject=Duo%20%E5%8F%8C%E5%90%91%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E4%BD%93%E9%AA%8C%E7%94%B3%E8%AF%B7"><span>发送邮件申请</span><span class="xc-circ-arr"></span></a>
+    </div>
+  </div>
+</div>
+
 <div id="xc-footer-mount"></div>
 <script src="assets/js/brand-svg.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  const modal = document.getElementById('duoAccessModal');
+  const openBtn = document.getElementById('duoAccessTrigger');
+  const closeBtn = document.getElementById('duoAccessClose');
+  if (!modal || !openBtn) return;
+  const open = () => modal.classList.add('open');
+  const close = () => modal.classList.remove('open');
+  openBtn.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+})();
+</script>
 </body>
 </html>
