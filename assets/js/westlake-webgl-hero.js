@@ -125,10 +125,19 @@ vec3 layeredScene(vec2 uv, float lod, float reflMode){
   return applyCeladonInk(c, uPaper);
 }
 
+// Pure uniform cover-fit anchored to the waterline (uHorizon), identical to homepage home-kv-webgl.js:
+// Always covers 100% width & height with zero aspect distortion and zero repeated edge pixels on ultrawide!
+vec3 paintFit(vec2 res){
+  float waterY = (1.0 - uHorizon) * uImgRes.y;
+  float skyH = (1.0 - uHorizon) * res.y;
+  float sc = max(res.x / uImgRes.x, res.y / uImgRes.y);
+  return vec3(sc, (res.x - uImgRes.x * sc) * 0.5, skyH - waterY * sc);
+}
+
 vec3 paintScene(vec2 fc, vec2 res, float t, float reflMode){
-  vec2 uv = vec2(fc.x / res.x, 1.0 - fc.y / res.y);
-  float sc = res.x / uImgRes.x;
-  float lod = max(0.0, log2(uAtlasS / max(sc, 1e-4)));
+  vec3 pf = paintFit(res);
+  vec2 uv = vec2((fc.x - pf.y) / (uImgRes.x * pf.x), ((res.y - fc.y) - pf.z) / (uImgRes.y * pf.x));
+  float lod = max(0.0, log2(uAtlasS / max(pf.x, 1e-4)));
   vec3 c = uHasAtlas > 0.5 ? layeredScene(uv, lod, reflMode) : uPaper;
   vec2 p = fc / res;
   float X = (p.x - 0.5) * res.x / res.y, Y = p.y - uHorizon;
@@ -159,7 +168,7 @@ uniform sampler2D uSky, uSim, uBoat;
 uniform vec2 uRes; uniform float uTime, uHorizon, uAspect, uFocal, uCamH, uDpr;
 uniform vec2 uSimMin; uniform float uSimSize, uSimN, uSimOn;
 uniform vec3 uWater;
-uniform float uCamX, uExt, uReflScale;
+uniform float uCamX, uExt, uReflScale, uInkBloom;
 uniform float uShoreMistMin, uShoreMistMax, uShoreMistDecay;
 uniform float uFadeTop, uFadeSpan, uEzTop;
 uniform int uShoreBankIdx;
@@ -300,10 +309,10 @@ void main(){
 
     // Projecting shallow foreground bank below waterline (e.g. right willow peninsula y=450..464)
     if (uShoreBankIdx >= 0 && uHasAtlas > 0.5) {
-      vec2 uvTop = vec2(p.x, 1.0 - p.y);
+      vec3 pf = paintFit(uRes);
+      vec2 uvTop = vec2((FC.x - pf.y) / (uImgRes.x * pf.x), ((uRes.y - FC.y) - pf.z) / (uImgRes.y * pf.x));
       if (uvTop.y < uShoreBankFadeY) {
-        float sc = uRes.x / uImgRes.x;
-        float lod = max(0.0, log2(uAtlasS / max(sc, 1e-4)));
+        float lod = max(0.0, log2(uAtlasS / max(pf.x, 1e-4)));
         vec4 sb = sampleLayer(uShoreBankIdx, uvTop, lod);
         float bankMask = 1.0 - smoothstep(uShoreBankFadeY - 0.012, uShoreBankFadeY, uvTop.y);
         sb *= bankMask;
@@ -323,6 +332,25 @@ void main(){
   float wf = smoothstep(0.0, 1.0, ex);
   wf = 1.0 - pow(1.0 - wf, 1.45);
   col = mix(col, vec3(1.0), wf);
+  // Ink-drop seepage reveal once atlas textures are decoded (uInkBloom: 0 -> 1)
+  if (uInkBloom < 0.999) {
+    float nInk = pF(vec2(p.x * uAspect * 3.0, p.y * 3.6) + 2.1) * 0.24
+               + pF(vec2(p.x * uAspect * 9.0, p.y * 10.0) + 5.1) * 0.08;
+    vec2 kp = vec2(p.x * uAspect, p.y);
+    float d1 = length((kp - vec2(0.20 * uAspect, 0.56)) * vec2(0.84, 1.15));
+    float d2 = length((kp - vec2(0.54 * uAspect, 0.58)) * vec2(0.78, 1.15));
+    float d3 = length((kp - vec2(0.84 * uAspect, 0.52)) * vec2(0.84, 1.15));
+    float dMin = min(min(d1, d2), d3) + nInk;
+    float maxR = 1.48 * uAspect + 0.45;
+    float front = uInkBloom * maxR;
+    float feather = mix(0.06, 0.28, uInkBloom);
+    float inkMask = uInkBloom <= 0.001 ? 0.0 : (1.0 - smoothstep(front - feather, front + 0.05, dMin));
+    float wetRim = exp(-pow((dMin - (front - feather * 0.32)) / 0.068, 2.0))
+                 * (1.0 - smoothstep(0.74, 1.0, uInkBloom)) * smoothstep(0.0, 0.10, uInkBloom);
+    vec3 blankBase = mix(uPaper, vec3(1.0), wf);
+    col = mix(blankBase, col, inkMask);
+    col *= 1.0 - wetRim * 0.055 * (1.0 - wf);
+  }
   col += (pH(FC + fract(uTime) * 61.0) - 0.5) / 255.0 * 2.0 * (1.0 - wf);
 
   // Keep fully opaque through the entire white-fade ramp, then softly release alpha at the pure-white tail
@@ -545,6 +573,9 @@ void main(){
     const boatSpec = glSpec.boat || null;
     const boatState = boatSpec ? {
       u: boatSpec.startU ?? 0.2005, // 启动时精准停在 Figma 初始构图位，随后匀速从左向右缓缓行舟
+      waterY_px: boatSpec.waterlineY ?? 506,
+      hullW_px: boatSpec.hullW ?? 232,
+      hullH_px: boatSpec.hullH ?? 27,
       waterV: 1.0 - (boatSpec.waterlineY ?? 506) / PAINT_H,
       hullW: (boatSpec.hullW ?? 232) / PAINT_W,
       hullH: (boatSpec.hullH ?? 27) / PAINT_H,
@@ -556,6 +587,10 @@ void main(){
       lastWakeT: 0,
       lastWakeW: null
     } : null;
+
+    function getUniformScale(w, h) {
+      return Math.max(w / PAINT_W, h / PAINT_H);
+    }
 
     function prepareBoat(img) {
       const Wd = img.naturalWidth, Hh = img.naturalHeight;
@@ -635,9 +670,11 @@ void main(){
       if (typeof cfg.onContextLost === 'function') cfg.onContextLost();
     });
 
+    let inkBloomStart = 0, inkBloomVal = 0;
     Promise.all(layerDefs.map(L => loadImgResilient(L.src))).then(imgs => {
       if (!lost && imgs.some(Boolean)) {
         buildAtlas(imgs);
+        inkBloomStart = performance.now();
         if (typeof cfg.onReady === 'function') cfg.onReady();
       }
     });
@@ -884,16 +921,25 @@ void main(){
       set3(pr, 'uWater', WATER[0], WATER[1], WATER[2]);
       set1(pr, 'uCamX', parCur * LAKE_PAR);
       set1(pr, 'uReflScale', REFL_SCALE);
+      set1(pr, 'uInkBloom', inkBloomVal);
       seti(pr, 'uShoreBankIdx', SHORE_BANK_IDX);
       set1(pr, 'uShoreBankFadeY', SHORE_BANK_FADE_Y);
 
       if (boatState && BOAT_META) {
-        const boatDrawU = boatState.u - parCur * (boatState.px / PAINT_W);
+        const uSc = getUniformScale(W, Hc);
+        const bwUv = (boatState.hullW_px * uSc) / W;
+        const bhUv = (boatState.hullH_px * uSc) / Hc;
+        const boatDrawU = boatState.u - parCur * (boatState.px * uSc / W);
+        const waterRow = WATERLINE * PAINT_H;
+        const boatV = clamp(HORIZON - ((boatState.waterY_px - waterRow) * uSc) / Hc, 0.04, HORIZON - 0.02);
+        boatState.hullW = bwUv;
+        boatState.hullH = bhUv;
+        boatState.waterV = boatV;
         set1(pr, 'uHasBoat', 1);
         set1(pr, 'uBoatLod', BOAT_META.lod);
         set4(pr, 'uBoatBox', BOAT_META.box[0], BOAT_META.box[1], BOAT_META.box[2], BOAT_META.box[3]);
-        set4(pr, 'uBoatPos', boatDrawU, boatState.waterV + boatState.bobV, boatState.fade, boatState.pitch);
-        set2(pr, 'uBoatSize', boatState.hullW, boatState.hullH);
+        set4(pr, 'uBoatPos', boatDrawU, boatV + boatState.bobV, boatState.fade, boatState.pitch);
+        set2(pr, 'uBoatSize', bwUv, bhUv);
       } else {
         set1(pr, 'uHasBoat', 0);
       }
@@ -905,6 +951,10 @@ void main(){
     function render(dt, now, pCur) {
       if (lost) return;
       time += dt;
+      if (inkBloomStart > 0 && inkBloomVal < 1) {
+        const tb = clamp((now - inkBloomStart) / 1950, 0, 1);
+        inkBloomVal = 1 - Math.pow(1 - tb, 3);
+      }
       updateParallax(pCur);
       updateBoat(dt, now);
       if (simOn) runSim(); else drops.length = 0;

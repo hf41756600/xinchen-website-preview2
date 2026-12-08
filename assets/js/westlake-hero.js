@@ -153,12 +153,32 @@
     // 子页不渲染飞鸟和机器视觉 HUD，隐藏叠加画布
     if (cv) cv.style.display = 'none';
 
+    function revealInkImg(img) {
+      if (!img || img.classList.contains('ink-loaded')) return;
+      const done = () => {
+        if (img.naturalWidth > 0) {
+          requestAnimationFrame(() => img.classList.add('ink-loaded'));
+        }
+      };
+      if (typeof img.decode === 'function') {
+        img.decode().then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
     function hydrateStageLayers(onlyFg) {
       hero.querySelectorAll('.ink-stage img[data-src]').forEach(img => {
         if (onlyFg && img.dataset.fg !== '1') return;
-        if (img.getAttribute('src')) return;
+        img.setAttribute('alt', '');
+        if (img.getAttribute('src')) {
+          if (img.complete && img.naturalWidth > 0) revealInkImg(img);
+          return;
+        }
         const key = img.dataset.src;
+        img.addEventListener('load', () => revealInkImg(img), { once: true });
         img.src = (window.XC_SCENE_ASSETS && window.XC_SCENE_ASSETS[key]) || key;
+        if (img.complete && img.naturalWidth > 0) revealInkImg(img);
       });
     }
 
@@ -339,6 +359,31 @@
       W = Math.max(320, r.width);
       H = Math.max(260, r.height);
       aspect = W / H;
+
+      // 保持 .ink-stage 严格 1920:660 等比 cover 缩放到水线锚点，与 WebGL paintFit() 像素级对齐，超宽屏零拉伸、零边缘重复像素
+      const stageEl = hero.querySelector('.ink-stage');
+      if (stageEl) {
+        const paintW = (cfg.webgl && cfg.webgl.paintW) || 1920;
+        const paintH = (cfg.webgl && cfg.webgl.paintH) || 660;
+        const waterY = cfg.waterline * paintH;
+        const skyH = cfg.waterline * H;
+        const sc = Math.max(W / paintW, H / paintH);
+        const sw = paintW * sc;
+        const sh = paintH * sc;
+        const ox = (W - sw) * 0.5;
+        const oy = skyH - waterY * sc;
+        stageEl.style.width = sw.toFixed(1) + 'px';
+        stageEl.style.height = sh.toFixed(1) + 'px';
+        stageEl.style.left = ox.toFixed(1) + 'px';
+        stageEl.style.top = oy.toFixed(1) + 'px';
+        stageEl.style.right = 'auto';
+        stageEl.style.bottom = 'auto';
+        const cTop = Math.max(0, -oy);
+        const cRight = Math.max(0, ox + sw - W);
+        const cBot = Math.max(0, oy + sh - H);
+        const cLeft = Math.max(0, -ox);
+        stageEl.style.clipPath = `inset(${cTop.toFixed(1)}px ${cRight.toFixed(1)}px ${cBot.toFixed(1)}px ${cLeft.toFixed(1)}px)`;
+      }
 
       if (glHero) {
         glHero.resize(W, H);

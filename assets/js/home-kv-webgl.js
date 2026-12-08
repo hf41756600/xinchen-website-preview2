@@ -9,8 +9,19 @@ const kv = document.getElementById('kv');
 const canvas = document.getElementById('gl');
 const hud = document.getElementById('hud');
 const kvGot = new Set();
-function kvReady(k){ kvGot.add(k); if (k === 'all' || (kvGot.has('layers') && kvGot.has('lantern'))) requestAnimationFrame(() => requestAnimationFrame(() => kv.classList.add('ready'))); }
-setTimeout(() => kv.classList.add('ready'), 4000);
+let inkBloomStart = 0;
+let inkBloomVal = 0;
+let inkAssetsReady = false;
+function kvReady(k){
+  kvGot.add(k);
+  if (k === 'all' || (kvGot.has('layers') && kvGot.has('lantern'))) {
+    if (!inkAssetsReady) {
+      inkAssetsReady = true;
+      inkBloomStart = performance.now();
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => kv.classList.add('ready')));
+  }
+}
 const hctx = hud.getContext('2d');
 const reduced = false;
 const autoplay = !reduced && location.hash === '#autoplay';
@@ -372,7 +383,7 @@ uniform vec3 uWater;
 uniform vec4 uLanBox; uniform float uLanAspect, uLanLod, uHasLan, uHasProf;
 uniform vec3 uLan0, uLan1, uLan2;
 uniform sampler2D uIceTex; uniform vec4 uIce;   // x: strength, y: sweep (0..1 down the mass)
-uniform float uCamX, uExt;
+uniform float uCamX, uExt, uInkBloom;
 ` + PAINT_FN + `
 out vec4 o;
 // The hidden body of the mountain under the cursor, below its own waterline: deeper and wider than what shows, read as a
@@ -593,6 +604,26 @@ void main(){
   float ex = uExt > 0.5 ? clamp((0.1 * uRes.y - FC.y) / (uExt * 0.94 + 0.1 * uRes.y), 0.0, 1.0) : 0.0;
   float wf = smoothstep(0.12, 1.0, ex);
   col = mix(col, vec3(1.0), wf);
+  // Ink-drop seepage reveal on Xuan paper: strictly waits until textures are decoded (uInkBloom: 0 -> 1)
+  if (uInkBloom < 0.999) {
+    float nInk = pF(vec2(p.x * uAspect * 3.0, p.y * 3.6) + 1.7) * 0.24
+               + pF(vec2(p.x * uAspect * 9.0, p.y * 10.0) + 4.3) * 0.08;
+    vec2 kp = vec2(p.x * uAspect, p.y);
+    float d1 = length((kp - vec2(0.24 * uAspect, 0.70)) * vec2(0.84, 1.15));
+    float d2 = length((kp - vec2(0.55 * uAspect, 0.66)) * vec2(0.78, 1.15));
+    float d3 = length((kp - vec2(0.84 * uAspect, 0.62)) * vec2(0.86, 1.15));
+    float d4 = length((kp - vec2(0.50 * uAspect, 0.25)) * vec2(0.74, 1.22));
+    float dMin = min(min(d1, d2), min(d3, d4)) + nInk;
+    float maxR = 1.48 * uAspect + 0.45;
+    float front = uInkBloom * maxR;
+    float feather = mix(0.06, 0.28, uInkBloom);
+    float inkMask = uInkBloom <= 0.001 ? 0.0 : (1.0 - smoothstep(front - feather, front + 0.05, dMin));
+    float wetRim = exp(-pow((dMin - (front - feather * 0.32)) / 0.068, 2.0))
+                 * (1.0 - smoothstep(0.74, 1.0, uInkBloom)) * smoothstep(0.0, 0.10, uInkBloom);
+    vec3 blankBase = mix(uPaper, vec3(1.0), wf);
+    col = mix(blankBase, col, inkMask);
+    col *= 1.0 - wetRim * 0.055 * (1.0 - wf);
+  }
   col += (pH(FC + fract(uTime) * 61.0) - 0.5) / 255.0 * 2.0 * (1.0 - wf);
   o = vec4(col, 1.0);
 }`;
@@ -1194,7 +1225,7 @@ function drawFinal(){
   bindPaint(pr, 2);
   gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, lanTex || white); seti(pr, 'uLan', 3);
   gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, profTex || white); seti(pr, 'uProf', 4);
-  set2(pr, 'uRes', canvas.width, canvas.height - Math.round(EXT * rs)); set1(pr, 'uExt', Math.round(EXT * rs)); set1(pr, 'uTime', time); set1(pr, 'uDpr', rs);
+  set2(pr, 'uRes', canvas.width, canvas.height - Math.round(EXT * rs)); set1(pr, 'uExt', Math.round(EXT * rs)); set1(pr, 'uTime', time); set1(pr, 'uDpr', rs); set1(pr, 'uInkBloom', inkBloomVal);
   set1(pr, 'uHorizon', HORIZON); set1(pr, 'uAspect', aspect); set1(pr, 'uFocal', FOCAL); set1(pr, 'uCamH', CAM_H);
   set2(pr, 'uSimMin', SIM_X0, SIM_Z0); set1(pr, 'uSimSize', SIM_SIZE); set1(pr, 'uSimN', SIM_N); set1(pr, 'uSimOn', simOn ? 1 : 0);
   set2(pr, 'uMouse', ptr.u, ptr.v); set1(pr, 'uHover', hover);
@@ -1455,8 +1486,20 @@ function render(now, advance){
   updateScan(time);
   updateParallax();
   updateIce(dt);
+  if (inkAssetsReady && inkBloomVal < 1) {
+    const tBloom = clamp((now - inkBloomStart) / 2150, 0, 1);
+    inkBloomVal = 1 - Math.pow(1 - tBloom, 3);
+  }
   drawSky(); drawFinal();
-  drawHud(now);
+  if (inkBloomVal > 0.18) {
+    hctx.save();
+    hctx.globalAlpha = clamp((inkBloomVal - 0.18) / 0.55, 0, 1);
+    drawHud(now);
+    hctx.restore();
+  } else {
+    hctx.setTransform(hudScale, 0, 0, hudScale, 0, 0);
+    hctx.clearRect(0, 0, W, Hc);
+  }
   kv.dataset.ready = '1';
 }
 function frame(now){

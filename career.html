@@ -38,7 +38,7 @@
   padding: 124px 0 36px;
   text-align: center;
   background: linear-gradient(180deg, #f4f6fa 0%, #ffffff 100%);
-  position: relative; z-index: 2;
+  position: relative;
 }
 .cr-hero h1 {
   margin: 0;
@@ -51,10 +51,24 @@
 }
 
 .cr-sec { padding: 16px 0 88px; position: relative; z-index: 2; }
-.culture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.cul-card {
-  padding: 24px 26px; border-radius: 16px; background: #fff; border: 1px solid #ebeff5;
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 6px 0 12px;
 }
+.cul-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.cul-card:first-child { padding-left: 4px; }
+.cul-card:last-child { padding-right: 4px; }
+.cul-card + .cul-card { border-left: 1px solid #e6ebf2; }
 .cul-ico {
   width: 34px; height: 34px; border-radius: 9px; background: #edf3ff; color: var(--cobalt);
   display: grid; place-items: center; margin-bottom: 14px;
@@ -63,27 +77,67 @@
 .cul-card p { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.72; color: var(--muted); }
 
 .job-split {
-  margin-top: 28px;
+  margin-top: 34px;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
   align-items: start;
 }
 .job-side { display: flex; flex-direction: column; gap: 12px; }
-.job-side input {
-  width: 100%; height: 42px; padding: 0 12px 0 36px;
-  border-radius: 10px; border: 1px solid #d7e0eb; background: #fff;
-  font-size: var(--fs-sm); color: var(--ink); outline: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='1.6'%3E%3Ccircle cx='7.2' cy='7.2' r='4.8'/%3E%3Cpath d='m11 11 3 3' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: 12px center;
+.job-search-box {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 3px 4px 3px 12px;
+  border-radius: 10px;
+  border: 1px solid #d7e0eb;
+  background: #fff;
+  gap: 6px;
+  transition: border-color .2s, box-shadow .2s;
 }
-.job-side input:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(0, 72, 255, .09); }
+.job-search-box:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(0, 72, 255, .09);
+}
+.job-search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  outline: none;
+}
+.job-search-box input::-webkit-search-cancel-button { cursor: pointer; }
 .job-search-btn {
-  width: 100%; height: 40px; border-radius: 10px; border: 0;
-  background: #141926; color: #fff; font-size: var(--fs-sm); font-weight: 600;
-  cursor: pointer; transition: background .2s;
+  flex: none;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background .2s, color .2s, padding .2s;
 }
-.job-search-btn:hover { background: #262f45; }
+.job-search-btn .jsb-txt { display: none; }
+.job-search-btn:hover { background: #f1f5f9; color: var(--cobalt); }
+.job-search-box.has-val .job-search-btn {
+  background: var(--cobalt);
+  color: #fff;
+  padding: 0 12px;
+}
+.job-search-box.has-val .job-search-btn .jsb-txt { display: inline; }
+.job-search-box.has-val .job-search-btn:hover { background: #003cd6; color: #fff; }
 .job-cat-head { margin-top: 10px; font-size: var(--fs-xs); font-weight: 600; color: var(--ash); padding-left: 4px; }
 .job-cat-list { display: flex; flex-direction: column; gap: 4px; }
 .job-cat-btn {
@@ -98,7 +152,7 @@
 .job-list { display: grid; gap: 14px; }
 .job-card {
   position: relative; cursor: pointer;
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 24px 28px; border-radius: 16px; background: #fff;
   border: 1px solid #e6ebf2;
   transition: transform .22s var(--ease), border-color .22s, box-shadow .22s;
@@ -156,6 +210,8 @@
 
 @media (max-width: 1024px) {
   .culture-grid, .job-split { grid-template-columns: 1fr; }
+  .cul-card, .cul-card:first-child, .cul-card:last-child { padding: 20px 0; }
+  .cul-card + .cul-card { border-left: 0; border-top: 1px solid #e6ebf2; }
 }
 @media (max-width: 640px) {
   .cr-hero { padding: 100px 0 28px; }
@@ -197,8 +253,13 @@
 
       <div class="job-split rv in">
         <aside class="job-side">
-          <input type="search" id="jobKeyword" placeholder="输入职位关键字" aria-label="输入职位关键字">
-          <button type="button" class="job-search-btn" id="jobSearchBtn">搜索职位</button>
+          <div class="job-search-box" id="jobSearchBox">
+            <input type="search" id="jobKeyword" placeholder="输入职位关键字" aria-label="输入职位关键字">
+            <button type="button" class="job-search-btn" id="jobSearchBtn" aria-label="搜索职位">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.8"/><path d="m11 11 3 3" stroke-linecap="round"/></svg>
+              <span class="jsb-txt">搜索</span>
+            </button>
+          </div>
           <div class="job-cat-head">职位类别</div>
           <div class="job-cat-list" id="jobCatPills" data-i18n-managed="1"></div>
         </aside>
@@ -348,8 +409,17 @@
     }
   }
 
-  inp?.addEventListener('input', e => { kw = e.target.value; curPage = 1; renderList(); });
-  document.getElementById('jobSearchBtn')?.addEventListener('click', () => { curPage = 1; renderList(); });
+  const searchBox = document.getElementById('jobSearchBox');
+  function syncSearchBox() {
+    if (searchBox && inp) searchBox.classList.toggle('has-val', inp.value.trim().length > 0);
+  }
+  inp?.addEventListener('input', e => { kw = e.target.value; syncSearchBox(); curPage = 1; renderList(); });
+  inp?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); curPage = 1; renderList(); } });
+  document.getElementById('jobSearchBtn')?.addEventListener('click', () => {
+    if (!inp.value.trim()) { inp.focus(); return; }
+    kw = inp.value; curPage = 1; renderList();
+  });
+  syncSearchBox();
 
   let lastLang = window.xcLang;
   renderCats();
