@@ -259,19 +259,19 @@
       k: '参数量', v: '18× 压缩'
     },
     {
-      yr: '2025.02', short: 'LLaDA 8B', badge: 'arXiv 2502',
+      yr: '2025.02', short: 'LLaDA 8B', badge: '开源',
       title: 'LLaDA 掩码扩散基座',
       desc: '从零训练 8B 掩码扩散语言模型，能力比肩同规模自回归模型',
       k: '范式', v: '非自回归'
     },
     {
-      yr: '2025.09', short: 'LLaDA-MoE', badge: 'arXiv 2509',
+      yr: '2025.09', short: 'LLaDA-MoE', badge: '开源',
       title: '稀疏混合专家扩散',
       desc: '首次引入 MoE 稀疏激活，以 1.4B 激活参数实现高效并行生成',
       k: '激活参数', v: '1.4B MoE'
     },
     {
-      yr: '2025.12', short: 'LLaDA 2.0', badge: 'arXiv 2512',
+      yr: '2025.12', short: 'LLaDA 2.0', badge: '开源',
       title: '千亿参数扩散扩展律',
       desc: '扩展至 100B 规模，系统验证扩散语言模型的扩展规律',
       k: '规模', v: '100B 参数'

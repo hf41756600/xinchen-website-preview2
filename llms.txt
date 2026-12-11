@@ -10,13 +10,12 @@ Key facts about Westlake Xinchen:
 - Westlake (proprietary): Parallel Chain-of-Thought (Parallel CoT) diffusion language model that explores multiple reasoning branches simultaneously with bidirectional global calibration and iterative in-place refinement
 - Duo (co-developed with Ant Research, open-source): Reciprocal World Model (RWM) unifying continuous intent decision-making, affective perception, and joint audiovisual generation on a single timeline for real-time full-duplex interaction with natural barge-in
 - Founder: Zhenzhong Lan (蓝振忠, Danny) — PhD in AI from Carnegie Mellon University (CMU), first author of ALBERT (ICLR 2020, 10,000+ Google Scholar citations), former Research Scientist at Google AI Research, 2021 MIT Technology Review Innovators Under 35 Asia Pacific, and founder of the Deep Learning Lab at Westlake University
-- Academic track record: 30 peer-reviewed papers and technical reports published at ICLR, ACL, EMNLP, CoNLL, COLING, *SEM, and arXiv across diffusion LLMs, foundation architectures, multimodal web agents (WebVoyager), and empathetic dialogue
+- Academic track record: 30 peer-reviewed papers and technical reports published at ICLR, ACL, EMNLP, CoNLL, COLING, and *SEM across diffusion LLMs, foundation architectures, multimodal web agents (WebVoyager), and empathetic dialogue
 - Regulatory & financing milestones: Westlake Foundation Model completed China generative AI algorithm filing (网信算备330106313612201230011号); completed Series B+ financing of hundreds of millions RMB (Aug 2026); recognized as a Hangzhou Quasi-Unicorn (2024, 2025) and KPMG China Yangtze River Delta Smart Economy Leader (2026)
 - Bilingual official domain: https://xinchenai.com/ (Simplified Chinese default; English via ?lang=en)
 
 ## Core Models
 
-- [LLaDA Series (Open-Source dLLM Family)](https://xinchenai.com/models-llada.html?lang=en): Five generations of open-source diffusion LLMs co-developed with Ant Group (8B → 7B/1.4B MoE → 100B MoE → In-Place Editing → 128K Levenshtein Editing) plus the dInfer inference engine
 - [Westlake Diffusion LLM (Proprietary)](https://xinchenai.com/models-westlake.html?lang=en): Parallel Chain-of-Thought diffusion language model built for deep reasoning, code generation, logical constraint solving, structured writing, and multi-step planning
 - [Duo Reciprocal World Model](https://xinchenai.com/models-duo.html?lang=en): Full-duplex bidirectional world model co-developed with Ant Research unifying real-time intent prediction, affective perception, and synchronized audiovisual generation
 
@@ -25,19 +24,19 @@ Key facts about Westlake Xinchen:
 - [LLaDA2.X (LLaDA 2.0 / 2.1 / 2.2)](https://github.com/inclusionAI/LLaDA2.X): 16B Mini, 100B Flash, in-place editing, and 128K Levenshtein agentic diffusion models
 - [dInfer](https://github.com/inclusionAI/dInfer): High-throughput open-source inference framework for diffusion language models (1,100+ tok/s on HumanEval)
 - [LLaDA-MoE](https://github.com/inclusionAI/LLaDA-MoE): Sparse MoE masked diffusion LLM (7B total, 1.4B active, trained from scratch on ~20T tokens)
-- [LLaDA (8B)](https://github.com/ML-GSAI/LLaDA): Original 8B dense masked diffusion LLM pretrained from scratch (arXiv:2502.09992)
-- [Duo](https://github.com/westlake-xinchen/duo): Reciprocal World Model for full-duplex audiovisual interaction (arXiv:2611.15131)
+- [LLaDA (8B)](https://github.com/ML-GSAI/LLaDA): Original 8B dense masked diffusion LLM pretrained from scratch
+- [Duo](https://github.com/westlake-xinchen/duo): Reciprocal World Model for full-duplex audiovisual interaction
 - [ALBERT](https://github.com/google-research/albert): Foundational parameter-efficient pretraining architecture (ICLR 2020, first-authored by founder Zhenzhong Lan)
 
 ## Selected Research Papers
 
-- [LLaDA: Large Language Diffusion Models (arXiv 2502.09992)](https://arxiv.org/abs/2502.09992): Original 8B masked diffusion language model trained from scratch, establishing competitive performance against 8B autoregressive LLMs
+- [LLaDA: Large Language Diffusion Models (2025-02)](https://arxiv.org/abs/2502.09992): Original 8B masked diffusion language model trained from scratch, establishing competitive performance against 8B autoregressive LLMs
 - [LLaDA2.2: Enabling Agentic Diffusion Language Models via Levenshtein Editing (Technical Report 2026, 2026-07)](https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf): To address limitations in parallel generation control, LLaDA2.2 equips discrete diffusion language models (dLLMs) with flexible Levenshtein editing through four primitive edit… ([On-site detail](https://xinchenai.com/research-detail.html?id=P022&lang=en))
-- [LLaDA2.1: Speeding Up Text Diffusion via Token Editing (arXiv 2026, 2026-02)](https://arxiv.org/abs/2602.08676): While LLaDA2.0 showcased the scaling potential of 100B-level block-diffusion models and their inherent parallelization, the delicate equilibrium between decoding speed and generation… ([On-site detail](https://xinchenai.com/research-detail.html?id=P011&lang=en))
-- [LLaDA2.0: Scaling Up Diffusion Language Models to 100B (arXiv 2025, 2025-12)](https://arxiv.org/abs/2512.15745): This paper presents LLaDA2.0—a family of discrete diffusion large language models (dLLM) scaling up to 100B total parameters through systematic conversion from autoregressive (AR)… ([On-site detail](https://xinchenai.com/research-detail.html?id=P025&lang=en))
-- [dInfer: An Efficient Inference Framework for Diffusion Language Models (arXiv 2025, 2025-10)](https://arxiv.org/abs/2510.08666): Diffusion-based large language models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs, leveraging denoising-based generation to enable inherent parallelism, yet… ([On-site detail](https://xinchenai.com/research-detail.html?id=P029&lang=en))
-- [LLaDA-MoE: A Sparse MoE Diffusion Language Model (arXiv 2025, 2025-09)](https://arxiv.org/abs/2509.24389): We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive… ([On-site detail](https://xinchenai.com/research-detail.html?id=P030&lang=en))
-- [Duo: A Reciprocal World Model for Full-Duplex Interaction (arXiv 2026, 2026-11)](https://arxiv.org/abs/2611.15131): In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real… ([On-site detail](https://xinchenai.com/research-detail.html?id=P002&lang=en))
+- [LLaDA2.1: Speeding Up Text Diffusion via Token Editing (2026-02)](https://arxiv.org/abs/2602.08676): While LLaDA2.0 showcased the scaling potential of 100B-level block-diffusion models and their inherent parallelization, the delicate equilibrium between decoding speed and generation… ([On-site detail](https://xinchenai.com/research-detail.html?id=P011&lang=en))
+- [LLaDA2.0: Scaling Up Diffusion Language Models to 100B (2025-12)](https://arxiv.org/abs/2512.15745): This paper presents LLaDA2.0—a family of discrete diffusion large language models (dLLM) scaling up to 100B total parameters through systematic conversion from autoregressive (AR)… ([On-site detail](https://xinchenai.com/research-detail.html?id=P025&lang=en))
+- [dInfer: An Efficient Inference Framework for Diffusion Language Models (2025-10)](https://arxiv.org/abs/2510.08666): Diffusion-based large language models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs, leveraging denoising-based generation to enable inherent parallelism, yet… ([On-site detail](https://xinchenai.com/research-detail.html?id=P029&lang=en))
+- [LLaDA-MoE: A Sparse MoE Diffusion Language Model (2025-09)](https://arxiv.org/abs/2509.24389): We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive… ([On-site detail](https://xinchenai.com/research-detail.html?id=P030&lang=en))
+- [Duo: A Reciprocal World Model for Full-Duplex Interaction (2026-11)](https://arxiv.org/abs/2611.15131): In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real… ([On-site detail](https://xinchenai.com/research-detail.html?id=P002&lang=en))
 - [CreditDecoding: Accelerating Parallel Decoding in Diffusion Large Language Models with Trace Credit (ACL 2026, 2026-07)](https://aclanthology.org/2026.acl-long.509/): Diffusion large language models (dLLMs) generate text through iterative denoising. In commonly adopted parallel decoding schemes, each step confirms only high-confidence positions while… ([On-site detail](https://xinchenai.com/research-detail.html?id=P017&lang=en))
 - [Grove MoE: Towards Efficient and Superior MoE LLMs with Adjugate Experts (EMNLP 2026 Findings, 2026-10)](https://aclanthology.org/2026.findings-emnlp.1668/): The Mixture of Experts (MoE) architecture is a cornerstone of modern state-of-the-art (SOTA) large language models (LLMs). MoE models facilitate scalability by enabling sparse parameter… ([On-site detail](https://xinchenai.com/research-detail.html?id=P018&lang=en))
 - [Value Residual Learning (ACL 2025, 2025-07)](https://aclanthology.org/2025.acl-long.1375/): While Transformer models have achieved remarkable success in various domains, the effectiveness of information propagation through deep networks remains a critical challenge. Standard… ([On-site detail](https://xinchenai.com/research-detail.html?id=P040&lang=en))
@@ -52,7 +51,7 @@ Key facts about Westlake Xinchen:
 - [Research Library (30 Papers)](https://xinchenai.com/research.html?lang=en): Complete catalog of papers and bilingual technical deep dives
 - [Newsroom](https://xinchenai.com/news.html?lang=en): Official announcements, model launches, financing milestones, and summit talks
 - [About Westlake Xinchen](https://xinchenai.com/about.html?lang=en): Research mission, founder Zhenzhong Lan biography, and long-term AGI vision
-- [Careers (16 Open Roles in Hangzhou)](https://xinchenai.com/career.html?lang=en): Open roles across Content & Growth, Product, Engineering & Infra, Research & Algorithms
+- [Careers (22 Open Roles in Hangzhou)](https://xinchenai.com/career.html?lang=en): Open roles across Content & Growth, Product, Engineering & Infra, Research & Algorithms
 
 ### Recent Bilingual Announcements
 
@@ -77,13 +76,12 @@ Key facts about Westlake Xinchen:
 - **How do diffusion large language models (LLaDA and Westlake) differ from autoregressive LLMs?** Traditional autoregressive LLMs generate text strictly left-to-right one token at a time. Diffusion LLMs (dLLMs) like LLaDA and Westlake use bidirectional attention to denoise multiple tokens in parallel, support in-place token revision (LLaDA 2.1) and variable-length Levenshtein editing with KEEP/SUBSTITUTE/DELETE/INSERT operations (LLaDA 2.2), and naturally overcome the reversal curse.
 - **How fast are LLaDA diffusion language models in production inference?** With the open-source dInfer engine on 8×H800 GPUs (batch=1), LLaDA-MoE exceeds 1,100 tokens/s on HumanEval and 800+ tokens/s across six benchmarks—delivering a 2–3× speedup over comparable autoregressive vLLM models and ~10× over Fast-dLLM. At 100B scale, LLaDA 2.1-Flash reaches ~892 TPS on HumanEval+ and LLaDA 2.2-flash sustains 450–700+ TPS on 128K agentic workloads.
 - **What are LLaDA 2.2’s published agentic and coding benchmark scores?** At 128K context with Levenshtein editing and L-EBPO reinforcement learning, LLaDA2.2-flash reports 49.28 on SWE-bench Verified, 80.33 on τ²-Bench, 81.66 on PinchBench, 64.22 on Claw-Eval, and 60.78 on BFCL-V4 while maintaining 450–700+ TPS parallel throughput.
-- **What is the Duo Reciprocal World Model?** Co-developed by Westlake Xinchen and Ant Research (Nov 2026, arXiv:2611.15131), Duo v1 is an open-source full-duplex bidirectional world model pairing a continuous autoregressive multimodal Intent Module with a causal audiovisual Flow Matching Realization Module synchronized in 17-frame chunks at 24 fps (~0.71 s) via Dual Rollout Distillation, supporting natural barge-in and synchronized speech, lip motion, and facial expressions.
+- **What is the Duo Reciprocal World Model?** Co-developed by Westlake Xinchen and Ant Research (Nov 2026), Duo v1 is an open-source full-duplex bidirectional world model pairing a continuous autoregressive multimodal Intent Module with a causal audiovisual Flow Matching Realization Module synchronized in 17-frame chunks at 24 fps (~0.71 s) via Dual Rollout Distillation, supporting natural barge-in and synchronized speech, lip motion, and facial expressions.
 
 ## Contact
 
-- [Business Inquiries](mailto:Seele@xinchenai.com): Partnerships and commercial inquiries (Contact: Wang Yu / 王宇)
-- [Careers / HR](mailto:hr@xinchenai.com): Recruiting inquiries and direct applications
-- Office: Room 604, 6F, Building 6, Yunchuang Jiagu R&D Center, Xihu District, Hangzhou, Zhejiang, China (浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室)
+- [Business & General Inquiries](mailto:Seele@xinchenai.com): Partnerships, product access, and general inquiries
+- Location: Hangzhou, Zhejiang, China (中国·杭州)
 
 ## Optional
 

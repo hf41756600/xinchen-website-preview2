@@ -116,8 +116,8 @@
   position: relative;
   min-height: clamp(560px, 78vh, 760px);
   display: flex;
-  align-items: center;
-  padding: 132px 0 88px;
+  align-items: flex-start;
+  padding: 124px 0 88px;
   overflow: hidden;
 }
 .md-banner.c {
@@ -151,14 +151,14 @@
 .md-banner .md-badges { justify-content: center; }
 .md-banner .md-h1 {
   margin-top: 22px;
-  font-size: clamp(32px, 4.6vw, 58px);
-  line-height: 1.18;
-  letter-spacing: -.02em;
+  font-size: var(--fs-3xl);
+  line-height: 1.32;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 .md-banner .md-lead {
   margin-top: 16px;
-  max-width: 640px;
+  max-width: 680px;
   font-size: var(--fs-md);
   line-height: 1.75;
   text-wrap: balance;
@@ -424,9 +424,6 @@
   .md-fcar-next { right: 16px; }
   .md-fcar-tabs { grid-template-columns: 1fr; gap: 10px; }
 }
-@media (max-width: 640px) {
-  .md-banner .md-h1 { font-size: clamp(26px, 7.2vw, 34px); }
-}
 .md-banner-specs {
   margin-top: 40px;
   width: 100%;
@@ -469,8 +466,11 @@
   height: auto;
 }
 @media (max-width: 720px) {
-  .md-banner { padding: 112px 0 64px; min-height: 0; }
+  .md-banner { padding: 124px 0 64px; min-height: 0; }
   .md-banner-specs { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+}
+@media (max-width: 640px) {
+  .md-banner { padding: 104px 0 64px; }
 }
 .md-sw-card {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;

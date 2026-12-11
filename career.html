@@ -46,8 +46,9 @@
   font-weight: 500; letter-spacing: .04em; color: #1c1f26; line-height: 1.32;
 }
 .cr-hero p {
-  margin: 16px auto 0; max-width: 660px;
+  margin: 16px auto 0; max-width: 720px;
   font-size: var(--fs-base); line-height: 1.65; color: #5b6270;
+  text-wrap: balance;
 }
 
 .cr-sec { padding: 16px 0 88px; position: relative; z-index: 2; }
@@ -214,7 +215,7 @@
   .cul-card + .cul-card { border-left: 0; border-top: 1px solid #e6ebf2; }
 }
 @media (max-width: 640px) {
-  .cr-hero { padding: 100px 0 28px; }
+  .cr-hero { padding: 104px 0 28px; }
   .job-card { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
   .job-share { margin-left: -10px; }
 }
@@ -228,7 +229,7 @@
   <section class="cr-hero">
     <div class="xc-wrap">
       <h1 class="rv in">加入我们</h1>
-      <p class="rv in">在这里，定义下一代模型范式。我们寻找对基础模型保持长期好奇的研究者与工程师，一起推进扩散语言模型与全双工世界模型的边界。</p>
+      <p class="rv in">在这里，定义下一代模型范式。我们寻找对基础模型保持长期好奇的研究者与工程师，<br class="d-br">一起推进扩散语言模型与全双工世界模型的边界。</p>
     </div>
   </section>
 
@@ -269,10 +270,6 @@
           <div class="job-list" id="jobList" data-i18n-managed="1"></div>
           <div id="jobEmpty" style="display:none;text-align:center;padding:36px 0;color:var(--muted);font-size:var(--fs-sm)">当前暂无匹配岗位，请尝试切换类别或调整关键词。</div>
           <nav class="job-pager" id="jobPager" aria-label="职位分页" data-i18n-managed="1" style="display:none"></nav>
-          <div class="hr-bar">
-            <span>未找到完全匹配的岗位？欢迎将简历、论文或代表作发送至 <a href="mailto:Seele@xinchenai.com" data-no-i18n="1">Seele@xinchenai.com</a>，邮件标题注明关注方向</span>
-            <button type="button" class="hr-copy-btn" data-copy-email="Seele@xinchenai.com">复制联系邮箱</button>
-          </div>
         </div>
       </div>
     </div>

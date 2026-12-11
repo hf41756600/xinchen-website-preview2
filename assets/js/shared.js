@@ -49,28 +49,23 @@
               <div class="nv-drop" role="menu">
                 <div class="nv-drop-grid">
                   <div class="nv-drop-col">
-                    <div class="nv-drop-group">西湖心辰自研</div>
                     <a class="nv-drop-item" href="models-westlake.html" role="menuitem">
                       <div>
-                        <div class="nv-drop-t">Westlake 扩散语言模型 <span class="nv-drop-tag c">2024.09</span></div>
+                        <div class="nv-drop-t">Westlake 扩散语言模型</div>
                         <div class="nv-drop-d">并行思维链扩散语言模型，兼顾深度推理与高并发结构化生成</div>
                       </div>
                     </a>
                   </div>
                   <div class="nv-drop-col nv-drop-col-r">
                     <div class="nv-drop-block">
-                      <div class="nv-drop-group">与蚂蚁技术研究院联合研发</div>
                       <a class="nv-drop-item" href="models-duo.html" role="menuitem">
                         <div>
-                          <div class="nv-drop-t">Duo 双向世界模型 <span class="nv-drop-tag j">2026.11</span></div>
+                          <div class="nv-drop-t">Duo 双向世界模型</div>
                           <div class="nv-drop-d">将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互</div>
                         </div>
                       </a>
                     </div>
                   </div>
-                </div>
-                <div class="nv-drop-foot" style="justify-content:flex-end">
-                  <a class="xc-arr-link" href="index.html#models"><span>查看全部模型</span><span class="xc-circ-arr"></span></a>
                 </div>
               </div>
             </div>
@@ -105,7 +100,6 @@
           <div class="nv-mob-sub" id="nvMobModelsSub">
             <a href="models-westlake.html"><b>Westlake 扩散语言模型</b><small>自研并行思维链</small></a>
             <a href="models-duo.html"><b>Duo 双向世界模型</b><small>全双工视听交互</small></a>
-            <a href="index.html#models"><b>查看全部模型 →</b></a>
           </div>
         </div>
         <a href="research.html"><span>研究</span><span>→</span></a>

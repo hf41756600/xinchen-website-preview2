@@ -330,10 +330,10 @@
           <h3>LLaDA 五代开源扩散语言模型演进（2025.02 – 2026.07）</h3>
           <ul>
             <li><strong>LLaDA 2.2 (2026.07 · 128K 上下文，四原语自由编辑)</strong>：引入保留、替换、删除、插入四类 Levenshtein 词元编辑原语与最长公共子序列对齐训练，支持 128K 长上下文工具调用与多轮智能体代码编辑。<a href="https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA2_2_tech_report.pdf">技术报告</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P022">论文解读</a></li>
-            <li><strong>LLaDA 2.1 (2026.02 · 100B MoE，词元原地修正与强化学习)</strong>：融合掩码并行填充（M2T）与词元原地替换（T2T），支持速度优先与质量优先双模式，并构建首个大规模扩散语言模型强化学习框架。<a href="https://arxiv.org/abs/2602.08676">arXiv 2602.08676</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P011">论文解读</a></li>
-            <li><strong>LLaDA 2.0 (2025.12 · 16B Mini / 100B Flash 稀疏 MoE)</strong>：提出三阶段块级自回归到扩散转换范式（Warm-up → Stable → Decay）并结合 SFT/DPO，开源 16B 与 100B 稀疏 MoE 扩散基座。<a href="https://arxiv.org/abs/2512.15745">arXiv 2512.15745</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P025">论文解读</a></li>
-            <li><strong>LLaDA-MoE (2025.09 · 7B 总参，1.4B 激活)</strong>：首个在约 20T token 上从零预训练的稀疏混合专家掩码扩散语言模型，以 1.4B 激活参数超越更大稠密扩散模型。<a href="https://arxiv.org/abs/2509.24389">arXiv 2509.24389</a> | <a href="https://github.com/inclusionAI/LLaDA-MoE">GitHub</a> | <a href="research-detail.html?id=P030">论文解读</a></li>
-            <li><strong>LLaDA (2025.02 · 8B 从零预训练掩码扩散)</strong>：首个 8B 规模从零预训练的稠密掩码扩散语言模型，双向注意力天然克服自回归逆转诅咒，性能对标主流 8B 自回归模型。<a href="https://arxiv.org/abs/2502.09992">arXiv 2502.09992</a> | <a href="https://github.com/ML-GSAI/LLaDA">GitHub</a></li>
+            <li><strong>LLaDA 2.1 (2026.02 · 100B MoE，词元原地修正与强化学习)</strong>：融合掩码并行填充（M2T）与词元原地替换（T2T），支持速度优先与质量优先双模式，并构建首个大规模扩散语言模型强化学习框架。<a href="https://arxiv.org/abs/2602.08676">论文原文</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P011">论文解读</a></li>
+            <li><strong>LLaDA 2.0 (2025.12 · 16B Mini / 100B Flash 稀疏 MoE)</strong>：提出三阶段块级自回归到扩散转换范式（Warm-up → Stable → Decay）并结合 SFT/DPO，开源 16B 与 100B 稀疏 MoE 扩散基座。<a href="https://arxiv.org/abs/2512.15745">论文原文</a> | <a href="https://github.com/inclusionAI/LLaDA2.X">GitHub</a> | <a href="research-detail.html?id=P025">论文解读</a></li>
+            <li><strong>LLaDA-MoE (2025.09 · 7B 总参，1.4B 激活)</strong>：首个在约 20T token 上从零预训练的稀疏混合专家掩码扩散语言模型，以 1.4B 激活参数超越更大稠密扩散模型。<a href="https://arxiv.org/abs/2509.24389">论文原文</a> | <a href="https://github.com/inclusionAI/LLaDA-MoE">GitHub</a> | <a href="research-detail.html?id=P030">论文解读</a></li>
+            <li><strong>LLaDA (2025.02 · 8B 从零预训练掩码扩散)</strong>：首个 8B 规模从零预训练的稠密掩码扩散语言模型，双向注意力天然克服自回归逆转诅咒，性能对标主流 8B 自回归模型。<a href="https://arxiv.org/abs/2502.09992">论文原文</a> | <a href="https://github.com/ML-GSAI/LLaDA">GitHub</a></li>
           </ul>
         </section>
       </noscript>
@@ -378,7 +378,7 @@
     <div class="xc-wrap">
       <div class="md-sec-hd rv">
         <div class="md-sec-l"><span class="md-num">03</span><h2>开源推理引擎 dInfer</h2></div>
-        <span class="md-mat-tag" data-no-i18n="1">arXiv 2510.08666</span>
+        <span class="md-mat-tag" data-no-i18n="1">技术报告</span>
       </div>
       <p class="md-sec-desc rv">面向扩散语言模型的专用开源推理框架，将模型执行、迭代管理、解码策略与 KV 缓存解耦优化，充分释放扩散并行解码的真实吞吐潜力</p>
 
@@ -514,8 +514,8 @@
           dEn: 'Implements stable gradient estimation for large-scale diffusion RL post-training, sharpening reasoning and instruction fidelity.'
         }
       ],
-      paperLabelZh: 'arXiv 2602.08676 ↗',
-      paperLabelEn: 'arXiv 2602.08676 ↗',
+      paperLabelZh: '论文原文 ↗',
+      paperLabelEn: 'Paper ↗',
       paperUrl: 'https://arxiv.org/abs/2602.08676',
       codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
       detailId: 'P011'
@@ -554,8 +554,8 @@
           dEn: 'Demonstrates that 100B-class block-diffusion models deliver frontier quality alongside native parallel decoding.'
         }
       ],
-      paperLabelZh: 'arXiv 2512.15745 ↗',
-      paperLabelEn: 'arXiv 2512.15745 ↗',
+      paperLabelZh: '论文原文 ↗',
+      paperLabelEn: 'Paper ↗',
       paperUrl: 'https://arxiv.org/abs/2512.15745',
       codeUrl: 'https://github.com/inclusionAI/LLaDA2.X',
       detailId: 'P025'
@@ -594,8 +594,8 @@
           dEn: 'Surpasses larger dense diffusion models (LLaDA, LLaDA 1.5, Dream) and matches Qwen2.5-3B-Instruct with fewer active parameters.'
         }
       ],
-      paperLabelZh: 'arXiv 2509.24389 ↗',
-      paperLabelEn: 'arXiv 2509.24389 ↗',
+      paperLabelZh: '论文原文 ↗',
+      paperLabelEn: 'Paper ↗',
       paperUrl: 'https://arxiv.org/abs/2509.24389',
       codeUrl: 'https://github.com/inclusionAI/LLaDA-MoE',
       detailId: 'P030'
@@ -634,8 +634,8 @@
           dEn: 'Matches strong 8B-class autoregressive baselines across knowledge, math, and code, catalyzing the open dLLM ecosystem.'
         }
       ],
-      paperLabelZh: 'arXiv 2502.09992 ↗',
-      paperLabelEn: 'arXiv 2502.09992 ↗',
+      paperLabelZh: '论文原文 ↗',
+      paperLabelEn: 'Paper ↗',
       paperUrl: 'https://arxiv.org/abs/2502.09992',
       codeUrl: 'https://github.com/ML-GSAI/LLaDA',
       detailId: ''

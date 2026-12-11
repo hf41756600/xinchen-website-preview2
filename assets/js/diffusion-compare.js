@@ -71,8 +71,8 @@
     },
     {
       id: 'sudoku',
-      zh: '9×9 数独',
-      en: '9×9 Sudoku',
+      zh: '逻辑推理',
+      en: 'Reasoning',
       icon: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7.7 3v14M12.3 3v14M3 7.7h14M3 12.3h14"/></svg>',
       promptZh: '求解 9×9 标准数独：全局并行收敛 vs. 逐格串行回溯',
       promptEn: 'Solve a 9×9 Sudoku: global parallel convergence vs. sequential backtracking'
@@ -298,10 +298,14 @@
     let visible = false;
     let startedOnce = false;
     let rafHandle = 0;
+    let onTabHide = null;
+    let onTabShow = null;
 
     function cancelLoops() {
       runId++;
       if (rafHandle) { cancelAnimationFrame(rafHandle); rafHandle = 0; }
+      onTabHide = null;
+      onTabShow = null;
     }
 
     function renderShell() {
@@ -349,7 +353,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksL">
               ${words.map((_, i) => `<span class="dc-tok noise">${esc(pick(draftPool, i * 3 + 1))}</span>`).join('')}
@@ -365,7 +368,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐词串行生成'}</span>
             </div>
             <div class="dc-tokens" id="dcWToksR">
               ${words.map(() => `<span class="dc-tok idle">&nbsp;</span>`).join('')}
@@ -442,7 +444,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'Parallel Block Denoising' : '全局并行去噪'}</span>
             </div>
             <pre class="dc-code" id="dcCodeL"></pre>
             <div class="dc-pane-foot">
@@ -454,7 +455,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Left-to-Right Decoding' : '逐词串行解码'}</span>
             </div>
             <pre class="dc-code" id="dcCodeR"></pre>
             <div class="dc-pane-foot">
@@ -551,30 +551,37 @@
         elL.innerHTML = CODE_LINES.map((ln, li) => `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${highlightPy(ln)}</span></div>`).join('');
       })();
 
-      // 右侧自回归：从第 1 行起逐 token 串行推进（共 94 次迭代）
-      const arPieces = [];
+      // 右侧自回归：按真实词元（前导空白归入下一词元，与 BPE 行为一致）逐 token 串行推进
+      const arSteps = [];
       CODE_LINES.forEach((ln, li) => {
         const toks = ln.match(/\s+|@?[A-Za-z_]\w*|\d+|[^\sA-Za-z0-9_]/g) || [ln];
-        toks.forEach(t => arPieces.push({ li, text: t }));
+        let pendingWs = '';
+        toks.forEach(t => {
+          if (/^\s+$/.test(t)) {
+            pendingWs += t;
+          } else {
+            arSteps.push({ li, text: pendingWs + t });
+            pendingWs = '';
+          }
+        });
+        if (pendingWs) arSteps.push({ li, text: pendingWs });
       });
-      const totalIters = 94;
+      const totalIters = arSteps.length;
+      const stepMs = Math.max(24, Math.round(5260 / Math.max(1, totalIters)));
 
       const rightTask = (async () => {
+        const built = [];
         for (let it = 1; it <= totalIters; it++) {
           if (!ok()) return;
-          const cut = Math.min(arPieces.length, Math.max(1, Math.round((it / totalIters) * arPieces.length)));
-          const built = [];
-          for (let k = 0; k < cut; k++) {
-            const p = arPieces[k];
-            built[p.li] = (built[p.li] || '') + p.text;
-          }
+          const p = arSteps[it - 1];
+          built[p.li] = (built[p.li] || '') + p.text;
           const lastLi = Math.max(0, built.length - 1);
           elR.innerHTML = built.map((txt, li) => {
             const isCur = li === lastLi && it < totalIters;
             return `<div class="dc-cl"><i class="dc-ln">${li + 1}</i><span>${highlightPy(txt || '')}${isCur ? '<span class="dc-caret"></span>' : ''}</span></div>`;
           }).join('');
           numR.textContent = String(it);
-          await sleep(56);
+          await sleep(stepMs);
         }
       })();
 
@@ -593,7 +600,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'Parallel Tool Orchestration' : '多步并行调度'}</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermL"></div>
@@ -607,7 +613,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Sequential Execution' : '单步串行执行'}</span>
             </div>
             <div class="dc-term-wrap">
               <div class="dc-term" id="dcTermR"></div>
@@ -635,10 +640,59 @@
         return `${String(mins).padStart(2, '0')}:${rem}`;
       };
 
-      // 双栏共用实时同步时钟：同频起跑，左侧完成后定格，待右侧也完成后按真实耗时动态计算加速倍率
-      const startWall = performance.now();
+      // 双栏共用可见态同步时钟：切后台或离屏时暂停累计与 rAF，避免后台计时漂移
+      let activeMs = 0;
+      let lastClockTs = performance.now();
+      let clockPaused = document.hidden;
       let leftDoneAt = null;
       let rightDoneAt = null;
+      const resumeWaiters = new Set();
+
+      function getElapsedSec() {
+        if (!clockPaused) {
+          const now = performance.now();
+          activeMs += Math.min(120, Math.max(0, now - lastClockTs));
+          lastClockTs = now;
+        }
+        return activeMs / 1000;
+      }
+
+      function waitActive(ms) {
+        return new Promise(resolve => {
+          let remaining = ms;
+          let startedAt = 0;
+          let tid = 0;
+          const finish = () => {
+            resumeWaiters.delete(onResume);
+            if (tid) { clearTimeout(tid); tid = 0; }
+            resolve();
+          };
+          const arm = () => {
+            if (!ok()) return finish();
+            if (clockPaused) {
+              resumeWaiters.add(onResume);
+              return;
+            }
+            startedAt = performance.now();
+            tid = setTimeout(() => {
+              tid = 0;
+              if (!ok()) return finish();
+              if (clockPaused) {
+                remaining = Math.max(0, remaining - Math.min(remaining, performance.now() - startedAt));
+                resumeWaiters.add(onResume);
+                return;
+              }
+              finish();
+            }, Math.max(0, remaining));
+          };
+          const onResume = () => {
+            resumeWaiters.delete(onResume);
+            arm();
+          };
+          arm();
+        });
+      }
+
       function updateSpeedup() {
         if (leftDoneAt === null || rightDoneAt === null || !unitL) return;
         const dispL = Number(leftDoneAt.toFixed(1));
@@ -647,15 +701,33 @@
         unitL.textContent = en ? `total · ${ratio}× faster` : `总耗时（快 ${ratio} 倍）`;
       }
       function tickClock() {
-        if (!ok()) return;
-        const sec = (performance.now() - startWall) / 1000;
+        if (!ok() || clockPaused) { rafHandle = 0; return; }
+        const sec = getElapsedSec();
         if (leftDoneAt === null) timeL.textContent = fmtSec(sec);
         if (rightDoneAt === null) timeR.textContent = fmtSec(sec);
         if (leftDoneAt === null || rightDoneAt === null) {
           rafHandle = requestAnimationFrame(tickClock);
+        } else {
+          rafHandle = 0;
         }
       }
-      rafHandle = requestAnimationFrame(tickClock);
+      onTabHide = () => {
+        if (!ok()) return;
+        getElapsedSec();
+        clockPaused = true;
+        if (rafHandle) { cancelAnimationFrame(rafHandle); rafHandle = 0; }
+      };
+      onTabShow = () => {
+        if (!ok()) return;
+        if (!clockPaused) return;
+        clockPaused = false;
+        lastClockTs = performance.now();
+        Array.from(resumeWaiters).forEach(fn => fn());
+        if ((leftDoneAt === null || rightDoneAt === null) && !rafHandle) {
+          rafHandle = requestAnimationFrame(tickClock);
+        }
+      };
+      if (!clockPaused) rafHandle = requestAnimationFrame(tickClock);
 
       function buildRowShell(item, isDiff) {
         const el = document.createElement('div');
@@ -667,7 +739,7 @@
           ? (isDiff ? 'div' : 'div-ar')
           : (item.kind === 'sub2' ? 'sub2' : (item.kind === 'sub' ? 'sub' : (item.kind === 'ok' ? (isDiff ? 'ok' : 'ok-ar') : '')));
         el.className = 'dc-tline ' + cls;
-        const tsHtml = item.ts ? `<span class="dc-ts">[${fmtLogTs((performance.now() - startWall) / 1000)}]</span>` : '';
+        const tsHtml = item.ts ? `<span class="dc-ts">[${fmtLogTs(getElapsedSec())}]</span>` : '';
         const prefix = item.kind === 'div' ? '' : ((item.kind === 'ok' || item.ok)
           ? `<span class="${isDiff ? 'dc-chk' : 'dc-chk-ar'}">✓</span>`
           : (item.arr ? '<span class="dc-arr">→</span>' : ''));
@@ -738,7 +810,7 @@
               termL.appendChild(el);
               termL.scrollTop = termL.scrollHeight;
               globalRow++;
-              if (item.kind !== 'blank') await sleep(85);
+              if (item.kind !== 'blank') await waitActive(85);
             }
           } else {
             const mounted = blk.items.map((item, bi) => {
@@ -758,13 +830,13 @@
                 shell.el.innerHTML = `${shell.tsHtml}${preHtml}${bodyHtml}`;
               });
               termL.scrollTop = termL.scrollHeight;
-              await sleep(s === 1 ? 95 : 68);
+              await waitActive(s === 1 ? 95 : 68);
             }
-            await sleep(75);
+            await waitActive(75);
           }
         }
         if (!ok()) return;
-        leftDoneAt = (performance.now() - startWall) / 1000;
+        leftDoneAt = getElapsedSec();
         timeL.textContent = fmtSec(leftDoneAt);
         if (unitL) unitL.textContent = en ? 'done · waiting AR' : '已完成 · 等待自回归';
         updateSpeedup();
@@ -777,7 +849,7 @@
           const item = arLines[i];
           if (item.kind === 'blank') {
             termR.insertAdjacentHTML('beforeend', '<div class="dc-tline blank"></div>');
-            await sleep(70);
+            await waitActive(70);
             continue;
           }
           const { el, tsHtml, prefix } = buildRowShell(item, false);
@@ -785,7 +857,7 @@
           if (item.boot) {
             el.innerHTML = `${tsHtml}${prefix}${esc(item.text || '')}`;
             termR.scrollTop = termR.scrollHeight;
-            await sleep(85);
+            await waitActive(85);
             continue;
           }
           const full = item.text || '';
@@ -796,12 +868,12 @@
             const cut = Math.round((s / steps) * full.length);
             el.innerHTML = `${tsHtml}${prefix}${esc(full.slice(0, cut))}${s < steps ? '<span class="dc-caret"></span>' : ''}`;
             termR.scrollTop = termR.scrollHeight;
-            if (s < steps) await sleep(stepDelay);
+            if (s < steps) await waitActive(stepDelay);
           }
-          await sleep(item.ts ? 115 : 55);
+          await waitActive(item.ts ? 115 : 55);
         }
         if (!ok()) return;
-        rightDoneAt = (performance.now() - startWall) / 1000;
+        rightDoneAt = getElapsedSec();
         timeR.textContent = fmtSec(rightDoneAt);
         updateSpeedup();
       })();
@@ -831,7 +903,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'All 51 Cells Updated Together' : '51 格同步并行修正'}</span>
             </div>
             <div class="dc-sgrid-wrap">${buildGridHtml('dcSdkL')}</div>
             <div class="dc-pane-foot">
@@ -843,7 +914,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Cell-by-Cell Backtracking' : '逐格串行试错回溯'}</span>
             </div>
             <div class="dc-sgrid-wrap">${buildGridHtml('dcSdkR')}</div>
             <div class="dc-pane-foot">
@@ -1348,7 +1418,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion Policy' : 'Westlake 扩散策略'}</b>
-              <span class="dc-pane-tag diff">${en ? '8-Step Action Chunk' : '一次预测 8 步动作块'}</span>
             </div>
             <div class="dc-emb-host" id="dcCadL"></div>
             <div class="dc-chunk-bars diff" id="dcBarsL">${'<i></i>'.repeat(8)}</div>
@@ -1361,7 +1430,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Policy' : '传统自回归策略'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Serial Step-by-Step' : '逐帧串行预测'}</span>
             </div>
             <div class="dc-emb-host" id="dcCadR"></div>
             <div class="dc-chunk-bars ar" id="dcBarsR">${'<i></i>'.repeat(8)}</div>
@@ -1487,7 +1555,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot diff"></span>
               <b>${en ? 'Westlake Diffusion' : 'Westlake 扩散模型'}</b>
-              <span class="dc-pane-tag diff">${en ? 'Parallel Generation' : '全句并行生成'}</span>
             </div>
             <div class="dc-tokens">
               ${words.map((_, i) => `<span class="dc-tok noise">${esc(pick(draftPool, i * 3 + 1))}</span>`).join('')}
@@ -1502,7 +1569,6 @@
             <div class="dc-pane-hd">
               <span class="dc-dot ar"></span>
               <b>${en ? 'Autoregressive Model' : '传统自回归模型'}</b>
-              <span class="dc-pane-tag ar">${en ? 'Sequential Token-by-Token' : '逐词串行生成'}</span>
             </div>
             <div class="dc-tokens">
               ${words.map(() => `<span class="dc-tok idle">&nbsp;</span>`).join('')}
@@ -1542,9 +1608,13 @@
           playCurrent();
         } else if (visible && curTab === 'embodied' && resumeEmbodied) {
           resumeEmbodied();
+        } else if (visible && onTabShow) {
+          onTabShow();
         } else if (!visible && curTab === 'embodied' && rafHandle) {
           cancelAnimationFrame(rafHandle);
           rafHandle = 0;
+        } else if (!visible && onTabHide) {
+          onTabHide();
         }
       }, { threshold: 0.16 }).observe(root);
     } else {
@@ -1558,8 +1628,12 @@
           cancelAnimationFrame(rafHandle);
           rafHandle = 0;
         }
-      } else if (visible && curTab === 'embodied' && resumeEmbodied) {
-        resumeEmbodied();
+        if (onTabHide) onTabHide();
+      } else if (visible) {
+        if (curTab === 'embodied' && resumeEmbodied) {
+          resumeEmbodied();
+        }
+        if (onTabShow) onTabShow();
       }
     });
 

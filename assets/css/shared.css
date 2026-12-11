@@ -403,12 +403,16 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
 }
 .rv.in { opacity: 1; transform: none; }
 
+/* 桌面端中文按自然标点优雅断行，移动端与英文态自动恢复流式换行 */
+.d-br { display: inline; }
+html[lang="en"] .d-br { display: none; }
+
 /* ---------- 西湖十景 · Figma 1920×660 黑白水墨分层视差首屏（研究苏堤春晓 / 新闻曲院风荷 / 关于我们断桥残雪） ---------- */
 .ink-hero {
   position: relative;
   z-index: 3;
   width: 100%;
-  height: clamp(320px, 24vw, 450px);
+  height: clamp(340px, 24vw, 450px);
   overflow: hidden;
   background: #eeeef1;
   user-select: none;
@@ -418,11 +422,11 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   overflow-y: visible;
   z-index: 2;
 }
-.ink-hero.gl-ready {
-  background: transparent;
-}
 .ink-hero[data-scene="duanqiao"] {
   background: #eeeef1;
+}
+.ink-hero.gl-ready {
+  background: transparent;
 }
 .ink-stage {
   position: absolute;
@@ -499,7 +503,7 @@ img.xc-img-ready {
 .ink-hero-copy {
   position: absolute;
   left: 50%;
-  top: clamp(104px, 31%, 168px);
+  top: 124px;
   transform: translateX(-50%);
   width: min(920px, calc(100% - 48px));
   text-align: center;
@@ -526,6 +530,7 @@ img.xc-img-ready {
   font-weight: 400;
   line-height: 1.65;
   color: #5b6270;
+  text-wrap: balance;
 }
 
 /* ---------- 同心等弧点阵地球（R=3182 · 纯单色 · 透明底自然融合全页水痕） ---------- */
@@ -873,10 +878,11 @@ html[lang="en"] .xc-ft-icp-wrap { display: none; }
   .xc-ft-in { flex-direction: column; gap: 36px; }
   .xc-ft-cols { gap: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .ink-hero { height: 340px; }
-  .ink-hero-copy { top: 112px; }
+  .ink-hero-copy { top: 124px; }
   .ink-legend { display: none; }
 }
 @media (max-width: 760px) {
+  .d-br { display: none; }
   .arc-timeline {
     height: auto;
     display: grid;
@@ -905,7 +911,7 @@ html[lang="en"] .xc-ft-icp-wrap { display: none; }
   .nv-in { padding: 0 14px; }
   .nv-mobile { top: 76px; }
   .ink-hero { height: 300px; }
-  .ink-hero-copy { top: 100px; }
+  .ink-hero-copy { top: 104px; width: calc(100% - 32px); }
 }
 
 @media print {
@@ -932,7 +938,9 @@ html[lang="en"] .nv-links {
 html[lang="en"] .nv-drop {
   width: 680px;
 }
-html[lang="en"] .ink-hero-copy h1 {
+html[lang="en"] .ink-hero-copy h1,
+html[lang="en"] .cr-hero h1,
+html[lang="en"] .md-banner .md-h1 {
   letter-spacing: -0.03em;
   line-height: 1.12;
 }

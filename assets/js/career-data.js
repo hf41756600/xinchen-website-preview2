@@ -379,10 +379,124 @@
         '具备优秀的数据分析、文档表达与原型落地能力，能够清晰平衡用户体验、内容消耗速度与商业化目标。',
         '热爱 AI 新形态产品，实际体验过主流 AI 角色互动或互动叙事产品，有海外市场经验优先。'
       ]
+    },
+    {
+      id: 'llm-algorithm-engineer',
+      title: '大模型算法工程师',
+      category: '算法研究',
+      location: '杭州市',
+      summary: '负责语言模型与扩散模型的架构探索、预训练及推理能力优化，提升模型基础效果。',
+      duties: [
+        '参与大语言模型与扩散语言模型的架构设计、预训练及长上下文扩展，持续提升基础理解与生成效果。',
+        '针对代码、数学、逻辑推理与多轮对话等核心场景开展模型能力优化，定位短板并迭代训练方案。',
+        '设计并执行模型结构、注意力机制、解码策略等方向的消融实验，沉淀可复用的训练方法论。',
+        '与数据及工程团队协作，推进算法方案在大规模集群上的稳定训练与线上验证。'
+      ],
+      reqs: [
+        '计算机、人工智能、数学等相关专业硕士及以上学历（能力突出者可放宽至本科），有大模型训练实践经验。',
+        '扎实掌握 Transformer、MoE 或扩散模型原理，熟悉大模型预训练与微调流程。',
+        '熟练使用 PyTorch 及常见分布式训练框架（Megatron-LM / DeepSpeed / FSDP 等），具备独立实验与排障能力。',
+        '在主流顶会发表过论文，或有知名开源模型贡献经验者优先。'
+      ]
+    },
+    {
+      id: 'rl-algorithm-engineer',
+      title: '强化学习算法工程师',
+      category: '算法研究',
+      location: '杭州市',
+      summary: '负责大模型后训练与强化学习算法研发，提升复杂推理、代码及交互场景表现。',
+      duties: [
+        '负责大语言模型与多模态模型的后训练及强化学习算法研发，包括 SFT、DPO、PPO、GRPO 等对齐方法。',
+        '设计面向推理、代码、工具调用及多轮交互任务的奖励机制与评测体系，提升复杂任务成功率。',
+        '优化大规模 RL 训练的稳定性与采样效率，解决奖励偏移、策略退化及长程探索等关键问题。',
+        '与基础模型及产品团队配合，推动后训练策略在核心模型版本中的快速迭代与落地。'
+      ],
+      reqs: [
+        '计算机、机器学习、自动化或数学相关专业硕士及以上学历（优秀者不限），具备 RLHF 或 LLM RL 实战经验。',
+        '深入理解强化学习基础理论与主流大模型对齐算法，有实际调优大模型推理或对话体验的成功案例。',
+        '编程基础扎实，熟练使用 PyTorch，熟悉分布式 RL 训练框架（如 verl、OpenRLHF 等）者优先。',
+        '具备良好的实验分析习惯，对模型行为变化与数据反馈保持敏锐洞察。'
+      ]
+    },
+    {
+      id: 'speech-algorithm-engineer',
+      title: '语音算法工程师',
+      category: '算法研究',
+      location: '杭州市',
+      summary: '负责语音理解、语音合成与实时语音交互算法研发，持续优化响应速度与自然度。',
+      duties: [
+        '负责语音识别、语音合成（TTS）及端到端实时语音交互模型研发，提升语音表现力与对话流畅度。',
+        '优化韵律、情感、语气停顿及多语种表达效果，减少机械感，提升长对话下的声音一致性。',
+        '推进流式语音处理、低延迟响应与自然打断机制，协同工程团队完成端到端交互链路优化。',
+        '搭建语音主观与客观评测标准，结合真实用户反馈持续迭代音质、稳定度与鲁棒性。'
+      ],
+      reqs: [
+        '计算机、信号处理、声学或人工智能相关专业本科及以上学历，2 年以上语音算法研发经验。',
+        '熟悉主流 ASR / TTS、音频编解码（Audio Codec）或端到端语音大模型技术栈。',
+        '熟练使用 PyTorch 与常用音频处理工具，具备完整的语音数据构建、训练与推理调优经验。',
+        '有流式实时语音交互、情感语音合成或低延迟部署落地经验者优先。'
+      ]
+    },
+    {
+      id: 'video-gen-algorithm-engineer',
+      title: '视频生成算法工程师',
+      category: '算法研究',
+      location: '杭州市',
+      summary: '负责视频及视听生成模型研发，提升画质表现、一致性与实时生成效率。',
+      duties: [
+        '负责视频生成与视听联合生成模型的架构设计、训练与效果优化，提升画面清晰度、运动自然度与人物一致性。',
+        '探索扩散模型、流匹配（Flow Matching）与模型蒸馏等方法，持续降低生成延迟并提升长时生成稳定性。',
+        '攻关人物口型、微表情、镜头控制及多模态条件对齐等核心问题，支撑互动视频与实时交互场景落地。',
+        '与数据及推理团队协作，完善视频数据过滤、标注与训练加速流程。'
+      ],
+      reqs: [
+        '计算机、视觉或人工智能相关专业硕士及以上学历（能力突出者可放宽至本科），有图像或视频生成模型研发经验。',
+        '熟悉 DiT、Diffusion、Flow Matching、VAE 等主流生成模型原理，有大规模视频模型训练经验者优先。',
+        '扎实的 PyTorch 与多卡分布式训练能力，具备独立复现前沿论文并完成工程化改进的能力。',
+        '对视觉美感、动态细节和交互体验有较高要求，有实时生成或蒸馏加速经验者优先。'
+      ]
+    },
+    {
+      id: 'llm-inference-engineer',
+      title: '大模型推理工程师',
+      category: '工程研发',
+      location: '杭州市',
+      summary: '负责大模型与多模态模型的推理框架研发、算子优化与部署加速，降低延迟和成本。',
+      duties: [
+        '负责大语言模型、扩散模型及多模态模型的推理引擎研发与架构优化，持续提升吞吐并压低首字与端到端延迟。',
+        '针对核心算子与解码路径开展 CUDA / Triton 级性能调优，推进 KV Cache 优化、连续批处理、并行调度与投机/并行解码落地。',
+        '落地 FP8 / INT8 / INT4 等低比特量化、多卡并行推理与显存管理方案，兼顾推理速度与模型效果。',
+        '与算法及基础设施团队配合，保障高并发线上推理服务的稳定性、弹性扩缩容与硬件利用率。'
+      ],
+      reqs: [
+        '计算机相关专业本科及以上学历，2 年以上高性能计算、GPU 算子开发或大模型推理引擎研发经验。',
+        '精通 C++ 与 Python，熟悉 CUDA / Triton 编程及 GPU 体系结构，能够熟练使用 Nsight 等工具定位性能瓶颈。',
+        '熟悉 vLLM、SGLang、TensorRT-LLM 等至少一种主流推理框架源码与核心调度机制。',
+        '有多模态实时生成推理加速、低比特量化或自定义推理框架研发经验者优先。'
+      ]
+    },
+    {
+      id: 'data-algorithm-engineer',
+      title: '数据算法工程师',
+      category: '算法研究',
+      location: '杭州市',
+      summary: '负责预训练与后训练数据体系建设，推进数据清洗、配比优化与高质量数据构建。',
+      duties: [
+        '负责大语言模型与多模态模型预训练、中训练及后训练数据体系建设，持续提升数据质量与多样性。',
+        '设计并迭代大规模数据清洗、去重、质量打分与配比实验方案，量化分析不同数据源对模型能力的影响。',
+        '构建面向代码、逻辑推理、多轮对话及视听交互场景的高质量数据筛选与合成数据流水线。',
+        '与模型算法及 Infra 团队紧密配合，形成「评测诊断 → 数据补齐 → 模型提升」的闭环迭代机制。'
+      ],
+      reqs: [
+        '计算机、数据科学或人工智能相关专业本科及以上学历，具备大模型训练数据或大规模数据挖掘经验。',
+        '熟悉文本或多模态数据清洗、去重、分类过滤与质量评估方法，有千万至亿级样本处理经验。',
+        '熟练使用 Python 及 Spark / Ray 等分布式数据处理框架，具备良好的工程实现与数据分析能力。',
+        '参与过主流大模型预训练语料配比、推理合成数据或数据质量模型研发者优先。'
+      ]
     }
   ];
 
-  /* 16 个在招岗位完整英文翻译（自动合并至 XC_JOBS，供 ?lang=en 列表与详情页使用） */
+  /* 22 个在招岗位完整英文翻译（自动合并至 XC_JOBS，供 ?lang=en 列表与详情页使用） */
   const EN_BY_ID = {
     'ai-director': {
       title_en: 'AI Director (Global Short-Form Drama)',
@@ -715,6 +829,108 @@
         'Deep understanding of player psychology, flow states, reward curves, and retention systems—especially in relationship-building, narrative, or simulation products.',
         'Strong analytical, specification, and prototyping skills to balance user delight, content pacing, and revenue targets.',
         'Passionate about emerging AI consumer products with hands-on experience in AI character/narrative apps; overseas market experience preferred.'
+      ]
+    },
+    'llm-algorithm-engineer': {
+      title_en: 'LLM Algorithm Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Work on architecture exploration, pretraining, and reasoning optimization for large language and diffusion models to steadily raise core model quality.',
+      duties_en: [
+        'Contribute to architecture design, pretraining, and long-context scaling for large language models and diffusion language models.',
+        'Improve core capabilities across coding, math, logical reasoning, and multi-turn dialogue by diagnosing failure modes and iterating training recipes.',
+        'Design and run controlled ablation studies on model architectures, attention mechanisms, and decoding strategies.',
+        'Collaborate closely with data and infrastructure teams to ensure stable large-scale cluster training and online validation.'
+      ],
+      reqs_en: [
+        'Master’s degree or above (exceptional Bachelor’s considered) in CS, AI, Mathematics, or related fields with hands-on LLM training experience.',
+        'Solid grasp of Transformer, MoE, or diffusion model fundamentals and end-to-end pretraining/fine-tuning workflows.',
+        'Proficient in PyTorch and distributed training frameworks (Megatron-LM, DeepSpeed, FSDP), capable of independent experimentation and debugging.',
+        'Publications at top conferences or notable contributions to open-source foundation models preferred.'
+      ]
+    },
+    'rl-algorithm-engineer': {
+      title_en: 'Reinforcement Learning Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Develop post-training and reinforcement learning algorithms to strengthen LLM performance on complex reasoning, coding, and interactive tasks.',
+      duties_en: [
+        'Research and implement post-training and RL alignment methods (SFT, DPO, PPO, GRPO, etc.) for language and multimodal models.',
+        'Design reward signals and evaluation benchmarks for reasoning, coding, tool use, and multi-turn interaction tasks.',
+        'Improve stability and sample efficiency of large-scale RL training, addressing reward hacking, policy collapse, and long-horizon exploration.',
+        'Partner with foundation model and product teams to land post-training improvements in core model releases.'
+      ],
+      reqs_en: [
+        'Master’s degree or above (flexible for strong backgrounds) in CS, Machine Learning, or Mathematics with hands-on RLHF or LLM RL experience.',
+        'Strong understanding of RL theory and LLM alignment techniques, with proven gains in reasoning or dialogue quality.',
+        'Solid PyTorch engineering skills; familiarity with distributed RL frameworks (e.g., verl, OpenRLHF) is a plus.',
+        'Disciplined experimental rigor and strong intuition for model behavior and data feedback.'
+      ]
+    },
+    'speech-algorithm-engineer': {
+      title_en: 'Speech Algorithm Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Build speech recognition, synthesis, and real-time voice interaction models with a focus on low latency, natural prosody, and expressiveness.',
+      duties_en: [
+        'Develop speech understanding, text-to-speech (TTS), and end-to-end real-time voice interaction models.',
+        'Refine prosody, emotion, pacing, and multilingual expressiveness while keeping voice identity consistent across long conversations.',
+        'Advance streaming speech processing, low-latency response, and natural turn-taking/interruption alongside engineering teams.',
+        'Establish subjective and objective audio evaluation benchmarks and iterate continuously on fidelity and robustness.'
+      ],
+      reqs_en: [
+        'Bachelor’s degree or above in CS, Signal Processing, Acoustics, or AI with 2+ years of speech algorithm experience.',
+        'Familiar with modern ASR/TTS architectures, neural audio codecs, or end-to-end speech foundation models.',
+        'Proficient in PyTorch and audio processing toolchains, with end-to-end experience in speech data prep, training, and inference tuning.',
+        'Experience with streaming real-time voice interaction, expressive TTS, or low-latency deployment preferred.'
+      ]
+    },
+    'video-gen-algorithm-engineer': {
+      title_en: 'Video Generation Algorithm Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Develop video and audiovisual generation models to improve visual fidelity, temporal consistency, and real-time generation speed.',
+      duties_en: [
+        'Design, train, and refine video and joint audiovisual generation models to improve visual quality, motion naturalness, and subject consistency.',
+        'Explore diffusion, flow matching, and distillation techniques to cut generation latency and improve long-horizon stability.',
+        'Solve key challenges in lip-sync, facial micro-expressions, camera control, and multimodal conditioning for interactive video scenarios.',
+        'Partner with data and inference teams to improve video filtering, captioning, and training throughput.'
+      ],
+      reqs_en: [
+        'Master’s degree or above (exceptional Bachelor’s considered) in CS, Computer Vision, or AI with image or video generation experience.',
+        'Strong familiarity with DiT, Diffusion, Flow Matching, and VAE architectures; large-scale video training experience preferred.',
+        'Solid PyTorch and multi-GPU distributed training skills, able to reproduce and extend recent research papers.',
+        'Sharp eye for visual craft and motion quality; experience with real-time generation or distillation acceleration is a plus.'
+      ]
+    },
+    'llm-inference-engineer': {
+      title_en: 'LLM Inference Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Build and optimize inference engines and GPU kernels for language and multimodal models to maximize throughput and lower serving latency and cost.',
+      duties_en: [
+        'Develop and optimize inference engines for LLMs, diffusion models, and multimodal models to improve throughput and reduce TTFT and end-to-end latency.',
+        'Write and tune CUDA/Triton kernels and decoding paths, implementing KV-cache optimization, continuous batching, parallel scheduling, and fast decoding.',
+        'Deliver FP8/INT8/INT4 quantization, multi-GPU tensor/pipeline parallelism, and memory management without sacrificing output quality.',
+        'Collaborate with algorithm and infrastructure teams to keep high-concurrency serving clusters reliable, elastic, and cost-efficient.'
+      ],
+      reqs_en: [
+        'Bachelor’s degree or above in CS or related fields with 2+ years in HPC, GPU kernel development, or LLM inference engine engineering.',
+        'Proficient in C++ and Python with hands-on CUDA/Triton experience and deep familiarity with GPU architecture and Nsight profiling.',
+        'Hands-on familiarity with the internals of vLLM, SGLang, TensorRT-LLM, or similar inference engines.',
+        'Experience accelerating real-time multimodal generation, low-bit quantization, or custom serving engines preferred.'
+      ]
+    },
+    'data-algorithm-engineer': {
+      title_en: 'Data Algorithm Engineer',
+      location_en: 'Hangzhou',
+      summary_en: 'Build pretraining and post-training data systems—driving data cleaning, mixture optimization, and high-quality dataset creation.',
+      duties_en: [
+        'Own pretraining, mid-training, and post-training data pipelines for language and multimodal models to raise data quality and diversity.',
+        'Design large-scale cleaning, deduplication, quality scoring, and data-mixing experiments, quantifying how each source impacts model capabilities.',
+        'Build curation and synthetic data pipelines for coding, logical reasoning, multi-turn dialogue, and audiovisual interaction.',
+        'Partner with modeling and infra teams to close the loop from evaluation diagnostics to targeted data improvements.'
+      ],
+      reqs_en: [
+        'Bachelor’s degree or above in CS, Data Science, or AI with experience in LLM training data or large-scale data mining.',
+        'Familiar with text or multimodal cleaning, deduplication, filtering, and quality scoring at tens-to-hundreds-of-millions scale.',
+        'Proficient in Python and distributed data frameworks (Spark, Ray, etc.) with strong analytical and engineering discipline.',
+        'Experience in LLM corpus mixing, reasoning synthetic data, or learned data-quality filters preferred.'
       ]
     }
   };

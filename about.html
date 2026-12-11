@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xinchenai.com/#organization","name":"西湖心辰 Westlake Xinchen","alternateName":["Westlake Xinchen","西湖心辰"],"legalName":"西湖心辰(杭州)科技有限公司","url":"https://xinchenai.com","logo":{"@type":"ImageObject","url":"https://xinchenai.com/assets/og-cover.png"},"description":"西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，脱胎于西湖大学深度学习实验室，深耕扩散语言模型 LLaDA、Westlake 与全双工双向世界模型 Duo。","founder":{"@id":"https://xinchenai.com/about.html#founder"},"address":{"@type":"PostalAddress","streetAddress":"云创镓谷研发中心6号楼6楼604室","addressLocality":"杭州市西湖区","addressRegion":"浙江省","addressCountry":"CN"},"sameAs":["https://github.com/westlake-xinchen","https://github.com/inclusionAI"]},{"@type":"Person","@id":"https://xinchenai.com/about.html#founder","name":"蓝振忠 Zhenzhong Lan","alternateName":"Danny Lan","jobTitle":"Founder","worksFor":{"@id":"https://xinchenai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},"affiliation":{"@type":"CollegeOrUniversity","name":"Westlake University"},"award":"2021 MIT Technology Review Innovators Under 35 Asia Pacific","description":"西湖心辰创始人、卡内基梅隆大学人工智能博士、ALBERT 第一作者（学术引用 10,000+），前谷歌人工智能研究院科学家，西湖大学深度学习实验室创办人。"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xinchenai.com/#organization","name":"西湖心辰 Westlake Xinchen","alternateName":["Westlake Xinchen","西湖心辰"],"legalName":"西湖心辰(杭州)科技有限公司","url":"https://xinchenai.com","logo":{"@type":"ImageObject","url":"https://xinchenai.com/assets/og-cover.png"},"description":"西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，脱胎于西湖大学深度学习实验室，聚焦扩散语言模型 Westlake 与全双工双向世界模型 Duo 研发。","founder":{"@id":"https://xinchenai.com/about.html#founder"},"address":{"@type":"PostalAddress","addressLocality":"杭州市","addressRegion":"浙江省","addressCountry":"CN"},"contactPoint":[{"@type":"ContactPoint","contactType":"business inquiries","email":"Seele@xinchenai.com"}],"sameAs":["https://github.com/westlake-xinchen","https://github.com/inclusionAI"]},{"@type":"Person","@id":"https://xinchenai.com/about.html#founder","name":"蓝振忠 Zhenzhong Lan","alternateName":"Danny Lan","jobTitle":"Founder","worksFor":{"@id":"https://xinchenai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Carnegie Mellon University"},"affiliation":{"@type":"CollegeOrUniversity","name":"Westlake University"},"award":"2021 MIT Technology Review Innovators Under 35 Asia Pacific","description":"西湖心辰创始人、卡内基梅隆大学人工智能博士、ALBERT 第一作者（学术引用 10,000+），前谷歌人工智能研究院科学家，西湖大学深度学习实验室创办人。"}]}</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/shared.css">
 <style>
@@ -53,6 +53,7 @@
   font-size: var(--fs-base);
   line-height: 1.88;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 .ab-intro p:last-child { margin-bottom: 0; }
 
@@ -123,38 +124,35 @@
   text-shadow: 0 1px 10px rgba(0, 0, 0, .25);
 }
 
-/* 我们的愿景（宣言双栏 + 三张抽象交互式粒子卡片） */
-.ab-vision { padding: 36px 0 68px; position: relative; z-index: 2; }
-.vision-frame {
-  padding-top: 28px;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+/* 我们的愿景（与「创始人」一致的上下单栏结构 + 三张通栏抽象交互式粒子卡片） */
+.ab-vision { padding: 40px 0 64px; position: relative; z-index: 2; }
+.vision-head {
+  margin-top: 22px;
 }
 .vision-lead {
   margin: 0;
   font-family: var(--f-body);
-  font-size: clamp(26px, 2.5vw, 36px);
-  font-weight: 700;
-  line-height: 1.42;
-  letter-spacing: -0.025em;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .vision-note {
-  margin: 18px 0 0;
-  max-width: 640px;
+  margin: 10px 0 0;
+  max-width: 760px;
   font-size: var(--fs-base);
-  line-height: 1.85;
+  line-height: 1.8;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .vision-pgrid {
-  margin-top: 38px;
+  margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 .vision-pcard {
   position: relative;
@@ -174,7 +172,7 @@
 }
 .vision-canvas-box {
   position: relative;
-  height: 188px;
+  height: 200px;
   background: linear-gradient(180deg, #f6f9ff 0%, #fbfdff 100%);
   border-bottom: 1px solid rgba(15, 23, 42, .05);
   overflow: hidden;
@@ -212,7 +210,7 @@
   color: #fff;
 }
 .ab-join-banner h2 { margin: 0; font-size: var(--fs-2xl); font-weight: 700; color: #fff; letter-spacing: -.015em; }
-.ab-join-banner p { margin: 8px 0 0; font-size: var(--fs-base); color: rgba(226, 234, 255, .78); max-width: 560px; line-height: 1.65; }
+.ab-join-banner p { margin: 8px 0 0; font-size: var(--fs-base); color: rgba(226, 234, 255, .78); max-width: 640px; line-height: 1.65; text-wrap: pretty; }
 .ab-join-btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 44px; padding: 0 26px; border-radius: 999px;
@@ -238,32 +236,16 @@
 }
 @media (max-width: 1024px) {
   .ab-intro { margin-top: -48px; }
-  .vision-frame { grid-template-columns: 1fr; gap: 22px; padding-top: 40px; }
-  .vision-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .vision-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
   .ab-join-banner { padding: 28px 24px; }
 }
 @media (max-width: 900px) {
   .vision-pgrid { grid-template-columns: 1fr; gap: 18px; }
+  .vision-pbody .d-br { display: none; }
   .vision-canvas-box { height: 200px; }
 }
 /* 移动端断点：切换竖版下延展底图，百分比锁定遮罩与文字起止位置，确保 390px–767px 全宽区间人物清晰、文字高对比 */
 @media (max-width: 767px) {
-  .ab-hero {
-    height: auto;
-    min-height: 280px;
-    padding: 96px 0 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .ab-hero .ink-hero-copy {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    margin: 0 auto;
-    width: min(920px, calc(100% - 36px));
-  }
   .ab-intro { margin-top: 0; padding: 12px 0 24px; }
   .founder-card {
     min-height: 0;
@@ -316,8 +298,6 @@
 }
 @media (max-width: 640px) {
   .ab-vision { padding: 24px 0 52px; }
-  .vision-lead { font-size: 24px; line-height: 1.45; }
-  .v-br { display: none; }
 }
 </style>
 </head>
@@ -350,7 +330,7 @@
   <section class="ab-intro">
     <div class="xc-wrap rv">
       <p>西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，脱胎于西湖大学深度学习实验室。</p>
-      <p>从预训练理解范式的 ALBERT，到大规模扩散语言模型 LLaDA 与 Westlake，再到全双工双向世界模型 Duo，我们持续突破自回归模型的既有边界，推动新一代基础架构从理论走向真实交互。</p>
+      <p>从预训练理解范式的 ALBERT，到大规模扩散语言模型 LLaDA 与 Westlake，再到全双工双向世界模型 Duo，<br class="d-br">我们持续突破自回归模型的既有边界，推动新一代基础架构从理论走向真实交互。</p>
     </div>
   </section>
 
@@ -372,45 +352,42 @@
     </div>
   </section>
 
-  <!-- 模块 3 · 我们的愿景（宣言双栏 + 右栏对齐三张抽象交互式粒子卡片） -->
+  <!-- 模块 3 · 我们的愿景（与「创始人」一致的上下单栏结构 + 三张通栏抽象交互式粒子卡片） -->
   <section class="ab-vision" id="vision">
     <div class="xc-wrap">
-      <div class="vision-frame">
-        <h2 class="ab-h2 rv">我们的愿景</h2>
-        <div class="vision-content">
-          <p class="vision-lead rv">开创能让每个人受益的 AGI 智能时代，<br class="v-br">打造陪伴十亿人的 AI 智能伴侣。</p>
-          <p class="vision-note rv">我们相信，通用智能不只用来回答问题，更应该理解人、陪伴人，成为日常生活的一部分。</p>
-
-          <div class="vision-pgrid">
-            <article class="vision-pcard rv">
-              <div class="vision-canvas-box">
-                <canvas data-vision-particle="paradigm" aria-hidden="true"></canvas>
-              </div>
-              <div class="vision-pbody">
-                <h3>重构底层范式</h3>
-                <p>从扩散模型出发，让语言模型能够并行思考、全局修正。</p>
-              </div>
-            </article>
-            <article class="vision-pcard rv">
-              <div class="vision-canvas-box">
-                <canvas data-vision-particle="realtime" aria-hidden="true"></canvas>
-              </div>
-              <div class="vision-pbody">
-                <h3>迈向实时交互</h3>
-                <p>让感知、决策与视听同时流动，拉近人与智能的距离。</p>
-              </div>
-            </article>
-            <article class="vision-pcard rv">
-              <div class="vision-canvas-box">
-                <canvas data-vision-particle="companion" aria-hidden="true"></canvas>
-              </div>
-              <div class="vision-pbody">
-                <h3>与每个人同行</h3>
-                <p>把前沿模型能力转化为人人可及的长期陪伴与日常体验。</p>
-              </div>
-            </article>
+      <h2 class="ab-h2 rv">我们的愿景</h2>
+      <div class="vision-head">
+        <p class="vision-lead rv">开创能让每个人受益的 AGI 智能时代，打造陪伴十亿人的 AI 智能伴侣。</p>
+        <p class="vision-note rv">我们相信，通用智能不只用来回答问题，更应该理解人、陪伴人，成为日常生活的一部分。</p>
+      </div>
+      <div class="vision-pgrid">
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="paradigm" aria-hidden="true"></canvas>
           </div>
-        </div>
+          <div class="vision-pbody">
+            <h3>重构底层范式</h3>
+            <p>从扩散模型出发，<br class="d-br">让语言模型能够并行思考、全局修正。</p>
+          </div>
+        </article>
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="realtime" aria-hidden="true"></canvas>
+          </div>
+          <div class="vision-pbody">
+            <h3>迈向实时交互</h3>
+            <p>让感知、决策与视听同时流动，<br class="d-br">拉近人与智能的距离。</p>
+          </div>
+        </article>
+        <article class="vision-pcard rv">
+          <div class="vision-canvas-box">
+            <canvas data-vision-particle="companion" aria-hidden="true"></canvas>
+          </div>
+          <div class="vision-pbody">
+            <h3>与每个人同行</h3>
+            <p>把前沿模型能力转化为<br class="d-br">人人可及的长期陪伴与日常体验。</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -421,7 +398,7 @@
       <div class="ab-join-banner rv">
         <div>
           <h2>在这里，定义下一代模型范式</h2>
-          <p>正在寻找对基础模型范式保持好奇的研究者与工程师，一起推进扩散语言模型与全双工世界模型的边界。</p>
+          <p>正在寻找对基础模型范式保持好奇的研究者与工程师，<br class="d-br">一起推进扩散语言模型与全双工世界模型的边界。</p>
         </div>
         <a class="ab-join-btn" href="career.html"><span>查看开放岗位</span><span>→</span></a>
       </div>

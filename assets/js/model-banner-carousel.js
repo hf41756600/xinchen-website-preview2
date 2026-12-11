@@ -298,7 +298,7 @@ void main() {
     const prevBtn = root.querySelector('.md-fcar-prev');
     const nextBtn = root.querySelector('.md-fcar-next');
     const stage = root.querySelector('.md-fcar-stage');
-    const canvas = root.querySelector('[data-carousel-canvas]') || root.querySelector('canvas.md-fcar-canvas');
+    let canvas = root.querySelector('[data-carousel-canvas]') || root.querySelector('canvas.md-fcar-canvas');
     if (!slides.length) return;
 
     const slideModes = slides.map(sl => MODE_MAP[sl.dataset.scene] ?? 0);
@@ -321,9 +321,13 @@ void main() {
     if (canvas && renderer && renderer.isWebGL) {
       canvas.addEventListener('webglcontextlost', e => {
         e.preventDefault();
+        // A canvas bound to WebGL2 cannot acquire a 2D context; replace with a fresh node first
+        const fresh = canvas.cloneNode(false);
+        canvas.replaceWith(fresh);
+        canvas = fresh;
         renderer = create2DFallbackRenderer(canvas);
         resizeCanvas();
-      });
+      }, { once: true });
     }
 
     function resizeCanvas() {
@@ -375,10 +379,11 @@ void main() {
       applyActive(i);
     }));
 
-    root.addEventListener('mouseenter', (e) => {
+    root.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'touch') hoverPaused = true;
     });
-    root.addEventListener('mouseleave', () => {
+    root.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
       hoverPaused = false;
       tgtX = 0;
       tgtY = 0;

@@ -180,7 +180,7 @@
             revealInkImg(img);
           } else {
             img.addEventListener('load', () => revealInkImg(img), { once: true });
-            img.addEventListener('error', () => img.classList.add('ink-loaded'), { once: true });
+            img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
             setTimeout(revealSafely, 3500);
           }
           return;
@@ -188,7 +188,7 @@
         const key = img.dataset.src;
         if (!key) return;
         img.addEventListener('load', () => revealInkImg(img), { once: true });
-        img.addEventListener('error', () => img.classList.add('ink-loaded'), { once: true });
+        img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
         img.src = (window.XC_SCENE_ASSETS && window.XC_SCENE_ASSETS[key]) || key;
         if (img.complete && img.naturalWidth > 0) revealInkImg(img);
         else setTimeout(revealSafely, 3500);
@@ -429,6 +429,10 @@
     }
     resize();
     window.addEventListener('resize', resize);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => resize()).observe(hero);
+    }
+    window.addEventListener('xc:langchange', () => requestAnimationFrame(resize));
 
     /* ---- 指针事件（左右视差 + 湖面透视水纹 + 垂柳/风荷轻拂） ---- */
     function handlePointer(e, isDownEvent) {

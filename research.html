@@ -206,7 +206,7 @@
 .paper-row-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--fs-xs); }
 .paper-row-hd .p-cat { padding: 3px 10px; border-radius: 999px; background: #eef4ff; color: var(--cobalt); font-weight: 600; font-size: var(--fs-xs); }
 .paper-row-hd .p-topic { padding: 3px 10px; border-radius: 999px; background: #f3f5f8; color: #475569; font-weight: 500; font-size: var(--fs-xs); }
-.paper-row-hd .p-date { font-family: var(--f-mono); color: var(--ash); font-size: var(--fs-xs); margin-left: auto; }
+.paper-row-hd .p-date { font-family: var(--f-mono); color: var(--ash); font-size: var(--fs-xs); }
 .paper-row h3 { margin: 12px 0 0; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -.01em; transition: color .2s; }
 .paper-row:hover h3 { color: var(--cobalt); }
 .paper-abs {
@@ -235,26 +235,6 @@
   .paper-row { padding: 20px; }
 }
 @media (max-width: 760px) {
-  .rs-hero {
-    height: auto;
-    min-height: 320px;
-    padding: 96px 0 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .rs-hero .ink-hero-copy {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    margin: 0 auto;
-    width: min(920px, calc(100% - 36px));
-  }
-  html[lang="en"] .rs-hero .ink-hero-copy h1 {
-    font-size: clamp(24px, 6.6vw, 32px);
-    line-height: 1.18;
-  }
   .rs-earth-sec { margin-top: 0; }
   .rs-earth-sec .earth-canvas-wrap { top: 268px !important; }
   .rs-articles-lift { margin-top: 32px; }
@@ -284,7 +264,7 @@
     </div>
     <canvas class="ink-hero-canvas" aria-hidden="true"></canvas>
     <div class="ink-hero-copy">
-      <h1>语言模型与扩散生成<br>持续的研究积累</h1>
+      <h1>语言模型与扩散生成</h1>
       <p>蓝振忠及团队长期从事预训练语言模型与扩散生成研究，以并行生成探索下一代通用智能</p>
     </div>
   </section>
@@ -381,7 +361,6 @@
         </div>
         <div class="rs-search-wrap">
           <input type="search" class="rs-search" id="paperSearch" placeholder="搜索论文、作者或关键词" aria-label="搜索论文、作者或关键词">
-          <span class="rs-kbd" id="searchKbd">⌘K</span>
         </div>
       </div>
 
@@ -415,12 +394,6 @@
   const isEn = () => window.xcLang === 'en';
   const t = s => (window.xcT ? window.xcT(s) : s);
 
-  // 跨平台快捷键提示（macOS 显示 ⌘K，Windows/Linux 显示 Ctrl K）
-  const kbd = document.getElementById('searchKbd');
-  if (kbd && !/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || '')) {
-    kbd.textContent = 'Ctrl K';
-  }
-
   const TOPIC_META = {
     all:        { zh: '全部主题', en: 'All Topics' },
     diffusion:  { zh: '扩散与并行生成', en: 'Diffusion & Parallel' },
@@ -447,15 +420,15 @@
   const trackBtns = Array.from(document.querySelectorAll('#trackQuickBtns .sch-track'));
 
   const fmtDate = s => String(s || '').replace(/-/g, '.');
-  const cleanVenue = v => String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
+  const cleanVenue = v => {
+    const s = String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
+    return /arxiv/i.test(s) ? '' : s;
+  };
   const FEATURED_SNIPPETS = {
     P002: 'We introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time.',
     P022: 'LLaDA2.2 equips discrete diffusion language models with flexible Levenshtein editing—KEEP, SUBSTITUTE, DELETE, and INSERT—enabling long-context tool calling and multi-turn agentic interactions up to 128K tokens.',
     P016: 'We propose PsyCLIENT, a framework that conditions simulated-client responses on client profiles, dialogue histories, and conversational trajectories specifying target behaviors and content constraints at each turn.',
     P094: 'We present two parameter-reduction techniques to lower memory consumption and accelerate BERT training, establishing new state-of-the-art results on GLUE, RACE, and SQuAD with far fewer parameters than BERT-large.'
-  };
-  const FEATURED_TAGS = {
-    P002: ['Full-Duplex', 'Intent Module', 'Audiovisual']
   };
   const pickCoverKey = p => {
     if (p.id === 'P022') return 'token-editing';
@@ -504,16 +477,13 @@
       const covHtml = fig
         ? `<img src="${esc(fig.src)}" alt="${esc(lead.title)}" loading="eager">`
         : `<div class="rc-host" data-research-cover="${pickCoverKey(lead)}" aria-label="${esc(lead.title)}"></div>`;
-      const tags = FEATURED_TAGS[lead.id] || [];
-      const topicLbl = TOPIC_META[lead.topic] ? (en ? TOPIC_META[lead.topic].en : TOPIC_META[lead.topic].zh) : lead.topic;
       featMount.innerHTML = `
         <a class="rs-featured" id="artFeatured" href="${url}">
           <div class="rs-feat-cov">${covHtml}</div>
           <div class="rs-feat-body">
-            <div class="rs-meta"><b class="c-blue">${esc(cleanVenue(lead.venue))}</b><b class="c-gray">${esc(topicLbl)}</b><span>${esc(fmtDate(lead.publish_month))}</span></div>
+            <div class="rs-meta"><span>${esc(fmtDate(lead.publish_month))}</span></div>
             <h3>${esc(lead.title)}</h3>
             <p>${esc(getSnippet(lead))}</p>
-            ${tags.length ? `<div class="rs-tags">${tags.map(tg => `<span>${esc(tg)}</span>`).join('')}</div>` : ''}
             <div class="rs-feat-foot" style="justify-content:flex-end">
               <strong class="xc-arr-link"><span>${en ? 'Read Paper' : '阅读详情'}</span><span class="xc-circ-arr"></span></strong>
             </div>
@@ -529,12 +499,11 @@
       const covHtml = fig
         ? `<img src="${esc(fig.src)}" alt="${esc(p.title)}" loading="lazy" decoding="async">`
         : `<div class="rc-host" data-research-cover="${pickCoverKey(p)}" aria-label="${esc(p.title)}"></div>`;
-      const topicLbl = TOPIC_META[p.topic] ? (en ? TOPIC_META[p.topic].en : TOPIC_META[p.topic].zh) : p.topic;
       return `
         <a class="rs-card" href="${url}">
           <div class="rs-card-cov">${covHtml}</div>
           <div class="rs-card-body">
-            <div class="rs-meta"><b class="c-blue">${esc(cleanVenue(p.venue))}</b><b class="c-gray">${esc(topicLbl)}</b><span>${esc(fmtDate(p.publish_month))}</span></div>
+            <div class="rs-meta"><span>${esc(fmtDate(p.publish_month))}</span></div>
             <h4>${esc(p.title)}</h4>
             <p>${esc(getSnippet(p))}</p>
           </div>
@@ -622,13 +591,10 @@
         <div class="paper-year-lbl">${esc(yr)}<span>${en ? `${list.length} paper${list.length > 1 ? 's' : ''}` : `${list.length} 篇`}</span></div>
         <div class="paper-list">
           ${list.map(p => {
-            const topicLbl = TOPIC_META[p.topic] ? (en ? TOPIC_META[p.topic].en : TOPIC_META[p.topic].zh) : p.topic;
             const detailUrl = `research-detail.html?id=${encodeURIComponent(p.id)}${langQ}`;
             return `
               <a class="paper-row" href="${detailUrl}">
                 <div class="paper-row-hd">
-                  <span class="p-cat">${esc(cleanVenue(p.venue))}</span>
-                  <span class="p-topic">${esc(topicLbl)}</span>
                   <span class="p-date">${esc(fmtDate(p.publish_month))}</span>
                 </div>
                 <h3>${esc(p.title)}</h3>

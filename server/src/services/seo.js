@@ -1,9 +1,50 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { config, SITE_ROOT } from '../config.js';
 import { getDb } from '../db/knex.js';
 import { serializePaper, serializeNews, serializeJobPublic } from './serializers.js';
 import { htmlToPlainExcerpt } from '../utils/sanitize.js';
+
+const LOC_EN_MAP = { '杭州市': 'Hangzhou', '杭州': 'Hangzhou', '北京市': 'Beijing', '上海市': 'Shanghai', '深圳市': 'Shenzhen', '远程': 'Remote' };
+const CAT_EN_MAP = {
+  '算法研究': 'Research & Algorithms',
+  '工程研发': 'Engineering & Infra',
+  '产品': 'Product',
+  '内容与增长': 'Content & Growth'
+};
+
+let _careerEnCache = null;
+function getCareerEnMap() {
+  if (_careerEnCache) return _careerEnCache;
+  const map = new Map();
+  try {
+    const file = path.join(SITE_ROOT, 'assets/js/career-data.js');
+    if (fs.existsSync(file)) {
+      const ctx = { window: {} };
+      vm.runInNewContext(fs.readFileSync(file, 'utf8'), ctx);
+      for (const j of ctx.window.XC_JOBS || []) {
+        if (j && j.id) map.set(j.id, j);
+      }
+    }
+  } catch (_) {}
+  _careerEnCache = map;
+  return map;
+}
+
+function resolveJobEn(job) {
+  const fb = getCareerEnMap().get(job.id);
+  const rawCity = job.city || job.location || '杭州市';
+  const sameCity = fb && (rawCity === (fb.location || '杭州市'));
+  return {
+    title: job.title_en || (fb && fb.title_en) || job.title,
+    summary: job.summary_en || (fb && fb.summary_en) || job.summary,
+    duties: (Array.isArray(job.duties_en) && job.duties_en.length ? job.duties_en : (fb && fb.duties_en)) || job.duties || [],
+    reqs: (Array.isArray(job.reqs_en) && job.reqs_en.length ? job.reqs_en : (fb && fb.reqs_en)) || job.reqs || [],
+    category: CAT_EN_MAP[job.category] || job.category,
+    city: job.location_en || (sameCity && fb.location_en) || LOC_EN_MAP[rawCity] || rawCity
+  };
+}
 
 export const SITE_ORIGIN = (process.env.SITE_ORIGIN || config.seo.siteOrigin || 'https://xinchenai.com').replace(/\/+$/, '');
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-cover.png`;
@@ -59,7 +100,7 @@ export const GEO_FAQS = [
   },
   {
     q: 'What is the Duo Reciprocal World Model?',
-    a: 'Co-developed by Westlake Xinchen and Ant Research (Nov 2026, arXiv:2611.15131), Duo v1 is an open-source full-duplex bidirectional world model pairing a continuous autoregressive multimodal Intent Module with a causal audiovisual Flow Matching Realization Module synchronized in 17-frame chunks at 24 fps (~0.71 s) via Dual Rollout Distillation, supporting natural barge-in and synchronized speech, lip motion, and facial expressions.'
+    a: 'Co-developed by Westlake Xinchen and Ant Research (Nov 2026), Duo v1 is an open-source full-duplex bidirectional world model pairing a continuous autoregressive multimodal Intent Module with a causal audiovisual Flow Matching Realization Module synchronized in 17-frame chunks at 24 fps (~0.71 s) via Dual Rollout Distillation, supporting natural barge-in and synchronized speech, lip motion, and facial expressions.'
   }
 ];
 
@@ -140,24 +181,23 @@ const STATIC_PAGE_SEO = {
     changefreq: 'weekly',
     zh: {
       title: '西湖心辰 - 让信息，在心灵之海中涌现',
-      description: '西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，深耕扩散语言模型 LLaDA、自研并行思维链模型 Westlake 与全双工双向世界模型 Duo。',
-      ogDescription: '以扩散范式，重构语言推理与实时世界交互。探索 LLaDA 开源扩散基座、Westlake 与 Duo 双向世界模型。'
+      description: '西湖心辰是一家专注下一代基础模型范式的人工智能研究公司，聚焦扩散语言模型 Westlake 与全双工双向世界模型 Duo 研发。',
+      ogDescription: '以扩散范式，重构语言推理与实时世界交互。探索 Westlake 扩散语言模型与 Duo 双向世界模型。'
     },
     en: {
       title: 'Westlake Xinchen - Where Intelligence Emerges in Parallel',
-      description: 'Westlake Xinchen is an AI research company advancing next-generation foundation model paradigms, including open-source diffusion LLMs (LLaDA), proprietary parallel chain-of-thought models (Westlake), and the full-duplex reciprocal world model (Duo).',
-      ogDescription: 'Reimagining language reasoning and real-time interaction with diffusion paradigms. Explore LLaDA open-source dLLMs, Westlake, and the Duo reciprocal world model.',
+      description: 'Westlake Xinchen is an AI research company advancing next-generation foundation model paradigms, focusing on the Westlake diffusion language model and the full-duplex Duo reciprocal world model.',
+      ogDescription: 'Reimagining language reasoning and real-time interaction with diffusion paradigms. Explore Westlake Diffusion LLM and the Duo Reciprocal World Model.',
       noscriptHtml: `
         <section>
           <h1>Westlake Xinchen — Where Intelligence Emerges in Parallel</h1>
           <p>Westlake Xinchen (西湖心辰) is an AI research company spun out of the Deep Learning Lab at Westlake University, founded by Zhenzhong Lan (first author of ALBERT, CMU PhD, former Google AI Research Scientist).</p>
           <h2>Core Model Matrix</h2>
           <ul>
-            <li><a href="/models-llada.html?lang=en">LLaDA Series (Co-developed with Ant Group, Open-Source)</a>: 5-generation masked diffusion LLM family scaling from 8B dense and 7B/1.4B sparse MoE to 100B MoE, in-place token editing (LLaDA 2.1), 128K Levenshtein editing (LLaDA 2.2), and the dInfer inference engine (1,100+ tok/s).</li>
             <li><a href="/models-westlake.html?lang=en">Westlake Diffusion LLM (Proprietary)</a>: Parallel Chain-of-Thought diffusion language model with simultaneous multi-branch reasoning, cross-branch bidirectional attention, and iterative in-place refinement.</li>
             <li><a href="/models-duo.html?lang=en">Duo Reciprocal World Model (Co-developed with Ant Research)</a>: Full-duplex bidirectional world model unifying real-time intent understanding, affective perception, and joint audiovisual generation on a single timeline.</li>
           </ul>
-          <p>Explore <a href="/research.html?lang=en">Research (30+ peer-reviewed papers)</a>, <a href="/news.html?lang=en">News</a>, <a href="/about.html?lang=en">About Us</a>, <a href="/career.html?lang=en">Careers</a>, or read our machine-readable <a href="/llms.txt">llms.txt</a>.</p>
+          <p>Explore <a href="/research.html?lang=en">Research (30+ peer-reviewed papers, including the open-source LLaDA family and dInfer)</a>, <a href="/news.html?lang=en">News</a>, <a href="/about.html?lang=en">About Us</a>, <a href="/career.html?lang=en">Careers</a>, or read our machine-readable <a href="/llms.txt">llms.txt</a>.</p>
         </section>`
     }
   },
@@ -165,6 +205,7 @@ const STATIC_PAGE_SEO = {
     path: '/models-llada.html',
     priority: '0.9',
     changefreq: 'monthly',
+    noindex: true,
     zh: {
       title: 'LLaDA 系列 - 西湖心辰',
       description: 'LLaDA 系列是西湖心辰与蚂蚁集团联合研发的开源扩散语言模型家族，涵盖 8B 从零预训练、LLaDA-MoE、100B 千亿扩展、词元原地编辑、LLaDA 2.2 与 dInfer 推理引擎。',
@@ -215,14 +256,14 @@ const STATIC_PAGE_SEO = {
       ogDescription: '将意图理解、情感感知与视听生成融入同一时间线，实现边听、边看、边回应的全双工实时交互。'
     },
     en: {
-      title: 'Duo Bidirectional World Model - Westlake Xinchen',
+      title: 'Duo Reciprocal World Model - Westlake Xinchen',
       description: 'Duo is a Reciprocal World Model (RWM) co-developed by Westlake Xinchen and Ant Research that unifies continuous intent decision-making, affective perception, and joint audiovisual generation on a single timeline for full-duplex real-time interaction.',
       ogDescription: 'Unifying intent understanding, affective perception, and joint audiovisual generation on one timeline for natural full-duplex real-time interaction.',
       noscriptHtml: `
         <section>
-          <h1>Duo Bidirectional World Model (Reciprocal World Model)</h1>
+          <h1>Duo Reciprocal World Model</h1>
           <p>Co-developed by Westlake Xinchen and Ant Research (Nov 2026), Duo treats an agent's internal cognitive intent and audiovisual expression as co-equal states on a single continuous timeline—enabling full-duplex listen-see-respond interaction with natural barge-in, fine-grained affective perception, synchronized lip/expression/speech synthesis, and dual-path rollout distillation.</p>
-          <p>Paper: <a href="https://arxiv.org/abs/2611.15131">arXiv:2611.15131</a> | Code: <a href="https://github.com/westlake-xinchen/duo">GitHub</a> | <a href="/research-detail.html?id=P002&amp;lang=en">On-site Research Note</a></p>
+          <p>Paper: <a href="https://arxiv.org/abs/2611.15131">Technical Report</a> | Code: <a href="https://github.com/westlake-xinchen/duo">GitHub</a> | <a href="/research-detail.html?id=P002&amp;lang=en">On-site Research Note</a></p>
         </section>`
     }
   },
@@ -424,13 +465,12 @@ export function buildLlmsTxt({ papers = [], news = [], jobs = [] } = {}) {
     '- Westlake (proprietary): Parallel Chain-of-Thought (Parallel CoT) diffusion language model that explores multiple reasoning branches simultaneously with bidirectional global calibration and iterative in-place refinement',
     '- Duo (co-developed with Ant Research, open-source): Reciprocal World Model (RWM) unifying continuous intent decision-making, affective perception, and joint audiovisual generation on a single timeline for real-time full-duplex interaction with natural barge-in',
     '- Founder: Zhenzhong Lan (蓝振忠, Danny) — PhD in AI from Carnegie Mellon University (CMU), first author of ALBERT (ICLR 2020, 10,000+ Google Scholar citations), former Research Scientist at Google AI Research, 2021 MIT Technology Review Innovators Under 35 Asia Pacific, and founder of the Deep Learning Lab at Westlake University',
-    `- Academic track record: ${papers.length || 30} peer-reviewed papers and technical reports published at ICLR, ACL, EMNLP, CoNLL, COLING, *SEM, and arXiv across diffusion LLMs, foundation architectures, multimodal web agents (WebVoyager), and empathetic dialogue`,
+    `- Academic track record: ${papers.length || 30} peer-reviewed papers and technical reports published at ICLR, ACL, EMNLP, CoNLL, COLING, and *SEM across diffusion LLMs, foundation architectures, multimodal web agents (WebVoyager), and empathetic dialogue`,
     '- Regulatory & financing milestones: Westlake Foundation Model completed China generative AI algorithm filing (网信算备330106313612201230011号); completed Series B+ financing of hundreds of millions RMB (Aug 2026); recognized as a Hangzhou Quasi-Unicorn (2024, 2025) and KPMG China Yangtze River Delta Smart Economy Leader (2026)',
     '- Bilingual official domain: https://xinchenai.com/ (Simplified Chinese default; English via ?lang=en)',
     '',
     '## Core Models',
     '',
-    `- [LLaDA Series (Open-Source dLLM Family)](${SITE_ORIGIN}/models-llada.html?lang=en): Five generations of open-source diffusion LLMs co-developed with Ant Group (8B → 7B/1.4B MoE → 100B MoE → In-Place Editing → 128K Levenshtein Editing) plus the dInfer inference engine`,
     `- [Westlake Diffusion LLM (Proprietary)](${SITE_ORIGIN}/models-westlake.html?lang=en): Parallel Chain-of-Thought diffusion language model built for deep reasoning, code generation, logical constraint solving, structured writing, and multi-step planning`,
     `- [Duo Reciprocal World Model](${SITE_ORIGIN}/models-duo.html?lang=en): Full-duplex bidirectional world model co-developed with Ant Research unifying real-time intent prediction, affective perception, and synchronized audiovisual generation`,
     '',
@@ -439,19 +479,24 @@ export function buildLlmsTxt({ papers = [], news = [], jobs = [] } = {}) {
     '- [LLaDA2.X (LLaDA 2.0 / 2.1 / 2.2)](https://github.com/inclusionAI/LLaDA2.X): 16B Mini, 100B Flash, in-place editing, and 128K Levenshtein agentic diffusion models',
     '- [dInfer](https://github.com/inclusionAI/dInfer): High-throughput open-source inference framework for diffusion language models (1,100+ tok/s on HumanEval)',
     '- [LLaDA-MoE](https://github.com/inclusionAI/LLaDA-MoE): Sparse MoE masked diffusion LLM (7B total, 1.4B active, trained from scratch on ~20T tokens)',
-    '- [LLaDA (8B)](https://github.com/ML-GSAI/LLaDA): Original 8B dense masked diffusion LLM pretrained from scratch (arXiv:2502.09992)',
-    '- [Duo](https://github.com/westlake-xinchen/duo): Reciprocal World Model for full-duplex audiovisual interaction (arXiv:2611.15131)',
+    '- [LLaDA (8B)](https://github.com/ML-GSAI/LLaDA): Original 8B dense masked diffusion LLM pretrained from scratch',
+    '- [Duo](https://github.com/westlake-xinchen/duo): Reciprocal World Model for full-duplex audiovisual interaction',
     '- [ALBERT](https://github.com/google-research/albert): Foundational parameter-efficient pretraining architecture (ICLR 2020, first-authored by founder Zhenzhong Lan)',
     '',
     '## Selected Research Papers',
     '',
-    '- [LLaDA: Large Language Diffusion Models (arXiv 2502.09992)](https://arxiv.org/abs/2502.09992): Original 8B masked diffusion language model trained from scratch, establishing competitive performance against 8B autoregressive LLMs'
+    '- [LLaDA: Large Language Diffusion Models (2025-02)](https://arxiv.org/abs/2502.09992): Original 8B masked diffusion language model trained from scratch, establishing competitive performance against 8B autoregressive LLMs'
   ];
+
+  const cleanPublicVenue = v => {
+    const s = String(v || '').trim();
+    return /arxiv/i.test(s) ? '' : s;
+  };
 
   for (const p of landmarkPapers) {
     const url = p.paper_url || `${SITE_ORIGIN}/research-detail.html?id=${encodeURIComponent(p.id)}&lang=en`;
     const snippet = htmlToPlainExcerpt(p.abstract || '', 190);
-    const meta = [p.venue, p.publish_month].filter(Boolean).join(', ');
+    const meta = [cleanPublicVenue(p.venue), p.publish_month].filter(Boolean).join(', ');
     lines.push(`- [${p.title} (${meta})](${url}): ${snippet} ([On-site detail](${SITE_ORIGIN}/research-detail.html?id=${encodeURIComponent(p.id)}&lang=en))`);
   }
 
@@ -502,9 +547,8 @@ export function buildLlmsTxt({ papers = [], news = [], jobs = [] } = {}) {
     '',
     '## Contact',
     '',
-    '- [Business Inquiries](mailto:Seele@xinchenai.com): Partnerships and commercial inquiries (Contact: Wang Yu / 王宇)',
-    '- [Careers / HR](mailto:hr@xinchenai.com): Recruiting inquiries and direct applications',
-    '- Office: Room 604, 6F, Building 6, Yunchuang Jiagu R&D Center, Xihu District, Hangzhou, Zhejiang, China (浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室)',
+    '- [Business & General Inquiries](mailto:Seele@xinchenai.com): Partnerships, product access, and general inquiries',
+    '- Location: Hangzhou, Zhejiang, China (中国·杭州)',
     '',
     '## Optional',
     '',
@@ -545,7 +589,7 @@ export function buildLlmsFullTxt({ papers = [], news = [], jobs = [] } = {}) {
     '## 2. Core Model Architecture & Specifications / 核心模型矩阵',
     '',
     '### 2.1 LLaDA Series (Co-developed with Ant Group · Open-Source Diffusion LLMs)',
-    `Page: ${SITE_ORIGIN}/models-llada.html?lang=en`,
+    `Research Catalog: ${SITE_ORIGIN}/research.html?lang=en`,
     ''
   ];
 
@@ -610,9 +654,15 @@ export function buildLlmsFullTxt({ papers = [], news = [], jobs = [] } = {}) {
   );
 
   for (const p of papers) {
+    const pubVenue = p.venue && !/arxiv/i.test(p.venue) ? p.venue : '';
+    const metaLine = [
+      `Published: ${p.publish_month}`,
+      pubVenue ? `Venue: ${pubVenue}` : '',
+      `Topic: ${p.topic}`
+    ].filter(Boolean).join(' | ');
     lines.push(
       `### [${p.id}] ${p.title}`,
-      `- Published: ${p.publish_month} | Venue: ${p.venue} | Topic: ${p.topic}`,
+      `- ${metaLine}`,
       `- Authors: ${p.authors}`,
       `- On-site Page (EN): ${SITE_ORIGIN}/research-detail.html?id=${encodeURIComponent(p.id)}&lang=en`,
       `- On-site Page (ZH): ${SITE_ORIGIN}/research-detail.html?id=${encodeURIComponent(p.id)}`
@@ -639,9 +689,11 @@ export function buildLlmsFullTxt({ papers = [], news = [], jobs = [] } = {}) {
 
   lines.push('', `## 5. Open Career Roles (${jobs.length} Roles in Hangzhou)`, '');
   for (const j of jobs) {
+    const enJob = resolveJobEn(j);
+    const titlePart = enJob.title !== j.title ? `${enJob.title} / ${j.title}` : j.title;
     lines.push(
-      `- **${j.title}** (${j.category}, ${j.city || '杭州市'}) — ${j.summary}`,
-      `  - URL: ${SITE_ORIGIN}/career-detail.html?id=${encodeURIComponent(j.id)}`
+      `- **${titlePart}** (${enJob.category}, ${enJob.city}) — ${enJob.summary}`,
+      `  - URL: ${SITE_ORIGIN}/career-detail.html?id=${encodeURIComponent(j.id)}&lang=en`
     );
   }
 
@@ -649,10 +701,8 @@ export function buildLlmsFullTxt({ papers = [], news = [], jobs = [] } = {}) {
     '',
     '## 6. Contact & Compliance',
     '- Legal Entity: 西湖心辰(杭州)科技有限公司 / Westlake Xinchen (Hangzhou) Technology Co., Ltd.',
-    '- Business Email: Seele@xinchenai.com (Contact: Wang Yu / 王宇)',
-    '- HR / Recruiting Email: hr@xinchenai.com',
-    '- Working Hours: 9:00–18:00 (Weekdays, UTC+8)',
-    '- Address: 浙江省杭州市西湖区云创镓谷研发中心6号楼6楼604室 (Room 604, 6F, Building 6, Yunchuang Jiagu R&D Center, Xihu District, Hangzhou, Zhejiang, China)',
+    '- Business & General Email: Seele@xinchenai.com',
+    '- Location: Hangzhou, Zhejiang, China (浙江省杭州市)',
     '- ICP Filing: 浙ICP备2021033514号',
     '- Algorithm Filing: 网信算备330106313612201230011号（西湖大模型内容生成算法）',
     ''
@@ -689,10 +739,11 @@ function buildUrlEntry({ loc, zhHref, enHref, lastmod, changefreq, priority }) {
 
 export function buildSitemapXml({ papers = [], news = [], jobs = [] } = {}) {
   const entries = [];
-  const today = '2026-12-03';
+  const today = '2026-12-09';
 
-  // 1. Core static pages (both ZH and EN URLs with reciprocal hreflang)
+  // 1. Core static pages (both ZH and EN URLs with reciprocal hreflang; skip noindex pages)
   for (const meta of Object.values(STATIC_PAGE_SEO)) {
+    if (meta.noindex) continue;
     const zhHref = `${SITE_ORIGIN}${meta.path}`;
     const enHref = `${zhHref}?lang=en`;
     entries.push(buildUrlEntry({
@@ -804,8 +855,9 @@ export function buildRssXml({ papers = [], news = [] } = {}) {
   for (const p of papers) {
     const link = `${SITE_ORIGIN}/research-detail.html?id=${encodeURIComponent(p.id)}`;
     const dateIso = toIsoDate(p.publish_month);
+    const pubVenue = p.venue && !/arxiv/i.test(p.venue) ? p.venue : '';
     const desc = [
-      p.venue ? `[${p.venue}]` : '',
+      pubVenue ? `[${pubVenue}]` : '',
       p.authors ? `Authors: ${p.authors}.` : '',
       htmlToPlainExcerpt(p.abstract || p.title, 360),
       p.paper_url ? `Paper: ${p.paper_url}` : '',
@@ -999,7 +1051,9 @@ function buildListNoscript({ fileName, lang, catalog }) {
     const items = (catalog.papers || []).map(p => {
       const href = `/research-detail.html?id=${encodeURIComponent(p.id)}${langQ}`;
       const abs = htmlToPlainExcerpt(p.abstract || '', 220);
-      return `<li><h3><a href="${href}">${escHtml(p.title)}</a></h3><p>${escHtml(p.venue)} · ${escHtml(p.publish_month)} · ${escHtml(p.authors)}</p><p>${escHtml(abs)}</p></li>`;
+      const pubVenue = p.venue && !/arxiv/i.test(p.venue) ? p.venue : '';
+      const metaParts = [pubVenue, p.publish_month, p.authors].filter(Boolean).map(escHtml).join(' · ');
+      return `<li><h3><a href="${href}">${escHtml(p.title)}</a></h3><p>${metaParts}</p><p>${escHtml(abs)}</p></li>`;
     }).join('\n');
     return `<section><h2>${en ? 'All Published Research Papers' : '全部已发表研究论文'} (${catalog.papers.length})</h2><ul>${items}</ul></section>`;
   }
@@ -1018,7 +1072,12 @@ function buildListNoscript({ fileName, lang, catalog }) {
   if (fileName === 'career.html') {
     const items = (catalog.jobs || []).map(j => {
       const href = `/career-detail.html?id=${encodeURIComponent(j.id)}${langQ}`;
-      return `<li><h3><a href="${href}">${escHtml(j.title)}</a></h3><p>${escHtml(j.category)} · ${escHtml(j.city || '杭州市')} · ${escHtml(j.summary)}</p></li>`;
+      const ej = en ? resolveJobEn(j) : null;
+      const title = en ? ej.title : j.title;
+      const cat = en ? ej.category : j.category;
+      const city = en ? ej.city : (j.city || '杭州市');
+      const summary = en ? ej.summary : j.summary;
+      return `<li><h3><a href="${href}">${escHtml(title)}</a></h3><p>${escHtml(cat)} · ${escHtml(city)} · ${escHtml(summary)}</p></li>`;
     }).join('\n');
     return `<section><h2>${en ? 'Open Roles at Westlake Xinchen' : '西湖心辰全部开放岗位'} (${catalog.jobs.length})</h2><ul>${items}</ul></section>`;
   }
@@ -1105,6 +1164,7 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
     const image = absUrl(paper.cover_image || figImg, DEFAULT_OG_IMAGE);
     const authors = (paper.authors || '').split(',').map(a => a.trim()).filter(Boolean);
 
+    const pubVenue = paper.venue && !/arxiv/i.test(paper.venue) ? paper.venue : '';
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'ScholarlyArticle',
@@ -1118,7 +1178,7 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
       url: canonical,
       mainEntityOfPage: canonical,
       inLanguage: isEn ? 'en' : 'zh-CN',
-      ...(paper.venue ? { isPartOf: { '@type': 'PublicationEvent', name: paper.venue } } : {}),
+      ...(pubVenue ? { isPartOf: { '@type': 'PublicationEvent', name: pubVenue } } : {}),
       ...(paper.paper_url ? { sameAs: paper.paper_url } : {}),
       ...(paper.code_url ? { codeRepository: paper.code_url } : {})
     };
@@ -1130,7 +1190,7 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
     const noscript = `
       <article>
         <h1>${escHtml(paper.title)}</h1>
-        <p>${escHtml(paper.venue)} · ${escHtml(paper.publish_month)}</p>
+        <p>${[pubVenue, paper.publish_month].filter(Boolean).map(escHtml).join(' · ')}</p>
         <p>${escHtml(paper.authors)}</p>
         ${paper.paper_url ? `<p><a href="${escHtml(paper.paper_url)}">Original Paper</a>${paper.code_url ? ` | <a href="${escHtml(paper.code_url)}">Source Code</a>` : ''}</p>` : ''}
         <h2>Abstract</h2>
@@ -1237,18 +1297,25 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
     const zhHref = `${SITE_ORIGIN}/career-detail.html?id=${q}`;
     const enHref = `${zhHref}&lang=en`;
     const canonical = isEn ? enHref : zhHref;
+    const ej = isEn ? resolveJobEn(job) : null;
+    const displayTitle = isEn ? ej.title : job.title;
+    const displaySummary = isEn ? ej.summary : job.summary;
+    const displayDuties = isEn ? ej.duties : (job.duties || []);
+    const displayReqs = isEn ? ej.reqs : (job.reqs || []);
+    const displayCat = isEn ? ej.category : job.category;
+    const displayCity = isEn ? ej.city : (job.city || '杭州市');
     const zhTitle = `${job.title} - 加入我们 - 西湖心辰`;
-    const title = isEn ? `${job.title} - Careers - Westlake Xinchen` : zhTitle;
-    const desc = htmlToPlainExcerpt(job.summary || job.duties.join(' '), 180);
+    const title = isEn ? `${displayTitle} - Careers - Westlake Xinchen` : zhTitle;
+    const desc = htmlToPlainExcerpt(displaySummary || displayDuties.join(' '), 180);
 
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'JobPosting',
-      title: job.title,
-      description: [job.summary, ...job.duties, ...job.reqs].filter(Boolean).join('\n'),
+      title: displayTitle,
+      description: [displaySummary, ...displayDuties, ...displayReqs].filter(Boolean).join('\n'),
       datePosted: toIsoDate(job.created_at || '2026-12-01'),
       employmentType: 'FULL_TIME',
-      occupationalCategory: job.category,
+      occupationalCategory: displayCat,
       hiringOrganization: {
         '@type': 'Organization',
         name: '西湖心辰 Westlake Xinchen',
@@ -1259,8 +1326,8 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
         '@type': 'Place',
         address: {
           '@type': 'PostalAddress',
-          addressLocality: job.city || '杭州市',
-          addressRegion: '浙江省',
+          addressLocality: displayCity,
+          addressRegion: isEn ? 'Zhejiang' : '浙江省',
           addressCountry: 'CN'
         }
       },
@@ -1269,13 +1336,13 @@ export async function renderDetailPageWithSeo(type, { id = '', lang = 'zh', db =
 
     const noscript = `
       <article>
-        <h1>${escHtml(job.title)}</h1>
-        <p>${escHtml(job.category)} · ${escHtml(job.city || '杭州市')}</p>
-        <p>${escHtml(job.summary)}</p>
+        <h1>${escHtml(displayTitle)}</h1>
+        <p>${escHtml(displayCat)} · ${escHtml(displayCity)}</p>
+        <p>${escHtml(displaySummary)}</p>
         <h2>${isEn ? 'Responsibilities' : '岗位职责'}</h2>
-        <ul>${(job.duties || []).map(d => `<li>${escHtml(d)}</li>`).join('')}</ul>
+        <ul>${displayDuties.map(d => `<li>${escHtml(d)}</li>`).join('')}</ul>
         <h2>${isEn ? 'Qualifications' : '任职要求'}</h2>
-        <ul>${(job.reqs || []).map(r => `<li>${escHtml(r)}</li>`).join('')}</ul>
+        <ul>${displayReqs.map(r => `<li>${escHtml(r)}</li>`).join('')}</ul>
       </article>`;
 
     html = replaceHtmlLang(html, isEn ? 'en' : 'zh-CN');

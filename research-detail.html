@@ -352,13 +352,16 @@ html:not([lang="en"]) .art-hd h1,
   }
 
   const fmtDate = s => String(s || '').replace(/-/g, '.');
-  const cleanVenue = v => String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
+  const cleanVenue = v => {
+    const s = String(v || '').replace(/\s*·\s*\d{4}$/, '').trim();
+    return /arxiv/i.test(s) ? '' : s;
+  };
+  const cleanBibtex = b => String(b || '').replace(/^\s*journal=\{arXiv preprint[^}]*\},?\n?/gmi, '  note={Technical Report},\n');
   const highlightAuthor = s => esc(s).replace(/\b(Zhenzhong Lan)\b/gi, '<b>$1</b>');
 
   function getPaperSourceLabel(url, en) {
     if (!url) return en ? 'Paper' : '论文原文';
     const u = url.toLowerCase();
-    if (u.includes('arxiv.org')) return 'arXiv';
     if (u.includes('aclanthology.org')) return 'ACL Anthology';
     if (u.includes('openreview.net')) return 'OpenReview';
     if (u.includes('github.com')) return en ? 'Technical Report' : '技术报告 PDF';
@@ -423,11 +426,7 @@ html:not([lang="en"]) .art-hd h1,
       document.title = pageTitle;
     }
 
-    const topicLbl = TOPIC_LABELS[paper.topic] ? (en ? TOPIC_LABELS[paper.topic].en : TOPIC_LABELS[paper.topic].zh) : paper.topic;
-    document.getElementById('paperMetaTop').innerHTML = `
-      <b>${esc(cleanVenue(paper.venue))}</b>
-      <em>${esc(topicLbl)}</em>
-      <span>${esc(fmtDate(paper.publish_month))}</span>`;
+    document.getElementById('paperMetaTop').innerHTML = `<span>${esc(fmtDate(paper.publish_month))}</span>`;
     document.getElementById('paperTitle').textContent = paper.title;
     renderAuthors(en);
 
@@ -499,7 +498,7 @@ html:not([lang="en"]) .art-hd h1,
       srcLinks.push(`<a href="${esc(paper.demo_url)}" target="_blank" rel="noopener noreferrer">Demo ↗</a>`);
     }
     document.getElementById('paperSourceLinks').innerHTML = srcLinks.join('<span class="rd-source-sep" aria-hidden="true">/</span>');
-    document.getElementById('paperBibtex').textContent = paper.bibtex;
+    document.getElementById('paperBibtex').textContent = cleanBibtex(paper.bibtex);
 
     // 仅在论文包含真实配图时展示头图
     const visBox = document.getElementById('paperVisualBox');

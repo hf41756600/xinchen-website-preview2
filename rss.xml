@@ -37,7 +37,7 @@
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P002</guid>
       <pubDate>Sun, 01 Nov 2026 08:00:00 GMT</pubDate>
       <category>world</category>
-      <description>[arXiv 2026] Authors: Hengyuan Cao, Biao Gong, Guoshan Lu, Qiyuan Zhang, Lin Liu, Yiding Tian, Yilei Jiang, Yuxin Ma, Chengzhang Wu, Kun Chen, Yiqian Xie, Ting Liu, Xin Zheng, Xijun Gu, Tianren Ma, Jiancheng Pan, Chi Zhang, Xuzhe Zheng, Siyi Li, Zhenzhong Lan. In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time. The RWM treats intelligence and physical reality as equally fundamental to what constitutes a world. Existing world models largely focus on simulating the latter,… Paper: https://arxiv.org/abs/2611.15131 Code: https://github.com/westlake-xinchen/duo</description>
+      <description>Authors: Hengyuan Cao, Biao Gong, Guoshan Lu, Qiyuan Zhang, Lin Liu, Yiding Tian, Yilei Jiang, Yuxin Ma, Chengzhang Wu, Kun Chen, Yiqian Xie, Ting Liu, Xin Zheng, Xijun Gu, Tianren Ma, Jiancheng Pan, Chi Zhang, Xuzhe Zheng, Siyi Li, Zhenzhong Lan. In this report, we introduce the Reciprocal World Model (RWM) and present Duo v1, a full-duplex world model that continuously perceives audiovisual inputs while responding to users in real time. The RWM treats intelligence and physical reality as equally fundamental to what constitutes a world. Existing world models largely focus on simulating the latter,… Paper: https://arxiv.org/abs/2611.15131 Code: https://github.com/westlake-xinchen/duo</description>
     </item>
     <item>
       <title>西湖心辰入选毕马威中国长三角智能经济新质领袖榜单 | Westlake Xinchen Named to KPMG China Yangtze River Delta Smart Economy Leaders List</title>
@@ -125,7 +125,7 @@
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P011</guid>
       <pubDate>Sun, 01 Feb 2026 08:00:00 GMT</pubDate>
       <category>diffusion</category>
-      <description>[arXiv 2026] Authors: Tiwei Bie, Maosong Cao, Xiang Cao, Bingsen Chen, Fuyuan Chen, Kun Chen, Lun Du, Daozhuo Feng, Haibo Feng, Mingliang Gong, Zhuocheng Gong, Yanmei Gu, Jian Guan, Kaiyuan Guan, Hongliang He, Zenan Huang, Juyong Jiang, Zhonghui Jiang, Zhenzhong Lan, Chengxi Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Yuan Lu, Yuxin Ma, Xingyu Mou, Zhenxuan Pan, Kaida Qiu, Yuji Ren, Jianfeng Tan, Yiding Tian, Zian Wang, Lanning Wei, Tao Wu, Yipeng Xing, Wentao Ye, Liangyu Zha, Tianze Zhang, Xiaolu Zhang, Junbo Zhao, Da Zheng, Hao Zhong, Wanli Zhong, Jun Zhou, Junlin Zhou, Liwang Zhu, Muzhi Zhu, Yihong Zhuang. While LLaDA2.0 showcased the scaling potential of 100B-level block-diffusion models and their inherent parallelization, the delicate equilibrium between decoding speed and generation quality has remained an elusive frontier. We unveil LLaDA2.1, a paradigm shift designed to transcend this trade-off. By seamlessly weaving Token-to-Token (T2T) editing into the… Paper: https://arxiv.org/abs/2602.08676 Code: https://github.com/inclusionAI/LLaDA2.X</description>
+      <description>Authors: Tiwei Bie, Maosong Cao, Xiang Cao, Bingsen Chen, Fuyuan Chen, Kun Chen, Lun Du, Daozhuo Feng, Haibo Feng, Mingliang Gong, Zhuocheng Gong, Yanmei Gu, Jian Guan, Kaiyuan Guan, Hongliang He, Zenan Huang, Juyong Jiang, Zhonghui Jiang, Zhenzhong Lan, Chengxi Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Yuan Lu, Yuxin Ma, Xingyu Mou, Zhenxuan Pan, Kaida Qiu, Yuji Ren, Jianfeng Tan, Yiding Tian, Zian Wang, Lanning Wei, Tao Wu, Yipeng Xing, Wentao Ye, Liangyu Zha, Tianze Zhang, Xiaolu Zhang, Junbo Zhao, Da Zheng, Hao Zhong, Wanli Zhong, Jun Zhou, Junlin Zhou, Liwang Zhu, Muzhi Zhu, Yihong Zhuang. While LLaDA2.0 showcased the scaling potential of 100B-level block-diffusion models and their inherent parallelization, the delicate equilibrium between decoding speed and generation quality has remained an elusive frontier. We unveil LLaDA2.1, a paradigm shift designed to transcend this trade-off. By seamlessly weaving Token-to-Token (T2T) editing into the… Paper: https://arxiv.org/abs/2602.08676 Code: https://github.com/inclusionAI/LLaDA2.X</description>
     </item>
     <item>
       <title>[Research] LLaDA2.0: Scaling Up Diffusion Language Models to 100B</title>
@@ -133,7 +133,7 @@
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P025</guid>
       <pubDate>Mon, 01 Dec 2025 08:00:00 GMT</pubDate>
       <category>diffusion</category>
-      <description>[arXiv 2025] Authors: Tiwei Bie, Maosong Cao, Kun Chen, Lun Du, Mingliang Gong, Zhuochen Gong, Yanmei Gu, Jiaqi Hu, Zenan Huang, Zhenzhong Lan, Chengxi Li, Chongxuan Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Xiaocheng Lu, Yuxin Ma, Jianfeng Tan, Lanning Wei, Ji-Rong Wen, Yipeng Xing, Xiaolu Zhang, Junbo Zhao, Da Zheng, Jun Zhou, Junlin Zhou, Zhanchao Zhou, Liwang Zhu, Yihong Zhuang. This paper presents LLaDA2.0—a family of discrete diffusion large language models (dLLM) scaling up to 100B total parameters through systematic conversion from autoregressive (AR) models—establishing a new paradigm for frontier-scale deployment. Instead of costly training from scratch, LLaDA2.0 upholds knowledge inheritance, progressive adaptation, and… Paper: https://arxiv.org/abs/2512.15745 Code: https://github.com/inclusionAI/LLaDA2.X</description>
+      <description>Authors: Tiwei Bie, Maosong Cao, Kun Chen, Lun Du, Mingliang Gong, Zhuochen Gong, Yanmei Gu, Jiaqi Hu, Zenan Huang, Zhenzhong Lan, Chengxi Li, Chongxuan Li, Jianguo Li, Zehuan Li, Huabin Liu, Lin Liu, Guoshan Lu, Xiaocheng Lu, Yuxin Ma, Jianfeng Tan, Lanning Wei, Ji-Rong Wen, Yipeng Xing, Xiaolu Zhang, Junbo Zhao, Da Zheng, Jun Zhou, Junlin Zhou, Zhanchao Zhou, Liwang Zhu, Yihong Zhuang. This paper presents LLaDA2.0—a family of discrete diffusion large language models (dLLM) scaling up to 100B total parameters through systematic conversion from autoregressive (AR) models—establishing a new paradigm for frontier-scale deployment. Instead of costly training from scratch, LLaDA2.0 upholds knowledge inheritance, progressive adaptation, and… Paper: https://arxiv.org/abs/2512.15745 Code: https://github.com/inclusionAI/LLaDA2.X</description>
     </item>
     <item>
       <title>[Research] Do Large Language Models Truly Grasp Addition? A Rule-Focused Diagnostic Using Two-Integer Arithmetic</title>
@@ -149,7 +149,7 @@
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P029</guid>
       <pubDate>Wed, 01 Oct 2025 08:00:00 GMT</pubDate>
       <category>diffusion</category>
-      <description>[arXiv 2025] Authors: Yuxin Ma, Lun Du, Lanning Wei, Kun Chen, Qian Xu, Kangyu Wang, Guofeng Feng, Guoshan Lu, Lin Liu, Xiaojing Qi, Xinyuan Zhang, Zhen Tao, Haibo Feng, Ziyun Jiang, Ying Xu, Zenan Huang, Yihong Zhuang, Haokai Xu, Jiaqi Hu, Zhenzhong Lan, Junbo Zhao, Jianguo Li, Da Zheng. Diffusion-based large language models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs, leveraging denoising-based generation to enable inherent parallelism, yet widespread adoption remains constrained by the lack of a standardized and efficient inference framework. We present dInfer, an efficient and extensible framework for dLLM… Paper: https://arxiv.org/abs/2510.08666 Code: https://github.com/inclusionAI/dInfer</description>
+      <description>Authors: Yuxin Ma, Lun Du, Lanning Wei, Kun Chen, Qian Xu, Kangyu Wang, Guofeng Feng, Guoshan Lu, Lin Liu, Xiaojing Qi, Xinyuan Zhang, Zhen Tao, Haibo Feng, Ziyun Jiang, Ying Xu, Zenan Huang, Yihong Zhuang, Haokai Xu, Jiaqi Hu, Zhenzhong Lan, Junbo Zhao, Jianguo Li, Da Zheng. Diffusion-based large language models (dLLMs) have emerged as a promising alternative to autoregressive (AR) LLMs, leveraging denoising-based generation to enable inherent parallelism, yet widespread adoption remains constrained by the lack of a standardized and efficient inference framework. We present dInfer, an efficient and extensible framework for dLLM… Paper: https://arxiv.org/abs/2510.08666 Code: https://github.com/inclusionAI/dInfer</description>
     </item>
     <item>
       <title>[Research] LLaDA-MoE: A Sparse MoE Diffusion Language Model</title>
@@ -157,7 +157,7 @@
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P030</guid>
       <pubDate>Mon, 01 Sep 2025 08:00:00 GMT</pubDate>
       <category>diffusion</category>
-      <description>[arXiv 2025] Authors: Fengqi Zhu, Zebin You, Yipeng Xing, Zenan Huang, Lin Liu, Yihong Zhuang, Guoshan Lu, Kangyu Wang, Xudong Wang, Lanning Wei, Hongrui Guo, Jiaqi Hu, Wentao Ye, Tieyuan Chen, Chenchen Li, Chengfu Tang, Haibo Feng, Jun Hu, Jun Zhou, Xiaolu Zhang, Zhenzhong Lan, Junbo Zhao, Da Zheng, Chongxuan Li, Jianguo Li, Ji-Rong Wen. We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive performance with significantly reduced computational overhead by maintaining a 7B-parameter capacity while activating only 1.4B parameters during inference. Our empirical… Paper: https://arxiv.org/abs/2509.24389 Code: https://github.com/inclusionAI/LLaDA-MoE</description>
+      <description>Authors: Fengqi Zhu, Zebin You, Yipeng Xing, Zenan Huang, Lin Liu, Yihong Zhuang, Guoshan Lu, Kangyu Wang, Xudong Wang, Lanning Wei, Hongrui Guo, Jiaqi Hu, Wentao Ye, Tieyuan Chen, Chenchen Li, Chengfu Tang, Haibo Feng, Jun Hu, Jun Zhou, Xiaolu Zhang, Zhenzhong Lan, Junbo Zhao, Da Zheng, Chongxuan Li, Jianguo Li, Ji-Rong Wen. We introduce LLaDA-MoE, a large language diffusion model with the Mixture-of-Experts (MoE) architecture, trained from scratch on approximately 20T tokens. LLaDA-MoE achieves competitive performance with significantly reduced computational overhead by maintaining a 7B-parameter capacity while activating only 1.4B parameters during inference. Our empirical… Paper: https://arxiv.org/abs/2509.24389 Code: https://github.com/inclusionAI/LLaDA-MoE</description>
     </item>
     <item>
       <title>[Research] NOVA: An Iterative Planning Framework for Enhancing Scientific Innovation with Large Language Models</title>
@@ -248,54 +248,6 @@
       <description>PsyGUARD、SMILE与咨访关系理解研究，分别探索风险识别、多轮对话数据及关系评估。</description>
     </item>
     <item>
-      <title>心辰 Lingo 亮相 2024 云栖大会，展示端到端语音交互 | Xinchen Lingo Showcases End-to-End Voice Interaction at Apsara Conference 2024</title>
-      <link>https://xinchenai.com/news-detail.html?id=W018</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W018</guid>
-      <pubDate>Wed, 25 Sep 2024 08:00:00 GMT</pubDate>
-      <category>公司新闻</category>
-      <description>2024年云栖大会期间，西湖心辰携端到端通用语音大模型“心辰Lingo”参展，展示我们在语音理解、自然语言交互与语音生成方面的研发成果。</description>
-    </item>
-    <item>
-      <title>西湖心辰出席 S 创上海 2024，分享多模态 AI 应用实践 | Westlake Xinchen Shares Multimodal AI Practices at Slush Shanghai 2024</title>
-      <link>https://xinchenai.com/news-detail.html?id=W017</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W017</guid>
-      <pubDate>Wed, 25 Sep 2024 08:00:00 GMT</pubDate>
-      <category>公司新闻</category>
-      <description>近日，西湖心辰联合创始人兼首席运营官俞佳受邀出席S创上海2024科技创新大会，参与实时AI主题圆桌讨论，分享公司在端到端多模态模型及应用落地方面的实践。</description>
-    </item>
-    <item>
-      <title>西湖心辰亮相 2024 服贸会，展示心辰 Lingo 及合作产品 | Westlake Xinchen Exhibits Xinchen Lingo and Partner Products at CIFTIS 2024</title>
-      <link>https://xinchenai.com/news-detail.html?id=A142</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A142</guid>
-      <pubDate>Thu, 12 Sep 2024 08:00:00 GMT</pubDate>
-      <category>公司新闻</category>
-      <description>AI智能服务机器人与汤姆猫儿童陪伴机器人展示端到端语音模型的应用。</description>
-    </item>
-    <item>
-      <title>聊会小天亮相外滩大会，共探 AI 心理陪伴的公益实践 | Westlake Xinchen Explores AI Emotional Companionship for Social Good at Inclusion Conference</title>
-      <link>https://xinchenai.com/news-detail.html?id=A144</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A144</guid>
-      <pubDate>Fri, 06 Sep 2024 08:00:00 GMT</pubDate>
-      <category>公司新闻</category>
-      <description>围绕医疗健康与公益议题，分享公益AI心理陪伴产品的研发思路和交互探索。</description>
-    </item>
-    <item>
-      <title>西湖心辰创始人蓝振忠获 2024 年度 InTech 科技奖 | Founder Zhenzhong Lan Receives 2024 InTech Award</title>
-      <link>https://xinchenai.com/news-detail.html?id=A143</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A143</guid>
-      <pubDate>Thu, 05 Sep 2024 08:00:00 GMT</pubDate>
-      <category>公司新闻</category>
-      <description>持续探索大模型、语音交互与情感理解，让研究成果服务实际沟通需求。</description>
-    </item>
-    <item>
-      <title>心辰 Lingo 正式发布，推进端到端语音交互 | Westlake Xinchen Launches Xinchen Lingo for End-to-End Voice Interaction</title>
-      <link>https://xinchenai.com/news-detail.html?id=A042</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A042</guid>
-      <pubDate>Thu, 05 Sep 2024 08:00:00 GMT</pubDate>
-      <category>模型与产品</category>
-      <description>从语音理解到自然表达，心辰Lingo面向持续沟通场景构建端到端交互能力。</description>
-    </item>
-    <item>
       <title>聊会小天支付宝小程序上线，拓展多端 AI 心理陪伴服务 | AI Emotional Companion Mini Program Launches on Alipay</title>
       <link>https://xinchenai.com/news-detail.html?id=W021</link>
       <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W021</guid>
@@ -304,28 +256,76 @@
       <description>聊会小天支付宝小程序正式上线，进一步拓展微信、支付宝及H5等多端服务渠道，让用户能够在熟悉的平台上获得AI情感陪伴。</description>
     </item>
     <item>
-      <title>心辰 Lingo 技术观察：端到端语音交互的能力与应用 | Technical Note on Xinchen Lingo: Capabilities and Applications of End-to-End Voice Interaction</title>
-      <link>https://xinchenai.com/news-detail.html?id=W022</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W022</guid>
-      <pubDate>Tue, 20 Aug 2024 08:00:00 GMT</pubDate>
-      <category>技术动态</category>
-      <description>语音承载着语义、语气、节奏和情绪等多种交流信息。西湖心辰研发心辰Lingo端到端语音大模型，希望将这些信息更充分地融入AI的理解与回应过程，为持续、自然的人机交流提供基础。</description>
-    </item>
-    <item>
-      <title>从理解声音到理解交流：心辰 Lingo 的研发方向 | From Understanding Sound to Understanding Conversation: The Direction of Xinchen Lingo</title>
-      <link>https://xinchenai.com/news-detail.html?id=W023</link>
-      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W023</guid>
-      <pubDate>Fri, 09 Aug 2024 08:00:00 GMT</pubDate>
-      <category>技术动态</category>
-      <description>2024年8月1日，西湖心辰公布心辰Lingo端到端语音大模型。围绕“打造陪伴10亿人的AI伙伴”的愿景，我们将对自然语言与情感交互的研究进一步延伸到语音场景。</description>
-    </item>
-    <item>
       <title>[Research] WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models</title>
       <link>https://xinchenai.com/research-detail.html?id=P058</link>
       <guid isPermaLink="true">https://xinchenai.com/research-detail.html?id=P058</guid>
       <pubDate>Thu, 01 Aug 2024 08:00:00 GMT</pubDate>
       <category>world</category>
       <description>[ACL 2024] Authors: Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, Dong Yu. The rapid advancement of large language models (LLMs) has led to a new era marked by the development of autonomous applications in real-world scenarios, which drives innovation in creating advanced web agents. Existing web agents typically only handle one input modality and are evaluated only in simplified web simulators or static web snapshots, greatly… Paper: https://aclanthology.org/2024.acl-long.371/</description>
+    </item>
+    <item>
+      <title>市一小西上线，推进 AI 心理支持与多模态报告解读 | Hospital AI Assistant Launches for Psychological Support and Multimodal Report Interpretation</title>
+      <link>https://xinchenai.com/news-detail.html?id=A138</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A138</guid>
+      <pubDate>Wed, 24 Jul 2024 08:00:00 GMT</pubDate>
+      <category>公司新闻</category>
+      <description>西湖大学深度学习实验室与杭州市第一人民医院联合探索面向公众的智能健康服务。</description>
+    </item>
+    <item>
+      <title>AI 情感陪伴的研发实践：长程对话、记忆与用户信任 | Engineering AI Emotional Companionship: Long-Term Dialogue, Memory, and User Trust</title>
+      <link>https://xinchenai.com/news-detail.html?id=W028</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W028</guid>
+      <pubDate>Thu, 04 Jul 2024 08:00:00 GMT</pubDate>
+      <category>技术动态</category>
+      <description>情感陪伴是西湖心辰长期关注的AI应用方向。围绕用户在日常交流中的需求，我们持续研究长程对话、情感感知和个性化表达，希望让AI能够理解连续发生的交流，并保持稳定、连贯的回应。</description>
+    </item>
+    <item>
+      <title>聊会小天亮相全国大中学生心理健康日主题活动 | Westlake Xinchen Participates in National Youth Mental Health Day Initiative</title>
+      <link>https://xinchenai.com/news-detail.html?id=A055</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A055</guid>
+      <pubDate>Sat, 25 May 2024 08:00:00 GMT</pubDate>
+      <category>公司新闻</category>
+      <description>围绕长程对话与AI心理陪伴，与学生心理健康领域的专家及一线工作者交流。</description>
+    </item>
+    <item>
+      <title>西湖心辰携手美年健康，研发美年小星 AI 销售助手 | Westlake Xinchen Partners with Meinian Health to Build AI Assistant</title>
+      <link>https://xinchenai.com/news-detail.html?id=W031</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W031</guid>
+      <pubDate>Fri, 24 May 2024 08:00:00 GMT</pubDate>
+      <category>公司新闻</category>
+      <description>西湖心辰与美年健康围绕健康体检服务开展产研合作，联合研发“美年小星”AI销售助手。项目自2023年下旬启动，以企业专属知识库与AI销售助手相结合，为销售沟通和客户服务提供支持。</description>
+    </item>
+    <item>
+      <title>从多模态实时交互看 AI 情感感知的研发方向 | Perspectives on AI Emotional Perception from Real-Time Multimodal Interaction</title>
+      <link>https://xinchenai.com/news-detail.html?id=W032</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W032</guid>
+      <pubDate>Tue, 14 May 2024 08:00:00 GMT</pubDate>
+      <category>技术动态</category>
+      <description>GPT-4o展示的语音与视觉实时交互能力，让更自然的人机交流受到广泛关注。对于西湖心辰而言，理解情绪、维持对话记忆和提供个性化回应，是公司自成立以来持续投入的研发方向。</description>
+    </item>
+    <item>
+      <title>Fashion Diffusion 亮相央视，展示 AI 服装设计应用 | Fashion Diffusion Featured on CCTV for AI Apparel Design</title>
+      <link>https://xinchenai.com/news-detail.html?id=A056</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=A056</guid>
+      <pubDate>Thu, 09 May 2024 08:00:00 GMT</pubDate>
+      <category>公司新闻</category>
+      <description>西湖心辰与知衣科技联合研发的服装行业模型，将生成技术融入设计流程。</description>
+    </item>
+    <item>
+      <title>西湖心辰入选 2024 杭州准独角兽与中国未来独角兽 TOP100 榜单 | Westlake Xinchen Selected for 2024 Hangzhou Quasi-Unicorn &amp; China Future Unicorn Top 100</title>
+      <link>https://xinchenai.com/news-detail.html?id=W035</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W035</guid>
+      <pubDate>Fri, 26 Apr 2024 08:00:00 GMT</pubDate>
+      <category>公司新闻</category>
+      <description>在近日举行的万物生长大会上，西湖心辰入选《2024杭州独角兽&amp;准独角兽企业榜单》中的准独角兽企业名单，并进入《2024中国未来独角兽TOP100企业榜单》。</description>
+    </item>
+    <item>
+      <title>SMILE 研究：从单轮问答构建多轮心理支持对话数据 | SMILE Research: Scaling Multi-Turn Mental Health Dialogue Data from Single-Turn QA</title>
+      <link>https://xinchenai.com/news-detail.html?id=W037</link>
+      <guid isPermaLink="true">https://xinchenai.com/news-detail.html?id=W037</guid>
+      <pubDate>Sun, 14 Apr 2024 08:00:00 GMT</pubDate>
+      <category>技术动态</category>
+      <description>面向心理健康支持的对话系统，需要高质量、多轮次的训练数据。西湖大学蓝振忠实验室博士生丘华川围绕这一问题开展研究，提出SMILE（Single-turn to Multi-turn Inclusive Language Expansion），探索将单轮问答扩展为多轮交流的方法。</description>
     </item>
   </channel>
 </rss>

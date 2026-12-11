@@ -74,18 +74,18 @@ try {
   await test('Public news API enforces EN strict filter (title_en + content_html_en)', async () => {
     const zh = await fetch(`${BASE}/api/news?all=1&lang=zh`).then(r => r.json());
     const en = await fetch(`${BASE}/api/news?all=1&lang=en`).then(r => r.json());
-    assert.equal(zh.total, 36);
+    assert.equal(zh.total, 28);
     assert.equal(en.total, 8);
     assert.ok(en.items.every(n => n.has_en && n.title_en && n.content_html_en));
     assert.equal(zh.items[0].id, 'A005'); // pinned #1
   });
 
-  await test('Public careers API returns 16 roles, supports fuzzy JD search, hides receive_email', async () => {
+  await test('Public careers API returns 22 roles, supports fuzzy JD search, hides receive_email', async () => {
     const all = await fetch(`${BASE}/api/careers?all=1`).then(r => r.json());
-    assert.equal(all.total, 16);
+    assert.equal(all.total, 22);
     assert.ok(all.items.every(j => j.receive_email === undefined));
     const search = await fetch(`${BASE}/api/careers?q=Megatron`).then(r => r.json());
-    assert.equal(search.total, 2); // AI Infra + Foundation Model mention Megatron
+    assert.equal(search.total, 3); // AI Infra + Foundation Model + LLM Algorithm Engineer mention Megatron
   });
 
   await test('Admin endpoints reject unauthenticated access with 401', async () => {
@@ -271,12 +271,17 @@ try {
     assert.ok(robotsTxt.includes('User-agent: GPTBot'));
     assert.ok(robotsTxt.includes('User-agent: PerplexityBot'));
     assert.ok(robotsTxt.includes('Disallow: /api/admin/'));
+    assert.ok(robotsTxt.includes('Disallow: /models-llada.html'));
+    assert.ok(!llmsTxt.includes('models-llada.html'));
+    assert.ok(!llmsTxt.includes('Wang Yu'));
+    assert.ok(!llmsTxt.includes('hr@xinchenai.com'));
 
     const smRes = await fetch(`${BASE}/sitemap.xml`);
     assert.equal(smRes.status, 200);
     assert.ok((smRes.headers.get('content-type') || '').includes('application/xml'));
     const smXml = await smRes.text();
     assert.ok(smXml.includes('https://xinchenai.com/?lang=en'));
+    assert.ok(!smXml.includes('models-llada.html'));
     assert.ok(smXml.includes('https://xinchenai.com/research-detail.html?id=P002'));
     assert.ok(smXml.includes('https://xinchenai.com/news-detail.html?id=A005&amp;lang=en'));
     assert.ok(smXml.includes('https://xinchenai.com/career-detail.html?id=ai-director'));
@@ -307,6 +312,14 @@ try {
     assert.ok(jobHtml.includes('AI 导演（出海短剧）'));
     assert.ok(jobHtml.includes('"@type":"JobPosting"'));
     assert.ok(jobHtml.includes('<link rel="canonical" href="https://xinchenai.com/career-detail.html?id=ai-director">'));
+
+    const jobEnHtml = await fetch(`${BASE}/career-detail.html?id=ai-director&lang=en`).then(r => r.text());
+    assert.ok(jobEnHtml.includes('<html lang="en">'));
+    assert.ok(jobEnHtml.includes('AI Director (Global Short-Form Drama)'));
+    assert.ok(jobEnHtml.includes('"addressLocality":"Hangzhou"'));
+
+    const lladaRes = await fetch(`${BASE}/models-llada.html`);
+    assert.equal(lladaRes.headers.get('x-robots-tag'), 'noindex, follow');
 
     const r301 = await fetch(`${BASE}/models/llada?lang=en`, { redirect: 'manual' });
     assert.equal(r301.status, 301);

@@ -186,6 +186,9 @@ export function createApp() {
         const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
         return res.redirect(301, `${routePath}${qs}`);
       }
+      if (file === 'models-llada.html') {
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
+      }
       try {
         const html = await renderStaticPageWithSeo(file, { lang: resolveLang(req) });
         sendSeoHtml(res, html);

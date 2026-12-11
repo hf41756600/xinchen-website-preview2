@@ -98,7 +98,7 @@
             const prevList = Array.isArray(window.XC_JOBS) ? window.XC_JOBS : [];
             const prevSig = sig(prevList);
             const prevById = new Map(prevList.map(j => [j.id, j]));
-            const EN_KEYS = ['title_en', 'location_en', 'summary_en', 'duties_en', 'reqs_en', 'bonus_en', 'note_en'];
+            const EN_KEYS = ['title_en', 'summary_en', 'duties_en', 'reqs_en', 'bonus_en', 'note_en'];
             const merged = res.items.map(item => {
               const fb = prevById.get(item.id);
               if (!fb) return item;
@@ -108,6 +108,9 @@
                 if ((out[k] == null || out[k] === '' || (Array.isArray(out[k]) && !out[k].length)) && fb[k] != null) {
                   out[k] = fb[k];
                 }
+              }
+              if (!out.location_en && fb.location_en && (out.location || '杭州市') === (fb.location || '杭州市')) {
+                out.location_en = fb.location_en;
               }
               return out;
             });
