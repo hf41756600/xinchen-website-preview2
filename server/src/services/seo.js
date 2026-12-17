@@ -350,6 +350,36 @@ const STATIC_PAGE_SEO = {
       description: 'Official privacy policy and personal information protection statement of Westlake Xinchen (Hangzhou) Technology Co., Ltd.',
       ogDescription: 'Official privacy policy and personal information protection statement of Westlake Xinchen.'
     }
+  },
+  'docs.html': {
+    path: '/docs.html',
+    priority: '0.8',
+    changefreq: 'weekly',
+    zh: {
+      title: 'API 开发文档 - 西湖心辰',
+      description: '西湖心辰 Westlake API 开发文档：鉴权方式、接口参数、流式响应与状态码说明。',
+      ogDescription: '西湖心辰 Westlake API 开发文档。'
+    },
+    en: {
+      title: 'API Documentation - Westlake Xinchen',
+      description: 'Developer documentation for the Westlake Xinchen API: authentication, request parameters, SSE streaming, rate limits, and status codes.',
+      ogDescription: 'Westlake Xinchen API Documentation.'
+    }
+  },
+  'terms.html': {
+    path: '/terms.html',
+    priority: '0.4',
+    changefreq: 'yearly',
+    zh: {
+      title: '开放平台服务协议 - 西湖心辰',
+      description: '西湖心辰 API 开放平台服务协议：密钥安全规范、数据处理边界、免费配额与速率限制条款。',
+      ogDescription: '西湖心辰 API 开放平台服务协议与合规使用规范。'
+    },
+    en: {
+      title: 'API Platform Terms of Service - Westlake Xinchen',
+      description: 'Terms of Service governing API keys, business data privacy, free trial token quotas, and rate limits on the Westlake Xinchen API Platform.',
+      ogDescription: 'Official API Platform Terms of Service of Westlake Xinchen.'
+    }
   }
 };
 

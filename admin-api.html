@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API 内测审核后台 - 西湖心辰</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" type="image/png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/shared.css">
+<style>
+body { background: #f8fafc; }
+.ad-wrap { width: min(1136px, calc(100% - 32px)); margin: 36px auto 72px; }
+.ad-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.ad-top h1 { margin: 0; font-size: var(--fs-xl); font-weight: 600; }
+.ad-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(15,23,42,.03); }
+.ad-login { max-width: 400px; margin: 90px auto; }
+.ad-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ad-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.ad-tab { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #dbe2ec; background: #fff; font-size: var(--fs-xs); font-weight: 500; cursor: pointer; transition: border-color .18s, color .18s, background-color .18s; }
+.ad-tab:hover { border-color: #94a3b8; }
+.ad-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ad-tbl-wrap { overflow-x: auto; }
+.ad-tbl { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.ad-tbl th, .ad-tbl td { padding: 12px 12px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+.ad-tbl th { font-size: 12px; color: var(--ash); font-weight: 600; background: #f8fafc; white-space: nowrap; }
+.ad-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.ad-pill.applying { background: rgba(0,72,255,.1); color: var(--cobalt); }
+.ad-pill.pass { background: rgba(10,151,101,.12); color: var(--jade); }
+.ad-pill.owe { background: rgba(181,64,47,.12); color: var(--seal); }
+.ad-pill.ban, .ad-pill.none { background: #f1f5f9; color: #64748b; }
+.ad-btn { height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid #dbe2ec; background: #fff; font-size: 12px; font-weight: 500; cursor: pointer; margin-right: 6px; margin-bottom: 4px; transition: border-color .18s, color .18s, background-color .18s; }
+.ad-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.ad-btn.pri { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.ad-btn.pri:hover { background: #003cd6; border-color: #003cd6; color: #fff; }
+.ad-btn.jade { color: var(--jade); border-color: rgba(10,151,101,.35); background: rgba(10,151,101,.05); }
+.ad-btn.jade:hover { background: rgba(10,151,101,.12); border-color: var(--jade); color: var(--jade); }
+.ad-btn.danger { color: var(--seal); border-color: #fecaca; }
+.ad-btn.danger:hover { background: #fef2f2; border-color: var(--seal); color: var(--seal); }
+
+/* 定制后台弹窗样式（严格对齐 friday-admin「编辑限流只读配额 + 独立充值累加」设计） */
+.ad-modal-sm { width: min(480px, 100%); padding: 24px 28px; }
+.ad-user-chip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  margin-bottom: 18px; font-size: 13px;
+}
+.ad-user-chip code { font-family: var(--f-mono); font-size: 12px; color: var(--graphite); }
+.ad-input-disabled { background: #f8fafc !important; color: var(--ash) !important; cursor: not-allowed; }
+.ad-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.ad-chip-btn {
+  height: 25px; padding: 0 9px; border-radius: 6px;
+  border: 1px solid #e2e8f0; background: #f8fafc; color: var(--graphite);
+  font-family: var(--f-mono); font-size: 11.5px; cursor: pointer;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.ad-chip-btn:hover { border-color: var(--cobalt); color: var(--cobalt); background: #f4f7ff; }
+.ad-preview-box {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #f4f7ff; border: 1px solid #dbe4ff;
+  font-size: 12.5px; color: var(--ink-2); display: flex; justify-content: space-between; align-items: center;
+}
+.ad-preview-box b { font-family: var(--f-mono); color: var(--cobalt); font-size: 13.5px; }
+.ad-modal-ft {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.ad-modal-btn {
+  height: 38px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #d8e0ea; background: #fff; color: var(--ink);
+  font-size: var(--fs-sm); font-weight: 500; cursor: pointer;
+  transition: background-color .18s, border-color .18s;
+}
+.ad-modal-btn:hover { border-color: #94a3b8; }
+.ad-modal-btn.pri { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.ad-modal-btn.pri:hover { background: #003cd6; border-color: #003cd6; }
+.ad-modal-btn.danger { background: var(--seal); border-color: var(--seal); color: #fff; }
+.ad-modal-btn.danger:hover { background: #9b3526; border-color: #9b3526; }
+.ad-warn-box {
+  padding: 12px 14px; border-radius: 12px;
+  background: #fef2f2; border: 1px solid #fecaca;
+  color: #991b1b; font-size: 13px; line-height: 1.65;
+}
+</style>
+</head>
+<body>
+<div class="ad-wrap" id="adRoot"></div>
+
+<!-- 1. 首次审核通过 / 编辑速率限制弹窗（编辑态下配额只读不可扣减，对齐 friday-admin） -->
+<div class="xc-modal-backdrop" id="adLimitModal" aria-hidden="true">
+  <div class="xc-modal ad-modal-sm" role="dialog" aria-modal="true" aria-labelledby="adLimitTitle">
+    <div class="xc-modal-hd">
+      <h3 id="adLimitTitle">编辑速率限制</h3>
+      <button type="button" class="xc-modal-close" data-close-modal="adLimitModal" aria-label="关闭">×</button>
+    </div>
+    <form id="adLimitForm">
+      <div class="ad-user-chip" id="adLimitUser"></div>
+      <div class="xc-field">
+        <label for="adInputInitQuota" id="adQuotaLabel">初始免费额度（Tokens）</label>
+        <input id="adInputInitQuota" type="number" min="1" step="1000" class="xc-input" required>
+        <div class="ad-presets" id="adInitQuotaPresets">
+          <button type="button" class="ad-chip-btn" data-set-init-quota="500000">50万</button>
+          <button type="button" class="ad-chip-btn" data-set-init-quota="1000000">100万</button>
+          <button type="button" class="ad-chip-btn" data-set-init-quota="5000000">500万</button>
+        </div>
+      </div>
+      <div class="xc-grid-2">
+        <div class="xc-field">
+          <label for="adInputRpm">请求速率（RPM · 次/分）</label>
+          <input id="adInputRpm" type="number" min="1" max="100000" step="1" class="xc-input" required>
+          <div class="ad-presets">
+            <button type="button" class="ad-chip-btn" data-set-rpm="10">10</button>
+            <button type="button" class="ad-chip-btn" data-set-rpm="20">20</button>
+            <button type="button" class="ad-chip-btn" data-set-rpm="60">60</button>
+            <button type="button" class="ad-chip-btn" data-set-rpm="120">120</button>
+          </div>
+        </div>
+        <div class="xc-field">
+          <label for="adInputTpm">吞吐速率（TPM · 分）</label>
+          <input id="adInputTpm" type="number" min="0" step="1000" class="xc-input" required>
+          <div class="ad-presets">
+            <button type="button" class="ad-chip-btn" data-set-tpm="60000">60K</button>
+            <button type="button" class="ad-chip-btn" data-set-tpm="200000">200K</button>
+            <button type="button" class="ad-chip-btn" data-set-tpm="500000">500K</button>
+          </div>
+        </div>
+      </div>
+      <div class="xc-field" style="margin-bottom:0">
+        <label for="adInputNote">备注</label>
+        <input id="adInputNote" type="text" maxlength="500" class="xc-input">
+      </div>
+      <div class="ad-modal-ft">
+        <button type="button" class="ad-modal-btn" data-close-modal="adLimitModal">取消</button>
+        <button type="submit" class="ad-modal-btn pri" id="adLimitSubmitBtn">保存生效</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. 充值追加配额弹窗（仅支持正整数累加，不可扣减，对齐 friday-admin rechargeEnterprise） -->
+<div class="xc-modal-backdrop" id="adRechargeModal" aria-hidden="true">
+  <div class="xc-modal ad-modal-sm" role="dialog" aria-modal="true" aria-labelledby="adRechargeTitle">
+    <div class="xc-modal-hd">
+      <h3 id="adRechargeTitle">充值 Token 配额</h3>
+      <button type="button" class="xc-modal-close" data-close-modal="adRechargeModal" aria-label="关闭">×</button>
+    </div>
+    <form id="adRechargeForm">
+      <div class="ad-user-chip" id="adRechargeUser"></div>
+      <div class="xc-field" style="margin-bottom:10px">
+        <label for="adInputAddTokens">充值数量（Tokens）<em>*</em></label>
+        <input id="adInputAddTokens" type="number" min="1" step="1000" class="xc-input" required>
+        <div class="ad-presets">
+          <button type="button" class="ad-chip-btn" data-add-quota="500000">+50万</button>
+          <button type="button" class="ad-chip-btn" data-add-quota="1000000">+100万</button>
+          <button type="button" class="ad-chip-btn" data-add-quota="5000000">+500万</button>
+          <button type="button" class="ad-chip-btn" data-add-quota="10000000">+1,000万</button>
+        </div>
+      </div>
+      <div class="ad-preview-box" id="adRechargePreview"></div>
+      <div class="ad-modal-ft">
+        <button type="button" class="ad-modal-btn" data-close-modal="adRechargeModal">取消</button>
+        <button type="submit" class="ad-modal-btn pri" id="adRechargeSubmitBtn">确认充值</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 3. 停用账号确认弹窗 -->
+<div class="xc-modal-backdrop" id="adBanModal" aria-hidden="true">
+  <div class="xc-modal ad-modal-sm" role="dialog" aria-modal="true" aria-labelledby="adBanTitle">
+    <div class="xc-modal-hd">
+      <h3 id="adBanTitle">停用开发者账号</h3>
+      <button type="button" class="xc-modal-close" data-close-modal="adBanModal" aria-label="关闭">×</button>
+    </div>
+    <div class="ad-user-chip" id="adBanUser"></div>
+    <div class="ad-warn-box">停用后，该账号下的 API 密钥将立即拦截所有推理调用（返回 <code>403 account_disabled</code>）。后续可随时点击“恢复”重新启用。</div>
+    <div class="ad-modal-ft">
+      <button type="button" class="ad-modal-btn" data-close-modal="adBanModal">取消</button>
+      <button type="button" class="ad-modal-btn danger" id="adBanConfirmBtn">确认停用</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/shared.js"></script>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('adRoot');
+  const limitModal = document.getElementById('adLimitModal');
+  const rechargeModal = document.getElementById('adRechargeModal');
+  const banModal = document.getElementById('adBanModal');
+
+  let adminUser = null;
+  let filterStatus = 'all';
+  let searchQ = '';
+  let listData = { items: [], counts: {}, defaults: { initTokenQuota: 1000000, defaultRpmLimit: 20, defaultTpmLimit: 60000 } };
+  let activeModalTarget = null;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+  const toast = (m) => window.xcToast && window.xcToast(m);
+
+  function openModal(el) {
+    el.classList.add('open');
+    el.setAttribute('aria-hidden', 'false');
+  }
+  function closeModal(el) {
+    el.classList.remove('open');
+    el.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.closeModal);
+      if (target) closeModal(target);
+    });
+  });
+  [limitModal, rechargeModal, banModal].forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal(backdrop);
+    });
+  });
+
+  document.querySelectorAll('[data-set-init-quota]').forEach(b => {
+    b.addEventListener('click', () => { document.getElementById('adInputInitQuota').value = b.dataset.setInitQuota; });
+  });
+  document.querySelectorAll('[data-set-rpm]').forEach(b => {
+    b.addEventListener('click', () => { document.getElementById('adInputRpm').value = b.dataset.setRpm; });
+  });
+  document.querySelectorAll('[data-set-tpm]').forEach(b => {
+    b.addEventListener('click', () => { document.getElementById('adInputTpm').value = b.dataset.setTpm; });
+  });
+
+  function updateRechargePreview() {
+    if (!activeModalTarget || activeModalTarget.mode !== 'recharge') return;
+    const cur = Number(activeModalTarget.user.token_quota) || 0;
+    const used = Number(activeModalTarget.user.token_used) || 0;
+    const add = Math.max(0, Math.floor(Number(document.getElementById('adInputAddTokens').value) || 0));
+    const afterTotal = cur + add;
+    const afterRem = Math.max(0, afterTotal - used);
+    document.getElementById('adRechargePreview').innerHTML = `
+      <span>当前总额度 ${fmt(cur)} → 充值后总额度</span>
+      <b>${fmt(afterTotal)} Tokens（可用 ${fmt(afterRem)}）</b>`;
+  }
+
+  document.getElementById('adInputAddTokens')?.addEventListener('input', updateRechargePreview);
+  document.querySelectorAll('[data-add-quota]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById('adInputAddTokens').value = b.dataset.addQuota;
+      updateRechargePreview();
+    });
+  });
+
+  async function req(url, opts = {}) {
+    const res = await fetch(url, {
+      credentials: 'same-origin',
+      ...opts,
+      headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || '操作失败');
+    return data;
+  }
+
+  function renderUserChip(u) {
+    return `
+      <span><b>${esc(u.name || '未填姓名')}</b>${u.enterprise ? ` · ${esc(u.enterprise)}` : ''}</span>
+      <code>#${u.id} · ${esc(u.phone || u.email)}</code>`;
+  }
+
+  function openLimitDialog(u, mode) {
+    activeModalTarget = { user: u, mode };
+    const defs = listData.defaults || {};
+    const isApprove = mode === 'approve';
+    const quotaInput = document.getElementById('adInputInitQuota');
+    const presets = document.getElementById('adInitQuotaPresets');
+
+    document.getElementById('adLimitTitle').textContent = isApprove ? '审核通过并发放初始配额' : '编辑速率限制';
+    document.getElementById('adLimitSubmitBtn').textContent = isApprove ? '确认通过并发放密钥' : '保存速率配置';
+    document.getElementById('adLimitUser').innerHTML = renderUserChip(u);
+
+    if (isApprove) {
+      document.getElementById('adQuotaLabel').textContent = '初始免费额度（Tokens）';
+      quotaInput.value = u.token_quota > 0 ? u.token_quota : (defs.initTokenQuota || 1000000);
+      quotaInput.disabled = false;
+      quotaInput.classList.remove('ad-input-disabled');
+      presets.style.display = 'flex';
+    } else {
+      document.getElementById('adQuotaLabel').textContent = '当前总配额（Tokens）';
+      quotaInput.value = u.token_quota || 0;
+      quotaInput.disabled = true;
+      quotaInput.classList.add('ad-input-disabled');
+      presets.style.display = 'none';
+    }
+
+    document.getElementById('adInputRpm').value = u.rpm_limit > 0 ? u.rpm_limit : (defs.defaultRpmLimit || 20);
+    document.getElementById('adInputTpm').value = u.tpm_limit > 0 ? u.tpm_limit : (defs.defaultTpmLimit || 60000);
+    document.getElementById('adInputNote').value = u.admin_note || '';
+    openModal(limitModal);
+  }
+
+  function openRechargeDialog(u) {
+    activeModalTarget = { user: u, mode: 'recharge' };
+    document.getElementById('adRechargeUser').innerHTML = renderUserChip(u);
+    document.getElementById('adInputAddTokens').value = '1000000';
+    updateRechargePreview();
+    openModal(rechargeModal);
+  }
+
+  function openBanDialog(u) {
+    activeModalTarget = { user: u, mode: 'ban' };
+    document.getElementById('adBanUser').innerHTML = renderUserChip(u);
+    openModal(banModal);
+  }
+
+  document.getElementById('adLimitForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!activeModalTarget) return;
+    const { user, mode } = activeModalTarget;
+    const isApprove = mode === 'approve';
+    const rpmLimit = Math.max(1, Math.floor(Number(document.getElementById('adInputRpm').value) || 20));
+    const tpmLimit = Math.max(0, Math.floor(Number(document.getElementById('adInputTpm').value) || 0));
+    const adminNote = document.getElementById('adInputNote').value.trim();
+
+    const payload = isApprove
+      ? {
+          action: 'approve',
+          tokenQuota: Math.max(1, Math.floor(Number(document.getElementById('adInputInitQuota').value) || 1000000)),
+          rpmLimit,
+          tpmLimit,
+          adminNote
+        }
+      : {
+          action: 'update_limits',
+          rpmLimit,
+          tpmLimit,
+          adminNote
+        };
+
+    const submitBtn = document.getElementById('adLimitSubmitBtn');
+    submitBtn.disabled = true;
+    try {
+      await req(`/api/admin/api-users/${user.id}/review`, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      closeModal(limitModal);
+      toast(isApprove ? '已审核通过并发放密钥与初始额度' : 'RPM / TPM 速率限制已更新');
+      await loadList();
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('adRechargeForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!activeModalTarget) return;
+    const addTokens = Math.floor(Number(document.getElementById('adInputAddTokens').value) || 0);
+    if (addTokens <= 0) {
+      toast('充值数量必须为大于 0 的正整数');
+      return;
+    }
+    const submitBtn = document.getElementById('adRechargeSubmitBtn');
+    submitBtn.disabled = true;
+    try {
+      await req(`/api/admin/api-users/${activeModalTarget.user.id}/review`, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'recharge', addTokens })
+      });
+      closeModal(rechargeModal);
+      toast(`充值成功，已追加 +${fmt(addTokens)} Tokens`);
+      await loadList();
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('adBanConfirmBtn')?.addEventListener('click', async () => {
+    if (!activeModalTarget) return;
+    const btn = document.getElementById('adBanConfirmBtn');
+    btn.disabled = true;
+    try {
+      await req(`/api/admin/api-users/${activeModalTarget.user.id}/review`, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'ban' })
+      });
+      closeModal(banModal);
+      toast('已停用该账号，密钥已即时失效');
+      await loadList();
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  async function checkAuth() {
+    try {
+      const me = await req('/api/admin/auth/me');
+      adminUser = me.user;
+      await loadList();
+    } catch (_) {
+      adminUser = null;
+      render();
+    }
+  }
+
+  async function loadList() {
+    const qs = new URLSearchParams({ status: filterStatus, q: searchQ, pageSize: '100' }).toString();
+    listData = await req('/api/admin/api-users?' + qs);
+    render();
+  }
+
+  function render() {
+    if (!adminUser) {
+      root.innerHTML = `
+        <div class="ad-card ad-login">
+          <h1 style="margin:0 0 18px;font-size:var(--fs-lg)">API 内测审核后台登录</h1>
+          <form id="adLoginForm">
+            <div class="xc-field"><label for="adUser">管理员账号</label><input id="adUser" class="xc-input" required></div>
+            <div class="xc-field"><label for="adPass">密码</label><input id="adPass" type="password" class="xc-input" required></div>
+            <button type="submit" class="xc-btn xc-btn-primary" style="width:100%">登录</button>
+          </form>
+        </div>`;
+      document.getElementById('adLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const r = await req('/api/admin/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              username: document.getElementById('adUser').value.trim(),
+              password: document.getElementById('adPass').value
+            })
+          });
+          adminUser = r.user;
+          await loadList();
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+      return;
+    }
+
+    const c = listData.counts || {};
+    const tabs = [
+      ['all', `全部 (${c.total || 0})`],
+      ['applying', `待审核 (${c.applying || 0})`],
+      ['pass', `已开通 (${c.pass || 0})`],
+      ['owe', `额度耗尽 (${c.owe || 0})`],
+      ['ban', `已停用 (${c.ban || 0})`]
+    ];
+    const statusMap = { applying: '待审核', pass: '已开通', owe: '额度耗尽', ban: '已停用', none: '未提交' };
+    const byId = new Map((listData.items || []).map(u => [String(u.id), u]));
+
+    root.innerHTML = `
+      <div class="ad-top">
+        <h1>API 开放平台审核与配额管理</h1>
+        <div style="font-size:13px;color:var(--graphite)">
+          管理员：<b>${esc(adminUser.username)}</b> ·
+          <button id="adLogout" style="border:0;background:none;color:var(--cobalt);cursor:pointer">退出</button>
+        </div>
+      </div>
+      <div class="ad-card">
+        <div class="ad-bar">
+          <div class="ad-tabs">
+            ${tabs.map(([k, label]) => `<button type="button" class="ad-tab ${filterStatus === k ? 'active' : ''}" data-st="${k}">${label}</button>`).join('')}
+          </div>
+          <form id="adSearchForm" style="display:flex;gap:8px">
+            <input id="adSearch" class="xc-input" style="height:34px;width:220px" placeholder="搜索姓名/手机/邮箱/公司" value="${esc(searchQ)}">
+            <button type="submit" class="ad-tab">搜索</button>
+          </form>
+        </div>
+        <div class="ad-tbl-wrap">
+          <table class="ad-tbl">
+            <thead>
+              <tr>
+                <th>ID / 账号</th>
+                <th>申请人 / 公司</th>
+                <th>应用场景 / 备注</th>
+                <th>状态与密钥</th>
+                <th>已用 / 总额度 · 速率</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${listData.items.length === 0 ? `<tr><td colspan="6" style="text-align:center;color:var(--ash);padding:28px">暂无记录</td></tr>` :
+                listData.items.map(u => `
+                <tr>
+                  <td style="font-family:var(--f-mono)">#${u.id}<br>${esc(u.phone || u.email)}</td>
+                  <td><b>${esc(u.name || '-')}</b>${u.enterprise ? `<br><span style="color:var(--ash)">${esc(u.enterprise)}</span>` : ''}</td>
+                  <td style="max-width:260px;word-break:break-word">${esc(u.reason || '-')}${u.admin_note ? `<div style="margin-top:4px;font-size:11.5px;color:var(--cobalt)">备注：${esc(u.admin_note)}</div>` : ''}</td>
+                  <td><span class="ad-pill ${esc(u.status)}">${statusMap[u.status] || esc(u.status)}</span>${u.masked_key ? `<div style="margin-top:4px;font-family:var(--f-mono);font-size:11px;color:var(--ash)">${esc(u.masked_key)}</div>` : ''}</td>
+                  <td style="font-family:var(--f-mono);white-space:nowrap">${fmt(u.token_used)} / ${fmt(u.token_quota)}<br><span style="color:var(--ash)">${u.rpm_limit} RPM · ${fmt(u.tpm_limit)} TPM</span></td>
+                  <td style="white-space:nowrap">
+                    ${u.status === 'applying' || u.status === 'none'
+                      ? `<button type="button" class="ad-btn pri" data-act="approve" data-id="${u.id}">通过并发放额度</button>`
+                      : `<button type="button" class="ad-btn jade" data-act="recharge" data-id="${u.id}">充值</button>`}
+                    <button type="button" class="ad-btn" data-act="limits" data-id="${u.id}">编辑限流</button>
+                    ${u.status !== 'ban'
+                      ? `<button type="button" class="ad-btn danger" data-act="ban" data-id="${u.id}">停用</button>`
+                      : `<button type="button" class="ad-btn" data-act="unban" data-id="${u.id}">恢复</button>`}
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    document.getElementById('adLogout')?.addEventListener('click', async () => {
+      await req('/api/admin/auth/logout', { method: 'POST' });
+      adminUser = null;
+      render();
+    });
+
+    root.querySelectorAll('[data-st]').forEach(b => {
+      b.addEventListener('click', () => { filterStatus = b.dataset.st; loadList(); });
+    });
+
+    document.getElementById('adSearchForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      searchQ = document.getElementById('adSearch').value.trim();
+      loadList();
+    });
+
+    root.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const u = byId.get(btn.dataset.id);
+        if (!u) return;
+        const act = btn.dataset.act;
+        if (act === 'approve') {
+          openLimitDialog(u, 'approve');
+        } else if (act === 'recharge') {
+          openRechargeDialog(u);
+        } else if (act === 'limits') {
+          openLimitDialog(u, 'update_limits');
+        } else if (act === 'ban') {
+          openBanDialog(u);
+        } else if (act === 'unban') {
+          try {
+            await req(`/api/admin/api-users/${u.id}/review`, { method: 'POST', body: JSON.stringify({ action: 'unban' }) });
+            toast('已恢复该账号访问权限');
+            await loadList();
+          } catch (err) {
+            toast(err.message);
+          }
+        }
+      });
+    });
+  }
+
+  checkAuth();
+})();
+</script>
+</body>
+</html>

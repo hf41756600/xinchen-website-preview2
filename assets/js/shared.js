@@ -86,6 +86,7 @@
                 <li><button type="button" data-lang="en" role="option" aria-selected="false">English</button></li>
               </ul>
             </div>
+            <a class="nv-api-btn ${activeKey === 'api' ? 'active' : ''}" href="api-console.html">申请 API</a>
             <button type="button" class="nv-burger" id="nvBurger" aria-label="展开菜单" aria-expanded="false" aria-controls="nvMobile"><i></i><i></i></button>
           </div>
         </div>
@@ -106,6 +107,8 @@
         <a href="news.html"><span>新闻</span><span>→</span></a>
         <a href="about.html"><span>关于我们</span><span>→</span></a>
         <a href="career.html"><span>加入我们</span><span>→</span></a>
+        <a href="docs.html"><span>开发文档</span><span>→</span></a>
+        <a href="api-console.html"><span>申请 API</span><span>→</span></a>
       </nav>
     `;
   }
@@ -133,6 +136,8 @@
               <a href="models-duo.html">Duo 世界模型</a>
               <a href="index.html#paradigm">能力演示</a>
               <a href="research.html">研究成果</a>
+              <a href="docs.html">开发文档</a>
+              <a href="api-console.html">申请 API</a>
             </div>
             <div class="xc-ft-col">
               <h4>公司</h4>
@@ -148,6 +153,7 @@
                   <div class="xc-ft-pop-row"><span class="xc-ft-pop-k">商务邮箱</span><span class="xc-ft-pop-v"><a href="mailto:Seele@xinchenai.com" data-copy-email="Seele@xinchenai.com" data-no-i18n="1">Seele@xinchenai.com</a></span></div>
                 </div>
               </div>
+              <a href="terms.html">服务条款</a>
               <a href="privacy.html">隐私政策</a>
             </div>
           </div>

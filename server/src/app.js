@@ -7,6 +7,8 @@ import { config, SITE_ROOT } from './config.js';
 import { getDb } from './db/knex.js';
 import publicRoutes from './routes/public.js';
 import adminRoutes from './routes/admin.js';
+import developerRoutes from './routes/developer.js';
+import gatewayRoutes from './routes/gateway.js';
 import { compressResponse } from './middleware/compress.js';
 import { getIndexNowKey } from './services/indexnow.js';
 import {
@@ -64,15 +66,25 @@ export function createApp() {
     }
   });
 
-  // PRD §1.1 & §3.7: /docs and /api (direct browser visit) redirect to /
-  app.get(['/docs', '/docs/*'], (_req, res) => res.redirect(302, '/'));
-  app.get('/api', (_req, res) => res.redirect(302, '/'));
+  // Direct browser visit to /api (or legacy /api-platform) redirects to the API Console page
+  app.get(['/api', '/api-platform', '/api-platform.html'], (req, res) => {
+    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.redirect(302, `/api-console.html${qs}`);
+  });
 
   // Public APIs (mounted at both /api and /api/v1 for clean ergonomics)
   app.use('/api', publicRoutes);
   app.use('/api/v1', publicRoutes);
 
-  // Admin CMS REST APIs (ready for external admin UI framework)
+  // Developer Console APIs (OTP login, trial application, API key & quota view)
+  app.use('/api/dev', developerRoutes);
+  app.use('/api/v1/dev', developerRoutes);
+
+  // Internal Model Gateway Enforcement APIs (API key auth, fixed quota & RPM/TPM rate limit)
+  app.use('/api/internal/gateway', gatewayRoutes);
+  app.use('/api/v1/internal/gateway', gatewayRoutes);
+
+  // Admin CMS REST APIs (ready for external admin UI framework + built-in API review panel)
   app.use('/api/admin', adminRoutes);
   app.use('/api/v1/admin', adminRoutes);
 
@@ -178,7 +190,15 @@ export function createApp() {
     '/about': 'about.html',
     '/about.html': 'about.html',
     '/privacy': 'privacy.html',
-    '/privacy.html': 'privacy.html'
+    '/privacy.html': 'privacy.html',
+    '/terms': 'terms.html',
+    '/terms.html': 'terms.html',
+    '/docs': 'docs.html',
+    '/docs.html': 'docs.html',
+    '/api-console': 'api-console.html',
+    '/api-console.html': 'api-console.html',
+    '/admin/api': 'admin-api.html',
+    '/admin-api.html': 'admin-api.html'
   };
   for (const [routePath, file] of Object.entries(staticSeoRoutes)) {
     app.get(routePath, async (req, res) => {
@@ -186,8 +206,10 @@ export function createApp() {
         const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
         return res.redirect(301, `${routePath}${qs}`);
       }
-      if (file === 'models-llada.html') {
+      if (file === 'models-llada.html' || file === 'api-console.html') {
         res.setHeader('X-Robots-Tag', 'noindex, follow');
+      } else if (file === 'admin-api.html') {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       }
       try {
         const html = await renderStaticPageWithSeo(file, { lang: resolveLang(req) });

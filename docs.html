@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API 开发文档 - 西湖心辰</title>
+<meta name="description" content="西湖心辰 Westlake API 开发文档：鉴权方式、接口参数、流式响应与状态码说明。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="API 开发文档 - 西湖心辰">
+<meta property="og:description" content="西湖心辰 Westlake API 开发文档。">
+<meta property="og:url" content="https://xinchenai.com/docs.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<link rel="canonical" href="https://xinchenai.com/docs.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/docs.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/docs.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/docs.html">
+<link rel="icon" href="favicon.ico" type="image/png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.dc-page { position: relative; z-index: 2; padding: 112px 0 96px; }
+.dc-layout {
+  width: min(var(--col), calc(100% - 48px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.dc-side {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+.dc-nav-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--graphite);
+  transition: background-color .18s, color .18s;
+}
+.dc-nav-link:hover { background: #f4f7ff; color: var(--ink); }
+.dc-nav-link.active { background: rgba(0, 72, 255, 0.08); color: var(--cobalt); font-weight: 600; }
+
+.dc-main { min-width: 0; }
+.dc-top {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line);
+}
+.dc-top h1 { margin: 0; font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+
+.dc-sec { padding-top: 36px; scroll-margin-top: 92px; }
+.dc-sec h2 { margin: 0 0 12px; font-size: var(--fs-lg); font-weight: 600; color: var(--ink); }
+.dc-sec h3 { margin: 20px 0 10px; font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+.dc-sec p { margin: 0 0 12px; font-size: var(--fs-sm); line-height: 1.75; color: var(--graphite); }
+.dc-sec p code {
+  font-family: var(--f-mono); font-size: 12.5px; padding: 2px 6px;
+  border-radius: 6px; background: #f1f5f9; color: var(--ink);
+}
+
+.dc-endpoint {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 13px; border-radius: 9px;
+  background: #f8fafc; border: 1px solid var(--card-border);
+  font-family: var(--f-mono); font-size: 13px; color: var(--ink);
+  margin-bottom: 14px;
+}
+.dc-method {
+  padding: 2px 7px; border-radius: 5px;
+  background: var(--ink); color: #fff;
+  font-size: 11px; font-weight: 700;
+}
+
+.dc-codebox {
+  margin: 0 0 16px;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+.dc-codebar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+.dc-tabs { display: flex; gap: 6px; }
+.dc-tab {
+  height: 28px; padding: 0 12px; border-radius: 7px;
+  border: 0; background: transparent; color: #94a3b8;
+  font-family: var(--f-mono); font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: background-color .18s, color .18s;
+}
+.dc-tab:hover { color: #f8fafc; }
+.dc-tab.active { background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 600; }
+.dc-copy {
+  height: 28px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: transparent;
+  color: #e2e8f0; font-size: 12px; cursor: pointer; transition: background-color .18s;
+}
+.dc-copy:hover { background: rgba(255, 255, 255, 0.12); }
+.dc-pre {
+  margin: 0; padding: 15px 18px;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.68;
+  overflow-x: auto;
+}
+
+.dc-tbl-wrap {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+}
+.dc-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); text-align: left; }
+.dc-tbl th, .dc-tbl td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dc-tbl th { background: #f8fafc; font-weight: 600; color: var(--ink); font-size: var(--fs-xs); white-space: nowrap; }
+.dc-tbl tr:last-child td { border-bottom: 0; }
+.dc-tbl code { font-family: var(--f-mono); font-size: 12.5px; padding: 2px 6px; border-radius: 6px; background: #f1f5f9; color: var(--ink); }
+.dc-req { color: var(--cobalt); font-family: var(--f-mono); font-size: 11px; font-weight: 600; margin-left: 4px; }
+
+@media (max-width: 900px) {
+  .dc-layout { grid-template-columns: 1fr; gap: 20px; }
+  .dc-side {
+    position: sticky; top: 74px; z-index: 20;
+    flex-direction: row; overflow-x: auto;
+    padding: 8px 10px; border-right: 0;
+    border: 1px solid var(--card-border); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  }
+  .dc-nav-link { white-space: nowrap; padding: 6px 12px; font-size: var(--fs-xs); }
+}
+@media (max-width: 640px) {
+  .dc-page { padding: 94px 0 72px; }
+  .dc-layout { width: calc(100% - 32px); }
+}
+</style>
+</head>
+<body data-nav="docs">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main class="dc-page">
+  <div class="dc-layout" id="dcMount" data-i18n-managed="1"></div>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  'use strict';
+  const mount = document.getElementById('dcMount');
+  let activeLangTab = 'curl';
+
+  const CODE_SAMPLES = {
+    zh: {
+      curl: `curl https://api.xinchenai.com/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $XINCHEN_API_KEY" \\
+  -d '{
+    "model": "westlake",
+    "messages": [
+      {"role": "user", "content": "你好"}
+    ],
+    "stream": false
+  }'`,
+      python: `import os
+import requests
+
+resp = requests.post(
+    "https://api.xinchenai.com/v1/chat/completions",
+    headers={
+        "Authorization": f"Bearer {os.environ['XINCHEN_API_KEY']}",
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "westlake",
+        "messages": [{"role": "user", "content": "你好"}],
+        "stream": False,
+    },
+    timeout=60,
+)
+print(resp.json()["choices"][0]["message"]["content"])`,
+      node: `const res = await fetch('https://api.xinchenai.com/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    Authorization: \`Bearer \${process.env.XINCHEN_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'westlake',
+    messages: [{ role: 'user', content: '你好' }],
+    stream: false,
+  }),
+});
+
+const data = await res.json();
+console.log(data.choices[0].message.content);`
+    },
+    en: {
+      curl: `curl https://api.xinchenai.com/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $XINCHEN_API_KEY" \\
+  -d '{
+    "model": "westlake",
+    "messages": [
+      {"role": "user", "content": "Hello"}
+    ],
+    "stream": false
+  }'`,
+      python: `import os
+import requests
+
+resp = requests.post(
+    "https://api.xinchenai.com/v1/chat/completions",
+    headers={
+        "Authorization": f"Bearer {os.environ['XINCHEN_API_KEY']}",
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "westlake",
+        "messages": [{"role": "user", "content": "Hello"}],
+        "stream": False,
+    },
+    timeout=60,
+)
+print(resp.json()["choices"][0]["message"]["content"])`,
+      node: `const res = await fetch('https://api.xinchenai.com/v1/chat/completions', {
+  method: 'POST',
+  headers: {
+    Authorization: \`Bearer \${process.env.XINCHEN_API_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'westlake',
+    messages: [{ role: 'user', content: 'Hello' }],
+    stream: false,
+  }),
+});
+
+const data = await res.json();
+console.log(data.choices[0].message.content);`
+    }
+  };
+
+  const RESPONSE_JSON = `{
+  "id": "chatcmpl-xc9f2a8c10d4",
+  "object": "chat.completion",
+  "created": 1765958400,
+  "model": "westlake",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "..."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12,
+    "completion_tokens": 64,
+    "total_tokens": 76
+  }
+}`;
+
+  const SSE_SAMPLE = `data: {"id":"chatcmpl-xc9f2a","object":"chat.completion.chunk","model":"westlake","choices":[{"index":0,"delta":{"role":"assistant","content":"..."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-xc9f2a","object":"chat.completion.chunk","model":"westlake","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":12,"completion_tokens":64,"total_tokens":76}}
+
+data: [DONE]`;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+  function buildCodeBox(en) {
+    const samples = en ? CODE_SAMPLES.en : CODE_SAMPLES.zh;
+    const copyTxt = en ? 'Copy' : '复制';
+    return `
+      <div class="dc-codebox">
+        <div class="dc-codebar">
+          <div class="dc-tabs" role="tablist">
+            <button type="button" class="dc-tab ${activeLangTab === 'curl' ? 'active' : ''}" data-code-tab="curl">cURL</button>
+            <button type="button" class="dc-tab ${activeLangTab === 'python' ? 'active' : ''}" data-code-tab="python">Python</button>
+            <button type="button" class="dc-tab ${activeLangTab === 'node' ? 'active' : ''}" data-code-tab="node">Node.js</button>
+          </div>
+          <button type="button" class="dc-copy" id="dcCopySample">${copyTxt}</button>
+        </div>
+        <pre class="dc-pre"><code id="dcSampleCode">${esc(samples[activeLangTab])}</code></pre>
+      </div>`;
+  }
+
+  function buildZh() {
+    return `
+      <aside class="dc-side" aria-label="目录">
+        <a class="dc-nav-link active" href="#auth">鉴权与地址</a>
+        <a class="dc-nav-link" href="#models">模型</a>
+        <a class="dc-nav-link" href="#chat">对话接口</a>
+        <a class="dc-nav-link" href="#errors">限流与状态码</a>
+      </aside>
+
+      <div class="dc-main">
+        <div class="dc-top">
+          <h1>API 开发文档</h1>
+          <a class="xc-btn xc-btn-outline" href="api-console.html" style="height:38px;padding:0 18px">控制台</a>
+        </div>
+
+        <section class="dc-sec" id="auth">
+          <h2>鉴权与地址</h2>
+          <p>在请求头中携带控制台签发的密钥进行鉴权：</p>
+          <div class="dc-codebox">
+            <pre class="dc-pre"><code>Base URL: https://api.xinchenai.com/v1
+Authorization: Bearer sk-xc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+          </div>
+        </section>
+
+        <section class="dc-sec" id="models">
+          <h2>模型</h2>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead>
+                <tr><th>模型 ID</th><th>上下文长度</th><th>最大输出</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>westlake</code></td>
+                  <td><code>128K</code></td>
+                  <td><code>16K</code></td>
+                  <td>Westlake 并行思维链扩散语言模型</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dc-sec" id="chat">
+          <h2>对话接口</h2>
+          <div class="dc-endpoint"><span class="dc-method">POST</span><span>https://api.xinchenai.com/v1/chat/completions</span></div>
+          ${buildCodeBox(false)}
+
+          <h3>请求参数</h3>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>model</code><span class="dc-req">必填</span></td><td><code>string</code></td><td>模型 ID，填 <code>westlake</code></td></tr>
+                <tr><td><code>messages</code><span class="dc-req">必填</span></td><td><code>array</code></td><td>对话消息数组（<code>system</code> / <code>user</code> / <code>assistant</code>）</td></tr>
+                <tr><td><code>stream</code></td><td><code>boolean</code></td><td>是否以 SSE 流式返回，默认 <code>false</code></td></tr>
+                <tr><td><code>temperature</code></td><td><code>number</code></td><td>采样温度（<code>0.0 ~ 1.5</code>）</td></tr>
+                <tr><td><code>top_p</code></td><td><code>number</code></td><td>核采样阈值（<code>0.0 ~ 1.0</code>）</td></tr>
+                <tr><td><code>max_tokens</code></td><td><code>integer</code></td><td>最大生成 Token 数</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>响应格式</h3>
+          <div class="dc-codebox"><pre class="dc-pre"><code>${esc(RESPONSE_JSON)}</code></pre></div>
+          <p><code>stream: true</code> 流式返回帧：</p>
+          <div class="dc-codebox"><pre class="dc-pre"><code>${esc(SSE_SAMPLE)}</code></pre></div>
+        </section>
+
+        <section class="dc-sec" id="errors">
+          <h2>限流与状态码</h2>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>项目</th><th>内测默认值</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>免费额度</td><td><code>1,000,000 Tokens</code></td><td>按 <code>prompt_tokens + completion_tokens</code> 扣减，<code>5xx</code> 错误不扣减</td></tr>
+                <tr><td>请求速率</td><td><code>20 RPM</code></td><td>每分钟最大请求数，超限返回 <code>429</code> 与 <code>Retry-After</code></td></tr>
+                <tr><td>吞吐速率</td><td><code>60,000 TPM</code></td><td>每分钟最大 Token 数</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>状态码</th><th>错误标识</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>400</code></td><td><code>invalid_request_error</code></td><td>请求参数格式错误</td></tr>
+                <tr><td><code>401</code></td><td><code>invalid_api_key</code></td><td>密钥缺失、无效或已重置</td></tr>
+                <tr><td><code>402</code></td><td><code>insufficient_quota</code></td><td>可用额度不足</td></tr>
+                <tr><td><code>403</code></td><td><code>account_disabled</code></td><td>账号未开通或已停用</td></tr>
+                <tr><td><code>429</code></td><td><code>rate_limit_exceeded</code></td><td>超过速率限制</td></tr>
+                <tr><td><code>500 / 503</code></td><td><code>server_error</code></td><td>服务端异常</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function buildEn() {
+    return `
+      <aside class="dc-side" aria-label="Contents">
+        <a class="dc-nav-link active" href="#auth">Authentication</a>
+        <a class="dc-nav-link" href="#models">Models</a>
+        <a class="dc-nav-link" href="#chat">Chat Endpoint</a>
+        <a class="dc-nav-link" href="#errors">Limits &amp; Status Codes</a>
+      </aside>
+
+      <div class="dc-main">
+        <div class="dc-top">
+          <h1>API Documentation</h1>
+          <a class="xc-btn xc-btn-outline" href="api-console.html" style="height:38px;padding:0 18px">Console</a>
+        </div>
+
+        <section class="dc-sec" id="auth">
+          <h2>Authentication</h2>
+          <p>Include your API key in the HTTP Authorization header:</p>
+          <div class="dc-codebox">
+            <pre class="dc-pre"><code>Base URL: https://api.xinchenai.com/v1
+Authorization: Bearer sk-xc-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></pre>
+          </div>
+        </section>
+
+        <section class="dc-sec" id="models">
+          <h2>Models</h2>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead>
+                <tr><th>Model ID</th><th>Context</th><th>Max Output</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>westlake</code></td>
+                  <td><code>128K</code></td>
+                  <td><code>16K</code></td>
+                  <td>Westlake Parallel CoT Diffusion LLM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dc-sec" id="chat">
+          <h2>Chat Endpoint</h2>
+          <div class="dc-endpoint"><span class="dc-method">POST</span><span>https://api.xinchenai.com/v1/chat/completions</span></div>
+          ${buildCodeBox(true)}
+
+          <h3>Parameters</h3>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>model</code><span class="dc-req">required</span></td><td><code>string</code></td><td>Model ID (<code>westlake</code>)</td></tr>
+                <tr><td><code>messages</code><span class="dc-req">required</span></td><td><code>array</code></td><td>Message list (<code>system</code> / <code>user</code> / <code>assistant</code>)</td></tr>
+                <tr><td><code>stream</code></td><td><code>boolean</code></td><td>Enable SSE streaming; default <code>false</code></td></tr>
+                <tr><td><code>temperature</code></td><td><code>number</code></td><td>Sampling temperature (<code>0.0 ~ 1.5</code>)</td></tr>
+                <tr><td><code>top_p</code></td><td><code>number</code></td><td>Nucleus sampling threshold (<code>0.0 ~ 1.0</code>)</td></tr>
+                <tr><td><code>max_tokens</code></td><td><code>integer</code></td><td>Maximum generated tokens</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Response</h3>
+          <div class="dc-codebox"><pre class="dc-pre"><code>${esc(RESPONSE_JSON)}</code></pre></div>
+          <p><code>stream: true</code> SSE chunks:</p>
+          <div class="dc-codebox"><pre class="dc-pre"><code>${esc(SSE_SAMPLE)}</code></pre></div>
+        </section>
+
+        <section class="dc-sec" id="errors">
+          <h2>Limits &amp; Status Codes</h2>
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>Item</th><th>Trial Default</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Free Quota</td><td><code>1,000,000 Tokens</code></td><td>Metered on <code>prompt_tokens + completion_tokens</code>; <code>5xx</code> errors exempt</td></tr>
+                <tr><td>Request Rate</td><td><code>20 RPM</code></td><td>Requests per minute; returns <code>429</code> with <code>Retry-After</code></td></tr>
+                <tr><td>Token Rate</td><td><code>60,000 TPM</code></td><td>Tokens per minute</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dc-tbl-wrap">
+            <table class="dc-tbl">
+              <thead><tr><th>Status</th><th>Code</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>400</code></td><td><code>invalid_request_error</code></td><td>Invalid request payload</td></tr>
+                <tr><td><code>401</code></td><td><code>invalid_api_key</code></td><td>Missing, invalid, or revoked API key</td></tr>
+                <tr><td><code>402</code></td><td><code>insufficient_quota</code></td><td>Quota exhausted</td></tr>
+                <tr><td><code>403</code></td><td><code>account_disabled</code></td><td>Account not approved or disabled</td></tr>
+                <tr><td><code>429</code></td><td><code>rate_limit_exceeded</code></td><td>Rate limit exceeded</td></tr>
+                <tr><td><code>500 / 503</code></td><td><code>server_error</code></td><td>Server error</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function bindInteractions(en) {
+    mount.querySelectorAll('[data-code-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLangTab = btn.dataset.codeTab;
+        const samples = en ? CODE_SAMPLES.en : CODE_SAMPLES.zh;
+        const codeEl = document.getElementById('dcSampleCode');
+        if (codeEl) codeEl.textContent = samples[activeLangTab] || '';
+        mount.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.getElementById('dcCopySample')?.addEventListener('click', () => {
+      const samples = en ? CODE_SAMPLES.en : CODE_SAMPLES.zh;
+      const txt = samples[activeLangTab] || '';
+      if (txt && window.xcCopy) window.xcCopy(txt, en ? 'Copied' : '已复制');
+    });
+
+    const links = Array.from(mount.querySelectorAll('.dc-nav-link'));
+    const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const updateSpy = () => {
+      let cur = secs[0]?.id || '';
+      for (const s of secs) {
+        if (s.getBoundingClientRect().top <= 130) cur = s.id;
+      }
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    };
+    window.onscroll = updateSpy;
+  }
+
+  function render() {
+    const en = window.xcLang === 'en';
+    document.title = en ? 'API Documentation - Westlake Xinchen' : 'API 开发文档 - 西湖心辰';
+    mount.innerHTML = en ? buildEn() : buildZh();
+    bindInteractions(en);
+  }
+
+  render();
+  window.addEventListener('xc:langchange', render);
+})();
+</script>
+</body>
+</html>

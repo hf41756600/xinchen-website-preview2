@@ -88,6 +88,23 @@ export const config = {
       .filter(s => /^https?:\/\//i.test(s))
   },
 
+  apiPlatform: {
+    devCookieName: 'xc_dev_token',
+    devJwtExpiresIn: process.env.DEV_JWT_EXPIRES_IN || '14d',
+    initTokenQuota: num(process.env.API_INIT_TOKEN_QUOTA, 1000000),
+    defaultRpmLimit: num(process.env.API_DEFAULT_RPM_LIMIT, 20),
+    defaultTpmLimit: num(process.env.API_DEFAULT_TPM_LIMIT, 60000),
+    gatewayBaseUrl: (process.env.API_GATEWAY_BASE_URL || 'https://api.xinchenai.com/v1').replace(/\/+$/, ''),
+    defaultModel: (process.env.API_DEFAULT_MODEL || 'westlake').trim(),
+    gatewayInternalSecret: (process.env.GATEWAY_INTERNAL_SECRET || 'dev-only-gateway-secret-change-in-production').trim(),
+    smsDryRun: bool(process.env.SMS_DRY_RUN, !isProd && !process.env.ALIYUN_SMS_ACCESS_KEY_SECRET),
+    aliyunSmsAccessKeyId: (process.env.ALIYUN_SMS_ACCESS_KEY_ID || '').trim(),
+    aliyunSmsAccessKeySecret: (process.env.ALIYUN_SMS_ACCESS_KEY_SECRET || '').trim(),
+    aliyunSmsSignName: (process.env.ALIYUN_SMS_SIGN_NAME || '西湖心辰').trim(),
+    aliyunSmsVerifyTemplateCode: (process.env.ALIYUN_SMS_VERIFY_TEMPLATE || 'SMS_225435021').trim(),
+    aliyunSmsApproveTemplateCode: (process.env.ALIYUN_SMS_APPROVE_TEMPLATE || '').trim()
+  },
+
   uploadsDir: path.join(SERVER_ROOT, 'uploads')
 };
 

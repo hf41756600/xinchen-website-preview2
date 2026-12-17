@@ -21,6 +21,7 @@ const { createApp } = await import('../src/app.js');
 const { closeDb } = await import('../src/db/knex.js');
 const { getDryRunHistory } = await import('../src/services/mailer.js');
 const { getIndexNowDryRunHistory } = await import('../src/services/indexnow.js');
+const { getSmsDryRunHistory, resetRateWindowsForTest } = await import('../src/services/apiPlatform.js');
 
 await runSeed();
 const app = createApp();
@@ -47,15 +48,31 @@ try {
     assert.equal(rdy.ok, true);
   });
 
-  await test('PRD §1.1/§3.7: /docs and /api redirect 302 to /; /server blocked 404', async () => {
+  await test('API Phase 1 routes: /docs, /terms serve 200; /api redirects 302 to /api-console.html; /server blocked 404', async () => {
     const d = await fetch(`${BASE}/docs`, { redirect: 'manual' });
+    const tm = await fetch(`${BASE}/terms`, { redirect: 'manual' });
     const a = await fetch(`${BASE}/api`, { redirect: 'manual' });
+    const c = await fetch(`${BASE}/api-console`);
+    const adm = await fetch(`${BASE}/admin/api`);
     const s = await fetch(`${BASE}/server/package.json`);
-    assert.equal(d.status, 302);
-    assert.equal(d.headers.get('location'), '/');
+    assert.equal(d.status, 200);
+    const docsTxt = await d.text();
+    assert.ok(docsTxt.includes('API 开发文档'));
+    assert.ok(docsTxt.includes('data-code-tab="node"'));
+    assert.equal(tm.status, 200);
+    assert.ok((await tm.text()).includes('开放平台服务协议'));
     assert.equal(a.status, 302);
-    assert.equal(a.headers.get('location'), '/');
+    assert.equal(a.headers.get('location'), '/api-console.html');
+    assert.equal(c.status, 200);
+    assert.equal(c.headers.get('x-robots-tag'), 'noindex, follow');
+    assert.equal(adm.status, 200);
+    assert.equal(adm.headers.get('x-robots-tag'), 'noindex, nofollow');
     assert.equal(s.status, 404);
+
+    // Verify EN SSR head injection on new pages
+    const docsEn = await fetch(`${BASE}/docs?lang=en`).then(r => r.text());
+    assert.ok(docsEn.includes('<html lang="en">'));
+    assert.ok(docsEn.includes('API Documentation - Westlake Xinchen'));
   });
 
   await test('Public papers API returns 30 papers & 3 home featured', async () => {
@@ -408,6 +425,224 @@ try {
     const nfHtml = await nfRes.text();
     assert.ok(nfHtml.includes('页面未找到'));
     assert.ok(nfHtml.includes('id="xc-nav-mount"'));
+  });
+
+  await test('API Platform Phase 1 full loop: OTP login, trial apply, admin approve, key reset, 1M fixed quota & RPM limit', async () => {
+    const GW_SECRET = 'dev-only-gateway-secret-change-in-production';
+
+    // 1. Send OTP with valid captcha (phone login)
+    const cap = await fetch(`${BASE}/api/captcha`).then(r => r.json());
+    const sendRes = await fetch(`${BASE}/api/dev/auth/send-code`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        account: '13812345678',
+        captchaId: cap.captchaId,
+        captcha: cap._testCode
+      })
+    });
+    assert.equal(sendRes.status, 200);
+    const sendBody = await sendRes.json();
+    assert.equal(sendBody.accountType, 'phone');
+    assert.match(sendBody._devCode, /^\d{6}$/);
+    assert.ok(getSmsDryRunHistory().some(s => s.phone === '13812345678' && s.tag === 'login_otp'));
+
+    // 2. Reject login when policyAgreed is false
+    const noPolicy = await fetch(`${BASE}/api/dev/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account: '13812345678', code: sendBody._devCode, policyAgreed: false })
+    });
+    assert.equal(noPolicy.status, 400);
+
+    // 3. Login succeeds with policyAgreed=true, sets HttpOnly cookie + JWT
+    const loginRes = await fetch(`${BASE}/api/dev/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account: '13812345678', code: sendBody._devCode, policyAgreed: true })
+    });
+    assert.equal(loginRes.status, 200);
+    const devBody = await loginRes.json();
+    const devToken = devBody.token;
+    assert.equal(devBody.user.status, 'none');
+    assert.equal(devBody.user.policyAccepted, true);
+
+    // Security isolation: developer token MUST NOT access /api/admin/*
+    const crossCheck = await fetch(`${BASE}/api/admin/api-users`, {
+      headers: { Authorization: `Bearer ${devToken}` }
+    });
+    assert.equal(crossCheck.status, 403);
+
+    // 4. Submit trial application (captures B-end enterprise & use case + contact email)
+    const applyRes = await fetch(`${BASE}/api/dev/apply`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${devToken}` },
+      body: JSON.stringify({
+        name: '李四',
+        enterprise: '西湖智能实验室',
+        email: 'lisi@lab.example.com',
+        reason: '评测 Westlake 扩散语言模型在多文件代码重构场景下的吞吐与准确率'
+      })
+    });
+    assert.equal(applyRes.status, 200);
+    const appliedUser = (await applyRes.json()).user;
+    assert.equal(appliedUser.status, 'applying');
+    assert.equal(appliedUser.enterprise, '西湖智能实验室');
+
+    // 5. Admin lists pending applications & approves -> auto-issues 1,000,000 Tokens + 20 RPM + sk-xc- Key + notification
+    const adminList = await fetch(`${BASE}/api/admin/api-users?status=applying`, {
+      headers: { Cookie: adminCookie }
+    }).then(r => r.json());
+    assert.equal(adminList.counts.applying, 1);
+    assert.equal(adminList.items[0].name, '李四');
+
+    const approveRes = await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'approve' })
+    });
+    assert.equal(approveRes.status, 200);
+    const approveBody = await approveRes.json();
+    assert.equal(approveBody.data.status, 'pass');
+    assert.equal(Number(approveBody.data.token_quota), 1000000);
+    assert.equal(Number(approveBody.data.rpm_limit), 20);
+    assert.ok(approveBody.maskedKey.startsWith('sk-xc-'));
+    assert.ok(getDryRunHistory().some(m => m.type === 'api_approved' && m.to === 'lisi@lab.example.com'));
+
+    // 6. Developer reveals auto-issued key & resets key (old key immediately revoked)
+    const reveal1 = await fetch(`${BASE}/api/dev/key/reveal`, {
+      headers: { Authorization: `Bearer ${devToken}` }
+    }).then(r => r.json());
+    assert.ok(reveal1.apiKey.startsWith('sk-xc-'));
+
+    const resetRes = await fetch(`${BASE}/api/dev/key/reset`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${devToken}` }
+    }).then(r => r.json());
+    assert.ok(resetRes.apiKey.startsWith('sk-xc-'));
+    assert.notEqual(resetRes.apiKey, reveal1.apiKey);
+    const activeKey = resetRes.apiKey;
+
+    // 7. Gateway auth rejects bad gateway secret & revoked old key
+    const unauthGw = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': 'wrong' },
+      body: JSON.stringify({ apiKey: activeKey })
+    });
+    assert.equal(unauthGw.status, 401);
+
+    const oldKeyGw = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({ apiKey: reveal1.apiKey })
+    });
+    assert.equal(oldKeyGw.status, 401);
+
+    // 8. Quota cannot be reduced (additive recharge only, matching friday-admin design); update_limits edits RPM
+    const badReduce = await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'update_limits', tokenQuota: 1000, rpmLimit: 3 })
+    });
+    assert.equal(badReduce.status, 400);
+    assert.equal((await badReduce.json()).error, 'QUOTA_DECREASE_FORBIDDEN');
+
+    const badNegRecharge = await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'recharge', addTokens: -500 })
+    });
+    assert.equal(badNegRecharge.status, 400);
+
+    const limitOk = await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'update_limits', rpmLimit: 3 })
+    });
+    assert.equal(limitOk.status, 200);
+    resetRateWindowsForTest();
+
+    for (let i = 0; i < 3; i++) {
+      const okGw = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+        body: JSON.stringify({ apiKey: activeKey })
+      });
+      assert.equal(okGw.status, 200);
+    }
+    const rpmBlocked = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({ apiKey: activeKey })
+    });
+    assert.equal(rpmBlocked.status, 429);
+    assert.ok(Number(rpmBlocked.headers.get('retry-after')) >= 1);
+    const rpmBody = await rpmBlocked.json();
+    assert.equal(rpmBody.error.code, 'rate_limit_exceeded');
+
+    // 9. Idempotent token consumption & quota exhaustion (1,000,000 tokens) -> 402 insufficient_quota
+    resetRateWindowsForTest();
+    const consume1 = await fetch(`${BASE}/api/internal/gateway/consume`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({
+        apiKey: activeKey,
+        requestId: 'req-westlake-001',
+        model: 'westlake',
+        promptTokens: 400000,
+        completionTokens: 600000
+      })
+    }).then(r => r.json());
+    assert.equal(consume1.tokenUsed, 1000000);
+    assert.equal(consume1.tokenRemaining, 0);
+    assert.equal(consume1.status, 'owe');
+
+    // Duplicate requestId retry must NOT double-deduct
+    const consumeReplay = await fetch(`${BASE}/api/internal/gateway/consume`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({
+        apiKey: activeKey,
+        requestId: 'req-westlake-001',
+        promptTokens: 400000,
+        completionTokens: 600000
+      })
+    }).then(r => r.json());
+    assert.equal(consumeReplay.idempotentReplay, true);
+    assert.equal(consumeReplay.tokenUsed, 1000000);
+
+    // Next authorize call returns 402 insufficient_quota
+    const oweGw = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({ apiKey: activeKey })
+    });
+    assert.equal(oweGw.status, 402);
+    assert.equal((await oweGw.json()).error.code, 'insufficient_quota');
+
+    // Additive recharge (+500,000 Tokens) restores status from 'owe' -> 'pass' (total 1,500,000)
+    const rechargeOk = await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'recharge', addTokens: 500000 })
+    }).then(r => r.json());
+    assert.equal(rechargeOk.ok, true);
+    assert.equal(Number(rechargeOk.data.token_quota), 1500000);
+    assert.equal(rechargeOk.data.status, 'pass');
+
+    // 10. Admin bans account -> 403 account_disabled
+    await fetch(`${BASE}/api/admin/api-users/${appliedUser.id}/review`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: adminCookie },
+      body: JSON.stringify({ action: 'ban' })
+    });
+    const banGw = await fetch(`${BASE}/api/internal/gateway/authorize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Gateway-Secret': GW_SECRET },
+      body: JSON.stringify({ apiKey: activeKey })
+    });
+    assert.equal(banGw.status, 403);
+    assert.equal((await banGw.json()).error.code, 'account_disabled');
   });
 
   console.log(`\nALL ${passed} E2E TESTS PASSED!`);

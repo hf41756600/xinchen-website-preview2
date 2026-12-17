@@ -108,3 +108,39 @@ docker run -d -p 8080:8080 \
 - `DELETE /api/admin/careers/:id` — 软删除
 - `GET /api/admin/settings` — 获取全局配置（`default_hr_email`）
 - `PUT /api/admin/settings` — `{ default_hr_email }`（保存时校验邮箱格式）
+
+### 6. API 开放平台一期：审核与配额管理（内置管理页 `/admin/api`）
+- `GET /api/admin/api-users?status=all|applying|pass|owe|ban&q=&page=&pageSize=` — 获取开发者申请列表、各状态计数与默认配额配置
+- `POST /api/admin/api-users/:id/review` — 审核与配额操作：
+  - `{ "action": "approve" }`：一键通过，自动签发 `sk-xc-...` 密钥、发放初始免费 Token 额度（默认 `1,000,000`）与 `20 RPM` 限流，并自动发送短信/邮件通知
+  - `{ "action": "recharge", "addTokens": 1000000 }`：追加充值 Token 配额（仅支持正整数累加，不可扣减已有配额；若原为耗尽 `owe` 状态自动恢复为 `pass`）
+  - `{ "action": "update_limits", "rpmLimit": 60, "tpmLimit": 200000 }`：编辑账号 RPM / TPM 速率限制与备注（配额只读，不可扣减）
+  - `{ "action": "ban" }` / `{ "action": "unban" }`：立即停用或恢复该账号下的 API Key
+
+---
+
+## 四、开发者控制台与模型网关对接接口（API 开放平台一期）
+
+### 1. 开发者控制台接口（前台页面 `/api-console.html`，开发文档页 `/docs.html`）
+- `POST /api/dev/auth/send-code` — `{ account, captchaId, captcha }`（支持中国大陆手机号或电子邮箱，消费单次图形验证码后下发 6 位动态码）
+- `POST /api/dev/auth/login` — `{ account, code, policyAgreed: true }`（下发 `HttpOnly` Cookie `xc_dev_token` 与 Bearer Token，与管理后台权限严格隔离）
+- `POST /api/dev/auth/logout`
+- `GET /api/dev/console` — 获取当前开发者状态（`none / applying / pass / owe / ban`）、脱敏 Key、总额度/已用/剩余 Token 及 RPM 限流
+- `POST /api/dev/apply` — `{ name, enterprise, email, reason }`（提交试用申请，留存企业与场景线索）
+- `GET /api/dev/key/reveal` — 查看当前生效的完整 `sk-xc-...` 密钥
+- `POST /api/dev/key/reset` — 重置生成新密钥（旧密钥立即失效）
+
+### 2. 模型推理网关内部鉴权与扣额接口（供推理服务调用）
+在请求头携带 `X-Gateway-Secret: <GATEWAY_INTERNAL_SECRET>`（或 `Authorization: Bearer <GATEWAY_INTERNAL_SECRET>`）：
+
+- **推理前鉴权与限流校验**：`POST /api/internal/gateway/authorize`
+  - 请求体：`{ "apiKey": "sk-xc-...", "estimatedTokens": 0 }`
+  - 返回码：
+    - `200`：`{ ok: true, userId, keyId, tier, tokenRemaining, rpmLimit, rpmRemaining }`
+    - `401`（`invalid_api_key`）：密钥无效或已被重置
+    - `402`（`insufficient_quota`）：固定免费 Token 额度已耗尽
+    - `403`（`account_disabled`）：账号未审核通过或已被停用
+    - `429`（`rate_limit_exceeded`）：触发 60 秒滑窗 RPM / TPM 限流（响应头含 `Retry-After` 秒数，不扣减额度）
+- **推理后幂等扣减额度**：`POST /api/internal/gateway/consume`
+  - 请求体：`{ "apiKey": "sk-xc-...", "requestId": "req_xxx", "model": "westlake", "promptTokens": 120, "completionTokens": 380 }`
+  - 按 `requestId` 严格幂等防重扣；当累计消耗达到 `token_quota` 时自动将用户状态置为 `owe`。

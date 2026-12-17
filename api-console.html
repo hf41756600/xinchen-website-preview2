@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>API 控制台 - 西湖心辰</title>
+<meta name="description" content="西湖心辰 API 开放平台控制台：申请免费内测额度、管理 API 密钥与查看速率限制。">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="favicon.ico" type="image/png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.ap-page { position: relative; z-index: 2; padding: 120px 0 92px; min-height: calc(100vh - 200px); }
+.ap-wrap { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
+.ap-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.ap-hd h1 { margin: 0; font-size: var(--fs-2xl); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.ap-acct { display: flex; align-items: center; gap: 12px; font-size: var(--fs-sm); color: var(--graphite); }
+.ap-acct-id { font-family: var(--f-mono); font-size: var(--fs-xs); padding: 4px 10px; border-radius: 999px; background: #f4f6fa; color: var(--ink-2); }
+.ap-link-btn { border: 0; background: none; padding: 0; color: var(--ash); font-size: var(--fs-sm); cursor: pointer; transition: color .2s; }
+.ap-link-btn:hover { color: var(--cobalt); }
+
+.ap-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.04);
+}
+.ap-card + .ap-card { margin-top: 18px; }
+.ap-card-sm { max-width: 480px; margin-inline: auto; }
+.ap-card-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ap-card-hd h2 { margin: 0; font-size: var(--fs-md); font-weight: 600; color: var(--ink); }
+
+.ap-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  font-size: var(--fs-xs); font-weight: 600;
+}
+.ap-badge.applying { background: rgba(0, 72, 255, 0.09); color: var(--cobalt); }
+.ap-badge.pass { background: rgba(10, 151, 101, 0.11); color: var(--jade); }
+.ap-badge.owe { background: rgba(181, 64, 47, 0.11); color: var(--seal); }
+.ap-badge.ban { background: #f1f5f9; color: var(--muted); }
+
+.ap-row-inline { display: flex; gap: 10px; align-items: stretch; }
+.ap-row-inline .xc-input { flex: 1; min-width: 0; }
+.ap-cap-box {
+  flex: none; width: 118px; height: 42px;
+  border-radius: 10px; border: 1px solid #dbe2ec;
+  background: #f8fafc; overflow: hidden; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ap-cap-box svg { width: 100%; height: 100%; display: block; }
+.ap-code-btn {
+  flex: none; height: 42px; padding: 0 16px;
+  border-radius: 10px; border: 1px solid #dbe2ec;
+  background: #fff; color: var(--ink);
+  font-size: var(--fs-sm); font-weight: 500; cursor: pointer;
+  white-space: nowrap; transition: border-color .2s, color .2s;
+}
+.ap-code-btn:hover:not(:disabled) { border-color: var(--cobalt); color: var(--cobalt); }
+.ap-code-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ap-textarea {
+  width: 100%; min-height: 92px; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid #dbe2ec;
+  background: #fff; color: var(--ink); font-size: var(--fs-sm); line-height: 1.6;
+  resize: vertical; transition: border-color .2s, box-shadow .2s;
+}
+.ap-textarea:focus { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(0,72,255,.1); outline: none; }
+
+.ap-check { display: flex; align-items: flex-start; gap: 9px; margin: 16px 0 20px; font-size: var(--fs-xs); color: var(--graphite); line-height: 1.6; }
+.ap-check input { margin-top: 3px; accent-color: var(--cobalt); cursor: pointer; }
+.ap-check a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 2px; }
+
+.ap-err { margin: 0 0 14px; padding: 10px 13px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: var(--fs-xs); display: none; }
+.ap-err.show { display: block; }
+
+.ap-key-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-radius: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+.ap-key-val { font-family: var(--f-mono); font-size: var(--fs-sm); color: var(--ink); word-break: break-all; }
+.ap-key-acts { display: flex; align-items: center; gap: 8px; }
+.ap-mini-btn {
+  height: 34px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid #d8e0ea; background: #fff; color: var(--ink);
+  font-size: var(--fs-xs); font-weight: 500; cursor: pointer;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.ap-mini-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.ap-mini-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ap-mini-btn.primary:hover { background: #30303a; border-color: #30303a; color: #fff; }
+
+.ap-prog-track { width: 100%; height: 8px; border-radius: 999px; background: #eef2f7; overflow: hidden; margin: 12px 0 14px; }
+.ap-prog-bar { height: 100%; border-radius: 999px; background: var(--cobalt); transition: width .35s var(--ease); }
+.ap-prog-bar.owe { background: var(--seal); }
+.ap-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ap-stat { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #eef2f7; }
+.ap-stat-k { font-size: var(--fs-xs); color: var(--ash); }
+.ap-stat-v { margin-top: 4px; font-family: var(--f-mono); font-size: var(--fs-base); font-weight: 600; color: var(--ink); }
+
+.ap-pre {
+  margin: 0; padding: 16px 18px; border-radius: 14px;
+  background: #0f172a; color: #e2e8f0;
+  font-family: var(--f-mono); font-size: 13px; line-height: 1.65;
+  overflow-x: auto;
+}
+.ap-meta-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: var(--fs-sm); color: var(--graphite); }
+.ap-meta-list li { display: flex; gap: 12px; }
+.ap-meta-list span { flex: none; width: 88px; color: var(--ash); }
+.ap-meta-list b { font-weight: 500; color: var(--ink); word-break: break-word; }
+
+.ap-foot-bar { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .ap-page { padding: 104px 0 72px; }
+  .ap-wrap { width: calc(100% - 32px); }
+  .ap-card { padding: 22px 18px; }
+  .ap-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body data-nav="api">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main class="ap-page">
+  <div class="ap-wrap" id="apMount" data-i18n-managed="1"></div>
+</main>
+
+<div class="xc-modal-backdrop" id="apResetModal" aria-hidden="true">
+  <div class="xc-modal" style="width:min(440px,100%);padding:24px 28px" role="dialog" aria-modal="true" aria-labelledby="apResetTitle">
+    <div class="xc-modal-hd">
+      <h3 id="apResetTitle">重置 API 密钥</h3>
+      <button type="button" class="xc-modal-close" id="apResetClose" aria-label="关闭">×</button>
+    </div>
+    <p id="apResetDesc" style="margin:0 0 22px;font-size:var(--fs-sm);color:var(--graphite);line-height:1.7"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button type="button" class="ap-mini-btn" style="height:38px;padding:0 18px;font-size:var(--fs-sm)" id="apResetCancel">取消</button>
+      <button type="button" class="xc-btn xc-btn-primary" style="height:38px;padding:0 18px" id="apResetConfirm">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const mount = document.getElementById('apMount');
+  const TOKEN_KEY = 'xc_dev_jwt';
+
+  const state = {
+    loading: true,
+    user: null,
+    captchaId: '',
+    captchaSvg: '',
+    countdown: 0,
+    timer: null,
+    revealedKey: '',
+    formDraft: { account: '', captcha: '', code: '', policy: false }
+  };
+
+  const I18N = {
+    zh: {
+      docTitle: 'API 控制台 - 西湖心辰',
+      title: 'API 控制台',
+      logout: '退出',
+      loginTitle: '登录开放平台',
+      accountLabel: '手机号或电子邮箱',
+      accountPh: '请输入中国大陆手机号或邮箱',
+      captchaLabel: '图形验证码',
+      captchaPh: '输入右侧字符',
+      codeLabel: '验证码',
+      codePh: '6 位数字验证码',
+      sendCode: '获取验证码',
+      policyPrefix: '我已阅读并同意',
+      termsLink: '《开放平台服务协议》',
+      policyMid: '与',
+      policyLink: '《隐私政策》',
+      loginSubmit: '登录 / 注册',
+      applyTitle: '申请 API 免费内测',
+      nameLabel: '姓名',
+      namePh: '请输入真实姓名',
+      orgLabel: '公司 / 机构',
+      orgPh: '企业或高校名称（选填）',
+      contactEmailLabel: '接收通知邮箱',
+      contactEmailPh: '用于接收审核结果通知（选填）',
+      reasonLabel: '应用场景',
+      reasonPh: '请简述计划接入的业务场景与调用需求',
+      applySubmit: '提交申请',
+      pendingTitle: '申请审核中',
+      statusApplying: '审核中',
+      statusPass: '已开通',
+      statusOwe: '额度已用完',
+      statusBan: '已停用',
+      lblName: '申请人',
+      lblOrg: '公司 / 机构',
+      lblReason: '应用场景',
+      keyTitle: 'API 密钥',
+      copyKey: '复制密钥',
+      showKey: '显示',
+      hideKey: '隐藏',
+      resetKey: '重置密钥',
+      resetConfirm: '重置后原密钥将立即失效，使用原密钥的服务将无法继续调用。确认生成新密钥？',
+      cancelBtn: '取消',
+      confirmResetBtn: '确认重置',
+      quotaTitle: '免费额度与速率限制',
+      statRemaining: '剩余免费额度',
+      statUsed: '已用 / 总额度',
+      statRpm: '速率限制',
+      oweNotice: '免费试用额度已用完，如需商务扩容请联系 ',
+      banNotice: '当前账号已被停用，如有疑问请联系 ',
+      quickTitle: '快速调用',
+      copyCode: '复制代码',
+      viewDocs: '查看开发文档',
+      copiedKey: '已复制 API 密钥',
+      copiedCode: '已复制调用示例',
+      sentToast: '验证码已发送',
+      devCodeToast: '本地测试验证码：',
+      resetDone: '已生成新密钥，原密钥已失效',
+      applyDone: '申请已提交'
+    },
+    en: {
+      docTitle: 'API Console - Westlake Xinchen',
+      title: 'API Console',
+      logout: 'Sign out',
+      loginTitle: 'Sign in to API Platform',
+      accountLabel: 'Phone or Email',
+      accountPh: 'Mainland China mobile or email address',
+      captchaLabel: 'Captcha',
+      captchaPh: 'Enter characters',
+      codeLabel: 'Verification Code',
+      codePh: '6-digit code',
+      sendCode: 'Send Code',
+      policyPrefix: 'I have read and agree to the ',
+      termsLink: 'API Terms of Service',
+      policyMid: ' and ',
+      policyLink: 'Privacy Policy',
+      loginSubmit: 'Sign In / Register',
+      applyTitle: 'Request Free API Trial',
+      nameLabel: 'Full Name',
+      namePh: 'Your name',
+      orgLabel: 'Company / Organization',
+      orgPh: 'Optional',
+      contactEmailLabel: 'Notification Email',
+      contactEmailPh: 'Optional email for approval notice',
+      reasonLabel: 'Use Case',
+      reasonPh: 'Briefly describe your integration scenario',
+      applySubmit: 'Submit Request',
+      pendingTitle: 'Under Review',
+      statusApplying: 'Pending',
+      statusPass: 'Active',
+      statusOwe: 'Exhausted',
+      statusBan: 'Disabled',
+      lblName: 'Applicant',
+      lblOrg: 'Organization',
+      lblReason: 'Use Case',
+      keyTitle: 'API Key',
+      copyKey: 'Copy Key',
+      showKey: 'Reveal',
+      hideKey: 'Hide',
+      resetKey: 'Reset Key',
+      resetConfirm: 'Resetting immediately invalidates your current API key for all existing services. Generate a new key?',
+      cancelBtn: 'Cancel',
+      confirmResetBtn: 'Reset Key',
+      quotaTitle: 'Free Quota & Rate Limits',
+      statRemaining: 'Remaining Tokens',
+      statUsed: 'Used / Total Quota',
+      statRpm: 'Rate Limit',
+      oweNotice: 'Free trial quota exhausted. For enterprise capacity, contact ',
+      banNotice: 'This account is currently disabled. Contact ',
+      quickTitle: 'Quick Start',
+      copyCode: 'Copy Snippet',
+      viewDocs: 'API Documentation',
+      copiedKey: 'API key copied',
+      copiedCode: 'Code snippet copied',
+      sentToast: 'Verification code sent',
+      devCodeToast: 'Dev test code: ',
+      resetDone: 'New API key generated',
+      applyDone: 'Application submitted'
+    }
+  };
+
+  const t = () => (window.xcLang === 'en' ? I18N.en : I18N.zh);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
+
+  function getAuthHeaders() {
+    const h = { 'Content-Type': 'application/json' };
+    try {
+      const tk = sessionStorage.getItem(TOKEN_KEY);
+      if (tk) h.Authorization = 'Bearer ' + tk;
+    } catch (_) {}
+    return h;
+  }
+
+  async function apiReq(path, opts = {}) {
+    const res = await fetch(path, {
+      credentials: 'same-origin',
+      ...opts,
+      headers: { ...getAuthHeaders(), ...(opts.headers || {}) }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.message || 'Request failed');
+      err.status = res.status;
+      err.code = data.error;
+      throw err;
+    }
+    return data;
+  }
+
+  function buildFallbackCaptcha() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="118" height="42" viewBox="0 0 118 42"><rect width="118" height="42" fill="#f8fafc"/><path d="M8 30 Q42 10 110 26" stroke="#cbd5e1" stroke-width="1.3" fill="none"/><text x="59" y="27" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" letter-spacing="5" fill="#1e293b">${code}</text></svg>`;
+    return { code, svg };
+  }
+
+  async function refreshCaptcha() {
+    try {
+      const data = await apiReq('/api/captcha', { method: 'GET' });
+      state.captchaId = data.captchaId || '';
+      state.captchaSvg = data.svg || '';
+      state.localCapCode = '';
+    } catch (_) {
+      const fb = buildFallbackCaptcha();
+      state.captchaId = 'static';
+      state.captchaSvg = fb.svg;
+      state.localCapCode = fb.code;
+    }
+    const box = document.getElementById('apCapBox');
+    if (box) box.innerHTML = state.captchaSvg;
+  }
+
+  async function loadSession() {
+    state.loading = true;
+    render();
+    try {
+      const data = await apiReq('/api/dev/console', { method: 'GET' });
+      state.user = data.user || null;
+    } catch (_) {
+      state.user = null;
+      await refreshCaptcha();
+    } finally {
+      state.loading = false;
+      render();
+    }
+  }
+
+  function showErr(msg) {
+    const el = document.getElementById('apErr');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('show', Boolean(msg));
+  }
+
+  function renderLogin(L) {
+    return `
+      <div class="ap-card ap-card-sm">
+        <div class="ap-card-hd"><h2>${L.loginTitle}</h2></div>
+        <div class="ap-err" id="apErr" role="alert"></div>
+        <form id="apLoginForm" novalidate>
+          <div class="xc-field">
+            <label for="apAccount">${L.accountLabel}<em>*</em></label>
+            <input id="apAccount" class="xc-input" type="text" autocomplete="username" placeholder="${L.accountPh}" value="${esc(state.formDraft.account)}">
+          </div>
+          <div class="xc-field">
+            <label for="apCaptcha">${L.captchaLabel}<em>*</em></label>
+            <div class="ap-row-inline">
+              <input id="apCaptcha" class="xc-input" type="text" maxlength="6" autocomplete="off" placeholder="${L.captchaPh}" value="${esc(state.formDraft.captcha)}">
+              <button type="button" class="ap-cap-box" id="apCapBox" aria-label="${L.captchaLabel}">${state.captchaSvg}</button>
+            </div>
+          </div>
+          <div class="xc-field">
+            <label for="apCode">${L.codeLabel}<em>*</em></label>
+            <div class="ap-row-inline">
+              <input id="apCode" class="xc-input" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="${L.codePh}" value="${esc(state.formDraft.code)}">
+              <button type="button" class="ap-code-btn" id="apSendBtn" ${state.countdown > 0 ? 'disabled' : ''}>
+                ${state.countdown > 0 ? `${state.countdown}s` : L.sendCode}
+              </button>
+            </div>
+          </div>
+          <label class="ap-check">
+            <input type="checkbox" id="apPolicy" ${state.formDraft.policy ? 'checked' : ''}>
+            <span>${L.policyPrefix}<a href="terms.html" target="_blank" rel="noopener">${L.termsLink}</a>${L.policyMid}<a href="privacy.html" target="_blank" rel="noopener">${L.policyLink}</a></span>
+          </label>
+          <button type="submit" class="xc-btn xc-btn-primary" style="width:100%">${L.loginSubmit}</button>
+          <div style="margin-top:16px;text-align:center">
+            <a class="xc-more" href="docs.html" style="font-size:var(--fs-xs);font-weight:500;color:var(--ash)"><span>${L.viewDocs}</span><span class="xc-circ-arr" style="width:16px;height:16px"></span></a>
+          </div>
+        </form>
+      </div>`;
+  }
+
+  function renderHeader(L, u) {
+    const acct = u.phone || u.email || `#${u.id}`;
+    return `
+      <div class="ap-hd">
+        <h1>${L.title}</h1>
+        <div class="ap-acct">
+          <span class="ap-acct-id">${esc(acct)}</span>
+          <button type="button" class="ap-link-btn" id="apLogoutBtn">${L.logout}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderApplyForm(L, u) {
+    const needEmail = !u.email;
+    return `
+      ${renderHeader(L, u)}
+      <div class="ap-card">
+        <div class="ap-card-hd"><h2>${L.applyTitle}</h2></div>
+        <div class="ap-err" id="apErr" role="alert"></div>
+        <form id="apApplyForm" novalidate>
+          <div class="xc-grid-2">
+            <div class="xc-field">
+              <label for="apName">${L.nameLabel}<em>*</em></label>
+              <input id="apName" class="xc-input" type="text" maxlength="120" placeholder="${L.namePh}" value="${esc(u.name)}">
+            </div>
+            <div class="xc-field">
+              <label for="apOrg">${L.orgLabel}</label>
+              <input id="apOrg" class="xc-input" type="text" maxlength="255" placeholder="${L.orgPh}" value="${esc(u.enterprise)}">
+            </div>
+          </div>
+          ${needEmail ? `
+          <div class="xc-field">
+            <label for="apEmail">${L.contactEmailLabel}</label>
+            <input id="apEmail" class="xc-input" type="email" maxlength="190" placeholder="${L.contactEmailPh}">
+          </div>` : ''}
+          <div class="xc-field">
+            <label for="apReason">${L.reasonLabel}<em>*</em></label>
+            <textarea id="apReason" class="ap-textarea" maxlength="2000" placeholder="${L.reasonPh}">${esc(u.reason)}</textarea>
+          </div>
+          <div class="ap-foot-bar">
+            <a class="xc-more" href="docs.html"><span>${L.viewDocs}</span><span class="xc-circ-arr"></span></a>
+            <button type="submit" class="xc-btn xc-btn-primary">${L.applySubmit}</button>
+          </div>
+        </form>
+      </div>`;
+  }
+
+  function renderPending(L, u) {
+    return `
+      ${renderHeader(L, u)}
+      <div class="ap-card">
+        <div class="ap-card-hd">
+          <h2>${L.pendingTitle}</h2>
+          <span class="ap-badge applying">${L.statusApplying}</span>
+        </div>
+        <ul class="ap-meta-list">
+          <li><span>${L.lblName}</span><b>${esc(u.name || '-')}</b></li>
+          ${u.enterprise ? `<li><span>${L.lblOrg}</span><b>${esc(u.enterprise)}</b></li>` : ''}
+          <li><span>${L.lblReason}</span><b>${esc(u.reason || '-')}</b></li>
+        </ul>
+        <div class="ap-foot-bar" style="padding-top:16px;border-top:1px solid var(--line)">
+          <a class="xc-more" href="docs.html"><span>${L.viewDocs}</span><span class="xc-circ-arr"></span></a>
+        </div>
+      </div>`;
+  }
+
+  function renderDashboard(L, u) {
+    const quota = Math.max(0, Number(u.tokenQuota) || 0);
+    const used = Math.max(0, Number(u.tokenUsed) || 0);
+    const rem = Math.max(0, Number(u.tokenRemaining) || 0);
+    const pct = quota > 0 ? Math.min(100, Math.round((used / quota) * 100)) : 0;
+    const isOwe = u.status === 'owe' || (quota > 0 && rem === 0);
+    const isBan = u.status === 'ban';
+    const badgeCls = isBan ? 'ban' : (isOwe ? 'owe' : 'pass');
+    const badgeTxt = isBan ? L.statusBan : (isOwe ? L.statusOwe : L.statusPass);
+
+    const displayKey = state.revealedKey || (u.apiKey && u.apiKey.maskedKey) || 'sk-xc-••••••';
+    const baseUrl = (u.gateway && u.gateway.baseUrl) || 'https://api.xinchenai.com/v1';
+    const model = (u.gateway && u.gateway.defaultModel) || 'westlake';
+    const keyForSnippet = state.revealedKey || 'YOUR_API_KEY';
+
+    const curlSnippet = `curl ${baseUrl}/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer ${keyForSnippet}" \\
+  -d '{
+    "model": "${model}",
+    "messages": [{"role": "user", "content": "你好"}]
+  }'`;
+
+    return `
+      ${renderHeader(L, u)}
+      <div class="ap-card">
+        <div class="ap-card-hd">
+          <h2>${L.keyTitle}</h2>
+          <span class="ap-badge ${badgeCls}">${badgeTxt}</span>
+        </div>
+        ${isBan ? `<p style="margin:0;font-size:var(--fs-sm);color:var(--seal)">${L.banNotice}<a href="mailto:Seele@xinchenai.com" style="text-decoration:underline">Seele@xinchenai.com</a></p>` : `
+        <div class="ap-key-box">
+          <code class="ap-key-val" id="apKeyVal">${esc(displayKey)}</code>
+          <div class="ap-key-acts">
+            <button type="button" class="ap-mini-btn" id="apToggleKeyBtn">${state.revealedKey ? L.hideKey : L.showKey}</button>
+            <button type="button" class="ap-mini-btn primary" id="apCopyKeyBtn">${L.copyKey}</button>
+            <button type="button" class="ap-mini-btn" id="apResetKeyBtn">${L.resetKey}</button>
+          </div>
+        </div>`}
+      </div>
+
+      <div class="ap-card">
+        <div class="ap-card-hd"><h2>${L.quotaTitle}</h2></div>
+        <div class="ap-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="ap-prog-bar ${isOwe ? 'owe' : ''}" style="width:${pct}%"></div>
+        </div>
+        <div class="ap-stats">
+          <div class="ap-stat">
+            <div class="ap-stat-k">${L.statRemaining}</div>
+            <div class="ap-stat-v">${fmtNum(rem)} Tokens</div>
+          </div>
+          <div class="ap-stat">
+            <div class="ap-stat-k">${L.statUsed}</div>
+            <div class="ap-stat-v">${fmtNum(used)} / ${fmtNum(quota)}</div>
+          </div>
+          <div class="ap-stat">
+            <div class="ap-stat-k">${L.statRpm}</div>
+            <div class="ap-stat-v">${esc(u.rpmLimit)} RPM</div>
+          </div>
+        </div>
+        ${isOwe ? `<p style="margin:14px 0 0;font-size:var(--fs-xs);color:var(--seal)">${L.oweNotice}<a href="mailto:Seele@xinchenai.com" style="text-decoration:underline">Seele@xinchenai.com</a></p>` : ''}
+      </div>
+
+      <div class="ap-card">
+        <div class="ap-card-hd">
+          <h2>${L.quickTitle}</h2>
+          <button type="button" class="ap-mini-btn" id="apCopyCodeBtn">${L.copyCode}</button>
+        </div>
+        <pre class="ap-pre"><code id="apCodeBlock">${esc(curlSnippet)}</code></pre>
+        <div class="ap-foot-bar">
+          <a class="xc-more" href="docs.html"><span>${L.viewDocs}</span><span class="xc-circ-arr"></span></a>
+        </div>
+      </div>`;
+  }
+
+  function bindEvents(L) {
+    document.getElementById('apCapBox')?.addEventListener('click', refreshCaptcha);
+
+    document.getElementById('apSendBtn')?.addEventListener('click', async () => {
+      showErr('');
+      const account = document.getElementById('apAccount')?.value.trim() || '';
+      const captcha = document.getElementById('apCaptcha')?.value.trim() || '';
+      state.formDraft.account = account;
+      state.formDraft.captcha = captcha;
+      try {
+        const res = await apiReq('/api/dev/auth/send-code', {
+          method: 'POST',
+          body: JSON.stringify({ account, captchaId: state.captchaId, captcha })
+        });
+        state.countdown = 60;
+        clearInterval(state.timer);
+        state.timer = setInterval(() => {
+          state.countdown = Math.max(0, state.countdown - 1);
+          const btn = document.getElementById('apSendBtn');
+          if (btn) {
+            btn.disabled = state.countdown > 0;
+            btn.textContent = state.countdown > 0 ? `${state.countdown}s` : t().sendCode;
+          }
+          if (state.countdown <= 0) clearInterval(state.timer);
+        }, 1000);
+        const btn = document.getElementById('apSendBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '60s'; }
+        if (res._devCode && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+          window.xcToast && window.xcToast(L.devCodeToast + res._devCode);
+        } else {
+          window.xcToast && window.xcToast(L.sentToast);
+        }
+      } catch (err) {
+        showErr(err.message);
+        await refreshCaptcha();
+      }
+    });
+
+    document.getElementById('apLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showErr('');
+      const account = document.getElementById('apAccount')?.value.trim() || '';
+      const code = document.getElementById('apCode')?.value.trim() || '';
+      const policyAgreed = Boolean(document.getElementById('apPolicy')?.checked);
+      state.formDraft = { account, captcha: '', code, policy: policyAgreed };
+      try {
+        const res = await apiReq('/api/dev/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ account, code, policyAgreed })
+        });
+        try { if (res.token) sessionStorage.setItem(TOKEN_KEY, res.token); } catch (_) {}
+        state.user = res.user;
+        state.revealedKey = '';
+        render();
+      } catch (err) {
+        showErr(err.message);
+      }
+    });
+
+    document.getElementById('apLogoutBtn')?.addEventListener('click', async () => {
+      try { await apiReq('/api/dev/auth/logout', { method: 'POST' }); } catch (_) {}
+      try { sessionStorage.removeItem(TOKEN_KEY); } catch (_) {}
+      state.user = null;
+      state.revealedKey = '';
+      await refreshCaptcha();
+      render();
+    });
+
+    document.getElementById('apApplyForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showErr('');
+      const name = document.getElementById('apName')?.value.trim() || '';
+      const enterprise = document.getElementById('apOrg')?.value.trim() || '';
+      const email = document.getElementById('apEmail')?.value.trim() || '';
+      const reason = document.getElementById('apReason')?.value.trim() || '';
+      try {
+        const res = await apiReq('/api/dev/apply', {
+          method: 'POST',
+          body: JSON.stringify({ name, enterprise, email, reason })
+        });
+        state.user = res.user;
+        window.xcToast && window.xcToast(L.applyDone);
+        render();
+      } catch (err) {
+        showErr(err.message);
+      }
+    });
+
+    document.getElementById('apToggleKeyBtn')?.addEventListener('click', async () => {
+      if (state.revealedKey) {
+        state.revealedKey = '';
+        render();
+        return;
+      }
+      try {
+        const res = await apiReq('/api/dev/key/reveal', { method: 'GET' });
+        state.revealedKey = res.apiKey || '';
+        render();
+      } catch (err) {
+        window.xcToast && window.xcToast(err.message);
+      }
+    });
+
+    document.getElementById('apCopyKeyBtn')?.addEventListener('click', async () => {
+      try {
+        let key = state.revealedKey;
+        if (!key) {
+          const res = await apiReq('/api/dev/key/reveal', { method: 'GET' });
+          key = res.apiKey || '';
+        }
+        if (key && window.xcCopy) window.xcCopy(key, L.copiedKey);
+      } catch (err) {
+        window.xcToast && window.xcToast(err.message);
+      }
+    });
+
+    document.getElementById('apResetKeyBtn')?.addEventListener('click', () => {
+      const modal = document.getElementById('apResetModal');
+      if (!modal) return;
+      document.getElementById('apResetTitle').textContent = L.resetKey;
+      document.getElementById('apResetDesc').textContent = L.resetConfirm;
+      document.getElementById('apResetCancel').textContent = L.cancelBtn;
+      document.getElementById('apResetConfirm').textContent = L.confirmResetBtn;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    document.getElementById('apCopyCodeBtn')?.addEventListener('click', () => {
+      const code = document.getElementById('apCodeBlock')?.textContent || '';
+      if (code && window.xcCopy) window.xcCopy(code, L.copiedCode);
+    });
+  }
+
+  function render() {
+    const L = t();
+    document.title = L.docTitle;
+    if (state.loading) {
+      mount.innerHTML = `<div class="ap-card ap-card-sm" style="text-align:center;color:var(--ash);font-size:var(--fs-sm)">Loading...</div>`;
+      return;
+    }
+    if (!state.user) {
+      mount.innerHTML = renderLogin(L);
+    } else if (state.user.status === 'none') {
+      mount.innerHTML = renderApplyForm(L, state.user);
+    } else if (state.user.status === 'applying') {
+      mount.innerHTML = renderPending(L, state.user);
+    } else {
+      mount.innerHTML = renderDashboard(L, state.user);
+    }
+    bindEvents(L);
+  }
+
+  window.addEventListener('xc:langchange', () => {
+    const acct = document.getElementById('apAccount');
+    if (acct) state.formDraft.account = acct.value;
+    render();
+  });
+
+  const resetModal = document.getElementById('apResetModal');
+  const closeResetModal = () => {
+    resetModal?.classList.remove('open');
+    resetModal?.setAttribute('aria-hidden', 'true');
+  };
+  document.getElementById('apResetClose')?.addEventListener('click', closeResetModal);
+  document.getElementById('apResetCancel')?.addEventListener('click', closeResetModal);
+  resetModal?.addEventListener('click', (e) => { if (e.target === resetModal) closeResetModal(); });
+  document.getElementById('apResetConfirm')?.addEventListener('click', async () => {
+    const L = t();
+    closeResetModal();
+    try {
+      const res = await apiReq('/api/dev/key/reset', { method: 'POST' });
+      state.revealedKey = res.apiKey || '';
+      if (state.user && state.user.apiKey) state.user.apiKey.maskedKey = res.maskedKey;
+      window.xcToast && window.xcToast(L.resetDone);
+      render();
+    } catch (err) {
+      window.xcToast && window.xcToast(err.message);
+    }
+  });
+
+  loadSession();
+})();
+</script>
+</body>
+</html>

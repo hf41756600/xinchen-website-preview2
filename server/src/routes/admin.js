@@ -10,6 +10,8 @@ import { saveUploadedImage } from '../services/storage.js';
 import { fireIndexNow } from '../services/indexnow.js';
 import { sanitizeRichHtml, parseAndValidateEmails } from '../utils/sanitize.js';
 import { IMAGE_UPLOAD_EXTS, MAX_IMAGE_BYTES, getExt, verifyFileMagic } from '../utils/fileCheck.js';
+import { config } from '../config.js';
+import { issueOrResetApiKey, notifyUserApproved } from '../services/apiPlatform.js';
 
 const router = express.Router();
 
@@ -646,6 +648,226 @@ router.put('/settings', async (req, res, next) => {
     const settings = {};
     for (const r of rows) settings[r.key] = r.value;
     res.json({ ok: true, settings });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* ============================================================================
+   7. API Open Platform Applications & Quota Review (Phase 1 PRD §4.2 & §4.3)
+   ============================================================================ */
+router.get('/api-users', async (req, res, next) => {
+  try {
+    const db = getDb();
+    const statusFilter = String(req.query.status || 'all').trim();
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const pageSize = Math.min(100, Math.max(1, parseInt(req.query.pageSize, 10) || 20));
+
+    const allUsers = await db('api_users').orderBy([
+      { column: 'applied_at', order: 'desc' },
+      { column: 'id', order: 'desc' }
+    ]);
+
+    const counts = {
+      total: allUsers.length,
+      applying: 0,
+      pass: 0,
+      owe: 0,
+      ban: 0,
+      none: 0
+    };
+    for (const u of allUsers) {
+      if (counts[u.status] !== undefined) counts[u.status] += 1;
+    }
+
+    const activeKeys = await db('api_keys').where({ status: 'active' });
+    const keyByUser = new Map();
+    for (const k of activeKeys) keyByUser.set(k.user_id, k);
+
+    let filtered = allUsers;
+    if (statusFilter && statusFilter !== 'all') {
+      filtered = filtered.filter(u => u.status === statusFilter);
+    }
+    if (q) {
+      filtered = filtered.filter(u =>
+        `${u.name} ${u.phone || ''} ${u.email || ''} ${u.enterprise || ''} ${u.reason || ''}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+
+    const total = filtered.length;
+    const slice = filtered.slice((page - 1) * pageSize, page * pageSize).map(u => {
+      const k = keyByUser.get(u.id);
+      const quota = Number(u.token_quota) || 0;
+      const used = Number(u.token_used) || 0;
+      return {
+        id: u.id,
+        phone: u.phone || '',
+        email: u.email || '',
+        name: u.name || '',
+        enterprise: u.enterprise || '',
+        reason: u.reason || '',
+        tier: u.tier || 'free_trial',
+        status: u.status,
+        token_quota: quota,
+        token_used: used,
+        token_remaining: Math.max(0, quota - used),
+        rpm_limit: Number(u.rpm_limit) || config.apiPlatform.defaultRpmLimit,
+        tpm_limit: Number(u.tpm_limit) || config.apiPlatform.defaultTpmLimit,
+        masked_key: k ? k.key_prefix : '',
+        key_last_used_at: k ? k.last_used_at : null,
+        applied_at: u.applied_at,
+        approved_at: u.approved_at,
+        approved_by: u.approved_by || '',
+        admin_note: u.admin_note || '',
+        created_at: u.created_at
+      };
+    });
+
+    res.json({
+      items: slice,
+      total,
+      page,
+      pageSize,
+      counts,
+      defaults: {
+        initTokenQuota: config.apiPlatform.initTokenQuota,
+        defaultRpmLimit: config.apiPlatform.defaultRpmLimit,
+        defaultTpmLimit: config.apiPlatform.defaultTpmLimit
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/api-users/:id/review', async (req, res, next) => {
+  try {
+    const db = getDb();
+    const userId = parseInt(req.params.id, 10);
+    if (!userId) return res.status(400).json({ error: 'INVALID_ID', message: '无效的用户 ID' });
+
+    const user = await db('api_users').where({ id: userId }).first();
+    if (!user) return res.status(404).json({ error: 'NOT_FOUND', message: '开发者账号不存在' });
+
+    const action = String(req.body?.action || '').trim();
+    const adminNote = req.body?.adminNote !== undefined
+      ? String(req.body.adminNote || '').trim().slice(0, 500)
+      : user.admin_note;
+
+    if (action === 'approve') {
+      const requestedInit = req.body?.tokenQuota !== undefined
+        ? Math.max(1, Math.floor(Number(req.body.tokenQuota) || 0))
+        : config.apiPlatform.initTokenQuota;
+      // Never allow approve to shrink an existing non-zero quota
+      const tokenQuota = Math.max(Number(user.token_quota) || 0, requestedInit);
+      const rpmLimit = req.body?.rpmLimit !== undefined
+        ? Math.max(1, Math.floor(Number(req.body.rpmLimit)))
+        : (Number(user.rpm_limit) || config.apiPlatform.defaultRpmLimit);
+      const tpmLimit = req.body?.tpmLimit !== undefined
+        ? Math.max(0, Math.floor(Number(req.body.tpmLimit)))
+        : (Number(user.tpm_limit) || config.apiPlatform.defaultTpmLimit);
+
+      const used = Number(user.token_used) || 0;
+      const nextStatus = tokenQuota > used ? 'pass' : 'owe';
+
+      let keyResult;
+      await db.transaction(async trx => {
+        await trx('api_users').where({ id: userId }).update({
+          status: nextStatus,
+          token_quota: tokenQuota,
+          rpm_limit: rpmLimit,
+          tpm_limit: tpmLimit,
+          approved_at: user.approved_at || trx.fn.now(),
+          approved_by: req.adminUser.username,
+          admin_note: adminNote,
+          updated_at: trx.fn.now()
+        });
+        keyResult = await issueOrResetApiKey(userId, { trx, onlyIfMissing: true });
+      });
+
+      const updated = await db('api_users').where({ id: userId }).first();
+      const notification = await notifyUserApproved(updated);
+
+      return res.json({
+        ok: true,
+        action: 'approve',
+        maskedKey: keyResult.maskedKey,
+        notification,
+        data: updated
+      });
+    }
+
+    if (action === 'recharge') {
+      const addTokens = Math.floor(Number(req.body?.addTokens) || 0);
+      if (!Number.isFinite(addTokens) || addTokens <= 0) {
+        return res.status(400).json({
+          error: 'INVALID_RECHARGE_AMOUNT',
+          message: '充值 Token 数量必须为大于 0 的正整数（配额仅支持追加充值，不可扣减）'
+        });
+      }
+      const currentQuota = Number(user.token_quota) || 0;
+      const newQuota = currentQuota + addTokens;
+      const used = Number(user.token_used) || 0;
+      const nextStatus = user.status === 'ban'
+        ? 'ban'
+        : ((user.status === 'pass' || user.status === 'owe') && newQuota > used ? 'pass' : user.status);
+
+      await db('api_users').where({ id: userId }).update({
+        token_quota: newQuota,
+        status: nextStatus,
+        admin_note: adminNote,
+        updated_at: db.fn.now()
+      });
+      const updated = await db('api_users').where({ id: userId }).first();
+      return res.json({ ok: true, action: 'recharge', addedTokens: addTokens, data: updated });
+    }
+
+    if (action === 'ban') {
+      await db('api_users').where({ id: userId }).update({
+        status: 'ban',
+        admin_note: adminNote,
+        updated_at: db.fn.now()
+      });
+      const updated = await db('api_users').where({ id: userId }).first();
+      return res.json({ ok: true, action: 'ban', data: updated });
+    }
+
+    if (action === 'unban' || action === 'update_limits') {
+      if (req.body?.tokenQuota !== undefined && Number(req.body.tokenQuota) < (Number(user.token_quota) || 0)) {
+        return res.status(400).json({
+          error: 'QUOTA_DECREASE_FORBIDDEN',
+          message: '配额不支持扣减，如需增加额度请使用充值功能'
+        });
+      }
+      const currentQuota = Number(user.token_quota) || 0;
+      const rpmLimit = req.body?.rpmLimit !== undefined
+        ? Math.max(1, Math.floor(Number(req.body.rpmLimit)))
+        : (Number(user.rpm_limit) || config.apiPlatform.defaultRpmLimit);
+      const tpmLimit = req.body?.tpmLimit !== undefined
+        ? Math.max(0, Math.floor(Number(req.body.tpmLimit)))
+        : (Number(user.tpm_limit) || config.apiPlatform.defaultTpmLimit);
+      const tier = req.body?.tier ? String(req.body.tier).trim() : user.tier;
+      const used = Number(user.token_used) || 0;
+      const nextStatus = action === 'unban'
+        ? (currentQuota > used ? 'pass' : 'owe')
+        : user.status;
+
+      await db('api_users').where({ id: userId }).update({
+        status: nextStatus,
+        tier,
+        rpm_limit: rpmLimit,
+        tpm_limit: tpmLimit,
+        admin_note: adminNote,
+        updated_at: db.fn.now()
+      });
+      const updated = await db('api_users').where({ id: userId }).first();
+      return res.json({ ok: true, action, data: updated });
+    }
+
+    return res.status(400).json({ error: 'INVALID_ACTION', message: '不支持的审核操作' });
   } catch (err) {
     next(err);
   }

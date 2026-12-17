@@ -281,6 +281,18 @@ html:not([lang="en"]) h1 { font-family: var(--f-display); font-weight: 500; }
   transition: border-color .2s, background-color .2s;
 }
 .lsw-btn:hover { border-color: #cbd5e1; background: #fff; }
+.nv-api-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ink); color: #fff;
+  font-size: var(--fs-sm); font-weight: 500;
+  white-space: nowrap;
+  transition: background-color .2s, transform .18s var(--ease);
+}
+.nv-api-btn:hover { background: #30303a; color: #fff; }
+.nv-api-btn.active { background: var(--cobalt); }
+@media (max-width: 640px) { .nv-api-btn { display: none; } }
 .lsw-menu {
   position: absolute;
   top: calc(100% + 8px); right: 0;

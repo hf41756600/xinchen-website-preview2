@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>开放平台服务协议 - 西湖心辰</title>
+<meta name="description" content="西湖心辰 API 开放平台服务协议：密钥安全规范、数据处理边界、免费配额与速率限制条款。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="西湖心辰 Westlake Xinchen">
+<meta property="og:title" content="开放平台服务协议 - 西湖心辰">
+<meta property="og:description" content="西湖心辰 API 开放平台服务协议与合规使用规范。">
+<meta property="og:url" content="https://xinchenai.com/terms.html">
+<meta property="og:image" content="https://xinchenai.com/assets/og-cover.png">
+<link rel="canonical" href="https://xinchenai.com/terms.html">
+<link rel="alternate" hreflang="zh-CN" href="https://xinchenai.com/terms.html">
+<link rel="alternate" hreflang="en" href="https://xinchenai.com/terms.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://xinchenai.com/terms.html">
+<link rel="icon" href="favicon.ico" type="image/png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+.pv-page { padding: 104px 0 88px; position: relative; z-index: 2; }
+.pv-wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) {
+  .pv-page { padding: 96px 0 72px; }
+  .pv-wrap { padding: 0 16px; }
+}
+.pv-page h1 { margin: 0; font-size: var(--fs-3xl); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.pv-date { margin-top: 10px; font-size: var(--fs-xs); color: var(--ash); font-family: var(--f-mono); }
+.pv-body { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.pv-body h2 { margin: 32px 0 12px; font-size: var(--fs-lg); font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.pv-body h2:first-child { margin-top: 0; }
+.pv-body p { margin: 0 0 14px; font-size: var(--fs-base); line-height: 1.88; color: var(--ink-2); }
+.pv-body ul { margin: 0 0 16px; padding-left: 20px; }
+.pv-body li { margin: 6px 0; font-size: var(--fs-base); line-height: 1.8; color: var(--graphite); }
+.pv-body a { color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body data-nav="">
+<canvas class="pgwater" id="pgWater" aria-hidden="true"></canvas>
+<div id="xc-nav-mount"></div>
+
+<main class="pv-page">
+  <div class="pv-wrap" id="tmMount" data-i18n-managed="1"></div>
+</main>
+
+<div id="xc-footer-mount"></div>
+<script src="assets/js/brand-svg.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/shared.js"></script>
+<script>
+(() => {
+  'use strict';
+  const mount = document.getElementById('tmMount');
+
+  const ZH_HTML = `
+    <h1>开放平台服务协议</h1>
+    <div class="pv-date">更新日期：2026 年 12 月</div>
+    <div class="pv-body">
+      <h2>一、协议适用范围与账号注册</h2>
+      <p>本协议由您（“开发者”或“用户”）与西湖心辰(杭州)科技有限公司（“西湖心辰”或“我们”）就使用西湖心辰 API 开放平台、开发者控制台及相关模型接口服务所订立。您勾选同意本协议或实际调用 API 接口，即视为您已阅读并接受本协议及<a href="privacy.html">《隐私政策》</a>的全部约束。</p>
+      <p>您应提供真实、有效的联系方式及机构/应用场景信息完成内测申请。账号仅限申请人本人或对应申报主体内部使用，不得以任何形式转让、出租或共享。</p>
+
+      <h2>二、API 密钥（API Key）安全规范</h2>
+      <ul>
+        <li><strong>保密义务：</strong>API 密钥（<code>sk-xc-...</code>）是您调用接口的唯一凭证，请仅在安全的服务端环境存储与调用，严禁硬编码于浏览器前端、移动客户端安装包或公开代码仓库中。</li>
+        <li><strong>泄露处置：</strong>凡通过您账号下有效 API 密钥发起的请求均视为您本人的调用行为。如发现密钥存在泄露风险，请立即登录<a href="api-console.html">控制台</a>执行“重置密钥”，原密钥将即时失效。</li>
+      </ul>
+
+      <h2>三、数据处理与权属边界</h2>
+      <ul>
+        <li><strong>输入与输出权责：</strong>您应确保向 API 提交的输入内容（Prompts）拥有合法授权且不侵犯第三方知识产权或个人隐私。在适用法律允许范围内，您对基于自身合法输入所获得的输出内容享有使用权，并自行承担将其用于下游产品或公开传播的合规责任。</li>
+        <li><strong>业务数据保护：</strong>除非另行获得您的书面授权，西湖心辰<strong>不会将您通过开放平台 API 接口传输的业务输入与输出内容用于基础大模型的通用训练</strong>。为履行法定网络安全义务及排查滥用故障，系统仅在最小必要周期内留存接口安全审计记录。</li>
+      </ul>
+
+      <h2>四、使用规范与禁止行为</h2>
+      <p>您在使用本服务过程中，必须严格遵守《生成式人工智能服务管理暂行办法》《中华人民共和国网络安全法》等适用法律法规，不得从事以下行为：</p>
+      <ul>
+        <li>生成、传播违反法律法规、危害国家安全、宣扬暴力恐怖、淫秽色情、虚假欺诈或侵害他人合法权益的内容；</li>
+        <li>若您将本 API 集成至面向公众提供生成式服务的下游应用中，您应依法自行落实用户实名核验、内容安全过滤与人工智能生成合成内容标识义务；</li>
+        <li>通过批量注册账号套取免费内测配额、恶意高频并发冲击网关、绕过速率限制（RPM/TPM），或对模型进行逆向工程与自动化权重提取探测。</li>
+      </ul>
+
+      <h2>五、内测免费配额、速率限制与服务免责</h2>
+      <p>内测期间，西湖心辰为审核通过的账号发放固定免费 Token 试用额度（按实际输入与输出总 Token 扣减，服务端 5xx 错误不扣减），并实施单账号速率限制（默认 20 RPM / 60,000 TPM）。免费试用额度不含现金价值，不可兑现或跨账号转移，耗尽后接口将自动暂停响应。</p>
+      <p>鉴于人工智能大模型的概率生成特性，本服务按“现状”提供，我们不对模型生成内容的绝对准确性、完整性或特定商业场景适用性作明示或暗示担保。若账号存在违规调用或安全风险，西湖心辰有权随时采取限流、吊销密钥或封禁账号等处置措施。</p>
+
+      <h2>六、商务合作与联系方式</h2>
+      <p>如需企业级高并发配额、商业授权签约或对本协议有任何疑问，请联系商务团队：<a href="mailto:Seele@xinchenai.com">Seele@xinchenai.com</a>。</p>
+    </div>`;
+
+  const EN_HTML = `
+    <h1>API Platform Terms of Service</h1>
+    <div class="pv-date">Last Updated: December 2026</div>
+    <div class="pv-body">
+      <h2>1. Scope &amp; Account Eligibility</h2>
+      <p>These API Platform Terms of Service (“Terms”) govern your access to and use of the Westlake Xinchen API Platform, Developer Console, and foundation model endpoints operated by Westlake Xinchen (Hangzhou) Technology Co., Ltd. (“Westlake Xinchen”, “we”, or “us”). By checking the consent box or calling our APIs, you agree to be bound by these Terms and our <a href="privacy.html">Privacy Policy</a>.</p>
+      <p>You must provide accurate contact and use-case details during trial registration. Accounts and trial quotas are non-transferable and restricted to the approved applicant or organization.</p>
+
+      <h2>2. API Key Security</h2>
+      <ul>
+        <li><strong>Confidentiality:</strong> Your secret key (<code>sk-xc-...</code>) authenticates all API calls under your account. Store keys strictly in server-side environments and never expose them in client-side code, mobile binaries, or public repositories.</li>
+        <li><strong>Revocation:</strong> You are responsible for all activity occurring under your active keys. If a key is compromised, immediately reset it in the <a href="api-console.html">API Console</a> to invalidate the prior key.</li>
+      </ul>
+
+      <h2>3. Data Processing &amp; Content Ownership</h2>
+      <ul>
+        <li><strong>Inputs &amp; Outputs:</strong> You retain rights to your lawful API inputs and, to the extent permitted by applicable law, may use the generated outputs for your declared scenarios, assuming responsibility for downstream review and compliance.</li>
+        <li><strong>API Data Privacy:</strong> Unless explicitly authorized by you in writing, Westlake Xinchen <strong>does not use business inputs or outputs transmitted via the API Platform to train general-purpose foundation models</strong>. Minimal security logs may be retained briefly solely for abuse prevention and regulatory compliance.</li>
+      </ul>
+
+      <h2>4. Acceptable Use &amp; Restrictions</h2>
+      <p>You agree to comply with all applicable laws and regulations and must not use the API to:</p>
+      <ul>
+        <li>Generate or distribute unlawful, harmful, fraudulent, defamatory, violent, sexually explicit, or rights-infringing content;</li>
+        <li>Deploy public-facing downstream generative services without implementing required content moderation, user verification, and AI-generated content labeling;</li>
+        <li>Create multiple accounts to farm free trial quotas, bypass RPM/TPM rate limits, disrupt gateway stability, or attempt model extraction or reverse engineering.</li>
+      </ul>
+
+      <h2>5. Free Trial Quota, Rate Limits &amp; Disclaimers</h2>
+      <p>Approved trial accounts receive a fixed free token allowance metered on prompt plus completion tokens (5xx server errors are not billed) subject to per-account rate limits (default 20 RPM / 60,000 TPM). Trial quotas carry no monetary value and pause automatically once exhausted.</p>
+      <p>Model outputs are probabilistic in nature and provided “as is” without warranties of accuracy or fitness for high-risk decisions. We reserve the right to throttle, revoke keys, or suspend accounts that violate these Terms or threaten platform security.</p>
+
+      <h2>6. Enterprise Inquiries &amp; Contact</h2>
+      <p>For enterprise concurrency tiers, commercial licensing, or questions regarding these Terms, contact <a href="mailto:Seele@xinchenai.com">Seele@xinchenai.com</a>.</p>
+    </div>`;
+
+  function render() {
+    const en = window.xcLang === 'en';
+    document.title = en ? 'API Platform Terms of Service - Westlake Xinchen' : '开放平台服务协议 - 西湖心辰';
+    mount.innerHTML = en ? EN_HTML : ZH_HTML;
+  }
+  render();
+  window.addEventListener('xc:langchange', render);
+})();
+</script>
+</body>
+</html>

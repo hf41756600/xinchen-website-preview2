@@ -109,3 +109,94 @@ export async function sendCareerApplicationEmail({
 export function getDryRunHistory() {
   return dryRunHistory;
 }
+
+export async function sendApiVerificationEmail({ to, code }) {
+  const subject = `【西湖心辰】API 开放平台登录验证码：${code}`;
+  const textBody = `您的西湖心辰 API 开放平台验证码为：${code}，5 分钟内有效，请勿泄露给他人。`;
+  const htmlBody = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;max-width:540px;margin:0 auto;color:#1a1a1a;line-height:1.7">
+      <h2 style="margin:0 0 12px;font-size:18px">西湖心辰 API 开放平台</h2>
+      <p style="margin:0 0 14px;font-size:14px;color:#474747">您的登录验证码为：</p>
+      <div style="display:inline-block;padding:10px 20px;border-radius:10px;background:#f4f7ff;border:1px solid #dbe4ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:24px;font-weight:700;letter-spacing:4px;color:#0048ff">${escapeHtml(code)}</div>
+      <p style="margin:14px 0 0;font-size:12px;color:#6e6e6e">验证码 5 分钟内有效。如非本人操作，请忽略此邮件。</p>
+    </div>`;
+
+  if (config.smtp.dryRun) {
+    const record = {
+      dryRun: true,
+      type: 'api_otp',
+      to,
+      subject,
+      code,
+      timestamp: new Date().toISOString()
+    };
+    dryRunHistory.push(record);
+    if (dryRunHistory.length > 50) dryRunHistory.shift();
+    console.log('[mailer:dry-run]', JSON.stringify(record));
+    return { messageId: `dry-run-otp-${Date.now()}`, dryRun: true };
+  }
+
+  if (!config.smtp.host) {
+    throw new Error('SMTP_HOST is not configured');
+  }
+
+  const info = await getTransporter().sendMail({
+    from: config.smtp.from,
+    to,
+    subject,
+    text: textBody,
+    html: htmlBody
+  });
+  return { messageId: info.messageId, dryRun: false };
+}
+
+export async function sendApiApprovalEmail({ to, name, tokenQuota, rpmLimit, consoleUrl }) {
+  const quotaStr = Number(tokenQuota || 0).toLocaleString('en-US');
+  const subject = '【西湖心辰】您的 API 内测申请已审核通过';
+  const textBody = [
+    `${name || '开发者'}，您好：`,
+    '您的西湖心辰 API 开放平台试用申请已通过审核，免费额度与 API 密钥已自动发放。',
+    `免费额度：${quotaStr} Tokens`,
+    `速率限制：${rpmLimit} RPM`,
+    `控制台地址：${consoleUrl}`
+  ].join('\n');
+  const htmlBody = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;max-width:560px;margin:0 auto;color:#1a1a1a;line-height:1.7">
+      <h2 style="margin:0 0 12px;font-size:18px">西湖心辰 API 内测已开通</h2>
+      <p style="margin:0 0 14px;font-size:14px;color:#474747">${escapeHtml(name || '开发者')}，您好！您的 API 试用申请已审核通过，密钥与免费额度已自动发放到账：</p>
+      <div style="padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px">
+        <div><strong>免费额度：</strong>${escapeHtml(quotaStr)} Tokens</div>
+        <div><strong>速率限制：</strong>${escapeHtml(String(rpmLimit))} RPM</div>
+      </div>
+      <p style="margin:16px 0 0;font-size:14px"><a href="${escapeHtml(consoleUrl)}" style="color:#0048ff;font-weight:600">登录 API 控制台查看密钥 →</a></p>
+    </div>`;
+
+  if (config.smtp.dryRun) {
+    const record = {
+      dryRun: true,
+      type: 'api_approved',
+      to,
+      subject,
+      tokenQuota,
+      rpmLimit,
+      timestamp: new Date().toISOString()
+    };
+    dryRunHistory.push(record);
+    if (dryRunHistory.length > 50) dryRunHistory.shift();
+    console.log('[mailer:dry-run]', JSON.stringify(record));
+    return { messageId: `dry-run-approve-${Date.now()}`, dryRun: true };
+  }
+
+  if (!config.smtp.host) {
+    return { skipped: true, reason: 'SMTP_HOST_NOT_CONFIGURED' };
+  }
+
+  const info = await getTransporter().sendMail({
+    from: config.smtp.from,
+    to,
+    subject,
+    text: textBody,
+    html: htmlBody
+  });
+  return { messageId: info.messageId, dryRun: false };
+}

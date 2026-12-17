@@ -100,6 +100,58 @@ export async function runMigrations() {
       t.timestamp('deleted_at').nullable().index();
     });
   }
+
+  if (!(await db.schema.hasTable('api_users'))) {
+    await db.schema.createTable('api_users', t => {
+      t.increments('id').primary();
+      t.string('phone', 32).nullable().unique();
+      t.string('email', 190).nullable().unique();
+      t.string('name', 120).notNullable().defaultTo('');
+      t.string('enterprise', 255).notNullable().defaultTo('');
+      t.text('reason');
+      t.string('tier', 32).notNullable().defaultTo('free_trial').index();
+      t.string('status', 24).notNullable().defaultTo('none').index();
+      t.bigInteger('token_quota').notNullable().defaultTo(0);
+      t.bigInteger('token_used').notNullable().defaultTo(0);
+      t.integer('rpm_limit').notNullable().defaultTo(20);
+      t.integer('tpm_limit').notNullable().defaultTo(60000);
+      t.timestamp('policy_accepted_at').nullable();
+      t.timestamp('applied_at').nullable();
+      t.timestamp('approved_at').nullable();
+      t.string('approved_by', 64).notNullable().defaultTo('');
+      t.string('admin_note', 500).notNullable().defaultTo('');
+      t.timestamp('created_at').defaultTo(db.fn.now());
+      t.timestamp('updated_at').defaultTo(db.fn.now());
+    });
+  }
+
+  if (!(await db.schema.hasTable('api_keys'))) {
+    await db.schema.createTable('api_keys', t => {
+      t.increments('id').primary();
+      t.integer('user_id').unsigned().notNullable().index();
+      t.string('key_prefix', 32).notNullable();
+      t.string('key_hash', 64).notNullable().unique();
+      t.string('key_cipher', 255).notNullable().defaultTo('');
+      t.string('status', 24).notNullable().defaultTo('active').index();
+      t.timestamp('last_used_at').nullable();
+      t.timestamp('created_at').defaultTo(db.fn.now());
+      t.timestamp('revoked_at').nullable();
+    });
+  }
+
+  if (!(await db.schema.hasTable('api_usage_logs'))) {
+    await db.schema.createTable('api_usage_logs', t => {
+      t.increments('id').primary();
+      t.integer('user_id').unsigned().notNullable().index();
+      t.integer('key_id').unsigned().notNullable().index();
+      t.string('request_id', 128).nullable().unique();
+      t.string('model', 120).notNullable().defaultTo('westlake');
+      t.integer('prompt_tokens').notNullable().defaultTo(0);
+      t.integer('completion_tokens').notNullable().defaultTo(0);
+      t.integer('total_tokens').notNullable().defaultTo(0);
+      t.timestamp('created_at').defaultTo(db.fn.now()).index();
+    });
+  }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
